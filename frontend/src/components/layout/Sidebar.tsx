@@ -1,23 +1,31 @@
 // =============================================================================
 // CYBERSLEUTH AI - Sidebar Navigation
 // =============================================================================
+// Reference-matched navigation: full sidebar on desktop, icon strip when
+// collapsed, slide-in drawer on small screens. All existing routes are kept.
+// =============================================================================
 
 import { useState } from 'react'
 import {
   LayoutDashboard,
-  FileText,
-  Image,
-  Smartphone,
-  Mic,
-  Code,
-  Share,
+  FolderOpen,
+  ClipboardList,
   FileScan,
-  Activity,
-  Settings,
-  Menu,
+  Upload,
+  Image,
+  Mic,
+  Smartphone,
+  Code,
+  Share2,
+  FileBarChart,
+  ScrollText,
+  LogOut,
+  ChevronDown,
   ChevronLeft,
-  BarChart3,
-  Lock,
+  Menu,
+  Moon,
+  Sun,
+  Network,
 } from 'lucide-react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '@/context/AuthContext'
@@ -29,104 +37,211 @@ interface NavItem {
   icon: React.ElementType
 }
 
-const mainNavigation: NavItem[] = [
-  { name: 'Dashboard', href: '/dashboard', icon: LayoutDashboard },
-  { name: 'Investigations', href: '/investigations', icon: FileText },
-  { name: 'Evidence Vault', href: '/evidence', icon: FileScan },
-  { name: 'DeepTrace AI', href: '/deeptrace', icon: Image },
-  { name: 'SpyTrace AI', href: '/spytrace', icon: Smartphone },
-  { name: 'VoiceProof AI', href: '/voiceproof', icon: Mic },
-  { name: 'CyberSleuth AI', href: '/cybersleuth', icon: Code },
-  { name: 'Correlation Engine', href: '/correlation', icon: Share },
-  { name: 'Reports', href: '/reports', icon: BarChart3 },
-  { name: 'Audit Logs', href: '/audit-logs', icon: Activity },
-  { name: 'Settings', href: '/settings', icon: Settings },
+interface NavGroup {
+  label: string
+  icon: React.ElementType
+  items: NavItem[]
+}
+
+const groups: NavGroup[] = [
+  {
+    label: 'Case Management',
+    icon: FolderOpen,
+    items: [
+      { name: 'Cases', href: '/investigations', icon: ClipboardList },
+      { name: 'New Investigation', href: '/investigations/create', icon: ClipboardList },
+    ],
+  },
+  {
+    label: 'Evidence Management',
+    icon: FileScan,
+    items: [
+      { name: 'Evidence Items', href: '/evidence', icon: FileScan },
+      { name: 'Upload Evidence', href: '/evidence/upload', icon: Upload },
+    ],
+  },
+  {
+    label: 'Media Analysis',
+    icon: Image,
+    items: [
+      { name: 'DeepTrace', href: '/deeptrace', icon: Image },
+      { name: 'VoiceProof', href: '/voiceproof', icon: Mic },
+      { name: 'SpyTrace', href: '/spytrace', icon: Smartphone },
+      { name: 'CyberSleuth', href: '/cybersleuth', icon: Code },
+    ],
+  },
+  {
+    label: 'Investigation Engine',
+    icon: Network,
+    items: [
+      { name: 'Correlation', href: '/correlation', icon: Share2 },
+      { name: 'Reports', href: '/reports', icon: FileBarChart },
+      { name: 'Audit Logs', href: '/audit-logs', icon: ScrollText },
+    ],
+  },
 ]
 
 export function Sidebar({ collapsed }: { collapsed: boolean }) {
-  const { logout } = useAuth()
-  const [sidebarOpen, setSidebarOpen] = useState(true)
+  const { user, logout } = useAuth()
   const location = useLocation()
   const navigate = useNavigate()
+  const [sidebarOpen, setSidebarOpen] = useState(true)
+  const [openGroups, setOpenGroups] = useState<Record<string, boolean>>(() =>
+    Object.fromEntries(groups.map((g) => [g.label, true])),
+  )
+  const [isLight, setIsLight] = useState(
+    () => typeof document !== 'undefined' && document.documentElement.classList.contains('light'),
+  )
 
-  const isMobileCollapsed = window.innerWidth < 768 && !sidebarOpen
+  const isNarrow = typeof window !== 'undefined' && window.innerWidth < 768
+  const hidden = collapsed || (isNarrow && !sidebarOpen)
+  const compact = collapsed && !isNarrow
+
+  const toggleGroup = (label: string) =>
+    setOpenGroups((prev) => ({ ...prev, [label]: !prev[label] }))
+
+  const toggleTheme = () => {
+    const next = !isLight
+    document.documentElement.classList.toggle('light', next)
+    document.documentElement.classList.toggle('dark', !next)
+    setIsLight(next)
+  }
 
   const handleLogout = async () => {
     await logout()
     navigate('/login')
   }
 
+  const isActive = (href: string) =>
+    location.pathname === href || (href === '/investigations' && location.pathname.startsWith('/investigations/'))
+
+  const renderLink = (item: NavItem) => {
+    const Icon = item.icon
+    const active = isActive(item.href)
+    return (
+      <Link
+        key={item.name}
+        to={item.href}
+        title={compact ? item.name : undefined}
+        className={cn('nav-item text-[13px]', active ? 'nav-item-active' : 'nav-item-inactive')}
+      >
+        <Icon size={16} className="shrink-0" />
+        {!compact && <span className="truncate">{item.name}</span>}
+        {active && !compact && <span className="ml-auto h-1.5 w-1.5 rounded-full bg-primary-cyan" />}
+      </Link>
+    )
+  }
+
   return (
-    <aside
-      className={`fixed left-0 top-0 h-full z-30 transform transition-transform duration-300 ${
-        collapsed || isMobileCollapsed ? '-translate-x-full' : 'translate-x-0'
-      } lg:relative lg:translate-x-0 w-64 bg-sidebar border-r border-border`}
-    >
-      <div className="flex items-center justify-between h-14 px-4">
-        <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-primary-blue to-primary-cyan flex items-center justify-center text-text-main font-bold text-xs shadow-glow-blue">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M12 2L2 7l10 5 10-5-10-5z" />
-              <path d="M2 17l10 5 10-5" />
-              <path d="M2 12l10 5 10-5" />
-            </svg>
-          </div>
-          {!collapsed && !isMobileCollapsed && (
-            <span className="font-bold text-lg tracking-tighter text-text-main">
-              CyberSleuth<span className="text-primary-cyan"> AI</span>
+    <>
+      <aside
+        className={cn(
+          'fixed left-0 top-0 z-40 h-full transform border-r border-border bg-sidebar transition-all duration-300',
+          hidden ? '-translate-x-full' : 'translate-x-0',
+          compact ? 'w-16' : 'w-64',
+        )}
+      >
+        {/* Brand */}
+        <div className={cn('flex h-14 items-center border-b border-border/70', compact ? 'justify-center px-2' : 'justify-between px-4')}>
+          <Link to="/dashboard" className="flex items-center gap-2.5 min-w-0">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-primary-cyan/30 bg-primary-cyan/10 text-primary-cyan shadow-glow-cyan">
+              <Network size={19} />
             </span>
+            {!compact && (
+              <span className="truncate text-[15px] font-bold tracking-tight text-text-main">
+                CyberSleuth<span className="text-primary-cyan"> AI</span>
+              </span>
+            )}
+          </Link>
+          {isNarrow && (
+            <button
+              onClick={() => setSidebarOpen(false)}
+              className="text-text-secondary hover:text-text-main"
+              aria-label="Close sidebar"
+            >
+              <ChevronLeft size={18} />
+            </button>
           )}
         </div>
-        {window.innerWidth < 768 && (
-          <button
-            onClick={() => setSidebarOpen(false)}
-            className="text-text-secondary/60 hover:text-text-main"
-            aria-label="Close sidebar"
-          >
-            <ChevronLeft size={20} />
-          </button>
-        )}
-      </div>
 
-      <nav className="mt-4 px-3 space-y-1">
-        {mainNavigation.map((item) => {
-          const Icon = item.icon
-          const isActive = location.pathname === item.href
-          return (
-            <Link
-              key={item.name}
-              to={item.href}
-              className={cn(
-                'flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all duration-200',
-                isActive
-                  ? 'bg-primary-blue/10 text-primary-blue border border-primary-blue/20'
-                  : 'text-text-secondary hover:bg-secondary hover:text-text-main',
-              )}
+        {/* Navigation */}
+        <nav className="h-[calc(100%-14rem)] space-y-1 overflow-y-auto px-2.5 py-4">
+          {renderLink({ name: 'Dashboard', href: '/dashboard', icon: LayoutDashboard })}
+
+          {groups.map((group) => {
+            const GroupIcon = group.icon
+            const expanded = compact || openGroups[group.label]
+            return (
+              <div key={group.label} className="pt-2">
+                <button
+                  onClick={() => !compact && toggleGroup(group.label)}
+                  title={compact ? group.label : undefined}
+                  className={cn(
+                    'flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-text-secondary/70 transition-colors hover:text-text-main',
+                    compact && 'justify-center',
+                  )}
+                >
+                  <GroupIcon size={15} className="shrink-0" />
+                  {!compact && (
+                    <>
+                      <span className="truncate">{group.label}</span>
+                      <ChevronDown
+                        size={13}
+                        className={cn('ml-auto transition-transform', expanded ? '' : '-rotate-90')}
+                      />
+                    </>
+                  )}
+                </button>
+                {expanded && <div className="mt-1 space-y-0.5 pl-1">{group.items.map(renderLink)}</div>}
+              </div>
+            )
+          })}
+        </nav>
+
+        {/* Footer: theme + user */}
+        <div className="absolute bottom-0 w-full border-t border-border/70 p-3">
+          <div className={cn('flex items-center gap-2', compact ? 'flex-col' : 'justify-between')}>
+            <button
+              onClick={toggleTheme}
+              title={isLight ? 'Switch to dark theme' : 'Switch to light theme'}
+              className="flex items-center gap-2 rounded-lg px-2 py-2 text-text-secondary hover:bg-secondary hover:text-text-main"
             >
-              <Icon size={17} />
-              {!collapsed && !isMobileCollapsed && <span>{item.name}</span>}
-            </Link>
-          )
-        })}
-      </nav>
+              {isLight ? <Sun size={16} /> : <Moon size={16} />}
+              {!compact && <span className="text-xs">Theme</span>}
+            </button>
+            <button
+              onClick={handleLogout}
+              title="Log out"
+              className="flex items-center gap-2 rounded-lg px-2 py-2 text-error/80 hover:bg-error/10 hover:text-error"
+            >
+              <LogOut size={16} />
+              {!compact && <span className="text-xs">Log out</span>}
+            </button>
+          </div>
+          {!compact && (
+            <div className="mt-2 flex items-center gap-2 border-t border-border/60 pt-3">
+              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-primary-cyan/30 bg-secondary text-xs font-semibold text-primary-cyan">
+                {user?.full_name?.charAt(0) || 'U'}
+              </div>
+              <div className="min-w-0">
+                <p className="truncate text-xs font-semibold text-text-main">{user?.full_name || 'Investigator'}</p>
+                <p className="truncate text-[10px] text-text-secondary/70">{user?.email || '—'}</p>
+              </div>
+              <Link to="/settings" className="ml-auto text-[11px] text-primary-cyan hover:underline" title="Profile">
+                Profile
+              </Link>
+            </div>
+          )}
+        </div>
+      </aside>
 
-      <div className="absolute bottom-0 w-full p-3 border-t border-border/50">
-        <button
-          onClick={handleLogout}
-          className="w-full flex items-center gap-3 px-3 py-2.5 text-sm text-error/90 hover:bg-error/10 hover:text-error rounded-lg transition-colors"
-        >
-          <Lock size={17} />
-          <span>Logout</span>
-        </button>
-      </div>
-
-      {window.innerWidth < 768 && sidebarOpen && (
+      {isNarrow && sidebarOpen && (
         <div
-          className="fixed inset-0 bg-black/60 z-20 lg:hidden"
+          className="fixed inset-0 z-30 bg-black/60 lg:hidden"
           onClick={() => setSidebarOpen(false)}
         />
       )}
-    </aside>
+    </>
   )
 }
 
@@ -134,7 +249,7 @@ export function MobileSidebarToggle({ onToggle }: { onToggle: () => void }) {
   return (
     <button
       onClick={onToggle}
-      className="text-text-secondary/60 hover:text-text-main lg:hidden p-2"
+      className="rounded-lg p-2 text-text-secondary hover:bg-secondary hover:text-text-main lg:hidden"
       aria-label="Toggle sidebar"
     >
       <Menu size={20} />

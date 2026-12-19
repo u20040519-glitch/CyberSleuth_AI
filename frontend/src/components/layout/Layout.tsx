@@ -9,13 +9,17 @@ import { TopNav } from './TopNav'
 
 export function Layout() {
   const [sidebarOpen, setSidebarOpen] = useState(true)
+  const narrow = typeof window !== 'undefined' && window.innerWidth < 768
 
   return (
-    <div className="flex h-screen overflow-hidden bg-background">
+    <div className="h-screen overflow-hidden bg-background text-text-main">
       <Sidebar collapsed={!sidebarOpen} />
-      <div className={`flex-1 flex flex-col overflow-hidden ${window.innerWidth < 768 ? 'lg:pl-0' : ''}`}>
+      <div
+        className="flex h-screen flex-col overflow-hidden transition-[padding] duration-300"
+        style={{ paddingLeft: narrow ? 0 : sidebarOpen ? 256 : 64 }}
+      >
         <TopNav sidebarOpen={sidebarOpen} setSidebarOpen={setSidebarOpen} />
-        <main className="flex-1 overflow-y-auto p-4 lg:p-6 bg-background">
+        <main className="flex-1 overflow-y-auto bg-background p-4 md:p-6">
           <Outlet />
         </main>
       </div>

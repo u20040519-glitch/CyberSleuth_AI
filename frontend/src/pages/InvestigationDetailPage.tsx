@@ -21,6 +21,7 @@ import {
 } from 'lucide-react'
 import { investigationsAPI } from '@/services/api'
 import { formatBytes, formatDateTime, truncateHash } from '@/utils/format'
+import { InvestigationGraphView } from '@/components/InvestigationGraphView'
 
 function priorityVariant(priority?: string): 'success' | 'warning' | 'error' | 'info' {
   const key = (priority || '').toLowerCase()
@@ -36,6 +37,7 @@ export function InvestigationDetailPage() {
   const [detail, setDetail] = useState<any | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
+  const [view, setView] = useState<'graph' | 'details'>('graph')
 
   useEffect(() => {
     if (!id) return
@@ -77,23 +79,49 @@ export function InvestigationDetailPage() {
   const members: any[] = Array.isArray(detail.members) ? detail.members : []
 
   return (
-    <div className="space-y-6">
-      <div className="flex items-center gap-2">
-        <button
-          onClick={() => navigate(-1)}
-          className="text-text-secondary/60 hover:text-text-main lg:hidden"
-          aria-label="Back"
-        >
-          <ChevronLeft size={20} />
-        </button>
-        <div>
-          <h2 className="text-2xl font-bold text-text-main">{detail.title}</h2>
-          <p className="text-text-secondary">
-            Case ID: <span className="font-mono text-text-secondary/60">{detail.case_id}</span>
-          </p>
+    <div className="space-y-4">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-2">
+          <button
+            onClick={() => navigate(-1)}
+            className="rounded-lg p-2 text-text-secondary/60 hover:bg-secondary hover:text-text-main lg:hidden"
+            aria-label="Back"
+          >
+            <ChevronLeft size={20} />
+          </button>
+          <div>
+            <h2 className="text-lg font-bold tracking-tight text-text-main">{detail.title}</h2>
+            <p className="text-xs text-text-secondary">
+              Case ID: <span className="font-mono text-text-secondary/60">{detail.case_id}</span>
+            </p>
+          </div>
+        </div>
+        <div className="flex items-center gap-1 rounded-lg border border-border bg-card p-1">
+          <button
+            onClick={() => setView('graph')}
+            className={`rounded-md px-3 py-1.5 text-xs ${view === 'graph' ? 'bg-primary-cyan/15 text-primary-cyan' : 'text-text-secondary hover:text-text-main'}`}
+          >
+            Graph View
+          </button>
+          <button
+            onClick={() => setView('details')}
+            className={`rounded-md px-3 py-1.5 text-xs ${view === 'details' ? 'bg-primary-cyan/15 text-primary-cyan' : 'text-text-secondary hover:text-text-main'}`}
+          >
+            Case Details
+          </button>
         </div>
       </div>
 
+      {view === 'graph' && (
+        <InvestigationGraphView
+          investigation={detail}
+          evidence={evidence}
+          analyses={analyses}
+          members={members}
+        />
+      )}
+
+      {view === 'details' && (
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
         <div className="lg:col-span-3 space-y-6">
           {/* Overview */}
@@ -287,6 +315,7 @@ export function InvestigationDetailPage() {
           )}
         </div>
       </div>
+      )}
     </div>
   )
 }

@@ -32,6 +32,7 @@ interface ModuleAnalysisPageProps {
   accentIcon: React.ElementType
   accentColor: string
   runButtonLabel: string
+  onResult?: (result: any | null) => void
 }
 
 const METHOD_LABEL: Record<string, string> = {
@@ -68,6 +69,7 @@ export function ModuleAnalysisPage({
   accentIcon: AccentIcon,
   accentColor,
   runButtonLabel,
+  onResult,
 }: ModuleAnalysisPageProps) {
   const [investigations, setInvestigations] = useState<any[]>([])
   const [evidence, setEvidence] = useState<any[]>([])
@@ -129,12 +131,15 @@ export function ModuleAnalysisPage({
     if (!evidenceId) return
     setAnalyzing(true)
     setResult(null)
+    onResult?.(null)
     setAnalysisError(null)
     try {
       const analyze = analysisAPI[module]
       const res = await analyze(evidenceId, {})
       const payload = res.data
-      setResult(payload?.result_data ? { ...payload.result_data, _record: payload } : payload)
+      const next = payload?.result_data ? { ...payload.result_data, _record: payload } : payload
+      setResult(next)
+      onResult?.(next)
     } catch (err: any) {
       const detail = err?.response?.data?.detail
       setAnalysisError(typeof detail === 'string' ? detail : 'The analysis request failed. See the server log for details.')
