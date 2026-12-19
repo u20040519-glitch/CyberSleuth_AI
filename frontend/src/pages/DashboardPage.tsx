@@ -1,10 +1,3 @@
-// =============================================================================
-// CYBERSLEUTH AI - Dashboard (reference-matched "Incidents Management")
-// =============================================================================
-// Every number, node and row below is derived from records the API returns:
-// dashboard stats, investigations and evidence. No invented case data.
-// =============================================================================
-
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import {
   Activity,
@@ -12,6 +5,7 @@ import {
   ArrowRight,
   ChevronRight,
   Clock,
+  Database,
   Download,
   FileScan,
   FileText,
@@ -36,8 +30,8 @@ import { dashboardAPI, investigationsAPI, evidenceAPI } from '@/services/api'
 
 const CHART_GRID = '#1d333a'
 const CHART_TEXT = '#8aa4ac'
-const CHART_CYAN = '#22d3ee'
-const CHART_BLUE = '#3b82f6'
+const CHART_CYAN = '#00d9ff'
+const CHART_BLUE = '#3867ff'
 const CHART_AMBER = '#f59e0b'
 
 function hoursBetween(start?: string, end?: string): number {
@@ -110,17 +104,20 @@ export function DashboardPage() {
     }))
   }, [cases])
 
-  const volumeData = useMemo(() => {
-    const byDay = new Map<string, { day: string; recorded: number; escalated: number }>()
-    cases.forEach((c) => {
-      const key = dayKey(c.created_at)
-      const entry = byDay.get(key) || { day: key, recorded: 0, escalated: 0 }
-      entry.recorded += 1
-      if (c.priority === 'high' || c.priority === 'critical') entry.escalated += 1
-      byDay.set(key, entry)
-    })
-    return Array.from(byDay.values()).sort((a, b) => a.day.localeCompare(b.day)).slice(-7)
-  }, [cases])
+  const volumeData = useMemo(
+    () => {
+      const byDay = new Map<string, { day: string; recorded: number; escalated: number }>()
+      cases.forEach((c) => {
+        const key = dayKey(c.created_at)
+        const entry = byDay.get(key) || { day: key, recorded: 0, escalated: 0 }
+        entry.recorded += 1
+        if (c.priority === 'high' || c.priority === 'critical') entry.escalated += 1
+        byDay.set(key, entry)
+      })
+      return Array.from(byDay.values()).sort((a, b) => a.day.localeCompare(b.day)).slice(-7)
+    },
+    [cases],
+  )
 
   const moduleRuns = useMemo(
     () => Object.entries(stats?.module_runs ?? {}).map(([module, runs]) => ({
@@ -187,20 +184,15 @@ export function DashboardPage() {
   return (
     <div className="space-y-4">
       {/* Page header */}
-      <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
+      <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between">
         <div>
-          <div className="flex items-center gap-2">
-            <h2 className="text-xl font-bold tracking-tight text-text-main">Incidents Management</h2>
-            <span className="rounded border border-success/30 bg-success/10 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-success">
-              Operational
-            </span>
-          </div>
+          <h2 className="text-xl font-bold tracking-tight text-text-main">Incidents Management</h2>
           <p className="mt-1 text-xs text-text-secondary">Monitor, triage, prioritise and resolve investigations and evidence.</p>
         </div>
         <div className="flex items-center gap-2">
           <button
             onClick={load}
-            className="flex items-center gap-2 rounded-lg border border-success/30 bg-success/10 px-3 py-2 text-xs font-medium text-success hover:bg-success/20"
+            className="flex items-center gap-2 rounded-lg border border-primary-cyan/30 bg-primary-cyan/10 px-3 py-2 text-xs font-medium text-primary-cyan hover:bg-primary-cyan/20"
           >
             <RefreshCw size={13} className={loading ? 'animate-spin' : ''} /> Refresh Data
           </button>
@@ -221,7 +213,7 @@ export function DashboardPage() {
 
       <div className="grid grid-cols-1 gap-4 xl:grid-cols-12">
         {/* LEFT COLUMN */}
-        <div className="space-y-4 xl:col-span-3">
+        <div className="xl:col-span-3 space-y-4">
           {/* Health score */}
           <section className="panel">
             <div className="panel-head">
@@ -255,7 +247,7 @@ export function DashboardPage() {
                 ].map((row) => {
                   const Icon = row.icon
                   return (
-                    <div key={row.label} className="flex items-center gap-2.5 text-xs">
+                    <div key={row.label} className="flex items-center gap-2 text-xs">
                       <Icon size={14} className="text-text-secondary" />
                       <span className="text-text-secondary">{row.label}</span>
                       <span className="ml-auto font-semibold text-text-main">{row.value}</span>
@@ -270,7 +262,7 @@ export function DashboardPage() {
           <section className="panel">
             <div className="panel-head">
               <span className="panel-title">AI Investigation</span>
-              <span className="rounded bg-primary-cyan/10 px-1.5 py-0.5 text-[9px] font-semibold uppercase text-primary-cyan">Insight</span>
+              <ShieldAlert size={13} className="text-text-secondary" /> Insight
             </div>
             <div className="panel-body">
               <p className="text-[11px] leading-relaxed text-text-secondary">
@@ -297,22 +289,70 @@ export function DashboardPage() {
               </div>
               <p className="mb-3 text-[10px] uppercase tracking-wider text-text-secondary/60">Cases by priority</p>
               <div className="h-24">
-                <ResponsiveContainer width="100%" height="100%">
-                  <BarChart data={priorityData} margin={{ top: 2, right: 4, left: -28, bottom: 0 }}>
-                    <CartesianGrid strokeDasharray="3 3" stroke={CHART_GRID} vertical={false} />
-                    <XAxis dataKey="name" stroke={CHART_TEXT} tick={{ fontSize: 9 }} tickLine={false} axisLine={false} />
-                    <YAxis allowDecimals={false} stroke={CHART_TEXT} tick={{ fontSize: 9 }} tickLine={false} axisLine={false} />
-                    <Tooltip contentStyle={tooltipStyle} cursor={{ fill: 'rgba(34,211,238,0.06)' }} />
-                    <Bar dataKey="count" fill={CHART_CYAN} radius={[3, 3, 0, 0]} />
-                  </BarChart>
-                </ResponsiveContainer>
+                {priorityData.length === 0 ? (
+                  <div className="flex h-full items-center justify-center text-[11px] text-text-secondary/60">No activity yet.</div>
+                ) : (
+                  <ResponsiveContainer width="100%" height="100%">
+                    <BarChart data={priorityData} margin={{ top: 2, right: 4, left: -28, bottom: 0 }}>
+                      <CartesianGrid strokeDasharray="3 3" stroke={CHART_GRID} vertical={false} />
+                      <XAxis dataKey="name" stroke={CHART_TEXT} tick={{ fontSize: 9 }} tickLine={false} axisLine={false} />
+                      <YAxis allowDecimals={false} stroke={CHART_TEXT} tick={{ fontSize: 9 }} tickLine={false} axisLine={false} />
+                      <Tooltip contentStyle={tooltipStyle} cursor={{ fill: 'rgba(34,211,238,0.06)' }} />
+                      <Bar dataKey="count" fill={CHART_CYAN} radius={[3, 3, 0, 0]} />
+                    </BarChart>
+                  </ResponsiveContainer>
+                )}
+              </div>
+            </div>
+          </section>
+
+          {/* Integrity */}
+          <section className="panel">
+            <div className="panel-head">
+              <span className="panel-title">Evidence Integrity</span>
+              <ShieldCheck size={14} className="text-text-secondary" />
+            </div>
+            <div className="panel-body">
+              <p className="text-[10px] text-text-secondary/60">SHA-256 verified at intake</p>
+              <div className="mt-3">
+                <div className="flex items-center gap-2 text-xs">
+                  <ShieldCheck size={12} className="text-success" /> {integrity}% of files have valid SHA-256 hashes
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* Health gauge */}
+          <section className="panel">
+            <div className="panel-head">
+              <span className="panel-title">System Health</span>
+              <Database size={14} className="text-text-secondary" />
+            </div>
+            <div className="panel-body">
+              <div className="grid grid-cols-2 gap-2 text-xs">
+                <div>
+                  <div className="text-primary-cyan text-bold">API Status</div>
+                  <div className="mt-1">{stats?.database === 'ok' ? '✓ Database OK' : '✗ Database issue'}</div>
+                </div>
+                <div>
+                  <div className="text-primary-cyan text-bold">Storage</div>
+                  <div className="mt-1">{stats?.storage === 'ok' ? '✓ Storage OK' : '✗ Storage issue'}</div>
+                </div>
+                <div>
+                  <div className="text-primary-cyan text-bold">Forensic Modules</div>
+                  <div className="mt-1">{stats?.forensic_modules === true ? '✓ Enabled' : '✗ Disabled'}</div>
+                </div>
+                <div>
+                  <div className="text-primary-cyan text-bold">AI Explanation</div>
+                  <div className="mt-1">{stats?.ai_explanation === true ? '✓ Available' : '✗ Unavailable'}</div>
+                </div>
               </div>
             </div>
           </section>
         </div>
 
         {/* CENTRE COLUMN */}
-        <div className="space-y-4 xl:col-span-6">
+        <div className="xl:col-span-6 space-y-4">
           {/* Network topology */}
           <section className="panel">
             <div className="panel-head">
@@ -332,7 +372,7 @@ export function DashboardPage() {
                     <line
                       key={i}
                       x1={a.x} y1={a.y} x2={b.x} y2={b.y}
-                      stroke={b.risk ? '#f87171' : '#2b6d78'}
+                      stroke={b.risk ? '#ef4444' : '#3867ff'}
                       strokeWidth="1.5"
                       strokeOpacity={b.risk ? 0.8 : 0.6}
                       strokeDasharray={b.kind === 'evidence' ? '4 3' : undefined}
@@ -340,10 +380,10 @@ export function DashboardPage() {
                   )
                 })}
                 {topology.nodes.map((n) => {
-                  const fill = n.kind === 'root' ? '#22d3ee' : n.kind === 'case' ? (n.risk ? '#f87171' : '#3b82f6') : '#34d399'
+                  const fill = n.kind === 'root' ? '#3867ff' : n.kind === 'case' ? (n.risk ? '#ef4444' : '#3b82f6') : '#34d399'
                   return (
                     <g key={n.id}>
-                      {n.risk && <circle cx={n.x} cy={n.y} r="19" fill="none" stroke="#f87171" strokeOpacity="0.45" strokeWidth="2" />}
+                      {n.risk && <circle cx={n.x} cy={n.y} r="19" fill="none" stroke="#ef4444" strokeOpacity="0.45" strokeWidth="2" />}
                       <circle cx={n.x} cy={n.y} r="12" fill="#0b1a1f" stroke={fill} strokeWidth="2" />
                       <circle cx={n.x} cy={n.y} r="4" fill={fill} />
                       <text x={n.x} y={n.y + 28} textAnchor="middle" fontSize="10" fill="#8aa4ac">{n.label}</text>
@@ -425,10 +465,7 @@ export function DashboardPage() {
               </table>
             </div>
           </section>
-        </div>
 
-        {/* RIGHT COLUMN */}
-        <div className="space-y-4 xl:col-span-3">
           {/* Incident volume trend (timeline) */}
           <section className="panel">
             <div className="panel-head">
@@ -475,9 +512,9 @@ export function DashboardPage() {
                       <CartesianGrid strokeDasharray="3 3" stroke={CHART_GRID} vertical={false} />
                       <XAxis dataKey="day" stroke={CHART_TEXT} tick={{ fontSize: 9 }} tickLine={false} axisLine={false} />
                       <YAxis allowDecimals={false} stroke={CHART_TEXT} tick={{ fontSize: 9 }} tickLine={false} axisLine={false} />
-                      <Tooltip contentStyle={tooltipStyle} cursor={{ fill: 'rgba(59,130,246,0.06)' }} />
+                      <Tooltip contentStyle={tooltipStyle} cursor={{ fill: 'rgba(34,211,238,0.06)' }} />
                       <Bar dataKey="recorded" name="New Recorded" fill={CHART_BLUE} radius={[3, 3, 0, 0]} />
-                      <Bar dataKey="escalated" name="Escalated" fill="#f87171" radius={[3, 3, 0, 0]} />
+                      <Bar dataKey="escalated" name="Escalated" fill="#ef4444" radius={[3, 3, 0, 0]} />
                     </BarChart>
                   </ResponsiveContainer>
                 )}
@@ -518,6 +555,101 @@ export function DashboardPage() {
                   <FileScan size={11} /> Upload new evidence
                 </Link>
               </div>
+            </div>
+          </section>
+        </div>
+
+        {/* RIGHT COLUMN */}
+        <div className="xl:col-span-3 space-y-4">
+          {/* Module activity */}
+          <section className="panel">
+            <div className="panel-head"><span className="panel-title">Module Activity</span></div>
+            <div className="panel-body space-y-2">
+              {moduleRuns.length === 0 ? (
+                <p className="text-[11px] text-text-secondary/60">No module runs recorded.</p>
+              ) : moduleRuns.map((m) => (
+                <div key={m.module} className="flex items-center gap-2 text-[11px]">
+                  <span className="w-20 truncate text-text-secondary">{m.module}</span>
+                  <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-secondary">
+                    <div
+                      className="h-full rounded-full bg-primary-cyan"
+                      style={{ width: `${Math.min(100, (m.runs / Math.max(1, ...moduleRuns.map((x) => x.runs))) * 100)}%` }}
+                    />
+                  </div>
+                  <span className="w-5 text-right text-text-main">{m.runs}</span>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          {/* Timeline */}
+          <section className="panel">
+            <div className="panel-head">
+              <span className="panel-title">Investigation Timeline</span>
+              <span className="text-[10px] text-text-secondary/60">Live</span>
+            </div>
+            <div className="panel-body space-y-1">
+              {timeline.map((step, i) => (
+                <div key={step.id} className="flex items-center gap-2.5 rounded-lg px-1 py-1.5" title={`${step.id} · ${step.time ? new Date(step.time).toLocaleString() : ''}`}>
+                  <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-[10px] ${
+                    i === 0 ? 'border-primary-cyan/40 bg-primary-cyan/10 text-primary-cyan' : 'border-border text-text-secondary'
+                  }`}>
+                    {i + 1}
+                  </span>
+                  <span className="min-w-0 flex-1 truncate text-[11px] text-text-main">{step.label}</span>
+                  <span className={`text-[9px] font-semibold uppercase ${
+                    step.state === 'Resolve' ? 'text-error' : step.state === 'Monitoring' ? 'text-warning' : 'text-success'
+                  }`}>{step.state}</span>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          {/* Quick-access module cards */}
+          <section className="panel">
+            <div className="panel-head">
+              <span className="panel-title">Quick-Access Modules</span>
+            </div>
+            <div className="panel-body space-y-3">
+              {[1, 2, 3, 4].map((i) => (
+                <div key={i} className="flex items-center gap-3 p-3 bg-secondary/30 rounded-lg border border-border/30 hover:bg-secondary/50 hover:transition-all hover:duration-200">
+                  <div className="w-12 h-12 rounded-lg bg-primary-cyan/15 flex items-center justify-center flex-shrink-0">
+                    <ArrowRight size={20} className="text-primary-cyan" />
+                  </div>
+                  <div>
+                    <div className="font-medium text-text-main">Module {i}</div>
+                    <div className="text-[10px] text-text-secondary">Forensic analysis</div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          {/* Recent reports */}
+          <section className="panel">
+            <div className="panel-head">
+              <span className="panel-title">Recent Reports</span>
+            </div>
+            <div className="panel-body text-sm">
+              {cases.length === 0 ? (
+                <p className="text-[10px] text-text-secondary/60">No reports yet. Generate a report from an investigation.</p>
+              ) : cases.slice(0, 3).map((c) => (
+                <div key={c.id} className="flex items-center gap-2 py-2 border-b border-border/30 last:border-0">
+                  <div className="w-8 h-8 rounded-lg bg-primary-cyan/15 flex items-center justify-center flex-shrink-0">
+                    <FileText size={12} className="text-primary-cyan" />
+                  </div>
+                  <div className="flex-1 truncate text-text-main">
+                    <span>{c.case_id}</span>
+                    <span className="text-[10px] text-text-secondary/60">· {c.title}</span>
+                  </div>
+                  <button
+                    onClick={() => window.alert(`Report generation for ${c.case_id} - PDF would be generated here`)}
+                    className="text-primary-cyan text-[10px] hover:underline"
+                  >
+                    View
+                  </button>
+                </div>
+              ))}
             </div>
           </section>
         </div>

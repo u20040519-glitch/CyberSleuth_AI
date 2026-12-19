@@ -16,7 +16,7 @@ export function LoginPage() {
   const [isLoading, setIsLoading] = useState(false)
   const { login } = useAuth()
   const navigate = useNavigate()
-  const { register, handleSubmit, setValue, formState: { errors } } = useForm<{
+  const { register, handleSubmit, formState: { errors } } = useForm<{
     email: string
     password: string
   }>()
@@ -100,30 +100,6 @@ export function LoginPage() {
               )}
             </Button>
           </form>
-
-          <div className="mt-6 rounded-lg border border-white/10 bg-white/5 p-3 text-xs text-text-secondary">
-            <div className="mb-1 font-medium text-text-main">Demo accounts</div>
-            <button
-              type="button"
-              className="block w-full text-left hover:text-primary-cyan"
-              onClick={() => {
-                setValue('email', 'investigator@cybersleuth.ai')
-                setValue('password', 'Investigator!2026')
-              }}
-            >
-              investigator@cybersleuth.ai / Investigator!2026
-            </button>
-            <button
-              type="button"
-              className="block w-full text-left hover:text-primary-cyan"
-              onClick={() => {
-                setValue('email', 'supervisor@cybersleuth.ai')
-                setValue('password', 'Supervisor!2026')
-              }}
-            >
-              supervisor@cybersleuth.ai / Supervisor!2026
-            </button>
-          </div>
 
           <div className="mt-6 text-center">
             <p className="text-text-secondary/60 text-sm">

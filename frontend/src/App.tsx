@@ -11,8 +11,8 @@ import { ProtectedRoute, GuestRoute } from '@/components/RouteGuard'
 import { LoginPage } from '@/pages/LoginPage'
 import { RegisterPage } from '@/pages/RegisterPage'
 
-// Protected pages (layout)
-import { DashboardPage } from '@/pages/DashboardPage'
+// Protected pages (layout) - role-based dashboards
+import { DashboardRouter } from '@/pages/DashboardRouter'
 import { InvestigationsPage } from '@/pages/InvestigationsPage'
 import { CreateInvestigationPage } from '@/pages/CreateInvestigationPage'
 import { InvestigationDetailPage } from '@/pages/InvestigationDetailPage'
@@ -41,10 +41,11 @@ export default function App() {
           <Route path="/login" element={<GuestRoute><LoginPage /></GuestRoute>} />
           <Route path="/register" element={<GuestRoute><RegisterPage /></GuestRoute>} />
 
-          {/* Protected routes (with layout) */}
+          {/* Protected routes (with layout) - role-based dashboard routing */}
           <Route element={<ProtectedRoute><Layout /></ProtectedRoute>}>
-            <Route index element={<Navigate to="/dashboard" replace />} />
-            <Route path="dashboard" element={<DashboardPage />} />
+            <Route index element={<Navigate to="/investigator" replace />} />
+            <Route path="supervisor" element={<DashboardRouter />} />
+            <Route path="investigator" element={<DashboardRouter />} />
             <Route path="investigations" element={<InvestigationsPage />} />
             <Route path="investigations/create" element={<CreateInvestigationPage />} />
             <Route path="investigations/:id" element={<InvestigationDetailPage />} />
@@ -60,8 +61,8 @@ export default function App() {
             <Route path="settings" element={<SettingsPage />} />
           </Route>
 
-          {/* Fallback */}
-          <Route path="*" element={<Navigate to="/dashboard" replace />} />
+          {/* Fallback - redirect to investigator dashboard default */}
+          <Route path="*" element={<Navigate to="/investigator" replace />} />
         </Routes>
       </BrowserRouter>
     </AuthProvider>

@@ -23,6 +23,12 @@
   # devcontainer, so the three must agree.
   NODE_VERSION = "20"
 
+  # Demo mode: the frontend uses the embedded demo snapshot (working demo
+  # accounts, instant registration) instead of calling a live backend, so the
+  # deployed site works without any API server. Set to "false" only after the
+  # backend is deployed and reachable.
+  VITE_DEMO_MODE = "true"
+
   # Absolute URL of the deployed API. The default points at the Render
   # service created from render.yaml.
   #

@@ -1,10 +1,3 @@
-// =============================================================================
-// CYBERSLEUTH AI - Evidence Vault (reference-matched "Evidence Items")
-// =============================================================================
-// The table, expandable detail panel and toolbar follow the reference image.
-// All values come from the evidence and investigation API records.
-// =============================================================================
-
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import {
   ChevronDown,
@@ -23,8 +16,9 @@ import {
 } from 'lucide-react'
 import { Link, useNavigate } from 'react-router-dom'
 import { analysisAPI, evidenceAPI, investigationsAPI } from '@/services/api'
-import { formatBytes, truncateHash, getFileCategory } from '@/utils/format'
+import { formatBytes, truncateHash, getFileCategory, formatTimeAgo } from '@/utils/format'
 import { EvidenceReportModal } from '@/components/EvidenceReportModal'
+import { useNotification } from '@/components/ApiStatus'
 
 const CATEGORIES = ['all', 'image', 'video', 'audio', 'document', 'data', 'android']
 
@@ -33,6 +27,7 @@ function capitalise(value: string): string {
 }
 
 export function EvidenceVaultPage() {
+  const { showError } = useNotification()
   const [evidence, setEvidence] = useState<any[]>([])
   const [cases, setCases] = useState<any[]>([])
   const [loading, setLoading] = useState(true)
@@ -95,7 +90,7 @@ export function EvidenceVaultPage() {
       link.remove()
       URL.revokeObjectURL(url)
     } catch {
-      setError('The evidence file could not be downloaded.')
+      showError('The evidence file could not be downloaded.')
     } finally {
       setDownloadingId(null)
     }
@@ -104,12 +99,14 @@ export function EvidenceVaultPage() {
   const fileNumber = (index: number) => `EV-${String(index + 1).padStart(4, '0')}`
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-4 min-h-screen">
       {/* Header */}
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h2 className="text-xl font-bold tracking-tight text-text-main">Evidence Items</h2>
-          <p className="mt-0.5 text-xs text-text-secondary">Total {evidence.length} items · SHA-256 integrity verified at intake</p>
+          <p className="mt-0.5 text-xs text-text-secondary">
+            {evidence.length} items · SHA-256 integrity verified at intake
+          </p>
         </div>
         <Link to="/evidence/upload" className="btn-primary text-xs">
           <FileScan size={14} /> Create Evidence
@@ -148,14 +145,16 @@ export function EvidenceVaultPage() {
           <button title="Configure columns" className="rounded-lg p-2 text-text-secondary hover:bg-secondary hover:text-text-main">
             <SlidersHorizontal size={15} />
           </button>
-          <button title="List view" className="rounded-lg bg-primary-blue/15 p-2 text-primary-blue">
+          <button title="List view" className="rounded-lg bg-primary-cyan/15 p-2 text-primary-cyan">
             <List size={15} />
           </button>
         </div>
       </div>
 
       {error && (
-        <div className="rounded-lg border border-error/30 bg-error/10 px-4 py-3 text-xs text-error">{error}</div>
+        <div className="rounded-lg border border-error/30 bg-error/10 px-4 py-3 text-xs text-error">
+          {error}
+        </div>
       )}
 
       {/* Table */}
@@ -170,10 +169,10 @@ export function EvidenceVaultPage() {
                 <th>Case Name</th>
                 <th>Intake Date</th>
                 <th>Type</th>
-                <th>Brand</th>
+                <th>Format</th>
                 <th>Item Name</th>
+                <th>Size</th>
                 <th>Progress</th>
-                <th>Current Location</th>
               </tr>
             </thead>
             <tbody>
@@ -189,7 +188,8 @@ export function EvidenceVaultPage() {
               ) : filtered.map((e, index) => {
                 const inv = caseById.get(e.investigation_id)
                 const type = capitalise(getFileCategory(String(e.original_filename || '')))
-                const brand = capitalise(String(e.mime_type || '').split('/')[0] || '')
+                const format = String(e.mime_type || '').split('/')[0] || ''
+                const brand = capitalise(format.toUpperCase()) || '—'
                 const isOpen = expanded === e.id
                 return (
                   <FragmentRow
@@ -199,7 +199,7 @@ export function EvidenceVaultPage() {
                     number={fileNumber(index)}
                     caseNumber={inv?.case_id || '—'}
                     caseName={inv?.title || '—'}
-                    intakeDate={e.uploaded_at ? new Date(e.uploaded_at).toISOString().slice(0, 10) : '—'}
+                    intakeDate={formatTimeAgo(e.uploaded_at) || '—'}
                     type={type}
                     brand={brand}
                     itemName={e.original_filename || '—'}
@@ -211,7 +211,7 @@ export function EvidenceVaultPage() {
                       itemName: e.original_filename || '—',
                       hash: e.sha256_hash || 'not available',
                       parent: 'none',
-                      intakeDate: e.uploaded_at ? new Date(e.uploaded_at).toLocaleString() : '—',
+                      intakeDate: e.uploaded_at ? formatTimeAgo(e.uploaded_at) : '—',
                       linkedContact: 'none',
                       caseLabel: inv ? `${inv.case_id} — ${inv.title}` : '—',
                       brand,

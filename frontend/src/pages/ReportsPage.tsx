@@ -1,26 +1,18 @@
-// =============================================================================
-// CYBERSLEUTH AI - Reports Page
-// =============================================================================
-
 import { useEffect, useState } from 'react'
 import { Card, CardHeader } from '@/ui/Card'
 import { Badge } from '@/ui/Badge'
 import { Button } from '@/ui/Button'
 import { EmptyState } from '@/ui/EmptyState'
 import { LoadingSpinner } from '@/ui/LoadingSpinner'
-import {
-  FileText,
-  Download,
-  ChevronLeft,
-  AlertCircle,
-  ShieldCheck,
-} from 'lucide-react'
+import { FileText, Download, AlertCircle, ShieldCheck } from 'lucide-react'
 import { investigationsAPI, reportsAPI } from '@/services/api'
-import { formatDateTime, truncateHash } from '@/utils/format'
+import { formatDateTime, truncateHash, formatBytes } from '@/utils/format'
 import { useNavigate } from 'react-router-dom'
+import { useNotification } from '@/components/ApiStatus'
 
 export function ReportsPage() {
   const navigate = useNavigate()
+  const { showError, showSuccess } = useNotification()
   const [investigations, setInvestigations] = useState<any[]>([])
   const [investigationId, setInvestigationId] = useState('')
   const [reports, setReports] = useState<any[]>([])
@@ -68,9 +60,11 @@ export function ReportsPage() {
     try {
       await reportsAPI.generate(investigationId)
       await refreshReports()
+      showSuccess('Report generation initiated')
     } catch (err: any) {
       const detail = err?.response?.data?.detail
       setError(typeof detail === 'string' ? detail : 'Report generation failed. See the server log for details.')
+      showError('Report generation failed')
     } finally {
       setGenerating(false)
     }
@@ -88,23 +82,26 @@ export function ReportsPage() {
       link.click()
       link.remove()
       URL.revokeObjectURL(url)
+      showSuccess('Report downloaded successfully')
     } catch {
       setError('The report could not be downloaded.')
+      showError('Download failed')
     } finally {
       setDownloadingId(null)
     }
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 min-h-screen">
       <div className="flex items-center gap-2">
-        <button
+        <Button
+          variant="ghost"
           onClick={() => navigate(-1)}
           className="text-text-secondary/60 hover:text-text-main lg:hidden"
           aria-label="Back"
         >
-          <ChevronLeft size={20} />
-        </button>
+          <FileText size={20} />
+        </Button>
         <div>
           <h2 className="text-2xl font-bold text-text-main">Forensic Reports</h2>
           <p className="text-text-secondary">
@@ -114,6 +111,7 @@ export function ReportsPage() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        {/* Report Generation Form */}
         <div className="lg:col-span-1">
           <Card>
             <CardHeader title="Generate Report" />
@@ -137,10 +135,10 @@ export function ReportsPage() {
               <div className="p-3 rounded-lg bg-secondary/50 border border-border/50">
                 <p className="text-xs text-text-secondary/60 mb-2">Report includes</p>
                 <ul className="text-xs text-text-secondary space-y-1 list-disc list-inside">
-                  <li>Investigation &amp; investigator details</li>
+                  <li>Investigation & investigator details</li>
                   <li>Evidence inventory with SHA-256 hashes</li>
                   <li>Chain-of-custody events with the hash chain</li>
-                  <li>All four module findings</li>
+                  <li>All four module findings (DeepTrace, SpyTrace, VoiceProof, CyberSleuth)</li>
                   <li>Correlation connections</li>
                   <li>Investigator review and limitations section</li>
                 </ul>
@@ -176,9 +174,13 @@ export function ReportsPage() {
           </Card>
         </div>
 
+        {/* Generated Reports List */}
         <div className="lg:col-span-2">
           <Card>
-            <CardHeader title="Reports" subtitle="Generated PDFs for the selected investigation" />
+            <CardHeader
+              title="Reports"
+              subtitle="Generated PDFs for the selected investigation"
+            />
             {loading ? (
               <div className="h-40 flex items-center justify-center">
                 <LoadingSpinner size="md" />
@@ -200,12 +202,15 @@ export function ReportsPage() {
             ) : (
               <div className="space-y-3">
                 {reports.map((report) => (
-                  <div key={report.id} className="p-4 rounded-lg bg-secondary border border-border">
+                  <div
+                    key={report.id}
+                    className="p-4 rounded-lg bg-secondary border border-border"
+                  >
                     <div className="flex items-start justify-between gap-4">
                       <div className="min-w-0">
                         <p className="text-sm font-semibold text-text-main">{report.title}</p>
                         <p className="text-xs text-text-secondary/60 mt-1">
-                          {formatDateTime(report.generated_at)} · {(report.file_size / 1024).toFixed(1)} KB
+                          {formatDateTime(report.generated_at)} · {formatBytes(report.file_size || 0)} KB
                         </p>
                         {report.sha256_hash && (
                           <p className="text-[10px] font-mono text-text-secondary/50 mt-1">
@@ -213,7 +218,11 @@ export function ReportsPage() {
                           </p>
                         )}
                       </div>
-                      <Badge variant={report.status === 'ready' ? 'success' : 'warning'}>
+                      <Badge
+                        variant={
+                          report.status === 'ready' ? 'success' : report.status === 'generating' ? 'warning' : 'error'
+                        }
+                      >
                         {report.status}
                       </Badge>
                     </div>

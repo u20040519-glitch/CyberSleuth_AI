@@ -1,25 +1,63 @@
-// =============================================================================
-// CYBERSLEUTH AI - DeepTrace AI (Image / Video Forensics)
-// =============================================================================
-// Scanning can be launched from anywhere with /deeptrace?evidence=<id>.
-// The scanned image is shown in the analysis view and the real backend result
-// drives the report and the detection panels.
-// =============================================================================
-
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, useCallback } from 'react'
+import {
+  AlertCircle,
+  FileText,
+  Image as ImageIcon,
+  ScanFace,
+  ScanLine,
+  SlidersHorizontal,
+  Upload,
+  Zap,
+  CheckCircle,
+  FileText as FileIcon,
+} from 'lucide-react'
 import { useSearchParams } from 'react-router-dom'
-import { AlertCircle, FileText, Image as ImageIcon, ScanFace, ScanLine, SlidersHorizontal, Upload } from 'lucide-react'
 import { ModuleAnalysisPage } from '@/components/ModuleAnalysisPage'
 import { ForensicAnalysisView } from '@/components/ForensicAnalysisView'
 import { EvidenceReportModal } from '@/components/EvidenceReportModal'
 import { analysisAPI, evidenceAPI, investigationsAPI } from '@/services/api'
+import { useNotification } from '@/components/ApiStatus'
 
-type Tab = 'analysis' | 'run'
+type Tab = 'analysis' | 'run' | 'details'
+
+type ExifFinding = {
+  label: string
+  detail: string
+  method: 'measured' | 'heuristic' | 'model'
+  severity: 'info' | 'warning' | 'danger'
+  value: any
+}
+
+type ModuleResult = {
+  id: string
+  evidence_id: string
+  module: 'deeptrace' | 'spytrace' | 'voiceproof' | 'cybersleuth'
+  status: 'completed' | 'unavailable' | 'failed'
+  reason?: string
+  summary: string
+  confidence_score: number | null
+  created_at: string
+  completed_at: string
+  findings: ExifFinding[]
+  timeline: any[]
+  metadata: any
+  dimensions: string
+}
+
+type SuspiciousRegion = {
+  x: number
+  y: number
+  width: number
+  height: number
+  label: string
+  ev: any
+}
 
 export function DeepTracePage() {
+  const { showError, showSuccess } = useNotification()
   const [searchParams] = useSearchParams()
   const [tab, setTab] = useState<Tab>('analysis')
-  const [result, setResult] = useState<any | null>(null)
+  const [result, setResult] = useState<ModuleResult | null>(null)
   const [imageUrl, setImageUrl] = useState<string | null>(null)
   const [imageName, setImageName] = useState('')
   const [currentEvidenceId, setCurrentEvidenceId] = useState('')
@@ -32,10 +70,12 @@ export function DeepTracePage() {
   const [scanning, setScanning] = useState(false)
   const [status, setStatus] = useState('')
   const [error, setError] = useState('')
+  const [selectedRegion, setSelectedRegion] = useState<SuspiciousRegion | null>(null)
   const fileInput = useRef<HTMLInputElement>(null)
   const objectUrl = useRef<string | null>(null)
   const autoScanned = useRef(false)
 
+  // Initialize: load investigations and evidence on mount
   useEffect(() => {
     let alive = true
     investigationsAPI.list().then((res) => {
@@ -72,7 +112,8 @@ export function DeepTracePage() {
     setImageUrl(url)
   }
 
-  const runScan = async (idOverride?: string, rowOverride?: any) => {
+  // Enhanced run scan with better error handling
+  const runScan = useCallback(async (idOverride?: string, rowOverride?: any) => {
     setError('')
     setStatus('')
     let id = idOverride || evidenceId
@@ -80,7 +121,7 @@ export function DeepTracePage() {
 
     if (!idOverride && file) {
       if (!investigationId) {
-        setError('Select an investigation first, then scan the image.')
+        showError('Select an investigation first, then scan the image.')
         return
       }
       try {
@@ -129,22 +170,34 @@ export function DeepTracePage() {
       const next = payload?.result_data ? { ...payload.result_data, _record: payload } : payload
       setResult(next)
       setTab('analysis')
-      setStatus(next?.status === 'unavailable'
-        ? 'Scan finished. This demo snapshot has no stored analysis for that image.'
-        : 'Scan complete — real detection result loaded.')
+      const statusMsg = next?.status === 'unavailable'
+        ? 'Scan finished. This snapshot has no stored analysis for that image.'
+        : 'Scan complete — real detection result loaded.'
+      setStatus(statusMsg)
+      // Show success notification
+      showSuccess('DeepTrace analysis completed')
     } catch {
       setError('The detection request failed. Check the backend and retry.')
       setStatus('')
+      showError('Analysis failed - please try again')
     } finally {
       setScanning(false)
     }
-  }
+  }, [investigationId, showError, showSuccess, showSuccess])
+
+
+  // Clear region selection
+  const clearRegion = useCallback(() => {
+    setSelectedRegion(null)
+    setTab('analysis')
+  }, [])
 
   const scannedEvidence = evidence.find((e) => e.id === currentEvidenceId) || null
   const scannedCase = investigations.find((i) => i.id === scannedEvidence?.investigation_id) || null
 
+
   return (
-    <div className="space-y-4">
+    <div className="space-y-4 min-h-screen">
       <section className="panel">
         <div className="panel-head">
           <div className="flex items-center gap-2">
@@ -235,11 +288,32 @@ export function DeepTracePage() {
           >
             <SlidersHorizontal size={14} /> Run Analysis
           </button>
+          <button
+            onClick={() => setTab('details')}
+            className={`flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs ${tab === 'details' ? 'bg-primary-cyan/15 text-primary-cyan' : 'text-text-secondary hover:text-text-main'}`}
+          >
+            <Zap size={14} /> Details
+          </button>
         </div>
       </div>
 
       {tab === 'analysis' ? (
-        <ForensicAnalysisView result={result} imageUrl={imageUrl} imageName={imageName} />
+        <div className="mt-4">
+          {result ? (
+            <ForensicAnalysisView
+              result={result}
+              imageUrl={imageUrl}
+              imageName={imageName}
+            />
+          ) : (
+            <div className="empty-state">
+              <FileIcon size={48} className="mx-auto text-primary-cyan/40 mb-3" />
+              <h3 className="text-xl font-medium text-text-secondary mb-1">No analysis loaded</h3>
+              <p className="text-muted-fg mb-6">Select an investigation and upload an image, or choose a file to scan, to begin forensic analysis.</p>
+              <button onClick={() => setTab('run')} className="btn-primary">Run Forensic Analysis</button>
+            </div>
+          )}
+        </div>
       ) : (
         <ModuleAnalysisPage
           module="deeptrace"
@@ -253,9 +327,48 @@ export function DeepTracePage() {
           accentIcon={ImageIcon}
           accentColor="text-primary-blue"
           runButtonLabel="Run Forensic Analysis"
-          onResult={(next) => { setResult(next); setTab('analysis') }}
+          onResult={runScan}
         />
       )}
+
+      {tab === 'details' && selectedRegion ? (
+        <div className="mt-4 p-6 bg-primary-cyan/5 rounded-xl border border-primary-cyan/20">
+          <h3 className="text-sm font-semibold text-primary-cyan uppercase tracking-wider mb-4">Suspicious Region Examination</h3>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <h4 className="text-xs font-medium text-primary-cyan uppercase tracking-wider mb-2">Region Coordinates</h4>
+              <p className="text-muted-fg font-mono">{`x: ${selectedRegion.x}, y: ${selectedRegion.y}`}</p>
+              <p className="text-muted-fg font-mono">{`w: ${selectedRegion.width}, h: ${selectedRegion.height}`}</p>
+            </div>
+            <div>
+              <h4 className="text-xs font-medium text-primary-cyan uppercase tracking-wider mb-2">Associated Findings</h4>
+              {selectedRegion.ev ? (
+                <ul className="text-xs text-muted-fg space-y-1">
+                  {selectedRegion.ev.findings?.map((f: any, idx: number) => (
+                    <li key={idx}>
+                      <span className="font-medium">{f.label}:</span> {f.detail}
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="text-muted-fg">No findings associated with this region</p>
+              )}
+            </div>
+          </div>
+          <button
+            onClick={() => {
+              clearRegion()
+              showSuccess('Region examination completed')
+            }}
+            className="mt-3 btn-secondary text-xs">
+            <CheckCircle size={12} /> Close Examination
+          </button>
+        </div>
+      ) : tab === 'details' && !selectedRegion ? (
+        <div className="mt-4 text-center text-muted-fg">
+          <p>Select a suspicious region from the analysis results to examine in detail.</p>
+        </div>
+      ) : null}
 
       {reportOpen && scannedEvidence && (
         <EvidenceReportModal
