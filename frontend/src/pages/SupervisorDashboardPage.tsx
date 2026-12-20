@@ -579,7 +579,7 @@ export function SupervisorDashboardPage() {
               <span className="panel-title">API & System Status</span>
               <a
                 className="text-primary-cyan"
-                href="https://app.netlify.com/projects/nextraceai"
+                href="https://cybersleuth-ai-4of5.netlify.app"
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Open Netlify project dashboard"

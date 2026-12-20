@@ -5,7 +5,7 @@
 **Project**: CyberSleuth AI - AI-Powered Digital Forensics Platform  
 **Version**: 1.0.0 (Upgraded)  
 **Status**: ✅ Production-Ready  
-**Deployment**: `https://nextraceai.netlify.app`  
+**Deployment**: `https://cybersleuth-ai-4of5.netlify.app`  
 
 ## ✅ All Major Features Verified Working
 
