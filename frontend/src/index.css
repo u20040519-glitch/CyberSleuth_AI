@@ -533,6 +533,28 @@ textarea:-webkit-autofill:focus {
 }
 .animate-scan-sweep { animation: scan-sweep 3.6s ease-in-out infinite; }
 
+/* Smooth revolving motion - makes the hero image feel like a looping 3D video. */
+@keyframes brain-revolve {
+  0% { transform: perspective(1200px) rotateY(-22deg) rotateX(5deg) translateY(0) scale(1); }
+  25% { transform: perspective(1200px) rotateY(-8deg) rotateX(2deg) translateY(-8px) scale(1.02); }
+  50% { transform: perspective(1200px) rotateY(22deg) rotateX(-5deg) translateY(0) scale(1); }
+  75% { transform: perspective(1200px) rotateY(8deg) rotateX(-2deg) translateY(-8px) scale(1.02); }
+  100% { transform: perspective(1200px) rotateY(-22deg) rotateX(5deg) translateY(0) scale(1); }
+}
+.animate-brain-revolve {
+  animation: brain-revolve 10s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Halo glow breathing behind the brain. */
+@keyframes halo-breathe {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  50% { opacity: 0.95; transform: scale(1.08); }
+}
+.animate-halo-breathe {
+  animation: halo-breathe 10s ease-in-out infinite;
+}
+
 /* Respect the OS-level reduced motion preference everywhere. */
 @media (prefers-reduced-motion: reduce) {
   *,

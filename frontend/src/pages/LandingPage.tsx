@@ -7,7 +7,6 @@
 // =============================================================================
 
 import { Navigate, Link } from 'react-router-dom'
-import { lazy, Suspense } from 'react'
 import { motion, useReducedMotion, useMotionValue, useSpring, useTransform } from 'framer-motion'
 import {
   ArrowRight,
@@ -26,8 +25,68 @@ import {
 } from 'lucide-react'
 import { useAuth } from '@/context/AuthContext'
 
-// WebGL brain engine loads async so the page paints instantly.
-const Brain3D = lazy(() => import('@/components/Brain3D'))
+// Primary hero visual: the provided neural-brain render, edges feathered so
+// it melts into the page background, revolving like a looping 3D video.
+export function HeroVisual({ className = '' }: { className?: string }) {
+  const FEATHER =
+    'radial-gradient(ellipse 72% 70% at 50% 50%, #000 52%, rgba(0,0,0,0.6) 72%, transparent 88%)'
+
+  return (
+    <div className={`relative ${className || 'w-full'}`} aria-hidden="true">
+      {/* breathing violet / blue halo */}
+      <div className="animate-halo-breathe absolute inset-[14%] rounded-full bg-primary-purple/45 blur-[90px]" />
+      <div
+        className="animate-halo-breathe absolute inset-[32%] rounded-full bg-primary-blue/30 blur-[65px]"
+        style={{ animationDelay: '-4s' }}
+      />
+
+      {/* revolving image with edges fused into the background */}
+      <div className="animate-brain-revolve relative aspect-square w-full">
+        <img
+          src="/brain-hero.jpg"
+          alt=""
+          className="h-full w-full object-cover"
+          style={{
+            WebkitMaskImage: FEATHER,
+            maskImage: FEATHER,
+            filter: 'drop-shadow(0 24px 60px rgba(137,87,255,0.35)) saturate(1.08)',
+          }}
+          decoding="async"
+        />
+        {/* light sweep travelling across the surface */}
+        <div
+          className="animate-scan-sweep pointer-events-none absolute inset-0"
+          style={{
+            WebkitMaskImage: FEATHER,
+            maskImage: FEATHER,
+            background:
+              'linear-gradient(105deg, transparent 38%, rgba(255,255,255,0.14) 50%, transparent 62%)',
+          }}
+        />
+      </div>
+
+      {/* floating glass shards around the brain */}
+      {[
+        { top: '6%', left: '4%', size: 16, rotate: 18, delay: '0s', accent: 'border-primary-purple/60 bg-primary-purple/15' },
+        { top: '84%', left: '92%', size: 14, rotate: -22, delay: '1.1s', accent: 'border-primary-cyan/50 bg-primary-cyan/10' },
+        { top: '-2%', left: '88%', size: 12, rotate: 34, delay: '2.2s', accent: 'border-white/25 bg-white/10' },
+      ].map((s, i) => (
+        <span
+          key={i}
+          className={`animate-float-slow absolute hidden rounded-lg border backdrop-blur-sm sm:block ${s.accent}`}
+          style={{
+            top: s.top,
+            left: s.left,
+            width: s.size,
+            height: s.size,
+            transform: `rotate(${s.rotate}deg)`,
+            animationDelay: s.delay,
+          }}
+        />
+      ))}
+    </div>
+  )
+}
 
 const NAV_ITEMS = [
   { label: 'Overview', href: '#overview' },
@@ -237,16 +296,7 @@ export function LandingPage() {
                 transition={{ duration: 0.9, ease: 'easeOut', delay: 0.2 }}
               >
                   <div className="relative z-20">
-                    <Suspense
-                      fallback={
-                        <div
-                          className="aspect-[4/3] w-full animate-glow-breathe rounded-[42%] bg-primary-purple/30 blur-2xl"
-                          aria-hidden="true"
-                        />
-                      }
-                    >
-                      <Brain3D />
-                    </Suspense>
+                    <HeroVisual />
                   </div>
               </motion.div>
             </div>
