@@ -10,6 +10,8 @@ import { Navigate, Link } from 'react-router-dom'
 import { motion, useReducedMotion } from 'framer-motion'
 import {
   ArrowRight,
+  ArrowUpRight,
+  ChevronDown,
   Clock,
   FileBarChart,
   FileScan,
@@ -85,84 +87,106 @@ const ANALYSIS_STATES = [
 
 const MODULES = ['DeepTrace', 'VoiceProof', 'SpyTrace', 'CyberSleuth', 'Correlation Engine', 'Reports']
 
-function AICoreVisual() {
+function EvidenceSphere() {
   return (
-    <div className="relative mx-auto aspect-square w-full max-w-[520px]" aria-hidden="true">
-      {/* Ambient glow */}
-      <div className="absolute inset-[12%] rounded-full bg-primary-blue/25 blur-[90px]" />
-      <div className="absolute inset-[30%] rounded-full bg-primary-purple/25 blur-[60px]" />
+    <div
+      className="relative mx-auto aspect-square w-[min(74vw,460px)]"
+      style={{ perspective: '1000px' }}
+      aria-hidden="true"
+    >
+      {/* Ambient violet / blue nebula behind the orb */}
+      <div className="absolute inset-[4%] rounded-full bg-primary-purple/45 blur-[70px]" />
+      <div className="absolute inset-[26%] rounded-full bg-primary-blue/35 blur-[45px]" />
 
-      <svg viewBox="0 0 400 400" className="relative h-full w-full">
-        <defs>
-          <linearGradient id="coreGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#477BFF" />
-            <stop offset="55%" stopColor="#38D9FF" />
-            <stop offset="100%" stopColor="#8957FF" />
-          </linearGradient>
-          <radialGradient id="coreFill" cx="35%" cy="30%">
-            <stop offset="0%" stopColor="#38D9FF" stopOpacity="0.9" />
-            <stop offset="55%" stopColor="#477BFF" stopOpacity="0.55" />
-            <stop offset="100%" stopColor="#080B14" stopOpacity="0.9" />
-          </radialGradient>
-        </defs>
+      {/* 3D orbit rings (perspective-tilted ellipses) */}
+      <div className="absolute inset-0 animate-orbit">
+        <div
+          className="absolute inset-[1%] rounded-full border border-dashed border-primary-purple/70"
+          style={{ transform: 'rotateX(74deg) rotateZ(14deg)' }}
+        />
+        <span className="absolute left-1/2 top-[1%] h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#C4AEFF] shadow-[0_0_14px_#8957FF]" />
+      </div>
+      <div className="absolute inset-0 animate-orbit-reverse">
+        <div
+          className="absolute inset-[9%] rounded-full border border-primary-cyan/45"
+          style={{ transform: 'rotateX(66deg) rotateZ(-26deg)' }}
+        />
+        <span className="absolute left-[9%] top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary-cyan shadow-[0_0_12px_#38D9FF]" />
+      </div>
 
-        {/* Outer dashed orbit */}
-        <g className="animate-orbit" style={{ transformOrigin: '200px 200px' }}>
-          <circle cx="200" cy="200" r="172" fill="none" stroke="url(#coreGrad)" strokeWidth="1.5" strokeDasharray="6 14" opacity="0.7" />
-          <circle cx="200" cy="28" r="5" fill="#38D9FF" />
-          <circle cx="372" cy="200" r="4" fill="#8957FF" />
-        </g>
+      {/* The orb itself */}
+      <div
+        className="absolute inset-[15%] overflow-hidden rounded-full"
+        style={{
+          background:
+            'radial-gradient(circle at 32% 26%, #D3C3FF 0%, #9D7BFF 22%, #6D4DE8 46%, #33207E 72%, #120B33 100%)',
+          boxShadow:
+            'inset -24px -32px 70px rgba(0,0,0,0.82), inset 12px 14px 40px rgba(255,255,255,0.16), 0 0 110px rgba(137,87,255,0.55), 0 34px 70px rgba(0,0,0,0.65)',
+        }}
+      >
+        {/* Fingerprint ridges + circuit traces */}
+        <svg viewBox="0 0 200 200" className="absolute inset-0 h-full w-full">
+          <g fill="none" stroke="rgba(255,255,255,0.5)" strokeWidth="2.6" strokeLinecap="round">
+            <path d="M52 122 q48 -82 96 0" />
+            <path d="M62 134 q38 -64 76 0" />
+            <path d="M72 146 q28 -46 56 0" />
+            <path d="M82 158 q18 -28 36 0" />
+          </g>
+          <g fill="none" stroke="rgba(56,217,255,0.75)" strokeWidth="1.6">
+            <path d="M34 66 h36 l12 12 h30" />
+            <path d="M166 92 h-28 l-10 -10 h-26" />
+            <path d="M50 172 h44" />
+          </g>
+          <g fill="#38D9FF">
+            <circle cx="112" cy="78" r="3.2" />
+            <circle cx="130" cy="82" r="3.2" />
+            <circle cx="94" cy="172" r="3.2" />
+          </g>
+          <g fill="rgba(255,255,255,0.85)">
+            <circle cx="34" cy="66" r="2.6" />
+            <circle cx="166" cy="92" r="2.6" />
+          </g>
+        </svg>
 
-        {/* Middle orbit (reverse) */}
-        <g className="animate-orbit-reverse" style={{ transformOrigin: '200px 200px' }}>
-          <circle cx="200" cy="200" r="132" fill="none" stroke="rgba(255,255,255,0.14)" strokeWidth="1" />
-          <circle cx="68" cy="200" r="4.5" fill="#477BFF" />
-          <circle cx="293" cy="89" r="3.5" fill="#38D9FF" />
-        </g>
+        {/* Scan sweep */}
+        <div className="animate-scan-sweep absolute inset-x-0 top-0 h-12 bg-gradient-to-b from-transparent via-white/30 to-transparent" />
 
-        {/* Network links */}
-        <g stroke="rgba(56,217,255,0.35)" strokeWidth="1">
-          <line x1="200" y1="200" x2="200" y2="28" />
-          <line x1="200" y1="200" x2="372" y2="200" />
-          <line x1="200" y1="200" x2="68" y2="200" />
-          <line x1="200" y1="200" x2="293" y2="89" />
-        </g>
+        {/* Terminator shadow (bottom-right darkness = 3D volume) */}
+        <div
+          className="absolute inset-0 rounded-full"
+          style={{ background: 'radial-gradient(circle at 74% 80%, rgba(0,0,0,0.6) 0%, transparent 55%)' }}
+        />
+        {/* Specular highlight (top-left) */}
+        <div
+          className="absolute inset-0 rounded-full"
+          style={{ background: 'radial-gradient(circle at 30% 22%, rgba(255,255,255,0.35) 0%, transparent 32%)' }}
+        />
+      </div>
 
-        {/* Fingerprint ridges inside the core */}
-        <g fill="none" stroke="rgba(247,248,252,0.35)" strokeWidth="1.4" strokeLinecap="round">
-          <path d="M168 226 q32 -46 64 0" />
-          <path d="M176 234 q24 -34 48 0" />
-          <path d="M184 242 q16 -22 32 0" />
-          <path d="M160 218 q40 -60 80 0" />
-        </g>
+      {/* Inner rim light */}
+      <div
+        className="absolute inset-[15%] rounded-full"
+        style={{ boxShadow: 'inset 7px 9px 26px rgba(255,255,255,0.16)' }}
+      />
 
-        {/* Glowing AI core */}
-        <circle cx="200" cy="200" r="78" fill="url(#coreFill)" stroke="url(#coreGrad)" strokeWidth="2" className="animate-glow-breathe" />
-        <circle cx="200" cy="200" r="52" fill="none" stroke="rgba(247,248,252,0.25)" strokeWidth="1" />
-
-        {/* Scan sweep across the core */}
-        <g clipPath="inset(0 round 999px)">
-          <rect x="122" y="168" width="156" height="2.5" fill="#38D9FF" opacity="0.85" className="animate-scan-sweep" />
-        </g>
-
-        <text x="200" y="268" textAnchor="middle" fill="rgba(247,248,252,0.75)" fontSize="11" fontFamily="JetBrains Mono, monospace" letterSpacing="4">
-          EVIDENCE CORE
-        </text>
-      </svg>
-
-      {/* Floating particles */}
+      {/* Floating glass shards */}
       {[
-        { top: '12%', left: '18%', size: 6, delay: '0s', color: 'bg-primary-cyan' },
-        { top: '24%', left: '82%', size: 4, delay: '1.2s', color: 'bg-primary-blue' },
-        { top: '70%', left: '10%', size: 5, delay: '0.6s', color: 'bg-primary-purple' },
-        { top: '82%', left: '72%', size: 7, delay: '1.8s', color: 'bg-primary-cyan/70' },
-        { top: '48%', left: '92%', size: 4, delay: '2.4s', color: 'bg-primary-blue/70' },
-        { top: '58%', left: '4%', size: 4, delay: '3s', color: 'bg-primary-purple/70' },
-      ].map((p, i) => (
+        { top: '10%', left: '78%', size: 18, rotate: 18, delay: '0s', accent: 'border-primary-purple/60 bg-primary-purple/15' },
+        { top: '72%', left: '8%', size: 15, rotate: -22, delay: '1.1s', accent: 'border-primary-cyan/50 bg-primary-cyan/10' },
+        { top: '84%', left: '76%', size: 13, rotate: 34, delay: '2.2s', accent: 'border-white/25 bg-white/10' },
+        { top: '26%', left: '4%', size: 12, rotate: -12, delay: '1.6s', accent: 'border-primary-blue/50 bg-primary-blue/10' },
+      ].map((s, i) => (
         <span
           key={i}
-          className={`animate-float-slow absolute rounded-full ${p.color} opacity-80`}
-          style={{ top: p.top, left: p.left, width: p.size, height: p.size, animationDelay: p.delay }}
+          className={`animate-float-slow absolute rounded-lg border backdrop-blur-sm ${s.accent}`}
+          style={{
+            top: s.top,
+            left: s.left,
+            width: s.size,
+            height: s.size,
+            transform: `rotate(${s.rotate}deg)`,
+            animationDelay: s.delay,
+          }}
         />
       ))}
     </div>
@@ -191,94 +215,121 @@ export function LandingPage() {
   return (
     <div className="min-h-screen overflow-x-hidden bg-background text-text-main">
       {/* ---------------------------------------------------------------- nav */}
-      <header className="fixed inset-x-0 top-0 z-50 border-b border-border bg-background/80 backdrop-blur-xl">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-          <a href="#top" className="flex items-center gap-2.5">
-            <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-primary-cyan/30 bg-primary-cyan/10 text-primary-cyan shadow-glow-cyan">
-              <Network size={19} />
+      <header className="fixed inset-x-0 top-0 z-50 flex justify-center px-3 pt-3 sm:px-4 sm:pt-4">
+        <div className="flex w-full max-w-6xl items-center justify-between gap-3 rounded-full border border-white/10 bg-black/70 py-1.5 pl-4 pr-1.5 shadow-[0_8px_40px_rgba(0,0,0,0.55)] backdrop-blur-xl sm:pl-5 sm:pr-2">
+          <a href="#top" className="flex shrink-0 items-center gap-2.5">
+            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-primary-purple to-primary-blue text-white shadow-[0_0_20px_rgba(137,87,255,0.55)]">
+              <Network size={17} />
             </span>
             <span className="text-[15px] font-bold tracking-tight">
-              CyberSleuth<span className="text-primary-cyan"> AI</span>
+              CyberSleuth<span className="text-[#B79CFF]"> AI</span>
             </span>
           </a>
 
-          <nav className="hidden items-center gap-1 md:flex" aria-label="Primary">
+          <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary">
             {NAV_ITEMS.map((item) => (
               <a
                 key={item.label}
                 href={item.href}
-                className="rounded-lg px-3 py-2 text-[13px] text-text-secondary transition-colors hover:bg-secondary/70 hover:text-text-main"
+                className="rounded-full px-3.5 py-2 text-[13px] font-medium text-white/75 transition-colors hover:bg-white/10 hover:text-white"
               >
                 {item.label}
               </a>
             ))}
           </nav>
 
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-2">
             <Link
               to={isAuthenticated ? '/investigator' : '/login'}
-              className="hidden rounded-lg px-3 py-2 text-[13px] text-text-secondary transition-colors hover:text-text-main sm:block"
+              className="hidden rounded-full px-3.5 py-2 text-[13px] font-medium text-white/75 transition-colors hover:bg-white/10 hover:text-white sm:block"
             >
               {isAuthenticated ? 'Dashboard' : 'Sign In'}
             </Link>
-            <Link to={primaryCta} className="btn-primary !px-4 !py-2 text-[13px]">
+            <Link
+              to={primaryCta}
+              className="group flex items-center gap-2 rounded-full bg-gradient-to-r from-primary-purple to-[#6C4BE8] py-1.5 pl-4 pr-1.5 text-[13px] font-semibold text-white shadow-[0_0_24px_rgba(137,87,255,0.45)] transition-all hover:shadow-[0_0_36px_rgba(137,87,255,0.75)]"
+            >
               Start Investigation
+              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white/25 transition-transform duration-300 group-hover:rotate-45">
+                <ArrowUpRight size={14} />
+              </span>
             </Link>
           </div>
         </div>
       </header>
 
       {/* --------------------------------------------------------------- hero */}
-      <section id="top" className="relative overflow-hidden pb-16 pt-28 md:pb-24 md:pt-36">
-        <div className="hero-grid pointer-events-none absolute inset-0" />
-        <div className="pointer-events-none absolute -left-40 top-0 h-[480px] w-[480px] rounded-full bg-primary-blue/15 blur-[120px]" />
-        <div className="pointer-events-none absolute -right-40 top-40 h-[420px] w-[420px] rounded-full bg-primary-purple/15 blur-[120px]" />
+      <section
+        id="top"
+        className="relative flex min-h-[100svh] flex-col items-center overflow-hidden px-4 pb-16 pt-32 sm:pt-36"
+      >
+        {/* backdrop: faint grid + violet nebula */}
+        <div className="hero-grid pointer-events-none absolute inset-0 opacity-50" />
+        <div className="pointer-events-none absolute left-1/2 top-1/2 h-[75vmin] w-[75vmin] -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary-purple/25 blur-[140px]" />
+        <div className="pointer-events-none absolute -left-24 top-1/3 h-64 w-64 rounded-full bg-primary-blue/15 blur-[110px]" />
 
-        <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:gap-8 lg:px-8">
-          <div>
-            <motion.div {...rise(0)} className="inline-flex items-center gap-2 rounded-full border border-primary-cyan/30 bg-primary-cyan/5 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-primary-cyan">
-              <span className="h-1.5 w-1.5 animate-glow-breathe rounded-full bg-primary-cyan" />
-              AI-Powered Digital Forensics
-            </motion.div>
+        {/* decorative outlined squares (capish accents) */}
+        <div className="pointer-events-none absolute right-[5%] top-[14%] hidden h-24 w-24 rounded-3xl border border-primary-purple/40 bg-primary-purple/5 lg:block" />
+        <div className="pointer-events-none absolute left-[3%] top-[44%] hidden h-20 w-20 rounded-3xl border border-white/10 bg-white/5 lg:block" />
+        <div className="pointer-events-none absolute bottom-[26%] right-[7%] hidden h-16 w-16 rounded-2xl border border-primary-blue/40 bg-primary-blue/5 lg:block" />
 
-            <motion.h1
-              {...rise(0.08)}
-              className="mt-6 font-display text-[clamp(2.5rem,7vw,5.25rem)] font-extrabold leading-[0.98] tracking-tight"
+        {/* GIANT headline sitting BEHIND the 3D object */}
+        <motion.h1
+          {...rise(0.05)}
+          className="relative z-10 w-full max-w-[1500px] text-center font-display text-[clamp(2.6rem,11.5vw,10rem)] font-extrabold uppercase leading-[0.9] tracking-[-0.02em]"
+          style={{
+            backgroundImage: 'linear-gradient(180deg, #FFFFFF 0%, #EAECF4 42%, #9AA3BA 100%)',
+            WebkitBackgroundClip: 'text',
+            backgroundClip: 'text',
+            color: 'transparent',
+            filter: 'drop-shadow(0 12px 40px rgba(137,87,255,0.25))',
+          }}
+        >
+          Beyond the
+          <br />
+          Digital Evidence.
+        </motion.h1>
+
+        {/* 3D evidence sphere overlapping the headline */}
+        <motion.div
+          initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.9, y: 30 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          transition={{ duration: 1, ease: 'easeOut', delay: 0.25 }}
+          className="relative z-20 -mt-[13vw] sm:-mt-[11vw]"
+        >
+          <EvidenceSphere />
+        </motion.div>
+
+        {/* supporting copy + CTAs */}
+        <motion.div {...rise(0.35)} className="relative z-30 mt-10 flex max-w-2xl flex-col items-center text-center">
+          <p className="text-base leading-relaxed text-text-secondary md:text-lg">
+            An intelligent digital forensics platform that transforms complex digital evidence into actionable
+            intelligence.
+          </p>
+
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+            <Link
+              to={primaryCta}
+              className="group flex items-center gap-2.5 rounded-full bg-gradient-to-r from-primary-purple to-[#6C4BE8] px-7 py-3.5 text-sm font-semibold text-white shadow-[0_0_30px_rgba(137,87,255,0.5)] transition-all hover:shadow-[0_0_44px_rgba(137,87,255,0.8)]"
             >
-              SEE BEYOND THE
-              <br />
-              <span className="text-gradient">DIGITAL EVIDENCE.</span>
-            </motion.h1>
-
-            <motion.p {...rise(0.16)} className="mt-6 max-w-xl text-base leading-relaxed text-text-secondary md:text-lg">
-              An intelligent digital forensics platform that transforms complex digital evidence into actionable intelligence.
-            </motion.p>
-
-            <motion.div {...rise(0.24)} className="mt-9 flex flex-wrap items-center gap-4">
-              <Link to={primaryCta} className="btn-primary !px-7 !py-3.5 text-sm">
-                Start Investigation
-                <ScanLine size={16} />
-              </Link>
-              <a href="#overview" className="btn !px-7 !py-3.5 border border-border bg-transparent text-sm text-text-main transition-colors hover:border-primary-cyan/50 hover:text-primary-cyan">
-                Explore Platform
-              </a>
-            </motion.div>
-
-            <motion.div {...rise(0.32)} className="mt-10 flex flex-wrap gap-x-6 gap-y-2 text-xs text-text-secondary">
-              <span className="flex items-center gap-1.5"><ShieldCheck size={14} className="text-success" /> SHA-256 chain of custody</span>
-              <span className="flex items-center gap-1.5"><Layers size={14} className="text-primary-cyan" /> 16 connected modules</span>
-              <span className="flex items-center gap-1.5"><Fingerprint size={14} className="text-primary-purple" /> Role-based access</span>
-            </motion.div>
+              Start Investigation
+              <ScanLine size={16} />
+            </Link>
+            <a
+              href="#overview"
+              className="flex items-center gap-2.5 rounded-full border border-white/15 bg-white/5 px-7 py-3.5 text-sm font-semibold text-white backdrop-blur transition-colors hover:border-primary-purple/60 hover:bg-primary-purple/10"
+            >
+              Explore Platform
+              <ChevronDown size={16} />
+            </a>
           </div>
 
-          <motion.div
-            initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.94 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.9, ease: 'easeOut' }}
-          >
-            <AICoreVisual />
-          </motion.div>
-        </div>
+          <div className="mt-9 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-text-secondary">
+            <span className="flex items-center gap-1.5"><ShieldCheck size={14} className="text-success" /> SHA-256 chain of custody</span>
+            <span className="flex items-center gap-1.5"><Layers size={14} className="text-primary-cyan" /> 16 connected modules</span>
+            <span className="flex items-center gap-1.5"><Fingerprint size={14} className="text-primary-purple" /> Role-based access</span>
+          </div>
+        </motion.div>
       </section>
 
       {/* ------------------------------------------------------------ overview */}
