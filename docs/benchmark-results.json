@@ -1,0 +1,235 @@
+{
+  "generatedAt": "2026-12-20T17:40:43.713Z",
+  "notice": "Controlled synthetic benchmark - not a research dataset. Ground truth is exact by construction.",
+  "detector": "block-matching copy-move (localImageForensics.detectCopyMove)",
+  "images": 20,
+  "classification": {
+    "tp": 7,
+    "fp": 0,
+    "fn": 3,
+    "tn": 10,
+    "accuracy": 0.85,
+    "precision": 1,
+    "recall": 0.7,
+    "f1": 0.824,
+    "confusionMatrix": {
+      "predictedPositive": {
+        "actualPositive": 7,
+        "actualNegative": 0
+      },
+      "predictedNegative": {
+        "actualPositive": 3,
+        "actualNegative": 10
+      }
+    }
+  },
+  "localization": {
+    "meanIou": 0.228,
+    "meanDice": 0.342,
+    "meanPixelPrecision": 0.65,
+    "meanPixelRecall": 0.35,
+    "note": "Predicted mask includes both the source and the pasted copy; ground truth marks the pasted region only, so precision is structurally ~0.5."
+  },
+  "perImage": [
+    {
+      "image": "controlled-00",
+      "copyMove": false,
+      "detected": false,
+      "iou": 1,
+      "dice": 1,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0
+    },
+    {
+      "image": "controlled-01",
+      "copyMove": false,
+      "detected": false,
+      "iou": 1,
+      "dice": 1,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0
+    },
+    {
+      "image": "controlled-02",
+      "copyMove": false,
+      "detected": false,
+      "iou": 1,
+      "dice": 1,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0
+    },
+    {
+      "image": "controlled-03",
+      "copyMove": false,
+      "detected": false,
+      "iou": 1,
+      "dice": 1,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0
+    },
+    {
+      "image": "controlled-04",
+      "copyMove": false,
+      "detected": false,
+      "iou": 1,
+      "dice": 1,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0
+    },
+    {
+      "image": "controlled-05",
+      "copyMove": false,
+      "detected": false,
+      "iou": 1,
+      "dice": 1,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0
+    },
+    {
+      "image": "controlled-06",
+      "copyMove": false,
+      "detected": false,
+      "iou": 1,
+      "dice": 1,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0
+    },
+    {
+      "image": "controlled-07",
+      "copyMove": false,
+      "detected": false,
+      "iou": 1,
+      "dice": 1,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0
+    },
+    {
+      "image": "controlled-08",
+      "copyMove": false,
+      "detected": false,
+      "iou": 1,
+      "dice": 1,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0
+    },
+    {
+      "image": "controlled-09",
+      "copyMove": false,
+      "detected": false,
+      "iou": 1,
+      "dice": 1,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0
+    },
+    {
+      "image": "controlled-10",
+      "copyMove": true,
+      "detected": true,
+      "iou": 0.273,
+      "dice": 0.429,
+      "tp": 384,
+      "fp": 384,
+      "fn": 640
+    },
+    {
+      "image": "controlled-11",
+      "copyMove": true,
+      "detected": true,
+      "iou": 0.429,
+      "dice": 0.6,
+      "tp": 768,
+      "fp": 768,
+      "fn": 256
+    },
+    {
+      "image": "controlled-12",
+      "copyMove": true,
+      "detected": false,
+      "iou": 0,
+      "dice": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 1024
+    },
+    {
+      "image": "controlled-13",
+      "copyMove": true,
+      "detected": false,
+      "iou": 0,
+      "dice": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 1024
+    },
+    {
+      "image": "controlled-14",
+      "copyMove": true,
+      "detected": true,
+      "iou": 0.273,
+      "dice": 0.429,
+      "tp": 384,
+      "fp": 384,
+      "fn": 640
+    },
+    {
+      "image": "controlled-15",
+      "copyMove": true,
+      "detected": true,
+      "iou": 0.273,
+      "dice": 0.429,
+      "tp": 384,
+      "fp": 384,
+      "fn": 640
+    },
+    {
+      "image": "controlled-16",
+      "copyMove": true,
+      "detected": true,
+      "iou": 0.273,
+      "dice": 0.429,
+      "tp": 384,
+      "fp": 384,
+      "fn": 640
+    },
+    {
+      "image": "controlled-17",
+      "copyMove": true,
+      "detected": false,
+      "iou": 0,
+      "dice": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 1024
+    },
+    {
+      "image": "controlled-18",
+      "copyMove": true,
+      "detected": true,
+      "iou": 0.333,
+      "dice": 0.5,
+      "tp": 512,
+      "fp": 512,
+      "fn": 512
+    },
+    {
+      "image": "controlled-19",
+      "copyMove": true,
+      "detected": true,
+      "iou": 0.429,
+      "dice": 0.6,
+      "tp": 768,
+      "fp": 768,
+      "fn": 256
+    }
+  ]
+}

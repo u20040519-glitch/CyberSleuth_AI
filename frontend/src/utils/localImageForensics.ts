@@ -191,11 +191,12 @@ export function detectCopyMove(
   img: GrayImage,
   blockSize = 16,
   stride = 8,
-): { ratio: number; regions: CopyMoveRegion[]; matchedBlocks: number } {
+  minVotes = 2,
+): { ratio: number; regions: CopyMoveRegion[]; matchedBlocks: number; blocks: { x: number; y: number }[] } {
   const { width, height, data } = img
   const bw = Math.floor((width - blockSize) / stride) + 1
   const bh = Math.floor((height - blockSize) / stride) + 1
-  if (bw < 2 || bh < 2) return { ratio: 0, regions: [], matchedBlocks: 0 }
+  if (bw < 2 || bh < 2) return { ratio: 0, regions: [], matchedBlocks: 0, blocks: [] }
 
   const blockMean = (x: number, y: number) => {
     let s = 0
@@ -247,10 +248,12 @@ export function detectCopyMove(
   }
 
   const regions: CopyMoveRegion[] = []
+  const blocks: { x: number; y: number }[] = []
   let matchedBlocks = 0
   for (const v of votes.values()) {
-    if (v.pairs.length < 3) continue
+    if (v.pairs.length < minVotes) continue
     matchedBlocks += v.pairs.length
+    for (const p of v.pairs) blocks.push({ x: p.x1, y: p.y1 }, { x: p.x2, y: p.y2 })
     const xs = v.pairs.flatMap((p) => [p.x1, p.x2])
     const ys = v.pairs.flatMap((p) => [p.y1, p.y2])
     regions.push({
@@ -266,6 +269,7 @@ export function detectCopyMove(
     ratio: Math.round((matchedBlocks / (bw * bh)) * 10000) / 100,
     regions: regions.slice(0, 10),
     matchedBlocks,
+    blocks,
   }
 }
 
