@@ -1,0 +1,181 @@
+{
+  "case_id": "CASE-IN-010",
+  "case_name": "Rajiv Gandhi Assassination Investigation",
+  "classification": "SYNTHETIC-TRAINING",
+  "files": [
+    {
+      "evidenceId": "f0000010-000-4000-9000-000000000000",
+      "caseIndex": 10,
+      "caseId": "CASE-IN-010",
+      "caseSlug": "rajiv-gandhi",
+      "path": "training-datasets/rajiv-gandhi/images/rajiv-gandhi_reference.png",
+      "filename": "rajiv-gandhi_reference.png",
+      "mime": "image/png",
+      "category": "forensic-image",
+      "size": 2459,
+      "sha256": "795d61bf62e8a456c7104399c5145e066e14a9aec90084683ce54bc8bd4490e0",
+      "classification": "SYNTHETIC-TRAINING",
+      "source": "Synthetic file generated for the Rajiv Gandhi Assassination Investigation training set - not an original exhibit",
+      "compatibleTools": [
+        "Deep Trace",
+        "Metadata Forensics",
+        "Image Comparison",
+        "Evidence Vault",
+        "Report Generator"
+      ],
+      "expectedOutput": "PNG decodes at 320x200; metadata: no EXIF (PNG has no EXIF block by default); SHA-256 matches the manifest"
+    },
+    {
+      "evidenceId": "f0000010-010-4000-9000-000000000001",
+      "caseIndex": 10,
+      "caseId": "CASE-IN-010",
+      "caseSlug": "rajiv-gandhi",
+      "path": "training-datasets/rajiv-gandhi/images/rajiv-gandhi_reference.bmp",
+      "filename": "rajiv-gandhi_reference.bmp",
+      "mime": "image/bmp",
+      "category": "forensic-image",
+      "size": 48054,
+      "sha256": "a5f4a173cb85554c9ebb6d895be847e0975f0fa7983f8c9fbcfc80df7106c2d0",
+      "classification": "SYNTHETIC-TRAINING",
+      "source": "Synthetic file generated for the Rajiv Gandhi Assassination Investigation training set - not an original exhibit",
+      "compatibleTools": [
+        "Deep Trace",
+        "Metadata Forensics",
+        "Image Comparison",
+        "Evidence Vault",
+        "Report Generator"
+      ],
+      "expectedOutput": "BMP decodes at 160x100, 24-bit; no metadata block"
+    },
+    {
+      "evidenceId": "f0000010-020-4000-9000-000000000002",
+      "caseIndex": 10,
+      "caseId": "CASE-IN-010",
+      "caseSlug": "rajiv-gandhi",
+      "path": "training-datasets/rajiv-gandhi/images/rajiv-gandhi_reference.tiff",
+      "filename": "rajiv-gandhi_reference.tiff",
+      "mime": "image/tiff",
+      "category": "forensic-image",
+      "size": 18572,
+      "sha256": "e587eaa7c31ad0b1ca2c08478bdab3b2cc52cbf564b9d45deeeadf6666ab2824",
+      "classification": "SYNTHETIC-TRAINING",
+      "source": "Synthetic file generated for the Rajiv Gandhi Assassination Investigation training set - not an original exhibit",
+      "compatibleTools": [
+        "Deep Trace",
+        "Metadata Forensics",
+        "Image Comparison",
+        "Evidence Vault",
+        "Report Generator"
+      ],
+      "expectedOutput": "TIFF decodes at 96x64 RGB, uncompressed"
+    },
+    {
+      "evidenceId": "f0000010-030-4000-9000-000000000003",
+      "caseIndex": 10,
+      "caseId": "CASE-IN-010",
+      "caseSlug": "rajiv-gandhi",
+      "path": "training-datasets/rajiv-gandhi/data/rajiv-gandhi_timeline.csv",
+      "filename": "rajiv-gandhi_timeline.csv",
+      "mime": "text/csv",
+      "category": "timeline-data",
+      "size": 399,
+      "sha256": "664c1bf0f69bd5b8b01b556e6785f7204b55793ca07b3bfac039df6622dfbf20",
+      "classification": "SYNTHETIC-TRAINING",
+      "source": "Synthetic file generated for the Rajiv Gandhi Assassination Investigation training set - not an original exhibit",
+      "compatibleTools": [
+        "Financial Analysis",
+        "Timeline Generator",
+        "Correlation Graph",
+        "AI Investigation Engine",
+        "Evidence Vault"
+      ],
+      "expectedOutput": "CSV parses to 3 data rows + 1 header; timeline tool should show 3 synthetic events"
+    },
+    {
+      "evidenceId": "f0000010-040-4000-9000-000000000004",
+      "caseIndex": 10,
+      "caseId": "CASE-IN-010",
+      "caseSlug": "rajiv-gandhi",
+      "path": "training-datasets/rajiv-gandhi/data/rajiv-gandhi_entities.json",
+      "filename": "rajiv-gandhi_entities.json",
+      "mime": "application/json",
+      "category": "entity-record",
+      "size": 636,
+      "sha256": "ef6d4d90ea8d490b6065abd9c266bc530e04268cbc828d796a955069d280991f",
+      "classification": "SYNTHETIC-TRAINING",
+      "source": "Synthetic file generated for the Rajiv Gandhi Assassination Investigation training set - not an original exhibit",
+      "compatibleTools": [
+        "Correlation Graph",
+        "AI Investigation Engine",
+        "Timeline Generator",
+        "Evidence Vault"
+      ],
+      "expectedOutput": "JSON parses; contains 2 indicators in the reserved TEST-NET/example range"
+    },
+    {
+      "evidenceId": "f0000010-050-4000-9000-000000000005",
+      "caseIndex": 10,
+      "caseId": "CASE-IN-010",
+      "caseSlug": "rajiv-gandhi",
+      "path": "training-datasets/rajiv-gandhi/documents/rajiv-gandhi_activity_log.txt",
+      "filename": "rajiv-gandhi_activity_log.txt",
+      "mime": "text/plain",
+      "category": "system-log",
+      "size": 334,
+      "sha256": "75792f326268ebeb97eedabf6603a4d9351a1d84276a217c785883d705b73bc9",
+      "classification": "SYNTHETIC-TRAINING",
+      "source": "Synthetic file generated for the Rajiv Gandhi Assassination Investigation training set - not an original exhibit",
+      "compatibleTools": [
+        "Document Forensics",
+        "OCR",
+        "Metadata Extractor",
+        "Evidence Vault",
+        "Report Generator"
+      ],
+      "expectedOutput": "TXT readable; 4 log lines; one WARN marker"
+    },
+    {
+      "evidenceId": "f0000010-060-4000-9000-000000000006",
+      "caseIndex": 10,
+      "caseId": "CASE-IN-010",
+      "caseSlug": "rajiv-gandhi",
+      "path": "training-datasets/rajiv-gandhi/documents/rajiv-gandhi_lab_summary.pdf",
+      "filename": "rajiv-gandhi_lab_summary.pdf",
+      "mime": "application/pdf",
+      "category": "laboratory-record",
+      "size": 920,
+      "sha256": "aa5c2c36b10931b3ad463879a0cb0124561a9414e547837a1f9ba2682d1d1399",
+      "classification": "SYNTHETIC-TRAINING",
+      "source": "Synthetic file generated for the Rajiv Gandhi Assassination Investigation training set - not an original exhibit",
+      "compatibleTools": [
+        "Document Forensics",
+        "OCR",
+        "Metadata Extractor",
+        "Evidence Vault",
+        "Report Generator"
+      ],
+      "expectedOutput": "PDF header %PDF-1.4; one page; text extractable"
+    },
+    {
+      "evidenceId": "f0000010-070-4000-9000-000000000007",
+      "caseIndex": 10,
+      "caseId": "CASE-IN-010",
+      "caseSlug": "rajiv-gandhi",
+      "path": "training-datasets/rajiv-gandhi/documents/rajiv-gandhi_examination_notes.docx",
+      "filename": "rajiv-gandhi_examination_notes.docx",
+      "mime": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "category": "document",
+      "size": 1521,
+      "sha256": "f997dfdd8ae26a21ddc0df2f467376e5a0d3bfd602be0f355bcb60e591d41b06",
+      "classification": "SYNTHETIC-TRAINING",
+      "source": "Synthetic file generated for the Rajiv Gandhi Assassination Investigation training set - not an original exhibit",
+      "compatibleTools": [
+        "Document Forensics",
+        "Metadata Extractor",
+        "Evidence Vault",
+        "Report Generator"
+      ],
+      "expectedOutput": "DOCX opens as ZIP; word/document.xml contains 3 paragraphs"
+    }
+  ]
+}

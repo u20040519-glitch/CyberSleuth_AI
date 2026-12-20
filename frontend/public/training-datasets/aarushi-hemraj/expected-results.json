@@ -1,0 +1,62 @@
+{
+  "case_id": "CASE-IN-003",
+  "note": "Deterministic expectations for the training runner. All files are synthetic.",
+  "files": [
+    {
+      "evidence_id": "f0000003-000-4000-9000-000000000000",
+      "filename": "aarushi-hemraj_reference.png",
+      "mime": "image/png",
+      "sha256": "43c6e0c7d9122e17f64dabc80e7fb80670247674c2cb4b763d870b0728cf085a",
+      "expected": "PNG decodes at 320x200; metadata: no EXIF (PNG has no EXIF block by default); SHA-256 matches the manifest"
+    },
+    {
+      "evidence_id": "f0000003-010-4000-9000-000000000001",
+      "filename": "aarushi-hemraj_reference.bmp",
+      "mime": "image/bmp",
+      "sha256": "102d1d3103773b8b460b624ff70763e8d6b0849f97f16823b866577792792d80",
+      "expected": "BMP decodes at 160x100, 24-bit; no metadata block"
+    },
+    {
+      "evidence_id": "f0000003-020-4000-9000-000000000002",
+      "filename": "aarushi-hemraj_reference.tiff",
+      "mime": "image/tiff",
+      "sha256": "d06ff356b9046fdbb7e1da1e00050a2ab65a2650278f56e52c26d95ef56a5a1f",
+      "expected": "TIFF decodes at 96x64 RGB, uncompressed"
+    },
+    {
+      "evidence_id": "f0000003-030-4000-9000-000000000003",
+      "filename": "aarushi-hemraj_timeline.csv",
+      "mime": "text/csv",
+      "sha256": "25cc842bdd38961ad3709c18e49237a8f5ffea12c8e3c6d6d965e5a052f67de1",
+      "expected": "CSV parses to 3 data rows + 1 header; timeline tool should show 3 synthetic events"
+    },
+    {
+      "evidence_id": "f0000003-040-4000-9000-000000000004",
+      "filename": "aarushi-hemraj_entities.json",
+      "mime": "application/json",
+      "sha256": "3922ad80bafd35906087c63ec2173009c78a3301652196909b919c892c62ea4d",
+      "expected": "JSON parses; contains 2 indicators in the reserved TEST-NET/example range"
+    },
+    {
+      "evidence_id": "f0000003-050-4000-9000-000000000005",
+      "filename": "aarushi-hemraj_activity_log.txt",
+      "mime": "text/plain",
+      "sha256": "95be0ffde7c8da86059944e5959f31111d7d8b24c84fb34d1e527070c2e72840",
+      "expected": "TXT readable; 4 log lines; one WARN marker"
+    },
+    {
+      "evidence_id": "f0000003-060-4000-9000-000000000006",
+      "filename": "aarushi-hemraj_lab_summary.pdf",
+      "mime": "application/pdf",
+      "sha256": "196cb4c3d018a5acf9351db4d8df083df15588fd2399e2cc9251ef9407e05614",
+      "expected": "PDF header %PDF-1.4; one page; text extractable"
+    },
+    {
+      "evidence_id": "f0000003-070-4000-9000-000000000007",
+      "filename": "aarushi-hemraj_examination_notes.docx",
+      "mime": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "sha256": "df5368ecc380be2afa64a8b38c8e3d6b0d8ddbfe72587a72b9b889bf36616e26",
+      "expected": "DOCX opens as ZIP; word/document.xml contains 3 paragraphs"
+    }
+  ]
+}

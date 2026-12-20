@@ -1,0 +1,5 @@
+# Sheena Bora Murder Investigation - SYNTHETIC TRAINING RECORD (not an original exhibit)
+record_id,timestamp_ist,category,description,confidence
+1,sheena-bora-t1,sheena-bora-event-a,"Synthetic event A for training only",high
+2,sheena-bora-t2,sheena-bora-event-b,"Synthetic event B for training only",medium
+3,sheena-bora-t3,sheena-bora-event-c,"Synthetic event C for training only",low

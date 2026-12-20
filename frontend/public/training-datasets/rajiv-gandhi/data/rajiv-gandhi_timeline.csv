@@ -1,0 +1,5 @@
+# Rajiv Gandhi Assassination Investigation - SYNTHETIC TRAINING RECORD (not an original exhibit)
+record_id,timestamp_ist,category,description,confidence
+1,rajiv-gandhi-t1,rajiv-gandhi-event-a,"Synthetic event A for training only",high
+2,rajiv-gandhi-t2,rajiv-gandhi-event-b,"Synthetic event B for training only",medium
+3,rajiv-gandhi-t3,rajiv-gandhi-event-c,"Synthetic event C for training only",low

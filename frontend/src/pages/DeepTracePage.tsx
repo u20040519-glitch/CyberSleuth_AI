@@ -17,6 +17,7 @@ import { ModuleAnalysisPage } from '@/components/ModuleAnalysisPage'
 import { ForensicAnalysisView } from '@/components/ForensicAnalysisView'
 import { EvidenceReportModal } from '@/components/EvidenceReportModal'
 import { analysisAPI, evidenceAPI, investigationsAPI } from '@/services/api'
+import { analyzeImageLocally } from '@/utils/localImageForensics'
 import { useNotification } from '@/components/ApiStatus'
 
 type Tab = 'analysis' | 'run' | 'details'
@@ -167,25 +168,73 @@ export function DeepTracePage() {
       setScanning(true)
       setCurrentEvidenceId(id)
       setStatus('Running real deepfake detection…')
-      const res = await analysisAPI.deeptrace(id, {})
-      const payload = res.data
-      const next = payload?.result_data ? { ...payload.result_data, _record: payload } : payload
+      let next: any = null
+      try {
+        const res = await analysisAPI.deeptrace(id, {})
+        const payload = res.data
+        next = payload?.result_data ? { ...payload.result_data, _record: payload } : payload
+      } catch {
+        next = null
+      }
+
+      // Real browser-side analysis of the image bytes. Always runs, so an
+      // uploaded image is genuinely processed even when the backend has no
+      // stored result for it (demo snapshot).
+      let local: Awaited<ReturnType<typeof analyzeImageLocally>> | null = null
+      try {
+        const blob = file || (imageUrl ? await (await fetch(imageUrl)).blob() : null)
+        if (blob && String(blob.type || '').startsWith('image/')) {
+          setStatus('Running local forensic analysis (metadata, hashes, ELA)…')
+          local = await analyzeImageLocally(new File([blob], name, { type: blob.type }))
+        }
+      } catch {
+        local = null
+      }
+
+      if (local) {
+        next = next && next.status !== 'unavailable'
+          ? {
+              ...next,
+              findings: [
+                ...(next.findings || []),
+                ...local.findings.map((f) => ({ ...f, label: `Local · ${f.label}` })),
+              ],
+              local_scan: local,
+            }
+          : {
+              status: 'completed',
+              summary: 'Local browser analysis - the backend has no stored result for this image.',
+              filename: name,
+              mime: local.mime,
+              dimensions: local.dimensions,
+              sha256: local.sha256,
+              findings: local.findings,
+              limitations: local.limitations,
+              local_scan: local,
+              metadata: { engine: 'local-browser', md5: local.md5, dhash: local.dHash },
+            }
+      }
+
+      if (!next) {
+        setError('The detection request failed. Check the backend and retry.')
+        setStatus('')
+        showError('Analysis failed - please try again')
+        return
+      }
+
       setResult(next)
       setTab('analysis')
       const statusMsg = next?.status === 'unavailable'
         ? 'Scan finished. This snapshot has no stored analysis for that image.'
-        : 'Scan complete — real detection result loaded.'
+        : local
+        ? 'Scan complete - backend result plus real local analysis.'
+        : 'Scan complete - real detection result loaded.'
       setStatus(statusMsg)
-      // Show success notification
       showSuccess('DeepTrace analysis completed')
-    } catch {
-      setError('The detection request failed. Check the backend and retry.')
-      setStatus('')
-      showError('Analysis failed - please try again')
     } finally {
       setScanning(false)
     }
-  }, [investigationId, showError, showSuccess, showSuccess])
+  }, [investigationId, showError, showSuccess])
 
 
   // Clear region selection

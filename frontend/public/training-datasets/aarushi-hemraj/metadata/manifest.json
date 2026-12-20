@@ -1,0 +1,181 @@
+{
+  "case_id": "CASE-IN-003",
+  "case_name": "Aarushi Talwar-Hemraj Case",
+  "classification": "SYNTHETIC-TRAINING",
+  "files": [
+    {
+      "evidenceId": "f0000003-000-4000-9000-000000000000",
+      "caseIndex": 3,
+      "caseId": "CASE-IN-003",
+      "caseSlug": "aarushi-hemraj",
+      "path": "training-datasets/aarushi-hemraj/images/aarushi-hemraj_reference.png",
+      "filename": "aarushi-hemraj_reference.png",
+      "mime": "image/png",
+      "category": "forensic-image",
+      "size": 2459,
+      "sha256": "43c6e0c7d9122e17f64dabc80e7fb80670247674c2cb4b763d870b0728cf085a",
+      "classification": "SYNTHETIC-TRAINING",
+      "source": "Synthetic file generated for the Aarushi Talwar-Hemraj Case training set - not an original exhibit",
+      "compatibleTools": [
+        "Deep Trace",
+        "Metadata Forensics",
+        "Image Comparison",
+        "Evidence Vault",
+        "Report Generator"
+      ],
+      "expectedOutput": "PNG decodes at 320x200; metadata: no EXIF (PNG has no EXIF block by default); SHA-256 matches the manifest"
+    },
+    {
+      "evidenceId": "f0000003-010-4000-9000-000000000001",
+      "caseIndex": 3,
+      "caseId": "CASE-IN-003",
+      "caseSlug": "aarushi-hemraj",
+      "path": "training-datasets/aarushi-hemraj/images/aarushi-hemraj_reference.bmp",
+      "filename": "aarushi-hemraj_reference.bmp",
+      "mime": "image/bmp",
+      "category": "forensic-image",
+      "size": 48054,
+      "sha256": "102d1d3103773b8b460b624ff70763e8d6b0849f97f16823b866577792792d80",
+      "classification": "SYNTHETIC-TRAINING",
+      "source": "Synthetic file generated for the Aarushi Talwar-Hemraj Case training set - not an original exhibit",
+      "compatibleTools": [
+        "Deep Trace",
+        "Metadata Forensics",
+        "Image Comparison",
+        "Evidence Vault",
+        "Report Generator"
+      ],
+      "expectedOutput": "BMP decodes at 160x100, 24-bit; no metadata block"
+    },
+    {
+      "evidenceId": "f0000003-020-4000-9000-000000000002",
+      "caseIndex": 3,
+      "caseId": "CASE-IN-003",
+      "caseSlug": "aarushi-hemraj",
+      "path": "training-datasets/aarushi-hemraj/images/aarushi-hemraj_reference.tiff",
+      "filename": "aarushi-hemraj_reference.tiff",
+      "mime": "image/tiff",
+      "category": "forensic-image",
+      "size": 18572,
+      "sha256": "d06ff356b9046fdbb7e1da1e00050a2ab65a2650278f56e52c26d95ef56a5a1f",
+      "classification": "SYNTHETIC-TRAINING",
+      "source": "Synthetic file generated for the Aarushi Talwar-Hemraj Case training set - not an original exhibit",
+      "compatibleTools": [
+        "Deep Trace",
+        "Metadata Forensics",
+        "Image Comparison",
+        "Evidence Vault",
+        "Report Generator"
+      ],
+      "expectedOutput": "TIFF decodes at 96x64 RGB, uncompressed"
+    },
+    {
+      "evidenceId": "f0000003-030-4000-9000-000000000003",
+      "caseIndex": 3,
+      "caseId": "CASE-IN-003",
+      "caseSlug": "aarushi-hemraj",
+      "path": "training-datasets/aarushi-hemraj/data/aarushi-hemraj_timeline.csv",
+      "filename": "aarushi-hemraj_timeline.csv",
+      "mime": "text/csv",
+      "category": "timeline-data",
+      "size": 397,
+      "sha256": "25cc842bdd38961ad3709c18e49237a8f5ffea12c8e3c6d6d965e5a052f67de1",
+      "classification": "SYNTHETIC-TRAINING",
+      "source": "Synthetic file generated for the Aarushi Talwar-Hemraj Case training set - not an original exhibit",
+      "compatibleTools": [
+        "Financial Analysis",
+        "Timeline Generator",
+        "Correlation Graph",
+        "AI Investigation Engine",
+        "Evidence Vault"
+      ],
+      "expectedOutput": "CSV parses to 3 data rows + 1 header; timeline tool should show 3 synthetic events"
+    },
+    {
+      "evidenceId": "f0000003-040-4000-9000-000000000004",
+      "caseIndex": 3,
+      "caseId": "CASE-IN-003",
+      "caseSlug": "aarushi-hemraj",
+      "path": "training-datasets/aarushi-hemraj/data/aarushi-hemraj_entities.json",
+      "filename": "aarushi-hemraj_entities.json",
+      "mime": "application/json",
+      "category": "entity-record",
+      "size": 624,
+      "sha256": "3922ad80bafd35906087c63ec2173009c78a3301652196909b919c892c62ea4d",
+      "classification": "SYNTHETIC-TRAINING",
+      "source": "Synthetic file generated for the Aarushi Talwar-Hemraj Case training set - not an original exhibit",
+      "compatibleTools": [
+        "Correlation Graph",
+        "AI Investigation Engine",
+        "Timeline Generator",
+        "Evidence Vault"
+      ],
+      "expectedOutput": "JSON parses; contains 2 indicators in the reserved TEST-NET/example range"
+    },
+    {
+      "evidenceId": "f0000003-050-4000-9000-000000000005",
+      "caseIndex": 3,
+      "caseId": "CASE-IN-003",
+      "caseSlug": "aarushi-hemraj",
+      "path": "training-datasets/aarushi-hemraj/documents/aarushi-hemraj_activity_log.txt",
+      "filename": "aarushi-hemraj_activity_log.txt",
+      "mime": "text/plain",
+      "category": "system-log",
+      "size": 320,
+      "sha256": "95be0ffde7c8da86059944e5959f31111d7d8b24c84fb34d1e527070c2e72840",
+      "classification": "SYNTHETIC-TRAINING",
+      "source": "Synthetic file generated for the Aarushi Talwar-Hemraj Case training set - not an original exhibit",
+      "compatibleTools": [
+        "Document Forensics",
+        "OCR",
+        "Metadata Extractor",
+        "Evidence Vault",
+        "Report Generator"
+      ],
+      "expectedOutput": "TXT readable; 4 log lines; one WARN marker"
+    },
+    {
+      "evidenceId": "f0000003-060-4000-9000-000000000006",
+      "caseIndex": 3,
+      "caseId": "CASE-IN-003",
+      "caseSlug": "aarushi-hemraj",
+      "path": "training-datasets/aarushi-hemraj/documents/aarushi-hemraj_lab_summary.pdf",
+      "filename": "aarushi-hemraj_lab_summary.pdf",
+      "mime": "application/pdf",
+      "category": "laboratory-record",
+      "size": 906,
+      "sha256": "196cb4c3d018a5acf9351db4d8df083df15588fd2399e2cc9251ef9407e05614",
+      "classification": "SYNTHETIC-TRAINING",
+      "source": "Synthetic file generated for the Aarushi Talwar-Hemraj Case training set - not an original exhibit",
+      "compatibleTools": [
+        "Document Forensics",
+        "OCR",
+        "Metadata Extractor",
+        "Evidence Vault",
+        "Report Generator"
+      ],
+      "expectedOutput": "PDF header %PDF-1.4; one page; text extractable"
+    },
+    {
+      "evidenceId": "f0000003-070-4000-9000-000000000007",
+      "caseIndex": 3,
+      "caseId": "CASE-IN-003",
+      "caseSlug": "aarushi-hemraj",
+      "path": "training-datasets/aarushi-hemraj/documents/aarushi-hemraj_examination_notes.docx",
+      "filename": "aarushi-hemraj_examination_notes.docx",
+      "mime": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "category": "document",
+      "size": 1507,
+      "sha256": "df5368ecc380be2afa64a8b38c8e3d6b0d8ddbfe72587a72b9b889bf36616e26",
+      "classification": "SYNTHETIC-TRAINING",
+      "source": "Synthetic file generated for the Aarushi Talwar-Hemraj Case training set - not an original exhibit",
+      "compatibleTools": [
+        "Document Forensics",
+        "Metadata Extractor",
+        "Evidence Vault",
+        "Report Generator"
+      ],
+      "expectedOutput": "DOCX opens as ZIP; word/document.xml contains 3 paragraphs"
+    }
+  ]
+}

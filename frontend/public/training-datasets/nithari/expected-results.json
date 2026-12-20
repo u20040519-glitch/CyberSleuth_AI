@@ -1,0 +1,62 @@
+{
+  "case_id": "CASE-IN-002",
+  "note": "Deterministic expectations for the training runner. All files are synthetic.",
+  "files": [
+    {
+      "evidence_id": "f0000002-000-4000-9000-000000000000",
+      "filename": "nithari_reference.png",
+      "mime": "image/png",
+      "sha256": "5ba300bc6edc0a9526ac7b75ddc61eda13903cff350d2781d6eb0183a418953e",
+      "expected": "PNG decodes at 320x200; metadata: no EXIF (PNG has no EXIF block by default); SHA-256 matches the manifest"
+    },
+    {
+      "evidence_id": "f0000002-010-4000-9000-000000000001",
+      "filename": "nithari_reference.bmp",
+      "mime": "image/bmp",
+      "sha256": "8efab7361e58d9b3102902f3abf362bbfa05a31749f6f240e6e477dc3c614e9b",
+      "expected": "BMP decodes at 160x100, 24-bit; no metadata block"
+    },
+    {
+      "evidence_id": "f0000002-020-4000-9000-000000000002",
+      "filename": "nithari_reference.tiff",
+      "mime": "image/tiff",
+      "sha256": "139341376249112c0064955b46bda85bc60244527c1721527522e3bab33ebb55",
+      "expected": "TIFF decodes at 96x64 RGB, uncompressed"
+    },
+    {
+      "evidence_id": "f0000002-030-4000-9000-000000000003",
+      "filename": "nithari_timeline.csv",
+      "mime": "text/csv",
+      "sha256": "3d22512ffa47c0c53f02b4facb3df8ecdd7b9b10d809bf89c6953a2b928bc739",
+      "expected": "CSV parses to 3 data rows + 1 header; timeline tool should show 3 synthetic events"
+    },
+    {
+      "evidence_id": "f0000002-040-4000-9000-000000000004",
+      "filename": "nithari_entities.json",
+      "mime": "application/json",
+      "sha256": "87877a7e76559afdee27387c1ea88170499aa3f945d822d502ad06fcc92e5309",
+      "expected": "JSON parses; contains 2 indicators in the reserved TEST-NET/example range"
+    },
+    {
+      "evidence_id": "f0000002-050-4000-9000-000000000005",
+      "filename": "nithari_activity_log.txt",
+      "mime": "text/plain",
+      "sha256": "a764c23ef4b764b5d6e355e1cd5f24a673bf1b3d0df723bf3606f756ff53cc75",
+      "expected": "TXT readable; 4 log lines; one WARN marker"
+    },
+    {
+      "evidence_id": "f0000002-060-4000-9000-000000000006",
+      "filename": "nithari_lab_summary.pdf",
+      "mime": "application/pdf",
+      "sha256": "900d6e29b9833e132c5d0f08353b983d9349bcd89fb34061dc4cbf95f72b8848",
+      "expected": "PDF header %PDF-1.4; one page; text extractable"
+    },
+    {
+      "evidence_id": "f0000002-070-4000-9000-000000000007",
+      "filename": "nithari_examination_notes.docx",
+      "mime": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "sha256": "ea89dd561f677f73df9674ae5f230e3424aaeef7e0c4375ac76fabd286a6c90e",
+      "expected": "DOCX opens as ZIP; word/document.xml contains 3 paragraphs"
+    }
+  ]
+}

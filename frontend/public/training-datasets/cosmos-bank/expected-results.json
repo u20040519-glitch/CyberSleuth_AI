@@ -1,0 +1,62 @@
+{
+  "case_id": "CASE-IN-001",
+  "note": "Deterministic expectations for the training runner. All files are synthetic.",
+  "files": [
+    {
+      "evidence_id": "f0000001-000-4000-9000-000000000000",
+      "filename": "cosmos-bank_reference.png",
+      "mime": "image/png",
+      "sha256": "0d640f9c6d38ddafa834f0e85416c4cf75c709ef689e600ea5ac88f31f8b6ffe",
+      "expected": "PNG decodes at 320x200; metadata: no EXIF (PNG has no EXIF block by default); SHA-256 matches the manifest"
+    },
+    {
+      "evidence_id": "f0000001-010-4000-9000-000000000001",
+      "filename": "cosmos-bank_reference.bmp",
+      "mime": "image/bmp",
+      "sha256": "51ac82b662c2d2f56118a27f63b7159c252ab0ec72250674c1df1d58cfd23254",
+      "expected": "BMP decodes at 160x100, 24-bit; no metadata block"
+    },
+    {
+      "evidence_id": "f0000001-020-4000-9000-000000000002",
+      "filename": "cosmos-bank_reference.tiff",
+      "mime": "image/tiff",
+      "sha256": "b3d76d3df1113ef1dc23202b956232dcaeb51286c41d994754779124a98df199",
+      "expected": "TIFF decodes at 96x64 RGB, uncompressed"
+    },
+    {
+      "evidence_id": "f0000001-030-4000-9000-000000000003",
+      "filename": "cosmos-bank_timeline.csv",
+      "mime": "text/csv",
+      "sha256": "292af5a7f808c0b2cde9d4384543d555f2fa12ee7a44a836313d1288ff04e853",
+      "expected": "CSV parses to 3 data rows + 1 header; timeline tool should show 3 synthetic events"
+    },
+    {
+      "evidence_id": "f0000001-040-4000-9000-000000000004",
+      "filename": "cosmos-bank_entities.json",
+      "mime": "application/json",
+      "sha256": "5b195a1eb0d319a7e3c1e8c77ea54b3f00355eb3e56c20ed9683b9b8afb39e21",
+      "expected": "JSON parses; contains 2 indicators in the reserved TEST-NET/example range"
+    },
+    {
+      "evidence_id": "f0000001-050-4000-9000-000000000005",
+      "filename": "cosmos-bank_activity_log.txt",
+      "mime": "text/plain",
+      "sha256": "0593c45b2f44d40f2a6bb7edc1fe543a927e7e09913324a594ca4084173c3143",
+      "expected": "TXT readable; 4 log lines; one WARN marker"
+    },
+    {
+      "evidence_id": "f0000001-060-4000-9000-000000000006",
+      "filename": "cosmos-bank_lab_summary.pdf",
+      "mime": "application/pdf",
+      "sha256": "637babcdb7bc385bee360516083d88bd6db15f08d568eb8232385c911cc313b4",
+      "expected": "PDF header %PDF-1.4; one page; text extractable"
+    },
+    {
+      "evidence_id": "f0000001-070-4000-9000-000000000007",
+      "filename": "cosmos-bank_examination_notes.docx",
+      "mime": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "sha256": "1a403f3661bbc24a5f13c2817abcbbbf08f294917a47026bbbfa36a4fb316935",
+      "expected": "DOCX opens as ZIP; word/document.xml contains 3 paragraphs"
+    }
+  ]
+}

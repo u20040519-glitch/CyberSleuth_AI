@@ -1,0 +1,181 @@
+{
+  "case_id": "CASE-IN-004",
+  "case_name": "26/11 Mumbai Terror Attacks",
+  "classification": "SYNTHETIC-TRAINING",
+  "files": [
+    {
+      "evidenceId": "f0000004-000-4000-9000-000000000000",
+      "caseIndex": 4,
+      "caseId": "CASE-IN-004",
+      "caseSlug": "mumbai-2611",
+      "path": "training-datasets/mumbai-2611/images/mumbai-2611_reference.png",
+      "filename": "mumbai-2611_reference.png",
+      "mime": "image/png",
+      "category": "forensic-image",
+      "size": 2454,
+      "sha256": "564d1a707941e7c8b8454e6a9fc79b7928a422f1cf591ba8007be02f1dc754a2",
+      "classification": "SYNTHETIC-TRAINING",
+      "source": "Synthetic file generated for the 26/11 Mumbai Terror Attacks training set - not an original exhibit",
+      "compatibleTools": [
+        "Deep Trace",
+        "Metadata Forensics",
+        "Image Comparison",
+        "Evidence Vault",
+        "Report Generator"
+      ],
+      "expectedOutput": "PNG decodes at 320x200; metadata: no EXIF (PNG has no EXIF block by default); SHA-256 matches the manifest"
+    },
+    {
+      "evidenceId": "f0000004-010-4000-9000-000000000001",
+      "caseIndex": 4,
+      "caseId": "CASE-IN-004",
+      "caseSlug": "mumbai-2611",
+      "path": "training-datasets/mumbai-2611/images/mumbai-2611_reference.bmp",
+      "filename": "mumbai-2611_reference.bmp",
+      "mime": "image/bmp",
+      "category": "forensic-image",
+      "size": 48054,
+      "sha256": "83fde0a97dac8ac3d61e240524e12b8e5aefbebb0a3f5c703fcc645cd7b11922",
+      "classification": "SYNTHETIC-TRAINING",
+      "source": "Synthetic file generated for the 26/11 Mumbai Terror Attacks training set - not an original exhibit",
+      "compatibleTools": [
+        "Deep Trace",
+        "Metadata Forensics",
+        "Image Comparison",
+        "Evidence Vault",
+        "Report Generator"
+      ],
+      "expectedOutput": "BMP decodes at 160x100, 24-bit; no metadata block"
+    },
+    {
+      "evidenceId": "f0000004-020-4000-9000-000000000002",
+      "caseIndex": 4,
+      "caseId": "CASE-IN-004",
+      "caseSlug": "mumbai-2611",
+      "path": "training-datasets/mumbai-2611/images/mumbai-2611_reference.tiff",
+      "filename": "mumbai-2611_reference.tiff",
+      "mime": "image/tiff",
+      "category": "forensic-image",
+      "size": 18572,
+      "sha256": "c2f6b2a91acf12bf1807e6256cfe2c21225cc4f3432e8a893a04f646bec81472",
+      "classification": "SYNTHETIC-TRAINING",
+      "source": "Synthetic file generated for the 26/11 Mumbai Terror Attacks training set - not an original exhibit",
+      "compatibleTools": [
+        "Deep Trace",
+        "Metadata Forensics",
+        "Image Comparison",
+        "Evidence Vault",
+        "Report Generator"
+      ],
+      "expectedOutput": "TIFF decodes at 96x64 RGB, uncompressed"
+    },
+    {
+      "evidenceId": "f0000004-030-4000-9000-000000000003",
+      "caseIndex": 4,
+      "caseId": "CASE-IN-004",
+      "caseSlug": "mumbai-2611",
+      "path": "training-datasets/mumbai-2611/data/mumbai-2611_timeline.csv",
+      "filename": "mumbai-2611_timeline.csv",
+      "mime": "text/csv",
+      "category": "timeline-data",
+      "size": 380,
+      "sha256": "f0d418ca8f53b70e4a8f08067b7407e33256af5b8a56ce39a0c5b87099aec953",
+      "classification": "SYNTHETIC-TRAINING",
+      "source": "Synthetic file generated for the 26/11 Mumbai Terror Attacks training set - not an original exhibit",
+      "compatibleTools": [
+        "Financial Analysis",
+        "Timeline Generator",
+        "Correlation Graph",
+        "AI Investigation Engine",
+        "Evidence Vault"
+      ],
+      "expectedOutput": "CSV parses to 3 data rows + 1 header; timeline tool should show 3 synthetic events"
+    },
+    {
+      "evidenceId": "f0000004-040-4000-9000-000000000004",
+      "caseIndex": 4,
+      "caseId": "CASE-IN-004",
+      "caseSlug": "mumbai-2611",
+      "path": "training-datasets/mumbai-2611/data/mumbai-2611_entities.json",
+      "filename": "mumbai-2611_entities.json",
+      "mime": "application/json",
+      "category": "entity-record",
+      "size": 622,
+      "sha256": "3196e7194076031760f54f3bced2a21b9e975381007a000a29a3453185e00f1a",
+      "classification": "SYNTHETIC-TRAINING",
+      "source": "Synthetic file generated for the 26/11 Mumbai Terror Attacks training set - not an original exhibit",
+      "compatibleTools": [
+        "Correlation Graph",
+        "AI Investigation Engine",
+        "Timeline Generator",
+        "Evidence Vault"
+      ],
+      "expectedOutput": "JSON parses; contains 2 indicators in the reserved TEST-NET/example range"
+    },
+    {
+      "evidenceId": "f0000004-050-4000-9000-000000000005",
+      "caseIndex": 4,
+      "caseId": "CASE-IN-004",
+      "caseSlug": "mumbai-2611",
+      "path": "training-datasets/mumbai-2611/documents/mumbai-2611_activity_log.txt",
+      "filename": "mumbai-2611_activity_log.txt",
+      "mime": "text/plain",
+      "category": "system-log",
+      "size": 321,
+      "sha256": "eb81c8d177053f51bdeb19b03f08ce106d3351294c04e63eed3c79abe5748ade",
+      "classification": "SYNTHETIC-TRAINING",
+      "source": "Synthetic file generated for the 26/11 Mumbai Terror Attacks training set - not an original exhibit",
+      "compatibleTools": [
+        "Document Forensics",
+        "OCR",
+        "Metadata Extractor",
+        "Evidence Vault",
+        "Report Generator"
+      ],
+      "expectedOutput": "TXT readable; 4 log lines; one WARN marker"
+    },
+    {
+      "evidenceId": "f0000004-060-4000-9000-000000000006",
+      "caseIndex": 4,
+      "caseId": "CASE-IN-004",
+      "caseSlug": "mumbai-2611",
+      "path": "training-datasets/mumbai-2611/documents/mumbai-2611_lab_summary.pdf",
+      "filename": "mumbai-2611_lab_summary.pdf",
+      "mime": "application/pdf",
+      "category": "laboratory-record",
+      "size": 907,
+      "sha256": "773fd06ea8c359cfe77ee9f6f60badb2a12dc5a4127abebe14d121a262eff69c",
+      "classification": "SYNTHETIC-TRAINING",
+      "source": "Synthetic file generated for the 26/11 Mumbai Terror Attacks training set - not an original exhibit",
+      "compatibleTools": [
+        "Document Forensics",
+        "OCR",
+        "Metadata Extractor",
+        "Evidence Vault",
+        "Report Generator"
+      ],
+      "expectedOutput": "PDF header %PDF-1.4; one page; text extractable"
+    },
+    {
+      "evidenceId": "f0000004-070-4000-9000-000000000007",
+      "caseIndex": 4,
+      "caseId": "CASE-IN-004",
+      "caseSlug": "mumbai-2611",
+      "path": "training-datasets/mumbai-2611/documents/mumbai-2611_examination_notes.docx",
+      "filename": "mumbai-2611_examination_notes.docx",
+      "mime": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "category": "document",
+      "size": 1508,
+      "sha256": "def153c9e6814e788fb85a754ec49b86ca28098f1eb55041d64de0497f6c9c59",
+      "classification": "SYNTHETIC-TRAINING",
+      "source": "Synthetic file generated for the 26/11 Mumbai Terror Attacks training set - not an original exhibit",
+      "compatibleTools": [
+        "Document Forensics",
+        "Metadata Extractor",
+        "Evidence Vault",
+        "Report Generator"
+      ],
+      "expectedOutput": "DOCX opens as ZIP; word/document.xml contains 3 paragraphs"
+    }
+  ]
+}

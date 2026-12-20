@@ -1,0 +1,5 @@
+# Cosmos Bank Cyber Attack - SYNTHETIC TRAINING RECORD (not an original exhibit)
+record_id,timestamp_ist,category,description,confidence
+1,cosmos-bank-t1,cosmos-bank-event-a,"Synthetic event A for training only",high
+2,cosmos-bank-t2,cosmos-bank-event-b,"Synthetic event B for training only",medium
+3,cosmos-bank-t3,cosmos-bank-event-c,"Synthetic event C for training only",low

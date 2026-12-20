@@ -1,0 +1,5 @@
+# Narada Sting Operation Case - SYNTHETIC TRAINING RECORD (not an original exhibit)
+record_id,timestamp_ist,category,description,confidence
+1,narada-t1,narada-event-a,"Synthetic event A for training only",high
+2,narada-t2,narada-event-b,"Synthetic event B for training only",medium
+3,narada-t3,narada-event-c,"Synthetic event C for training only",low

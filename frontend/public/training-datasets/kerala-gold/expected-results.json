@@ -1,0 +1,62 @@
+{
+  "case_id": "CASE-IN-008",
+  "note": "Deterministic expectations for the training runner. All files are synthetic.",
+  "files": [
+    {
+      "evidence_id": "f0000008-000-4000-9000-000000000000",
+      "filename": "kerala-gold_reference.png",
+      "mime": "image/png",
+      "sha256": "6c4f954970c9eaa369c08563178078c0b0518ec871a4d55dbd24475df946439e",
+      "expected": "PNG decodes at 320x200; metadata: no EXIF (PNG has no EXIF block by default); SHA-256 matches the manifest"
+    },
+    {
+      "evidence_id": "f0000008-010-4000-9000-000000000001",
+      "filename": "kerala-gold_reference.bmp",
+      "mime": "image/bmp",
+      "sha256": "ab9e17bb74a817a38ddff140dde7de28b0636dc998ee790b7669736271190c73",
+      "expected": "BMP decodes at 160x100, 24-bit; no metadata block"
+    },
+    {
+      "evidence_id": "f0000008-020-4000-9000-000000000002",
+      "filename": "kerala-gold_reference.tiff",
+      "mime": "image/tiff",
+      "sha256": "5fac9dc1f3e95355f366418d8454840ca233e371bbe3732e6f8455aa1af3686a",
+      "expected": "TIFF decodes at 96x64 RGB, uncompressed"
+    },
+    {
+      "evidence_id": "f0000008-030-4000-9000-000000000003",
+      "filename": "kerala-gold_timeline.csv",
+      "mime": "text/csv",
+      "sha256": "105c1246468a98d6a72eea17b978910fd544b730cd3a20d1c27a36ce82f29b37",
+      "expected": "CSV parses to 3 data rows + 1 header; timeline tool should show 3 synthetic events"
+    },
+    {
+      "evidence_id": "f0000008-040-4000-9000-000000000004",
+      "filename": "kerala-gold_entities.json",
+      "mime": "application/json",
+      "sha256": "667c17d64ea34008397ec2b0f2e2abef142b49f5a781ed27beb1dbd50b5cc7e1",
+      "expected": "JSON parses; contains 2 indicators in the reserved TEST-NET/example range"
+    },
+    {
+      "evidence_id": "f0000008-050-4000-9000-000000000005",
+      "filename": "kerala-gold_activity_log.txt",
+      "mime": "text/plain",
+      "sha256": "2364e1b98472a197dfbf81805f2be0057de398f783e07360e6c6bd1833c5b0cb",
+      "expected": "TXT readable; 4 log lines; one WARN marker"
+    },
+    {
+      "evidence_id": "f0000008-060-4000-9000-000000000006",
+      "filename": "kerala-gold_lab_summary.pdf",
+      "mime": "application/pdf",
+      "sha256": "b9f7d9d0d3a2e8da4cc0e6b87e969a732e18234bed2afa43341f413f74209ccf",
+      "expected": "PDF header %PDF-1.4; one page; text extractable"
+    },
+    {
+      "evidence_id": "f0000008-070-4000-9000-000000000007",
+      "filename": "kerala-gold_examination_notes.docx",
+      "mime": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "sha256": "55e8c71d02ffb583a38c3415a50a0d175b74958ae37ad4ddf8eafa04ea05055c",
+      "expected": "DOCX opens as ZIP; word/document.xml contains 3 paragraphs"
+    }
+  ]
+}

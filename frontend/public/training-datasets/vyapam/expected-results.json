@@ -1,0 +1,62 @@
+{
+  "case_id": "CASE-IN-009",
+  "note": "Deterministic expectations for the training runner. All files are synthetic.",
+  "files": [
+    {
+      "evidence_id": "f0000009-000-4000-9000-000000000000",
+      "filename": "vyapam_reference.png",
+      "mime": "image/png",
+      "sha256": "ea816e7f1592badc43236a18681310e6722c177adcdf561c3954c427eea74557",
+      "expected": "PNG decodes at 320x200; metadata: no EXIF (PNG has no EXIF block by default); SHA-256 matches the manifest"
+    },
+    {
+      "evidence_id": "f0000009-010-4000-9000-000000000001",
+      "filename": "vyapam_reference.bmp",
+      "mime": "image/bmp",
+      "sha256": "ade7e3293110321d65f6163b8d2623436396460f3b8f309d2e6e741846467a46",
+      "expected": "BMP decodes at 160x100, 24-bit; no metadata block"
+    },
+    {
+      "evidence_id": "f0000009-020-4000-9000-000000000002",
+      "filename": "vyapam_reference.tiff",
+      "mime": "image/tiff",
+      "sha256": "946ad349ab3b26ddd103591966b0108adcc64f9497aa252b5572200122c08de8",
+      "expected": "TIFF decodes at 96x64 RGB, uncompressed"
+    },
+    {
+      "evidence_id": "f0000009-030-4000-9000-000000000003",
+      "filename": "vyapam_timeline.csv",
+      "mime": "text/csv",
+      "sha256": "8251255b7559b72d763adf54d6eb0d475eaf689121259b0604ed7b2b44b810a6",
+      "expected": "CSV parses to 3 data rows + 1 header; timeline tool should show 3 synthetic events"
+    },
+    {
+      "evidence_id": "f0000009-040-4000-9000-000000000004",
+      "filename": "vyapam_entities.json",
+      "mime": "application/json",
+      "sha256": "7b50800ae84679953a95d701ca85ee16157441147a2e38b0085603926caf5385",
+      "expected": "JSON parses; contains 2 indicators in the reserved TEST-NET/example range"
+    },
+    {
+      "evidence_id": "f0000009-050-4000-9000-000000000005",
+      "filename": "vyapam_activity_log.txt",
+      "mime": "text/plain",
+      "sha256": "58f1c4b3c64a078f19ebdc996330af57536a24b5aea52da927ca1e35d499d5b8",
+      "expected": "TXT readable; 4 log lines; one WARN marker"
+    },
+    {
+      "evidence_id": "f0000009-060-4000-9000-000000000006",
+      "filename": "vyapam_lab_summary.pdf",
+      "mime": "application/pdf",
+      "sha256": "6c9153e48bad15de495039efc69f8c9e9abad4957d8b764eb3f31b318499a1fb",
+      "expected": "PDF header %PDF-1.4; one page; text extractable"
+    },
+    {
+      "evidence_id": "f0000009-070-4000-9000-000000000007",
+      "filename": "vyapam_examination_notes.docx",
+      "mime": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "sha256": "ed04e28495016eec9b73e5f96903d6b1786d48e8eb2844bb532ae5351428bc8e",
+      "expected": "DOCX opens as ZIP; word/document.xml contains 3 paragraphs"
+    }
+  ]
+}

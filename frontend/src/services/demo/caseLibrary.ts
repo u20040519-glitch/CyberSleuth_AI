@@ -18,6 +18,8 @@
 
 type Module = 'deeptrace' | 'spytrace' | 'voiceproof' | 'cybersleuth'
 
+import { TRAINING_FILES } from './trainingDataset.generated'
+
 interface Finding {
   label: string
   detail: string
@@ -835,6 +837,33 @@ export function extendWithCaseLibrary(snapshot: any): void {
       uploaded_by_name: OWNER_NAME,
     }))
 
+    const trainingItems = TRAINING_FILES.filter((t) => t.caseIndex === c.index).map((t) => ({
+      id: t.evidenceId,
+      investigation_id: invId(c.index),
+      original_filename: t.filename,
+      file_size: t.size,
+      mime_type: t.mime,
+      sha256_hash: t.sha256,
+      storage_path: t.path,
+      status: 'collected',
+      uploaded_by: OWNER_ID,
+      uploaded_at: createdAt,
+      processed_at: null,
+      thumbnail_path: null,
+      metadata: {
+        demo: true,
+        classification: t.classification,
+        source: t.source,
+        compatible_tools: t.compatibleTools,
+        expected_output: t.expectedOutput,
+      },
+      uploaded_by_name: OWNER_NAME,
+    }))
+    const allItems = [...evidenceItems, ...trainingItems]
+
+    snapshot.files = snapshot.files || {}
+    for (const t of trainingItems) snapshot.files[t.id] = t.storage_path
+
     snapshot.investigations[invId(c.index)] = {
       id: invId(c.index),
       case_id: c.caseId,
@@ -847,7 +876,7 @@ export function extendWithCaseLibrary(snapshot: any): void {
       notes: c.investigationStatus,
       created_at: createdAt,
       updated_at: createdAt,
-      evidence_count: evidenceItems.length,
+      evidence_count: allItems.length,
       analysis_count: c.evidence.length,
       owner_name: OWNER_NAME,
       assigned_users: ['investigator@cybersleuth.ai'],
@@ -881,7 +910,7 @@ export function extendWithCaseLibrary(snapshot: any): void {
           'Evidence rows in this case are SYNTHETIC TRAINING DATA derived from the public record; they are not authentic original evidence.',
       },
     }
-    snapshot.evidence[invId(c.index)] = evidenceItems
+    snapshot.evidence[invId(c.index)] = allItems
 
     c.evidence.forEach((e, i) => {
       snapshot.analysisResults.push({
@@ -940,12 +969,14 @@ export function extendWithCaseLibrary(snapshot: any): void {
     dash.total_investigations = (dash.total_investigations || 0) + CASE_LIBRARY.length
     dash.active_investigations =
       (dash.active_investigations || 0) + CASE_LIBRARY.filter((c) => c.appStatus === 'active').length
-    dash.evidence_files = (dash.evidence_files || 0) + allEvidence.length
+    dash.evidence_files = (dash.evidence_files || 0) + allEvidence.length + TRAINING_FILES.length
     dash.analysis_runs = (dash.analysis_runs || 0) + allEvidence.length
     dash.pending_reviews =
       (dash.pending_reviews || 0) + CASE_LIBRARY.filter((c) => c.appStatus === 'review').length
     dash.total_evidence_bytes =
-      (dash.total_evidence_bytes || 0) + allEvidence.reduce((sum, e) => sum + e.size, 0)
+      (dash.total_evidence_bytes || 0) +
+      allEvidence.reduce((sum, e) => sum + e.size, 0) +
+      TRAINING_FILES.reduce((sum, t) => sum + t.size, 0)
     dash.module_runs = { ...(dash.module_runs || {}) }
     for (const e of allEvidence) {
       dash.module_runs[e.module] = (dash.module_runs[e.module] || 0) + 1

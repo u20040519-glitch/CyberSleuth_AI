@@ -1,0 +1,26 @@
+{
+  "case_id": "CASE-IN-005",
+  "case_name": "Sheena Bora Murder Investigation",
+  "classification": "SYNTHETIC-TRAINING",
+  "notice": "Synthetic training record - not an original exhibit from the investigation.",
+  "entities": {
+    "persons": [],
+    "organizations": [],
+    "locations": []
+  },
+  "indicators": [
+    {
+      "type": "domain",
+      "value": "sheena-bora.example",
+      "confidence": "low",
+      "source": "synthetic"
+    },
+    {
+      "type": "ip",
+      "value": "192.0.2.10",
+      "confidence": "low",
+      "source": "synthetic (TEST-NET range)"
+    }
+  ],
+  "generated_at": "2026-12-20T00:00:00Z"
+}

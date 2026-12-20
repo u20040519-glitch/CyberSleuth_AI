@@ -1,0 +1,181 @@
+{
+  "case_id": "CASE-IN-005",
+  "case_name": "Sheena Bora Murder Investigation",
+  "classification": "SYNTHETIC-TRAINING",
+  "files": [
+    {
+      "evidenceId": "f0000005-000-4000-9000-000000000000",
+      "caseIndex": 5,
+      "caseId": "CASE-IN-005",
+      "caseSlug": "sheena-bora",
+      "path": "training-datasets/sheena-bora/images/sheena-bora_reference.png",
+      "filename": "sheena-bora_reference.png",
+      "mime": "image/png",
+      "category": "forensic-image",
+      "size": 2459,
+      "sha256": "c2d7ea72d738df6eefd3ca1c5b0e1e77ebe91c377c481629102734ead5f2a395",
+      "classification": "SYNTHETIC-TRAINING",
+      "source": "Synthetic file generated for the Sheena Bora Murder Investigation training set - not an original exhibit",
+      "compatibleTools": [
+        "Deep Trace",
+        "Metadata Forensics",
+        "Image Comparison",
+        "Evidence Vault",
+        "Report Generator"
+      ],
+      "expectedOutput": "PNG decodes at 320x200; metadata: no EXIF (PNG has no EXIF block by default); SHA-256 matches the manifest"
+    },
+    {
+      "evidenceId": "f0000005-010-4000-9000-000000000001",
+      "caseIndex": 5,
+      "caseId": "CASE-IN-005",
+      "caseSlug": "sheena-bora",
+      "path": "training-datasets/sheena-bora/images/sheena-bora_reference.bmp",
+      "filename": "sheena-bora_reference.bmp",
+      "mime": "image/bmp",
+      "category": "forensic-image",
+      "size": 48054,
+      "sha256": "1b679d6de0f4c8c42237d0b06e378203fa1fdda64eb156affbf97aee2b6e2790",
+      "classification": "SYNTHETIC-TRAINING",
+      "source": "Synthetic file generated for the Sheena Bora Murder Investigation training set - not an original exhibit",
+      "compatibleTools": [
+        "Deep Trace",
+        "Metadata Forensics",
+        "Image Comparison",
+        "Evidence Vault",
+        "Report Generator"
+      ],
+      "expectedOutput": "BMP decodes at 160x100, 24-bit; no metadata block"
+    },
+    {
+      "evidenceId": "f0000005-020-4000-9000-000000000002",
+      "caseIndex": 5,
+      "caseId": "CASE-IN-005",
+      "caseSlug": "sheena-bora",
+      "path": "training-datasets/sheena-bora/images/sheena-bora_reference.tiff",
+      "filename": "sheena-bora_reference.tiff",
+      "mime": "image/tiff",
+      "category": "forensic-image",
+      "size": 18572,
+      "sha256": "8a30c22a33e350b7f82dfe117e60ac4bace2722d0beb7773200108174de2504f",
+      "classification": "SYNTHETIC-TRAINING",
+      "source": "Synthetic file generated for the Sheena Bora Murder Investigation training set - not an original exhibit",
+      "compatibleTools": [
+        "Deep Trace",
+        "Metadata Forensics",
+        "Image Comparison",
+        "Evidence Vault",
+        "Report Generator"
+      ],
+      "expectedOutput": "TIFF decodes at 96x64 RGB, uncompressed"
+    },
+    {
+      "evidenceId": "f0000005-030-4000-9000-000000000003",
+      "caseIndex": 5,
+      "caseId": "CASE-IN-005",
+      "caseSlug": "sheena-bora",
+      "path": "training-datasets/sheena-bora/data/sheena-bora_timeline.csv",
+      "filename": "sheena-bora_timeline.csv",
+      "mime": "text/csv",
+      "category": "timeline-data",
+      "size": 385,
+      "sha256": "7adf393f76b00f0b13088e61b0117cacd2402e35a9c6cc899b18efc29f46bb73",
+      "classification": "SYNTHETIC-TRAINING",
+      "source": "Synthetic file generated for the Sheena Bora Murder Investigation training set - not an original exhibit",
+      "compatibleTools": [
+        "Financial Analysis",
+        "Timeline Generator",
+        "Correlation Graph",
+        "AI Investigation Engine",
+        "Evidence Vault"
+      ],
+      "expectedOutput": "CSV parses to 3 data rows + 1 header; timeline tool should show 3 synthetic events"
+    },
+    {
+      "evidenceId": "f0000005-040-4000-9000-000000000004",
+      "caseIndex": 5,
+      "caseId": "CASE-IN-005",
+      "caseSlug": "sheena-bora",
+      "path": "training-datasets/sheena-bora/data/sheena-bora_entities.json",
+      "filename": "sheena-bora_entities.json",
+      "mime": "application/json",
+      "category": "entity-record",
+      "size": 627,
+      "sha256": "df0254e8d722f65006877e691518ed258aa7d7ddfe1a65914455dbe982f0aa46",
+      "classification": "SYNTHETIC-TRAINING",
+      "source": "Synthetic file generated for the Sheena Bora Murder Investigation training set - not an original exhibit",
+      "compatibleTools": [
+        "Correlation Graph",
+        "AI Investigation Engine",
+        "Timeline Generator",
+        "Evidence Vault"
+      ],
+      "expectedOutput": "JSON parses; contains 2 indicators in the reserved TEST-NET/example range"
+    },
+    {
+      "evidenceId": "f0000005-050-4000-9000-000000000005",
+      "caseIndex": 5,
+      "caseId": "CASE-IN-005",
+      "caseSlug": "sheena-bora",
+      "path": "training-datasets/sheena-bora/documents/sheena-bora_activity_log.txt",
+      "filename": "sheena-bora_activity_log.txt",
+      "mime": "text/plain",
+      "category": "system-log",
+      "size": 326,
+      "sha256": "f11c09f4fab5b0d403ca0285a29f0de0513a59293faf5578b239c8de2b307987",
+      "classification": "SYNTHETIC-TRAINING",
+      "source": "Synthetic file generated for the Sheena Bora Murder Investigation training set - not an original exhibit",
+      "compatibleTools": [
+        "Document Forensics",
+        "OCR",
+        "Metadata Extractor",
+        "Evidence Vault",
+        "Report Generator"
+      ],
+      "expectedOutput": "TXT readable; 4 log lines; one WARN marker"
+    },
+    {
+      "evidenceId": "f0000005-060-4000-9000-000000000006",
+      "caseIndex": 5,
+      "caseId": "CASE-IN-005",
+      "caseSlug": "sheena-bora",
+      "path": "training-datasets/sheena-bora/documents/sheena-bora_lab_summary.pdf",
+      "filename": "sheena-bora_lab_summary.pdf",
+      "mime": "application/pdf",
+      "category": "laboratory-record",
+      "size": 912,
+      "sha256": "11b2afe59e571280bd0c719716056123af4d65563fa2f53019005212422fe4bf",
+      "classification": "SYNTHETIC-TRAINING",
+      "source": "Synthetic file generated for the Sheena Bora Murder Investigation training set - not an original exhibit",
+      "compatibleTools": [
+        "Document Forensics",
+        "OCR",
+        "Metadata Extractor",
+        "Evidence Vault",
+        "Report Generator"
+      ],
+      "expectedOutput": "PDF header %PDF-1.4; one page; text extractable"
+    },
+    {
+      "evidenceId": "f0000005-070-4000-9000-000000000007",
+      "caseIndex": 5,
+      "caseId": "CASE-IN-005",
+      "caseSlug": "sheena-bora",
+      "path": "training-datasets/sheena-bora/documents/sheena-bora_examination_notes.docx",
+      "filename": "sheena-bora_examination_notes.docx",
+      "mime": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "category": "document",
+      "size": 1513,
+      "sha256": "7ccfa93b3e146b813b2f0a6723222cb8df5eeebaba965d325a24aa69540adb14",
+      "classification": "SYNTHETIC-TRAINING",
+      "source": "Synthetic file generated for the Sheena Bora Murder Investigation training set - not an original exhibit",
+      "compatibleTools": [
+        "Document Forensics",
+        "Metadata Extractor",
+        "Evidence Vault",
+        "Report Generator"
+      ],
+      "expectedOutput": "DOCX opens as ZIP; word/document.xml contains 3 paragraphs"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "case_id": "CASE-IN-005",
+  "note": "Deterministic expectations for the training runner. All files are synthetic.",
+  "files": [
+    {
+      "evidence_id": "f0000005-000-4000-9000-000000000000",
+      "filename": "sheena-bora_reference.png",
+      "mime": "image/png",
+      "sha256": "c2d7ea72d738df6eefd3ca1c5b0e1e77ebe91c377c481629102734ead5f2a395",
+      "expected": "PNG decodes at 320x200; metadata: no EXIF (PNG has no EXIF block by default); SHA-256 matches the manifest"
+    },
+    {
+      "evidence_id": "f0000005-010-4000-9000-000000000001",
+      "filename": "sheena-bora_reference.bmp",
+      "mime": "image/bmp",
+      "sha256": "1b679d6de0f4c8c42237d0b06e378203fa1fdda64eb156affbf97aee2b6e2790",
+      "expected": "BMP decodes at 160x100, 24-bit; no metadata block"
+    },
+    {
+      "evidence_id": "f0000005-020-4000-9000-000000000002",
+      "filename": "sheena-bora_reference.tiff",
+      "mime": "image/tiff",
+      "sha256": "8a30c22a33e350b7f82dfe117e60ac4bace2722d0beb7773200108174de2504f",
+      "expected": "TIFF decodes at 96x64 RGB, uncompressed"
+    },
+    {
+      "evidence_id": "f0000005-030-4000-9000-000000000003",
+      "filename": "sheena-bora_timeline.csv",
+      "mime": "text/csv",
+      "sha256": "7adf393f76b00f0b13088e61b0117cacd2402e35a9c6cc899b18efc29f46bb73",
+      "expected": "CSV parses to 3 data rows + 1 header; timeline tool should show 3 synthetic events"
+    },
+    {
+      "evidence_id": "f0000005-040-4000-9000-000000000004",
+      "filename": "sheena-bora_entities.json",
+      "mime": "application/json",
+      "sha256": "df0254e8d722f65006877e691518ed258aa7d7ddfe1a65914455dbe982f0aa46",
+      "expected": "JSON parses; contains 2 indicators in the reserved TEST-NET/example range"
+    },
+    {
+      "evidence_id": "f0000005-050-4000-9000-000000000005",
+      "filename": "sheena-bora_activity_log.txt",
+      "mime": "text/plain",
+      "sha256": "f11c09f4fab5b0d403ca0285a29f0de0513a59293faf5578b239c8de2b307987",
+      "expected": "TXT readable; 4 log lines; one WARN marker"
+    },
+    {
+      "evidence_id": "f0000005-060-4000-9000-000000000006",
+      "filename": "sheena-bora_lab_summary.pdf",
+      "mime": "application/pdf",
+      "sha256": "11b2afe59e571280bd0c719716056123af4d65563fa2f53019005212422fe4bf",
+      "expected": "PDF header %PDF-1.4; one page; text extractable"
+    },
+    {
+      "evidence_id": "f0000005-070-4000-9000-000000000007",
+      "filename": "sheena-bora_examination_notes.docx",
+      "mime": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "sha256": "7ccfa93b3e146b813b2f0a6723222cb8df5eeebaba965d325a24aa69540adb14",
+      "expected": "DOCX opens as ZIP; word/document.xml contains 3 paragraphs"
+    }
+  ]
+}
