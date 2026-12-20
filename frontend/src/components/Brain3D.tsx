@@ -168,8 +168,13 @@ void main(){
   vec3 N = normalize(vNw);
   vec3 V = normalize(vViewW);
 
+  // ---- vertical gradient: luminous lavender crown -> deep violet base ---
+  float g = smoothstep(-0.85, 0.75, vPos.y);
+  vec3 albedo = mix(vec3(0.24, 0.13, 0.52), vec3(0.58, 0.45, 1.00), smoothstep(0.0, 0.55, g));
+  albedo = mix(albedo, vec3(0.92, 0.90, 1.00), smoothstep(0.55, 1.0, g));
+
   // ---- cinematic 3-point lighting (static in world space) ------------
-  vec3 keyDir  = normalize(vec3(-0.55, 0.80, 0.65));  // cyan-white key
+  vec3 keyDir  = normalize(vec3(-0.55, 0.80, 0.65));  // pale-lavender key
   vec3 fillDir = normalize(vec3( 0.75,-0.35,-0.45));  // violet fill
   vec3 backDir = normalize(vec3( 0.10, 0.40,-1.00));  // electric-blue rim
 
@@ -177,23 +182,22 @@ void main(){
   float fill = max(dot(N, fillDir), 0.0);
   float back = max(dot(N, backDir), 0.0);
 
-  vec3 tissue = vec3(0.052, 0.058, 0.105);
-  vec3 col = tissue * 0.32;
-  col += tissue * key  * vec3(0.78, 0.98, 1.18) * 1.7;
-  col += tissue * fill * vec3(1.08, 0.72, 1.38) * 1.5;
-  col += tissue * back * vec3(0.42, 0.62, 1.25) * 1.3;
+  vec3 col = albedo * 0.44;
+  col += albedo * key  * vec3(0.88, 0.93, 1.10) * 1.4;
+  col += albedo * fill * vec3(0.98, 0.76, 1.32) * 0.95;
+  col += albedo * back * vec3(0.62, 0.58, 1.22) * 1.15;
 
   // wet specular highlights
   vec3 Hk = normalize(keyDir + V);
-  col += pow(max(dot(N, Hk), 0.0), 64.0) * vec3(0.85, 0.97, 1.12) * 0.55;
+  col += pow(max(dot(N, Hk), 0.0), 64.0) * vec3(0.96, 0.96, 1.06) * 0.62;
   vec3 Hf = normalize(fillDir + V);
-  col += pow(max(dot(N, Hf), 0.0), 42.0) * vec3(0.72, 0.50, 1.25) * 0.35;
+  col += pow(max(dot(N, Hf), 0.0), 42.0) * vec3(0.82, 0.62, 1.32) * 0.38;
 
-  // fresnel rim — cyan to violet
-  float fres = pow(1.0 - max(dot(N, V), 0.0), 2.3);
-  vec3 rimCol = mix(vec3(0.22, 0.85, 1.0), vec3(0.54, 0.34, 1.0),
+  // fresnel rim — pale lavender to violet
+  float fres = pow(1.0 - max(dot(N, V), 0.0), 2.2);
+  vec3 rimCol = mix(vec3(0.72, 0.64, 1.0), vec3(0.58, 0.36, 1.0),
                     0.5 + 0.5 * sin(vPos.y * 2.2 + vPos.x * 1.4));
-  col += fres * rimCol * 0.9;
+  col += fres * rimCol * 1.15;
 
   // ---- neural pathways + travelling electrical pulses ---------------
   float F = fbm3(vPos * 2.5);
@@ -208,12 +212,13 @@ void main(){
   float pulse  = pow(wave, 7.0);
   float pulse2 = pow(wave2, 10.0);
 
-  vec3 pathCol = mix(vec3(0.22, 0.85, 1.0), vec3(0.54, 0.34, 1.0),
+  // near-white glow along the folds with violet accents (matches ref art)
+  vec3 pathCol = mix(vec3(0.96, 0.94, 1.0), vec3(0.68, 0.47, 1.0),
                      0.5 + 0.5 * sin(F * 5.0 + vPos.z * 2.0));
-  pathCol = mix(pathCol, vec3(0.28, 0.48, 1.0), 0.35 + 0.35 * sin(vPos.x * 3.0));
+  pathCol = mix(pathCol, vec3(0.76, 0.62, 1.0), 0.30 + 0.30 * sin(vPos.x * 3.0));
 
-  vec3 emissive = pathCol * lines * (0.34 + 1.7 * pulse + 0.9 * pulse2) * uPathIntensity;
-  emissive += vec3(0.78, 0.96, 1.0) * lines * pow(wave, 24.0) * 1.7; // hot pulse core
+  vec3 emissive = pathCol * lines * (0.52 + 2.1 * pulse + 1.1 * pulse2) * uPathIntensity;
+  emissive += vec3(1.0, 0.98, 1.0) * lines * pow(wave, 24.0) * 2.0; // hot pulse core
   col += emissive;
 
   gl_FragColor = vec4(col, 1.0);
@@ -314,7 +319,7 @@ export function Brain3D({ className = '', scale = 1 }: Brain3DProps) {
 
     const scene = new THREE.Scene()
     const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 60)
-    camera.position.set(0, 0.15, 4.6)
+    camera.position.set(0, 0.1, 3.55)
 
     /* --- rotating brain assembly ------------------------------------ */
     const brain = new THREE.Group()

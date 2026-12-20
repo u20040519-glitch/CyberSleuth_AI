@@ -97,7 +97,7 @@ export function RegisterPage() {
               </h1>
 
               {/* brain overlapping the headline */}
-              <div className="absolute left-1/2 top-[44%] z-20 w-[360px] -translate-x-1/2">
+              <div className="absolute left-1/2 top-[44%] z-20 w-[460px] -translate-x-1/2">
                 <div className="relative z-20">
                   <Suspense
                     fallback={
@@ -130,7 +130,7 @@ export function RegisterPage() {
             </div>
 
             {/* reserve the space the brain takes below the headline */}
-            <div className="h-[330px]" aria-hidden="true" />
+            <div className="h-[410px]" aria-hidden="true" />
           </div>
 
           <p className="mt-2 max-w-md text-sm leading-relaxed text-text-secondary">

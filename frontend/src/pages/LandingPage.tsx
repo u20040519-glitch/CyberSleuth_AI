@@ -229,7 +229,7 @@ export function LandingPage() {
             </h1>
 
             {/* layer 2 - the brain, overlapping the headline */}
-            <div className="absolute left-1/2 top-[46%] z-20 w-[min(74vw,520px)] -translate-x-1/2">
+            <div className="absolute left-1/2 top-[46%] z-20 w-[min(84vw,640px)] -translate-x-1/2">
               <motion.div
                 style={{ rotateX, rotateY, transformPerspective: 1400 }}
                 initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.94 }}
@@ -268,7 +268,7 @@ export function LandingPage() {
           </div>
 
           {/* reserve the space the brain takes below the headline */}
-          <div className="h-[min(62vw,380px)]" aria-hidden="true" />
+          <div className="h-[min(72vw,490px)]" aria-hidden="true" />
         </motion.div>
 
         {/* supporting copy + CTAs */}
