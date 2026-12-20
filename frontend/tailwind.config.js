@@ -12,11 +12,11 @@ export default {
         // electric blue / cyan / violet accents, soft off-white text and
         // translucent white borders. Values mirror src/index.css variables.
         background: '#080B14',
-        sidebar: '#0B1020',
-        'sidebar-bg': '#0B1020',
-        card: '#181E2F',
-        'card-hover': '#212A3C',
-        secondary: '#101626',
+        sidebar: '#100820',
+        'sidebar-bg': '#100820',
+        card: '#1B1030',
+        'card-hover': '#251540',
+        secondary: '#150C26',
         border: 'rgba(255,255,255,0.10)',
         primary: {
           blue: '#A855F7',
