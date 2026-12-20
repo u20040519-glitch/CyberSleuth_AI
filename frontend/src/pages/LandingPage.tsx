@@ -28,8 +28,12 @@ import { useAuth } from '@/context/AuthContext'
 // Primary hero visual: the provided neural-brain render, edges feathered so
 // it melts into the page background, revolving like a looping 3D video.
 export function HeroVisual({ className = '' }: { className?: string }) {
+  // Wide, soft feather: the image dissolves into the page background.
   const FEATHER =
-    'radial-gradient(ellipse 72% 70% at 50% 50%, #000 52%, rgba(0,0,0,0.6) 72%, transparent 88%)'
+    'radial-gradient(ellipse 64% 62% at 50% 50%, #000 34%, rgba(0,0,0,0.82) 52%, rgba(0,0,0,0.45) 70%, rgba(0,0,0,0.15) 84%, transparent 96%)'
+  // Vignette painted in the exact page colour so the seams disappear.
+  const VIGNETTE =
+    'radial-gradient(ellipse 66% 64% at 50% 50%, rgba(8,11,20,0) 38%, rgba(8,11,20,0.45) 64%, rgba(8,11,20,0.85) 86%, rgba(8,11,20,0.96) 100%)'
 
   return (
     <div className={`relative ${className || 'w-full'}`} aria-hidden="true">
@@ -40,25 +44,21 @@ export function HeroVisual({ className = '' }: { className?: string }) {
         style={{ animationDelay: '-4s' }}
       />
 
-      {/* revolving image with edges fused into the background */}
-      <div className="animate-brain-revolve relative aspect-square w-full">
+      {/* static image, edges fused into the background (no rotation) */}
+      <div className="relative aspect-square w-full" style={{ WebkitMaskImage: FEATHER, maskImage: FEATHER }}>
         <img
           src="/brain-hero.jpg"
           alt=""
           className="h-full w-full object-cover"
-          style={{
-            WebkitMaskImage: FEATHER,
-            maskImage: FEATHER,
-            filter: 'drop-shadow(0 24px 60px rgba(137,87,255,0.35)) saturate(1.08)',
-          }}
+          style={{ filter: 'drop-shadow(0 24px 60px rgba(137,87,255,0.35)) saturate(1.08)' }}
           decoding="async"
         />
+        {/* page-coloured vignette over the image edges */}
+        <div className="pointer-events-none absolute inset-0" style={{ background: VIGNETTE }} />
         {/* light sweep travelling across the surface */}
         <div
           className="animate-scan-sweep pointer-events-none absolute inset-0"
           style={{
-            WebkitMaskImage: FEATHER,
-            maskImage: FEATHER,
             background:
               'linear-gradient(105deg, transparent 38%, rgba(255,255,255,0.14) 50%, transparent 62%)',
           }}
