@@ -19,9 +19,9 @@ export default {
         secondary: '#101626',
         border: 'rgba(255,255,255,0.10)',
         primary: {
-          blue: '#477BFF',
-          cyan: '#38D9FF',
-          purple: '#8957FF',
+          blue: '#A855F7',
+          cyan: '#E14BFF',
+          purple: '#FF5CA8',
         },
         text: {
           main: '#F7F8FC',
@@ -49,13 +49,13 @@ export default {
       },
       boxShadow: {
         'cyber': '0 4px 20px rgba(0, 0, 0, 0.45)',
-        'cyber-cyan': '0 0 24px rgba(56, 217, 255, 0.18)',
-        'cyber-cyan-strong': '0 0 36px rgba(56, 217, 255, 0.32)',
+        'cyber-cyan': '0 0 24px rgba(225, 75, 255, 0.18)',
+        'cyber-cyan-strong': '0 0 36px rgba(225, 75, 255, 0.32)',
         'glow-blue': '0 0 20px rgba(71, 123, 255, 0.35)',
-        'glow-cyan': '0 0 20px rgba(56, 217, 255, 0.30)',
-        'glow-purple': '0 0 20px rgba(137, 87, 255, 0.30)',
+        'glow-cyan': '0 0 20px rgba(225, 75, 255, 0.30)',
+        'glow-purple': '0 0 20px rgba(255, 92, 168, 0.30)',
         'glow-amber': '0 0 20px rgba(245, 158, 11, 0.28)',
-        'inset-glow': 'inset 0 0 20px rgba(56, 217, 255, 0.08)',
+        'inset-glow': 'inset 0 0 20px rgba(225, 75, 255, 0.08)',
         'card-shadow': '0 4px 20px rgba(0, 0, 0, 0.4)',
       },
       animation: {
@@ -110,20 +110,20 @@ export default {
           background: 'linear-gradient(180deg, #080B14, #101626)',
         },
         '.btn-primary': {
-          background: 'linear-gradient(135deg, #477BFF, #38D9FF)',
+          background: 'linear-gradient(135deg, #A855F7, #E14BFF)',
           color: '#080B14',
           '&:hover': {
-            background: 'linear-gradient(135deg, #38D9FF, #477BFF)',
-            boxShadow: '0 0 24px rgba(56, 217, 255, 0.4)',
+            background: 'linear-gradient(135deg, #E14BFF, #A855F7)',
+            boxShadow: '0 0 24px rgba(225, 75, 255, 0.4)',
           },
         },
         '.btn-secondary': {
-          background: 'rgba(137, 87, 255, 0.15)',
-          color: '#8957FF',
-          border: '1px solid rgba(137, 87, 255, 0.3)',
+          background: 'rgba(255, 92, 168, 0.15)',
+          color: '#FF5CA8',
+          border: '1px solid rgba(255, 92, 168, 0.3)',
           '&:hover': {
-            background: 'rgba(137, 87, 255, 0.25)',
-            borderColor: '#8957FF',
+            background: 'rgba(255, 92, 168, 0.25)',
+            borderColor: '#FF5CA8',
           },
         },
         '.nav-link': {
@@ -135,7 +135,7 @@ export default {
             left: '0',
             width: '0',
             height: '2px',
-            background: 'linear-gradient(90deg, #477BFF, #38D9FF)',
+            background: 'linear-gradient(90deg, #A855F7, #E14BFF)',
             transition: 'width 0.3s ease',
           },
           '&:hover::after': {
