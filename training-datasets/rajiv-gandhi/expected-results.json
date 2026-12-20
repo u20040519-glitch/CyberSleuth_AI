@@ -1,0 +1,69 @@
+{
+  "case_id": "CASE-IN-010",
+  "note": "Deterministic expectations for the training runner. All files are synthetic.",
+  "files": [
+    {
+      "evidence_id": "f0000010-000-4000-9000-000000000000",
+      "filename": "rajiv-gandhi_reference.png",
+      "mime": "image/png",
+      "sha256": "795d61bf62e8a456c7104399c5145e066e14a9aec90084683ce54bc8bd4490e0",
+      "expected": "PNG decodes at 320x200; metadata: no EXIF (PNG has no EXIF block by default); SHA-256 matches the manifest"
+    },
+    {
+      "evidence_id": "f0000010-010-4000-9000-000000000001",
+      "filename": "rajiv-gandhi_reference.bmp",
+      "mime": "image/bmp",
+      "sha256": "a5f4a173cb85554c9ebb6d895be847e0975f0fa7983f8c9fbcfc80df7106c2d0",
+      "expected": "BMP decodes at 160x100, 24-bit; no metadata block"
+    },
+    {
+      "evidence_id": "f0000010-020-4000-9000-000000000002",
+      "filename": "rajiv-gandhi_reference.tiff",
+      "mime": "image/tiff",
+      "sha256": "e587eaa7c31ad0b1ca2c08478bdab3b2cc52cbf564b9d45deeeadf6666ab2824",
+      "expected": "TIFF decodes at 96x64 RGB, uncompressed"
+    },
+    {
+      "evidence_id": "f0000010-030-4000-9000-000000000003",
+      "filename": "rajiv-gandhi_timeline.csv",
+      "mime": "text/csv",
+      "sha256": "664c1bf0f69bd5b8b01b556e6785f7204b55793ca07b3bfac039df6622dfbf20",
+      "expected": "CSV parses to 3 data rows + 1 header; timeline tool should show 3 synthetic events"
+    },
+    {
+      "evidence_id": "f0000010-040-4000-9000-000000000004",
+      "filename": "rajiv-gandhi_entities.json",
+      "mime": "application/json",
+      "sha256": "ef6d4d90ea8d490b6065abd9c266bc530e04268cbc828d796a955069d280991f",
+      "expected": "JSON parses; contains 2 indicators in the reserved TEST-NET/example range"
+    },
+    {
+      "evidence_id": "f0000010-050-4000-9000-000000000005",
+      "filename": "rajiv-gandhi_activity_log.txt",
+      "mime": "text/plain",
+      "sha256": "75792f326268ebeb97eedabf6603a4d9351a1d84276a217c785883d705b73bc9",
+      "expected": "TXT readable; 4 log lines; one WARN marker"
+    },
+    {
+      "evidence_id": "f0000010-060-4000-9000-000000000006",
+      "filename": "rajiv-gandhi_lab_summary.pdf",
+      "mime": "application/pdf",
+      "sha256": "aa5c2c36b10931b3ad463879a0cb0124561a9414e547837a1f9ba2682d1d1399",
+      "expected": "PDF header %PDF-1.4; one page; text extractable"
+    },
+    {
+      "evidence_id": "f0000010-070-4000-9000-000000000007",
+      "filename": "rajiv-gandhi_examination_notes.docx",
+      "mime": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "sha256": "f997dfdd8ae26a21ddc0df2f467376e5a0d3bfd602be0f355bcb60e591d41b06",
+      "expected": "DOCX opens as ZIP; word/document.xml contains 3 paragraphs"
+    },
+    {
+      "evidence_id": "f0000010-080-4000-9000-000000000008",
+      "filename": "rajiv-gandhi_reference.wav",
+      "mime": "audio/wav",
+      "sha256": "93f496b913493763a9fc168a3a1635e851f01842f77fd660b390316d65158051",
+      "expected": "WAV parses as 16-bit PCM mono 8 kHz, 1.5s; RMS ≈ -11 dBFS; no clipping"
+    }
+  ]
+}

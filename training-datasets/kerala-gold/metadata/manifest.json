@@ -1,0 +1,202 @@
+{
+  "case_id": "CASE-IN-008",
+  "case_name": "Kerala Gold Smuggling Case",
+  "classification": "SYNTHETIC-TRAINING",
+  "files": [
+    {
+      "evidenceId": "f0000008-000-4000-9000-000000000000",
+      "caseIndex": 8,
+      "caseId": "CASE-IN-008",
+      "caseSlug": "kerala-gold",
+      "path": "training-datasets/kerala-gold/images/kerala-gold_reference.png",
+      "filename": "kerala-gold_reference.png",
+      "mime": "image/png",
+      "category": "forensic-image",
+      "size": 2458,
+      "sha256": "6c4f954970c9eaa369c08563178078c0b0518ec871a4d55dbd24475df946439e",
+      "classification": "SYNTHETIC-TRAINING",
+      "source": "Synthetic file generated for the Kerala Gold Smuggling Case training set - not an original exhibit",
+      "compatibleTools": [
+        "Deep Trace",
+        "Metadata Forensics",
+        "Image Comparison",
+        "Evidence Vault",
+        "Report Generator"
+      ],
+      "expectedOutput": "PNG decodes at 320x200; metadata: no EXIF (PNG has no EXIF block by default); SHA-256 matches the manifest"
+    },
+    {
+      "evidenceId": "f0000008-010-4000-9000-000000000001",
+      "caseIndex": 8,
+      "caseId": "CASE-IN-008",
+      "caseSlug": "kerala-gold",
+      "path": "training-datasets/kerala-gold/images/kerala-gold_reference.bmp",
+      "filename": "kerala-gold_reference.bmp",
+      "mime": "image/bmp",
+      "category": "forensic-image",
+      "size": 48054,
+      "sha256": "ab9e17bb74a817a38ddff140dde7de28b0636dc998ee790b7669736271190c73",
+      "classification": "SYNTHETIC-TRAINING",
+      "source": "Synthetic file generated for the Kerala Gold Smuggling Case training set - not an original exhibit",
+      "compatibleTools": [
+        "Deep Trace",
+        "Metadata Forensics",
+        "Image Comparison",
+        "Evidence Vault",
+        "Report Generator"
+      ],
+      "expectedOutput": "BMP decodes at 160x100, 24-bit; no metadata block"
+    },
+    {
+      "evidenceId": "f0000008-020-4000-9000-000000000002",
+      "caseIndex": 8,
+      "caseId": "CASE-IN-008",
+      "caseSlug": "kerala-gold",
+      "path": "training-datasets/kerala-gold/images/kerala-gold_reference.tiff",
+      "filename": "kerala-gold_reference.tiff",
+      "mime": "image/tiff",
+      "category": "forensic-image",
+      "size": 18572,
+      "sha256": "5fac9dc1f3e95355f366418d8454840ca233e371bbe3732e6f8455aa1af3686a",
+      "classification": "SYNTHETIC-TRAINING",
+      "source": "Synthetic file generated for the Kerala Gold Smuggling Case training set - not an original exhibit",
+      "compatibleTools": [
+        "Deep Trace",
+        "Metadata Forensics",
+        "Image Comparison",
+        "Evidence Vault",
+        "Report Generator"
+      ],
+      "expectedOutput": "TIFF decodes at 96x64 RGB, uncompressed"
+    },
+    {
+      "evidenceId": "f0000008-030-4000-9000-000000000003",
+      "caseIndex": 8,
+      "caseId": "CASE-IN-008",
+      "caseSlug": "kerala-gold",
+      "path": "training-datasets/kerala-gold/data/kerala-gold_timeline.csv",
+      "filename": "kerala-gold_timeline.csv",
+      "mime": "text/csv",
+      "category": "timeline-data",
+      "size": 379,
+      "sha256": "105c1246468a98d6a72eea17b978910fd544b730cd3a20d1c27a36ce82f29b37",
+      "classification": "SYNTHETIC-TRAINING",
+      "source": "Synthetic file generated for the Kerala Gold Smuggling Case training set - not an original exhibit",
+      "compatibleTools": [
+        "Financial Analysis",
+        "Timeline Generator",
+        "Correlation Graph",
+        "AI Investigation Engine",
+        "Evidence Vault"
+      ],
+      "expectedOutput": "CSV parses to 3 data rows + 1 header; timeline tool should show 3 synthetic events"
+    },
+    {
+      "evidenceId": "f0000008-040-4000-9000-000000000004",
+      "caseIndex": 8,
+      "caseId": "CASE-IN-008",
+      "caseSlug": "kerala-gold",
+      "path": "training-datasets/kerala-gold/data/kerala-gold_entities.json",
+      "filename": "kerala-gold_entities.json",
+      "mime": "application/json",
+      "category": "entity-record",
+      "size": 621,
+      "sha256": "667c17d64ea34008397ec2b0f2e2abef142b49f5a781ed27beb1dbd50b5cc7e1",
+      "classification": "SYNTHETIC-TRAINING",
+      "source": "Synthetic file generated for the Kerala Gold Smuggling Case training set - not an original exhibit",
+      "compatibleTools": [
+        "Correlation Graph",
+        "AI Investigation Engine",
+        "Timeline Generator",
+        "Evidence Vault"
+      ],
+      "expectedOutput": "JSON parses; contains 2 indicators in the reserved TEST-NET/example range"
+    },
+    {
+      "evidenceId": "f0000008-050-4000-9000-000000000005",
+      "caseIndex": 8,
+      "caseId": "CASE-IN-008",
+      "caseSlug": "kerala-gold",
+      "path": "training-datasets/kerala-gold/documents/kerala-gold_activity_log.txt",
+      "filename": "kerala-gold_activity_log.txt",
+      "mime": "text/plain",
+      "category": "system-log",
+      "size": 320,
+      "sha256": "2364e1b98472a197dfbf81805f2be0057de398f783e07360e6c6bd1833c5b0cb",
+      "classification": "SYNTHETIC-TRAINING",
+      "source": "Synthetic file generated for the Kerala Gold Smuggling Case training set - not an original exhibit",
+      "compatibleTools": [
+        "Document Forensics",
+        "OCR",
+        "Metadata Extractor",
+        "Evidence Vault",
+        "Report Generator"
+      ],
+      "expectedOutput": "TXT readable; 4 log lines; one WARN marker"
+    },
+    {
+      "evidenceId": "f0000008-060-4000-9000-000000000006",
+      "caseIndex": 8,
+      "caseId": "CASE-IN-008",
+      "caseSlug": "kerala-gold",
+      "path": "training-datasets/kerala-gold/documents/kerala-gold_lab_summary.pdf",
+      "filename": "kerala-gold_lab_summary.pdf",
+      "mime": "application/pdf",
+      "category": "laboratory-record",
+      "size": 906,
+      "sha256": "b9f7d9d0d3a2e8da4cc0e6b87e969a732e18234bed2afa43341f413f74209ccf",
+      "classification": "SYNTHETIC-TRAINING",
+      "source": "Synthetic file generated for the Kerala Gold Smuggling Case training set - not an original exhibit",
+      "compatibleTools": [
+        "Document Forensics",
+        "OCR",
+        "Metadata Extractor",
+        "Evidence Vault",
+        "Report Generator"
+      ],
+      "expectedOutput": "PDF header %PDF-1.4; one page; text extractable"
+    },
+    {
+      "evidenceId": "f0000008-070-4000-9000-000000000007",
+      "caseIndex": 8,
+      "caseId": "CASE-IN-008",
+      "caseSlug": "kerala-gold",
+      "path": "training-datasets/kerala-gold/documents/kerala-gold_examination_notes.docx",
+      "filename": "kerala-gold_examination_notes.docx",
+      "mime": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "category": "document",
+      "size": 1507,
+      "sha256": "55e8c71d02ffb583a38c3415a50a0d175b74958ae37ad4ddf8eafa04ea05055c",
+      "classification": "SYNTHETIC-TRAINING",
+      "source": "Synthetic file generated for the Kerala Gold Smuggling Case training set - not an original exhibit",
+      "compatibleTools": [
+        "Document Forensics",
+        "Metadata Extractor",
+        "Evidence Vault",
+        "Report Generator"
+      ],
+      "expectedOutput": "DOCX opens as ZIP; word/document.xml contains 3 paragraphs"
+    },
+    {
+      "evidenceId": "f0000008-080-4000-9000-000000000008",
+      "caseIndex": 8,
+      "caseId": "CASE-IN-008",
+      "caseSlug": "kerala-gold",
+      "path": "training-datasets/kerala-gold/data/kerala-gold_reference.wav",
+      "filename": "kerala-gold_reference.wav",
+      "mime": "audio/wav",
+      "category": "forensic-audio",
+      "size": 24044,
+      "sha256": "93f496b913493763a9fc168a3a1635e851f01842f77fd660b390316d65158051",
+      "classification": "SYNTHETIC-TRAINING",
+      "source": "Synthetic file generated for the Kerala Gold Smuggling Case training set - not an original exhibit",
+      "compatibleTools": [
+        "VoiceProof",
+        "Metadata Forensics",
+        "Timeline Generator",
+        "Evidence Vault"
+      ],
+      "expectedOutput": "WAV parses as 16-bit PCM mono 8 kHz, 1.5s; RMS ≈ -11 dBFS; no clipping"
+    }
+  ]
+}

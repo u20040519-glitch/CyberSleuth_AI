@@ -1,0 +1,202 @@
+{
+  "case_id": "CASE-IN-009",
+  "case_name": "Vyapam Recruitment Scam",
+  "classification": "SYNTHETIC-TRAINING",
+  "files": [
+    {
+      "evidenceId": "f0000009-000-4000-9000-000000000000",
+      "caseIndex": 9,
+      "caseId": "CASE-IN-009",
+      "caseSlug": "vyapam",
+      "path": "training-datasets/vyapam/images/vyapam_reference.png",
+      "filename": "vyapam_reference.png",
+      "mime": "image/png",
+      "category": "forensic-image",
+      "size": 2459,
+      "sha256": "ea816e7f1592badc43236a18681310e6722c177adcdf561c3954c427eea74557",
+      "classification": "SYNTHETIC-TRAINING",
+      "source": "Synthetic file generated for the Vyapam Recruitment Scam training set - not an original exhibit",
+      "compatibleTools": [
+        "Deep Trace",
+        "Metadata Forensics",
+        "Image Comparison",
+        "Evidence Vault",
+        "Report Generator"
+      ],
+      "expectedOutput": "PNG decodes at 320x200; metadata: no EXIF (PNG has no EXIF block by default); SHA-256 matches the manifest"
+    },
+    {
+      "evidenceId": "f0000009-010-4000-9000-000000000001",
+      "caseIndex": 9,
+      "caseId": "CASE-IN-009",
+      "caseSlug": "vyapam",
+      "path": "training-datasets/vyapam/images/vyapam_reference.bmp",
+      "filename": "vyapam_reference.bmp",
+      "mime": "image/bmp",
+      "category": "forensic-image",
+      "size": 48054,
+      "sha256": "ade7e3293110321d65f6163b8d2623436396460f3b8f309d2e6e741846467a46",
+      "classification": "SYNTHETIC-TRAINING",
+      "source": "Synthetic file generated for the Vyapam Recruitment Scam training set - not an original exhibit",
+      "compatibleTools": [
+        "Deep Trace",
+        "Metadata Forensics",
+        "Image Comparison",
+        "Evidence Vault",
+        "Report Generator"
+      ],
+      "expectedOutput": "BMP decodes at 160x100, 24-bit; no metadata block"
+    },
+    {
+      "evidenceId": "f0000009-020-4000-9000-000000000002",
+      "caseIndex": 9,
+      "caseId": "CASE-IN-009",
+      "caseSlug": "vyapam",
+      "path": "training-datasets/vyapam/images/vyapam_reference.tiff",
+      "filename": "vyapam_reference.tiff",
+      "mime": "image/tiff",
+      "category": "forensic-image",
+      "size": 18572,
+      "sha256": "946ad349ab3b26ddd103591966b0108adcc64f9497aa252b5572200122c08de8",
+      "classification": "SYNTHETIC-TRAINING",
+      "source": "Synthetic file generated for the Vyapam Recruitment Scam training set - not an original exhibit",
+      "compatibleTools": [
+        "Deep Trace",
+        "Metadata Forensics",
+        "Image Comparison",
+        "Evidence Vault",
+        "Report Generator"
+      ],
+      "expectedOutput": "TIFF decodes at 96x64 RGB, uncompressed"
+    },
+    {
+      "evidenceId": "f0000009-030-4000-9000-000000000003",
+      "caseIndex": 9,
+      "caseId": "CASE-IN-009",
+      "caseSlug": "vyapam",
+      "path": "training-datasets/vyapam/data/vyapam_timeline.csv",
+      "filename": "vyapam_timeline.csv",
+      "mime": "text/csv",
+      "category": "timeline-data",
+      "size": 346,
+      "sha256": "8251255b7559b72d763adf54d6eb0d475eaf689121259b0604ed7b2b44b810a6",
+      "classification": "SYNTHETIC-TRAINING",
+      "source": "Synthetic file generated for the Vyapam Recruitment Scam training set - not an original exhibit",
+      "compatibleTools": [
+        "Financial Analysis",
+        "Timeline Generator",
+        "Correlation Graph",
+        "AI Investigation Engine",
+        "Evidence Vault"
+      ],
+      "expectedOutput": "CSV parses to 3 data rows + 1 header; timeline tool should show 3 synthetic events"
+    },
+    {
+      "evidenceId": "f0000009-040-4000-9000-000000000004",
+      "caseIndex": 9,
+      "caseId": "CASE-IN-009",
+      "caseSlug": "vyapam",
+      "path": "training-datasets/vyapam/data/vyapam_entities.json",
+      "filename": "vyapam_entities.json",
+      "mime": "application/json",
+      "category": "entity-record",
+      "size": 613,
+      "sha256": "7b50800ae84679953a95d701ca85ee16157441147a2e38b0085603926caf5385",
+      "classification": "SYNTHETIC-TRAINING",
+      "source": "Synthetic file generated for the Vyapam Recruitment Scam training set - not an original exhibit",
+      "compatibleTools": [
+        "Correlation Graph",
+        "AI Investigation Engine",
+        "Timeline Generator",
+        "Evidence Vault"
+      ],
+      "expectedOutput": "JSON parses; contains 2 indicators in the reserved TEST-NET/example range"
+    },
+    {
+      "evidenceId": "f0000009-050-4000-9000-000000000005",
+      "caseIndex": 9,
+      "caseId": "CASE-IN-009",
+      "caseSlug": "vyapam",
+      "path": "training-datasets/vyapam/documents/vyapam_activity_log.txt",
+      "filename": "vyapam_activity_log.txt",
+      "mime": "text/plain",
+      "category": "system-log",
+      "size": 317,
+      "sha256": "58f1c4b3c64a078f19ebdc996330af57536a24b5aea52da927ca1e35d499d5b8",
+      "classification": "SYNTHETIC-TRAINING",
+      "source": "Synthetic file generated for the Vyapam Recruitment Scam training set - not an original exhibit",
+      "compatibleTools": [
+        "Document Forensics",
+        "OCR",
+        "Metadata Extractor",
+        "Evidence Vault",
+        "Report Generator"
+      ],
+      "expectedOutput": "TXT readable; 4 log lines; one WARN marker"
+    },
+    {
+      "evidenceId": "f0000009-060-4000-9000-000000000006",
+      "caseIndex": 9,
+      "caseId": "CASE-IN-009",
+      "caseSlug": "vyapam",
+      "path": "training-datasets/vyapam/documents/vyapam_lab_summary.pdf",
+      "filename": "vyapam_lab_summary.pdf",
+      "mime": "application/pdf",
+      "category": "laboratory-record",
+      "size": 903,
+      "sha256": "6c9153e48bad15de495039efc69f8c9e9abad4957d8b764eb3f31b318499a1fb",
+      "classification": "SYNTHETIC-TRAINING",
+      "source": "Synthetic file generated for the Vyapam Recruitment Scam training set - not an original exhibit",
+      "compatibleTools": [
+        "Document Forensics",
+        "OCR",
+        "Metadata Extractor",
+        "Evidence Vault",
+        "Report Generator"
+      ],
+      "expectedOutput": "PDF header %PDF-1.4; one page; text extractable"
+    },
+    {
+      "evidenceId": "f0000009-070-4000-9000-000000000007",
+      "caseIndex": 9,
+      "caseId": "CASE-IN-009",
+      "caseSlug": "vyapam",
+      "path": "training-datasets/vyapam/documents/vyapam_examination_notes.docx",
+      "filename": "vyapam_examination_notes.docx",
+      "mime": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "category": "document",
+      "size": 1504,
+      "sha256": "ed04e28495016eec9b73e5f96903d6b1786d48e8eb2844bb532ae5351428bc8e",
+      "classification": "SYNTHETIC-TRAINING",
+      "source": "Synthetic file generated for the Vyapam Recruitment Scam training set - not an original exhibit",
+      "compatibleTools": [
+        "Document Forensics",
+        "Metadata Extractor",
+        "Evidence Vault",
+        "Report Generator"
+      ],
+      "expectedOutput": "DOCX opens as ZIP; word/document.xml contains 3 paragraphs"
+    },
+    {
+      "evidenceId": "f0000009-080-4000-9000-000000000008",
+      "caseIndex": 9,
+      "caseId": "CASE-IN-009",
+      "caseSlug": "vyapam",
+      "path": "training-datasets/vyapam/data/vyapam_reference.wav",
+      "filename": "vyapam_reference.wav",
+      "mime": "audio/wav",
+      "category": "forensic-audio",
+      "size": 24044,
+      "sha256": "93f496b913493763a9fc168a3a1635e851f01842f77fd660b390316d65158051",
+      "classification": "SYNTHETIC-TRAINING",
+      "source": "Synthetic file generated for the Vyapam Recruitment Scam training set - not an original exhibit",
+      "compatibleTools": [
+        "VoiceProof",
+        "Metadata Forensics",
+        "Timeline Generator",
+        "Evidence Vault"
+      ],
+      "expectedOutput": "WAV parses as 16-bit PCM mono 8 kHz, 1.5s; RMS ≈ -11 dBFS; no clipping"
+    }
+  ]
+}

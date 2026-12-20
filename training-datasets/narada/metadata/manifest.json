@@ -1,0 +1,202 @@
+{
+  "case_id": "CASE-IN-006",
+  "case_name": "Narada Sting Operation Case",
+  "classification": "SYNTHETIC-TRAINING",
+  "files": [
+    {
+      "evidenceId": "f0000006-000-4000-9000-000000000000",
+      "caseIndex": 6,
+      "caseId": "CASE-IN-006",
+      "caseSlug": "narada",
+      "path": "training-datasets/narada/images/narada_reference.png",
+      "filename": "narada_reference.png",
+      "mime": "image/png",
+      "category": "forensic-image",
+      "size": 2459,
+      "sha256": "d841e13377dbe9174e9733ae3f65ca40e066bd9120a581c9047a4174afe351cd",
+      "classification": "SYNTHETIC-TRAINING",
+      "source": "Synthetic file generated for the Narada Sting Operation Case training set - not an original exhibit",
+      "compatibleTools": [
+        "Deep Trace",
+        "Metadata Forensics",
+        "Image Comparison",
+        "Evidence Vault",
+        "Report Generator"
+      ],
+      "expectedOutput": "PNG decodes at 320x200; metadata: no EXIF (PNG has no EXIF block by default); SHA-256 matches the manifest"
+    },
+    {
+      "evidenceId": "f0000006-010-4000-9000-000000000001",
+      "caseIndex": 6,
+      "caseId": "CASE-IN-006",
+      "caseSlug": "narada",
+      "path": "training-datasets/narada/images/narada_reference.bmp",
+      "filename": "narada_reference.bmp",
+      "mime": "image/bmp",
+      "category": "forensic-image",
+      "size": 48054,
+      "sha256": "6a6a8b91e74995a472dd6c3582ebbd3e37e9d5e8d3ab9b579b435a4e5670f27d",
+      "classification": "SYNTHETIC-TRAINING",
+      "source": "Synthetic file generated for the Narada Sting Operation Case training set - not an original exhibit",
+      "compatibleTools": [
+        "Deep Trace",
+        "Metadata Forensics",
+        "Image Comparison",
+        "Evidence Vault",
+        "Report Generator"
+      ],
+      "expectedOutput": "BMP decodes at 160x100, 24-bit; no metadata block"
+    },
+    {
+      "evidenceId": "f0000006-020-4000-9000-000000000002",
+      "caseIndex": 6,
+      "caseId": "CASE-IN-006",
+      "caseSlug": "narada",
+      "path": "training-datasets/narada/images/narada_reference.tiff",
+      "filename": "narada_reference.tiff",
+      "mime": "image/tiff",
+      "category": "forensic-image",
+      "size": 18572,
+      "sha256": "524bfe4cf4ed1e0a247d07d03298126ab57c5523debdbb518a80c5ec0ea4ed3a",
+      "classification": "SYNTHETIC-TRAINING",
+      "source": "Synthetic file generated for the Narada Sting Operation Case training set - not an original exhibit",
+      "compatibleTools": [
+        "Deep Trace",
+        "Metadata Forensics",
+        "Image Comparison",
+        "Evidence Vault",
+        "Report Generator"
+      ],
+      "expectedOutput": "TIFF decodes at 96x64 RGB, uncompressed"
+    },
+    {
+      "evidenceId": "f0000006-030-4000-9000-000000000003",
+      "caseIndex": 6,
+      "caseId": "CASE-IN-006",
+      "caseSlug": "narada",
+      "path": "training-datasets/narada/data/narada_timeline.csv",
+      "filename": "narada_timeline.csv",
+      "mime": "text/csv",
+      "category": "timeline-data",
+      "size": 350,
+      "sha256": "933ac917f274e8bd254a155518a946ac6d686daaf7faf48e4b9d23802cc9d696",
+      "classification": "SYNTHETIC-TRAINING",
+      "source": "Synthetic file generated for the Narada Sting Operation Case training set - not an original exhibit",
+      "compatibleTools": [
+        "Financial Analysis",
+        "Timeline Generator",
+        "Correlation Graph",
+        "AI Investigation Engine",
+        "Evidence Vault"
+      ],
+      "expectedOutput": "CSV parses to 3 data rows + 1 header; timeline tool should show 3 synthetic events"
+    },
+    {
+      "evidenceId": "f0000006-040-4000-9000-000000000004",
+      "caseIndex": 6,
+      "caseId": "CASE-IN-006",
+      "caseSlug": "narada",
+      "path": "training-datasets/narada/data/narada_entities.json",
+      "filename": "narada_entities.json",
+      "mime": "application/json",
+      "category": "entity-record",
+      "size": 617,
+      "sha256": "66cc8872dd1e3052cb0024b73ee2dcd2f57618886197edf686c213b2d3ff9247",
+      "classification": "SYNTHETIC-TRAINING",
+      "source": "Synthetic file generated for the Narada Sting Operation Case training set - not an original exhibit",
+      "compatibleTools": [
+        "Correlation Graph",
+        "AI Investigation Engine",
+        "Timeline Generator",
+        "Evidence Vault"
+      ],
+      "expectedOutput": "JSON parses; contains 2 indicators in the reserved TEST-NET/example range"
+    },
+    {
+      "evidenceId": "f0000006-050-4000-9000-000000000005",
+      "caseIndex": 6,
+      "caseId": "CASE-IN-006",
+      "caseSlug": "narada",
+      "path": "training-datasets/narada/documents/narada_activity_log.txt",
+      "filename": "narada_activity_log.txt",
+      "mime": "text/plain",
+      "category": "system-log",
+      "size": 321,
+      "sha256": "25d9309669e8f842d53d501599a4160c06de17471034a8179ad152b8e43ffeb9",
+      "classification": "SYNTHETIC-TRAINING",
+      "source": "Synthetic file generated for the Narada Sting Operation Case training set - not an original exhibit",
+      "compatibleTools": [
+        "Document Forensics",
+        "OCR",
+        "Metadata Extractor",
+        "Evidence Vault",
+        "Report Generator"
+      ],
+      "expectedOutput": "TXT readable; 4 log lines; one WARN marker"
+    },
+    {
+      "evidenceId": "f0000006-060-4000-9000-000000000006",
+      "caseIndex": 6,
+      "caseId": "CASE-IN-006",
+      "caseSlug": "narada",
+      "path": "training-datasets/narada/documents/narada_lab_summary.pdf",
+      "filename": "narada_lab_summary.pdf",
+      "mime": "application/pdf",
+      "category": "laboratory-record",
+      "size": 907,
+      "sha256": "6ea4dab0ce6a08591f6c23852c264dfb254f0603f3eaa1081e2386f212eaff18",
+      "classification": "SYNTHETIC-TRAINING",
+      "source": "Synthetic file generated for the Narada Sting Operation Case training set - not an original exhibit",
+      "compatibleTools": [
+        "Document Forensics",
+        "OCR",
+        "Metadata Extractor",
+        "Evidence Vault",
+        "Report Generator"
+      ],
+      "expectedOutput": "PDF header %PDF-1.4; one page; text extractable"
+    },
+    {
+      "evidenceId": "f0000006-070-4000-9000-000000000007",
+      "caseIndex": 6,
+      "caseId": "CASE-IN-006",
+      "caseSlug": "narada",
+      "path": "training-datasets/narada/documents/narada_examination_notes.docx",
+      "filename": "narada_examination_notes.docx",
+      "mime": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "category": "document",
+      "size": 1508,
+      "sha256": "1f5a178d6738038364e8b105e819b03cbf1dad18c18d433a7cda37654626497c",
+      "classification": "SYNTHETIC-TRAINING",
+      "source": "Synthetic file generated for the Narada Sting Operation Case training set - not an original exhibit",
+      "compatibleTools": [
+        "Document Forensics",
+        "Metadata Extractor",
+        "Evidence Vault",
+        "Report Generator"
+      ],
+      "expectedOutput": "DOCX opens as ZIP; word/document.xml contains 3 paragraphs"
+    },
+    {
+      "evidenceId": "f0000006-080-4000-9000-000000000008",
+      "caseIndex": 6,
+      "caseId": "CASE-IN-006",
+      "caseSlug": "narada",
+      "path": "training-datasets/narada/data/narada_reference.wav",
+      "filename": "narada_reference.wav",
+      "mime": "audio/wav",
+      "category": "forensic-audio",
+      "size": 24044,
+      "sha256": "93f496b913493763a9fc168a3a1635e851f01842f77fd660b390316d65158051",
+      "classification": "SYNTHETIC-TRAINING",
+      "source": "Synthetic file generated for the Narada Sting Operation Case training set - not an original exhibit",
+      "compatibleTools": [
+        "VoiceProof",
+        "Metadata Forensics",
+        "Timeline Generator",
+        "Evidence Vault"
+      ],
+      "expectedOutput": "WAV parses as 16-bit PCM mono 8 kHz, 1.5s; RMS ≈ -11 dBFS; no clipping"
+    }
+  ]
+}

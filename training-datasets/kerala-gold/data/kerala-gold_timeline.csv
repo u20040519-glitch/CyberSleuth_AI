@@ -1,0 +1,5 @@
+# Kerala Gold Smuggling Case - SYNTHETIC TRAINING RECORD (not an original exhibit)
+record_id,timestamp_ist,category,description,confidence
+1,kerala-gold-t1,kerala-gold-event-a,"Synthetic event A for training only",high
+2,kerala-gold-t2,kerala-gold-event-b,"Synthetic event B for training only",medium
+3,kerala-gold-t3,kerala-gold-event-c,"Synthetic event C for training only",low

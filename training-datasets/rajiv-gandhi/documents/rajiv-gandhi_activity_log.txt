@@ -1,0 +1,5 @@
+# Rajiv Gandhi Assassination Investigation - synthetic system activity log (training only)
+2026-11-01T09:00:00Z INFO  intake: evidence registered under chain of custody
+2026-11-01T09:05:12Z INFO  hash computed and stored
+2026-11-01T10:14:33Z WARN  synthetic anomaly marker for training
+2026-11-01T11:20:00Z INFO  examination completed

@@ -1,0 +1,69 @@
+{
+  "case_id": "CASE-IN-007",
+  "note": "Deterministic expectations for the training runner. All files are synthetic.",
+  "files": [
+    {
+      "evidence_id": "f0000007-000-4000-9000-000000000000",
+      "filename": "nirav-modi-pnb_reference.png",
+      "mime": "image/png",
+      "sha256": "4d27284b420fb5e255c5b79887d8241f1806eaf8c1e078443a0c144f2f9c094d",
+      "expected": "PNG decodes at 320x200; metadata: no EXIF (PNG has no EXIF block by default); SHA-256 matches the manifest"
+    },
+    {
+      "evidence_id": "f0000007-010-4000-9000-000000000001",
+      "filename": "nirav-modi-pnb_reference.bmp",
+      "mime": "image/bmp",
+      "sha256": "aaccf4f239ce6f341637833200e3e0d713e85996874fab2a6bc7e409819480d1",
+      "expected": "BMP decodes at 160x100, 24-bit; no metadata block"
+    },
+    {
+      "evidence_id": "f0000007-020-4000-9000-000000000002",
+      "filename": "nirav-modi-pnb_reference.tiff",
+      "mime": "image/tiff",
+      "sha256": "60861e8cdad0fbc30473d020bd7254b5bc311974da2754c57cd56b5b35351b4f",
+      "expected": "TIFF decodes at 96x64 RGB, uncompressed"
+    },
+    {
+      "evidence_id": "f0000007-030-4000-9000-000000000003",
+      "filename": "nirav-modi-pnb_timeline.csv",
+      "mime": "text/csv",
+      "sha256": "9a71109060fb26876d8d48e6617a24ff69fa657829b57073c5fd882123f06c75",
+      "expected": "CSV parses to 3 data rows + 1 header; timeline tool should show 3 synthetic events"
+    },
+    {
+      "evidence_id": "f0000007-040-4000-9000-000000000004",
+      "filename": "nirav-modi-pnb_entities.json",
+      "mime": "application/json",
+      "sha256": "fb3be7803793e01a4f4dc4ec9abb288adcb30f54980d181a11fa2600b3c22fdc",
+      "expected": "JSON parses; contains 2 indicators in the reserved TEST-NET/example range"
+    },
+    {
+      "evidence_id": "f0000007-050-4000-9000-000000000005",
+      "filename": "nirav-modi-pnb_activity_log.txt",
+      "mime": "text/plain",
+      "sha256": "c670094a8c17429fc91d0276e9340d2a00b36ce9b690a6bebea3dd42efd64411",
+      "expected": "TXT readable; 4 log lines; one WARN marker"
+    },
+    {
+      "evidence_id": "f0000007-060-4000-9000-000000000006",
+      "filename": "nirav-modi-pnb_lab_summary.pdf",
+      "mime": "application/pdf",
+      "sha256": "b961a431544e9f7fc46741d85bc871e7e2ed4d96f0bd9f12970e115912e58776",
+      "expected": "PDF header %PDF-1.4; one page; text extractable"
+    },
+    {
+      "evidence_id": "f0000007-070-4000-9000-000000000007",
+      "filename": "nirav-modi-pnb_examination_notes.docx",
+      "mime": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "sha256": "2a54d618a8dfda8bd8184a0500936e918b2a80e2d8529e2ef5afa0a6706f7c30",
+      "expected": "DOCX opens as ZIP; word/document.xml contains 3 paragraphs"
+    },
+    {
+      "evidence_id": "f0000007-080-4000-9000-000000000008",
+      "filename": "nirav-modi-pnb_reference.wav",
+      "mime": "audio/wav",
+      "sha256": "93f496b913493763a9fc168a3a1635e851f01842f77fd660b390316d65158051",
+      "expected": "WAV parses as 16-bit PCM mono 8 kHz, 1.5s; RMS ≈ -11 dBFS; no clipping"
+    }
+  ]
+}

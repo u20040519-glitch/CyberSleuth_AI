@@ -1,0 +1,1 @@
+MP4/MOV/AVI/MKV/WEBP are not generated: no encoder is available on this machine and adding one would be an unnecessary dependency. Every other listed format is a real, readable file.

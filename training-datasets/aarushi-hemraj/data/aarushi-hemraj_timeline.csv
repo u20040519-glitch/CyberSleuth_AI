@@ -1,0 +1,5 @@
+# Aarushi Talwar-Hemraj Case - SYNTHETIC TRAINING RECORD (not an original exhibit)
+record_id,timestamp_ist,category,description,confidence
+1,aarushi-hemraj-t1,aarushi-hemraj-event-a,"Synthetic event A for training only",high
+2,aarushi-hemraj-t2,aarushi-hemraj-event-b,"Synthetic event B for training only",medium
+3,aarushi-hemraj-t3,aarushi-hemraj-event-c,"Synthetic event C for training only",low

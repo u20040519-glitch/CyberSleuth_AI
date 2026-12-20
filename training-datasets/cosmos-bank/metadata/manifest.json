@@ -1,0 +1,202 @@
+{
+  "case_id": "CASE-IN-001",
+  "case_name": "Cosmos Bank Cyber Attack",
+  "classification": "SYNTHETIC-TRAINING",
+  "files": [
+    {
+      "evidenceId": "f0000001-000-4000-9000-000000000000",
+      "caseIndex": 1,
+      "caseId": "CASE-IN-001",
+      "caseSlug": "cosmos-bank",
+      "path": "training-datasets/cosmos-bank/images/cosmos-bank_reference.png",
+      "filename": "cosmos-bank_reference.png",
+      "mime": "image/png",
+      "category": "forensic-image",
+      "size": 2460,
+      "sha256": "0d640f9c6d38ddafa834f0e85416c4cf75c709ef689e600ea5ac88f31f8b6ffe",
+      "classification": "SYNTHETIC-TRAINING",
+      "source": "Synthetic file generated for the Cosmos Bank Cyber Attack training set - not an original exhibit",
+      "compatibleTools": [
+        "Deep Trace",
+        "Metadata Forensics",
+        "Image Comparison",
+        "Evidence Vault",
+        "Report Generator"
+      ],
+      "expectedOutput": "PNG decodes at 320x200; metadata: no EXIF (PNG has no EXIF block by default); SHA-256 matches the manifest"
+    },
+    {
+      "evidenceId": "f0000001-010-4000-9000-000000000001",
+      "caseIndex": 1,
+      "caseId": "CASE-IN-001",
+      "caseSlug": "cosmos-bank",
+      "path": "training-datasets/cosmos-bank/images/cosmos-bank_reference.bmp",
+      "filename": "cosmos-bank_reference.bmp",
+      "mime": "image/bmp",
+      "category": "forensic-image",
+      "size": 48054,
+      "sha256": "51ac82b662c2d2f56118a27f63b7159c252ab0ec72250674c1df1d58cfd23254",
+      "classification": "SYNTHETIC-TRAINING",
+      "source": "Synthetic file generated for the Cosmos Bank Cyber Attack training set - not an original exhibit",
+      "compatibleTools": [
+        "Deep Trace",
+        "Metadata Forensics",
+        "Image Comparison",
+        "Evidence Vault",
+        "Report Generator"
+      ],
+      "expectedOutput": "BMP decodes at 160x100, 24-bit; no metadata block"
+    },
+    {
+      "evidenceId": "f0000001-020-4000-9000-000000000002",
+      "caseIndex": 1,
+      "caseId": "CASE-IN-001",
+      "caseSlug": "cosmos-bank",
+      "path": "training-datasets/cosmos-bank/images/cosmos-bank_reference.tiff",
+      "filename": "cosmos-bank_reference.tiff",
+      "mime": "image/tiff",
+      "category": "forensic-image",
+      "size": 18572,
+      "sha256": "b3d76d3df1113ef1dc23202b956232dcaeb51286c41d994754779124a98df199",
+      "classification": "SYNTHETIC-TRAINING",
+      "source": "Synthetic file generated for the Cosmos Bank Cyber Attack training set - not an original exhibit",
+      "compatibleTools": [
+        "Deep Trace",
+        "Metadata Forensics",
+        "Image Comparison",
+        "Evidence Vault",
+        "Report Generator"
+      ],
+      "expectedOutput": "TIFF decodes at 96x64 RGB, uncompressed"
+    },
+    {
+      "evidenceId": "f0000001-030-4000-9000-000000000003",
+      "caseIndex": 1,
+      "caseId": "CASE-IN-001",
+      "caseSlug": "cosmos-bank",
+      "path": "training-datasets/cosmos-bank/data/cosmos-bank_timeline.csv",
+      "filename": "cosmos-bank_timeline.csv",
+      "mime": "text/csv",
+      "category": "timeline-data",
+      "size": 377,
+      "sha256": "292af5a7f808c0b2cde9d4384543d555f2fa12ee7a44a836313d1288ff04e853",
+      "classification": "SYNTHETIC-TRAINING",
+      "source": "Synthetic file generated for the Cosmos Bank Cyber Attack training set - not an original exhibit",
+      "compatibleTools": [
+        "Financial Analysis",
+        "Timeline Generator",
+        "Correlation Graph",
+        "AI Investigation Engine",
+        "Evidence Vault"
+      ],
+      "expectedOutput": "CSV parses to 3 data rows + 1 header; timeline tool should show 3 synthetic events"
+    },
+    {
+      "evidenceId": "f0000001-040-4000-9000-000000000004",
+      "caseIndex": 1,
+      "caseId": "CASE-IN-001",
+      "caseSlug": "cosmos-bank",
+      "path": "training-datasets/cosmos-bank/data/cosmos-bank_entities.json",
+      "filename": "cosmos-bank_entities.json",
+      "mime": "application/json",
+      "category": "entity-record",
+      "size": 619,
+      "sha256": "5b195a1eb0d319a7e3c1e8c77ea54b3f00355eb3e56c20ed9683b9b8afb39e21",
+      "classification": "SYNTHETIC-TRAINING",
+      "source": "Synthetic file generated for the Cosmos Bank Cyber Attack training set - not an original exhibit",
+      "compatibleTools": [
+        "Correlation Graph",
+        "AI Investigation Engine",
+        "Timeline Generator",
+        "Evidence Vault"
+      ],
+      "expectedOutput": "JSON parses; contains 2 indicators in the reserved TEST-NET/example range"
+    },
+    {
+      "evidenceId": "f0000001-050-4000-9000-000000000005",
+      "caseIndex": 1,
+      "caseId": "CASE-IN-001",
+      "caseSlug": "cosmos-bank",
+      "path": "training-datasets/cosmos-bank/documents/cosmos-bank_activity_log.txt",
+      "filename": "cosmos-bank_activity_log.txt",
+      "mime": "text/plain",
+      "category": "system-log",
+      "size": 318,
+      "sha256": "0593c45b2f44d40f2a6bb7edc1fe543a927e7e09913324a594ca4084173c3143",
+      "classification": "SYNTHETIC-TRAINING",
+      "source": "Synthetic file generated for the Cosmos Bank Cyber Attack training set - not an original exhibit",
+      "compatibleTools": [
+        "Document Forensics",
+        "OCR",
+        "Metadata Extractor",
+        "Evidence Vault",
+        "Report Generator"
+      ],
+      "expectedOutput": "TXT readable; 4 log lines; one WARN marker"
+    },
+    {
+      "evidenceId": "f0000001-060-4000-9000-000000000006",
+      "caseIndex": 1,
+      "caseId": "CASE-IN-001",
+      "caseSlug": "cosmos-bank",
+      "path": "training-datasets/cosmos-bank/documents/cosmos-bank_lab_summary.pdf",
+      "filename": "cosmos-bank_lab_summary.pdf",
+      "mime": "application/pdf",
+      "category": "laboratory-record",
+      "size": 904,
+      "sha256": "637babcdb7bc385bee360516083d88bd6db15f08d568eb8232385c911cc313b4",
+      "classification": "SYNTHETIC-TRAINING",
+      "source": "Synthetic file generated for the Cosmos Bank Cyber Attack training set - not an original exhibit",
+      "compatibleTools": [
+        "Document Forensics",
+        "OCR",
+        "Metadata Extractor",
+        "Evidence Vault",
+        "Report Generator"
+      ],
+      "expectedOutput": "PDF header %PDF-1.4; one page; text extractable"
+    },
+    {
+      "evidenceId": "f0000001-070-4000-9000-000000000007",
+      "caseIndex": 1,
+      "caseId": "CASE-IN-001",
+      "caseSlug": "cosmos-bank",
+      "path": "training-datasets/cosmos-bank/documents/cosmos-bank_examination_notes.docx",
+      "filename": "cosmos-bank_examination_notes.docx",
+      "mime": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "category": "document",
+      "size": 1505,
+      "sha256": "1a403f3661bbc24a5f13c2817abcbbbf08f294917a47026bbbfa36a4fb316935",
+      "classification": "SYNTHETIC-TRAINING",
+      "source": "Synthetic file generated for the Cosmos Bank Cyber Attack training set - not an original exhibit",
+      "compatibleTools": [
+        "Document Forensics",
+        "Metadata Extractor",
+        "Evidence Vault",
+        "Report Generator"
+      ],
+      "expectedOutput": "DOCX opens as ZIP; word/document.xml contains 3 paragraphs"
+    },
+    {
+      "evidenceId": "f0000001-080-4000-9000-000000000008",
+      "caseIndex": 1,
+      "caseId": "CASE-IN-001",
+      "caseSlug": "cosmos-bank",
+      "path": "training-datasets/cosmos-bank/data/cosmos-bank_reference.wav",
+      "filename": "cosmos-bank_reference.wav",
+      "mime": "audio/wav",
+      "category": "forensic-audio",
+      "size": 24044,
+      "sha256": "93f496b913493763a9fc168a3a1635e851f01842f77fd660b390316d65158051",
+      "classification": "SYNTHETIC-TRAINING",
+      "source": "Synthetic file generated for the Cosmos Bank Cyber Attack training set - not an original exhibit",
+      "compatibleTools": [
+        "VoiceProof",
+        "Metadata Forensics",
+        "Timeline Generator",
+        "Evidence Vault"
+      ],
+      "expectedOutput": "WAV parses as 16-bit PCM mono 8 kHz, 1.5s; RMS ≈ -11 dBFS; no clipping"
+    }
+  ]
+}
