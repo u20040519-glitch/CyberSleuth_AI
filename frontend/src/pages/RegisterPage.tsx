@@ -94,7 +94,9 @@ export function RegisterPage() {
           </h1>
 
           <div className="-mt-6">
-            <HeroVisual className="w-[420px] max-w-full" />
+            <div className="animate-brain-sway">
+              <HeroVisual className="w-[420px] max-w-full" />
+            </div>
           </div>
 
           <p className="mt-4 max-w-md text-sm leading-relaxed text-text-secondary">

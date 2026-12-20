@@ -7,7 +7,7 @@
 // =============================================================================
 
 import { Navigate, Link } from 'react-router-dom'
-import { motion, useReducedMotion } from 'framer-motion'
+import { motion, useReducedMotion, useMotionValue, useSpring, useTransform } from 'framer-motion'
 import {
   ArrowRight,
   ArrowUpRight,
@@ -86,6 +86,15 @@ const ANALYSIS_STATES = [
 
 const MODULES = ['DeepTrace', 'VoiceProof', 'SpyTrace', 'CyberSleuth', 'Correlation Engine', 'Reports']
 
+// Shared giant-headline style (identical for both weave layers so they align).
+const HEADLINE_STYLE = {
+  backgroundImage: 'linear-gradient(180deg, #FFFFFF 0%, #EAECF4 42%, #9AA3BA 100%)',
+  WebkitBackgroundClip: 'text' as const,
+  backgroundClip: 'text' as const,
+  color: 'transparent' as const,
+  filter: 'drop-shadow(0 12px 40px rgba(137,87,255,0.25))',
+}
+
 // Primary hero visual: the neural-core brain render framed as a hologram.
 export function HeroVisual({ className = '' }: { className?: string }) {
   return (
@@ -138,6 +147,18 @@ export function HeroVisual({ className = '' }: { className?: string }) {
 export function LandingPage() {
   const { isAuthenticated, isLoading } = useAuth()
   const reduce = useReducedMotion()
+
+  // Pointer-driven parallax tilt for the hero brain (3D feel).
+  const pointerX = useMotionValue(0)
+  const pointerY = useMotionValue(0)
+  const rotateX = useSpring(useTransform(pointerY, [-0.5, 0.5], [9, -9]), {
+    stiffness: 140,
+    damping: 18,
+  })
+  const rotateY = useSpring(useTransform(pointerX, [-0.5, 0.5], [-12, 12]), {
+    stiffness: 140,
+    damping: 18,
+  })
 
   // Signed-in visitors belong in the product, not on the marketing page.
   if (!isLoading && isAuthenticated) {
@@ -220,31 +241,68 @@ export function LandingPage() {
         <div className="pointer-events-none absolute left-[3%] top-[44%] hidden h-20 w-20 rounded-3xl border border-white/10 bg-white/5 lg:block" />
         <div className="pointer-events-none absolute bottom-[26%] right-[7%] hidden h-16 w-16 rounded-2xl border border-primary-blue/40 bg-primary-blue/5 lg:block" />
 
-        {/* GIANT headline sitting BEHIND the 3D object */}
-        <motion.h1
-          {...rise(0.05)}
-          className="relative z-10 w-full max-w-[1500px] text-center font-display text-[clamp(2.6rem,11.5vw,10rem)] font-extrabold uppercase leading-[0.9] tracking-[-0.02em]"
-          style={{
-            backgroundImage: 'linear-gradient(180deg, #FFFFFF 0%, #EAECF4 42%, #9AA3BA 100%)',
-            WebkitBackgroundClip: 'text',
-            backgroundClip: 'text',
-            color: 'transparent',
-            filter: 'drop-shadow(0 12px 40px rgba(137,87,255,0.25))',
-          }}
-        >
-          Investigate deeper.
-          <br />
-          Discover More
-        </motion.h1>
-
-        {/* 3D evidence sphere overlapping the headline */}
+        {/* MERGED 3D COMPOSITION:
+            layer 1 - headline BEHIND the brain
+            layer 2 - brain in the middle (sway + pointer tilt)
+            layer 3 - headline copy clipped IN FRONT of the brain (weave) */}
         <motion.div
-          initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.9, y: 30 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={{ duration: 1, ease: 'easeOut', delay: 0.25 }}
-          className="relative z-20 -mt-[6vw] sm:-mt-[5vw]"
+          {...rise(0.05)}
+          onPointerMove={(e) => {
+            if (reduce) return
+            const r = e.currentTarget.getBoundingClientRect()
+            pointerX.set((e.clientX - r.left) / r.width - 0.5)
+            pointerY.set((e.clientY - r.top) / r.height - 0.5)
+          }}
+          onPointerLeave={() => {
+            pointerX.set(0)
+            pointerY.set(0)
+          }}
+          className="relative z-10 w-full max-w-[1500px]"
         >
-          <HeroVisual />
+          {/* text zone: its height is exactly the headline */}
+          <div className="relative">
+            {/* layer 1 - headline behind */}
+            <h1
+              className="relative z-10 text-center font-display text-[clamp(2.6rem,11.5vw,10rem)] font-extrabold uppercase leading-[0.9] tracking-[-0.02em]"
+              style={HEADLINE_STYLE}
+            >
+              Investigate deeper.
+              <br />
+              Discover More
+            </h1>
+
+            {/* layer 2 - the brain, overlapping the headline */}
+            <div className="absolute left-1/2 top-[46%] z-20 w-[min(74vw,520px)] -translate-x-1/2">
+              <motion.div
+                style={{ rotateX, rotateY, transformPerspective: 1400 }}
+                initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.94 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.9, ease: 'easeOut', delay: 0.2 }}
+              >
+                <div className="animate-brain-sway">
+                  <HeroVisual />
+                </div>
+              </motion.div>
+            </div>
+
+            {/* layer 3 - headline weave in front of the brain */}
+            <h1
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 z-30 text-center font-display text-[clamp(2.6rem,11.5vw,10rem)] font-extrabold uppercase leading-[0.9] tracking-[-0.02em]"
+              style={{
+                ...HEADLINE_STYLE,
+                clipPath: 'inset(56% 0 0 0)',
+                WebkitClipPath: 'inset(56% 0 0 0)',
+              }}
+            >
+              Investigate deeper.
+              <br />
+              Discover More
+            </h1>
+          </div>
+
+          {/* reserve the space the brain takes below the headline */}
+          <div className="h-[min(62vw,380px)]" aria-hidden="true" />
         </motion.div>
 
         {/* supporting copy + CTAs */}

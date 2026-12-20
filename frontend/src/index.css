@@ -533,6 +533,17 @@ textarea:-webkit-autofill:focus {
 }
 .animate-scan-sweep { animation: scan-sweep 3.6s ease-in-out infinite; }
 
+/* Continuous 3D sway for the hero brain (video-like depth motion). */
+@keyframes brain-sway {
+  0%, 100% { transform: rotateY(-7deg) rotateX(3deg); }
+  50% { transform: rotateY(7deg) rotateX(-3deg); }
+}
+.animate-brain-sway {
+  animation: brain-sway 9s ease-in-out infinite;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
 /* Respect the OS-level reduced motion preference everywhere. */
 @media (prefers-reduced-motion: reduce) {
   *,
