@@ -14,6 +14,7 @@
 
 import { DEMO } from './demo/data'
 import { extendDemoSnapshot } from './demo/dataset'
+import { extendWithCaseLibrary } from './demo/caseLibrary'
 
 const ACCESS_KEY = 'cybersleuth_access_token'
 const REFRESH_KEY = 'cybersleuth_refresh_token'
@@ -120,6 +121,10 @@ const snapshot: any = DEMO as any
 // entries, 2 investigations, module results and reports), keeping it labelled
 // as demo data throughout.
 extendDemoSnapshot(snapshot)
+// Centralised case library: 10 documented Indian investigations, each with
+// synthetic-training evidence, module results, timeline and a report. All
+// records stay namespaced per case so no data leaks between investigations.
+extendWithCaseLibrary(snapshot)
 
 const investigationIds: string[] = Object.keys(snapshot.investigations)
 
