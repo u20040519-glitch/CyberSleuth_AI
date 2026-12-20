@@ -98,7 +98,7 @@ export function RegisterPage() {
 
               {/* brain overlapping the headline */}
               <div className="absolute left-1/2 top-[44%] z-20 w-[360px] -translate-x-1/2">
-                <div className="animate-brain-sway">
+                <div className="relative z-20">
                   <HeroVisual />
                 </div>
               </div>

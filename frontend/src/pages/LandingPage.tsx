@@ -95,37 +95,47 @@ const HEADLINE_STYLE = {
   filter: 'drop-shadow(0 12px 40px rgba(137,87,255,0.25))',
 }
 
-// Primary hero visual: the neural-core brain render framed as a hologram.
+// Primary hero visual: the neural-core brain render, melted into the
+// background (feathered radial mask = no visible frame) and revolving
+// smoothly like a looping 3D video.
 export function HeroVisual({ className = '' }: { className?: string }) {
+  const FEATHER = 'radial-gradient(ellipse 68% 66% at 50% 50%, #000 46%, rgba(0,0,0,0.55) 68%, transparent 84%)'
+
   return (
     <div className={`relative ${className || 'w-[min(88vw,540px)]'}`} aria-hidden="true">
-      {/* violet / blue nebula glow behind the frame */}
-      <div className="absolute inset-[6%] rounded-[2.5rem] bg-primary-purple/35 blur-[80px]" />
-      <div className="absolute inset-[24%] rounded-full bg-primary-blue/25 blur-[60px]" />
+      {/* breathing violet / blue halo — the "light" of the object */}
+      <div className="animate-halo-breathe absolute inset-[12%] rounded-full bg-primary-purple/45 blur-[85px]" />
+      <div className="animate-halo-breathe absolute inset-[30%] rounded-full bg-primary-blue/30 blur-[60px]" style={{ animationDelay: '-4s' }} />
 
-      {/* framed hologram */}
-      <div className="animate-float-slow relative overflow-hidden rounded-[1.75rem] border border-white/10 shadow-[0_40px_100px_rgba(0,0,0,0.65),0_0_60px_rgba(137,87,255,0.28)]">
+      {/* revolving brain with edges fused into the page background */}
+      <div className="animate-brain-revolve relative aspect-[16/11] w-full">
         <img
           src="/brain-hero.jpg"
           alt=""
-          className="block w-full"
+          className="h-full w-full object-cover"
+          style={{
+            WebkitMaskImage: FEATHER,
+            maskImage: FEATHER,
+            filter: 'drop-shadow(0 24px 60px rgba(137,87,255,0.35)) saturate(1.08)',
+          }}
           decoding="async"
         />
-        {/* top sheen + scan sweep */}
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/10 via-transparent to-primary-purple/10" />
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-14 animate-scan-sweep bg-gradient-to-b from-transparent via-white/20 to-transparent" />
-        {/* corner brackets */}
-        <span className="pointer-events-none absolute left-3 top-3 h-6 w-6 border-l-2 border-t-2 border-primary-cyan/70" />
-        <span className="pointer-events-none absolute right-3 top-3 h-6 w-6 border-r-2 border-t-2 border-primary-cyan/70" />
-        <span className="pointer-events-none absolute bottom-3 left-3 h-6 w-6 border-b-2 border-l-2 border-primary-cyan/70" />
-        <span className="pointer-events-none absolute bottom-3 right-3 h-6 w-6 border-b-2 border-r-2 border-primary-cyan/70" />
+        {/* light sweep travelling across the surface (video-like) */}
+        <div
+          className="animate-scan-sweep pointer-events-none absolute inset-0"
+          style={{
+            WebkitMaskImage: FEATHER,
+            maskImage: FEATHER,
+            background: 'linear-gradient(105deg, transparent 38%, rgba(255,255,255,0.16) 50%, transparent 62%)',
+          }}
+        />
       </div>
 
-      {/* floating glass shards around the frame */}
+      {/* floating glass shards around the brain */}
       {[
-        { top: '-4%', left: '-4%', size: 16, rotate: 18, delay: '0s', accent: 'border-primary-purple/60 bg-primary-purple/15' },
-        { top: '88%', left: '94%', size: 14, rotate: -22, delay: '1.1s', accent: 'border-primary-cyan/50 bg-primary-cyan/10' },
-        { top: '-6%', left: '88%', size: 12, rotate: 34, delay: '2.2s', accent: 'border-white/25 bg-white/10' },
+        { top: '4%', left: '6%', size: 16, rotate: 18, delay: '0s', accent: 'border-primary-purple/60 bg-primary-purple/15' },
+        { top: '84%', left: '90%', size: 14, rotate: -22, delay: '1.1s', accent: 'border-primary-cyan/50 bg-primary-cyan/10' },
+        { top: '-2%', left: '84%', size: 12, rotate: 34, delay: '2.2s', accent: 'border-white/25 bg-white/10' },
       ].map((s, i) => (
         <span
           key={i}
@@ -279,7 +289,7 @@ export function LandingPage() {
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.9, ease: 'easeOut', delay: 0.2 }}
               >
-                <div className="animate-brain-sway">
+                <div className="relative z-20">
                   <HeroVisual />
                 </div>
               </motion.div>
