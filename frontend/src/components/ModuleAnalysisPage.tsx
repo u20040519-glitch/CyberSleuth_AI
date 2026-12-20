@@ -16,6 +16,9 @@ import { LoadingSpinner } from '@/ui/LoadingSpinner'
 import { Link } from 'react-router-dom'
 import { FileScan, ShieldAlert, Info, AlertCircle, ExternalLink, ChevronDown } from 'lucide-react'
 import { investigationsAPI, evidenceAPI, analysisAPI } from '@/services/api'
+import { analyzeTextLocally, isTextLike } from '@/utils/localTextForensics'
+import { analyzeAudioLocally } from '@/utils/localAudioForensics'
+import { analyzeImageLocally } from '@/utils/localImageForensics'
 import { truncateHash } from '@/utils/format'
 
 export type ModuleKey = 'deeptrace' | 'spytrace' | 'voiceproof' | 'cybersleuth'
@@ -127,6 +130,41 @@ export function ModuleAnalysisPage({
     [evidence, evidenceId],
   )
 
+  // Real local processing fallback: when the backend has no stored result for
+  // this evidence (demo snapshot) or is unreachable, run the deterministic
+  // browser engines on the actual file bytes instead of showing a fake result.
+  const runLocalFallback = async (note: string): Promise<any | null> => {
+    const ev = selectedEvidence
+    if (!ev) return null
+    try {
+      const blob = (await evidenceAPI.download(ev.id)).data as Blob
+      const mime = String(ev.mime_type || blob.type || '')
+      const name = String(ev.original_filename || 'evidence')
+      const file = new File([blob], name, { type: mime })
+      let local: any = null
+      if (mime.startsWith('audio/') || name.toLowerCase().endsWith('.wav')) {
+        local = await analyzeAudioLocally(file)
+      } else if (isTextLike(mime, name)) {
+        local = await analyzeTextLocally(file)
+      } else if (mime.startsWith('image/')) {
+        local = await analyzeImageLocally(file)
+      }
+      if (!local) return null
+      return {
+        status: 'completed',
+        summary: `${local.summary ?? 'Local analysis complete.'} (local browser analysis - ${note})`,
+        filename: name,
+        mime,
+        findings: local.findings,
+        limitations: local.limitations,
+        metadata: local.metadata,
+        local_scan: local,
+      }
+    } catch {
+      return null
+    }
+  }
+
   const handleAnalyze = async () => {
     if (!evidenceId) return
     setAnalyzing(true)
@@ -138,11 +176,28 @@ export function ModuleAnalysisPage({
       const res = await analyze(evidenceId, {})
       const payload = res.data
       const next = payload?.result_data ? { ...payload.result_data, _record: payload } : payload
-      setResult(next)
-      onResult?.(next)
+      if (next?.status === 'unavailable') {
+        const local = await runLocalFallback('backend has no stored result for this evidence')
+        if (local) {
+          setResult(local)
+          onResult?.(local)
+        } else {
+          setResult(next)
+          onResult?.(next)
+        }
+      } else {
+        setResult(next)
+        onResult?.(next)
+      }
     } catch (err: any) {
-      const detail = err?.response?.data?.detail
-      setAnalysisError(typeof detail === 'string' ? detail : 'The analysis request failed. See the server log for details.')
+      const local = await runLocalFallback('backend unavailable')
+      if (local) {
+        setResult(local)
+        onResult?.(local)
+      } else {
+        const detail = err?.response?.data?.detail
+        setAnalysisError(typeof detail === 'string' ? detail : 'The analysis request failed. See the server log for details.')
+      }
     } finally {
       setAnalyzing(false)
     }

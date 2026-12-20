@@ -57,6 +57,13 @@
       "mime": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
       "sha256": "def153c9e6814e788fb85a754ec49b86ca28098f1eb55041d64de0497f6c9c59",
       "expected": "DOCX opens as ZIP; word/document.xml contains 3 paragraphs"
+    },
+    {
+      "evidence_id": "f0000004-080-4000-9000-000000000008",
+      "filename": "mumbai-2611_reference.wav",
+      "mime": "audio/wav",
+      "sha256": "93f496b913493763a9fc168a3a1635e851f01842f77fd660b390316d65158051",
+      "expected": "WAV parses as 16-bit PCM mono 8 kHz, 1.5s; RMS ≈ -11 dBFS; no clipping"
     }
   ]
 }

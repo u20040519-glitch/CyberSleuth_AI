@@ -57,6 +57,13 @@
       "mime": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
       "sha256": "1a403f3661bbc24a5f13c2817abcbbbf08f294917a47026bbbfa36a4fb316935",
       "expected": "DOCX opens as ZIP; word/document.xml contains 3 paragraphs"
+    },
+    {
+      "evidence_id": "f0000001-080-4000-9000-000000000008",
+      "filename": "cosmos-bank_reference.wav",
+      "mime": "audio/wav",
+      "sha256": "93f496b913493763a9fc168a3a1635e851f01842f77fd660b390316d65158051",
+      "expected": "WAV parses as 16-bit PCM mono 8 kHz, 1.5s; RMS ≈ -11 dBFS; no clipping"
     }
   ]
 }

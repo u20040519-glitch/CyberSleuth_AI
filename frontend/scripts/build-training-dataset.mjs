@@ -263,6 +263,36 @@ const COMPAT = {
   json: ['Correlation Graph', 'AI Investigation Engine', 'Timeline Generator', 'Evidence Vault'],
   pdf: ['Document Forensics', 'OCR', 'Metadata Extractor', 'Evidence Vault', 'Report Generator'],
   docx: ['Document Forensics', 'Metadata Extractor', 'Evidence Vault', 'Report Generator'],
+  audio: ['VoiceProof', 'Metadata Forensics', 'Timeline Generator', 'Evidence Vault'],
+}
+
+/** Real 16-bit PCM mono WAV (sine tone + mild noise). */
+function makeWav(seconds = 1.5, sampleRate = 8000) {
+  const frames = Math.round(seconds * sampleRate)
+  const data = Buffer.alloc(frames * 2)
+  let seed = 12345
+  for (let i = 0; i < frames; i++) {
+    seed = (seed * 1103515245 + 12345) >>> 0
+    const noise = ((seed % 1000) / 1000 - 0.5) * 0.04
+    const t = i / sampleRate
+    const v = Math.sin(2 * Math.PI * 440 * t) * 0.3 + noise
+    data.writeInt16LE(Math.max(-32768, Math.min(32767, Math.round(v * 32767))), i * 2)
+  }
+  const header = Buffer.alloc(44)
+  header.write('RIFF', 0)
+  header.writeUInt32LE(36 + data.length, 4)
+  header.write('WAVE', 8)
+  header.write('fmt ', 12)
+  header.writeUInt32LE(16, 16)
+  header.writeUInt16LE(1, 20) // PCM
+  header.writeUInt16LE(1, 22) // mono
+  header.writeUInt32LE(sampleRate, 24)
+  header.writeUInt32LE(sampleRate * 2, 28)
+  header.writeUInt16LE(2, 32)
+  header.writeUInt16LE(16, 34)
+  header.write('data', 36)
+  header.writeUInt32LE(data.length, 40)
+  return Buffer.concat([header, data])
 }
 
 const n8 = (n) => `f0${String(n).padStart(6, '0')}`
@@ -375,6 +405,9 @@ for (const c of CASES) {
   ])
   add('documents', `${c.slug}_examination_notes.docx`, 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'document', docx, COMPAT.docx,
     'DOCX opens as ZIP; word/document.xml contains 3 paragraphs')
+
+  add('data', `${c.slug}_reference.wav`, 'audio/wav', 'forensic-audio', makeWav(), COMPAT.audio,
+    'WAV parses as 16-bit PCM mono 8 kHz, 1.5s; RMS ≈ -11 dBFS; no clipping')
 
   // Per-file metadata records + expected results
   writeFileSync(join(dir, 'metadata', 'manifest.json'), JSON.stringify({ case_id: `CASE-IN-${String(caseIndex).padStart(3, '0')}`, case_name: c.name, classification: 'SYNTHETIC-TRAINING', files }, null, 2))

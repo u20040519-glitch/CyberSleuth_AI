@@ -57,6 +57,13 @@
       "mime": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
       "sha256": "1f5a178d6738038364e8b105e819b03cbf1dad18c18d433a7cda37654626497c",
       "expected": "DOCX opens as ZIP; word/document.xml contains 3 paragraphs"
+    },
+    {
+      "evidence_id": "f0000006-080-4000-9000-000000000008",
+      "filename": "narada_reference.wav",
+      "mime": "audio/wav",
+      "sha256": "93f496b913493763a9fc168a3a1635e851f01842f77fd660b390316d65158051",
+      "expected": "WAV parses as 16-bit PCM mono 8 kHz, 1.5s; RMS ≈ -11 dBFS; no clipping"
     }
   ]
 }

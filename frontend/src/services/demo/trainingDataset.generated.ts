@@ -195,6 +195,27 @@ export const TRAINING_FILES: TrainingFileRecord[] = [
     "expectedOutput": "DOCX opens as ZIP; word/document.xml contains 3 paragraphs"
   },
   {
+    "evidenceId": "f0000001-080-4000-9000-000000000008",
+    "caseIndex": 1,
+    "caseId": "CASE-IN-001",
+    "caseSlug": "cosmos-bank",
+    "path": "training-datasets/cosmos-bank/data/cosmos-bank_reference.wav",
+    "filename": "cosmos-bank_reference.wav",
+    "mime": "audio/wav",
+    "category": "forensic-audio",
+    "size": 24044,
+    "sha256": "93f496b913493763a9fc168a3a1635e851f01842f77fd660b390316d65158051",
+    "classification": "SYNTHETIC-TRAINING",
+    "source": "Synthetic file generated for the Cosmos Bank Cyber Attack training set - not an original exhibit",
+    "compatibleTools": [
+      "VoiceProof",
+      "Metadata Forensics",
+      "Timeline Generator",
+      "Evidence Vault"
+    ],
+    "expectedOutput": "WAV parses as 16-bit PCM mono 8 kHz, 1.5s; RMS ≈ -11 dBFS; no clipping"
+  },
+  {
     "evidenceId": "f0000002-000-4000-9000-000000000000",
     "caseIndex": 2,
     "caseId": "CASE-IN-002",
@@ -367,6 +388,27 @@ export const TRAINING_FILES: TrainingFileRecord[] = [
       "Report Generator"
     ],
     "expectedOutput": "DOCX opens as ZIP; word/document.xml contains 3 paragraphs"
+  },
+  {
+    "evidenceId": "f0000002-080-4000-9000-000000000008",
+    "caseIndex": 2,
+    "caseId": "CASE-IN-002",
+    "caseSlug": "nithari",
+    "path": "training-datasets/nithari/data/nithari_reference.wav",
+    "filename": "nithari_reference.wav",
+    "mime": "audio/wav",
+    "category": "forensic-audio",
+    "size": 24044,
+    "sha256": "93f496b913493763a9fc168a3a1635e851f01842f77fd660b390316d65158051",
+    "classification": "SYNTHETIC-TRAINING",
+    "source": "Synthetic file generated for the Nithari Serial Killings training set - not an original exhibit",
+    "compatibleTools": [
+      "VoiceProof",
+      "Metadata Forensics",
+      "Timeline Generator",
+      "Evidence Vault"
+    ],
+    "expectedOutput": "WAV parses as 16-bit PCM mono 8 kHz, 1.5s; RMS ≈ -11 dBFS; no clipping"
   },
   {
     "evidenceId": "f0000003-000-4000-9000-000000000000",
@@ -543,6 +585,27 @@ export const TRAINING_FILES: TrainingFileRecord[] = [
     "expectedOutput": "DOCX opens as ZIP; word/document.xml contains 3 paragraphs"
   },
   {
+    "evidenceId": "f0000003-080-4000-9000-000000000008",
+    "caseIndex": 3,
+    "caseId": "CASE-IN-003",
+    "caseSlug": "aarushi-hemraj",
+    "path": "training-datasets/aarushi-hemraj/data/aarushi-hemraj_reference.wav",
+    "filename": "aarushi-hemraj_reference.wav",
+    "mime": "audio/wav",
+    "category": "forensic-audio",
+    "size": 24044,
+    "sha256": "93f496b913493763a9fc168a3a1635e851f01842f77fd660b390316d65158051",
+    "classification": "SYNTHETIC-TRAINING",
+    "source": "Synthetic file generated for the Aarushi Talwar-Hemraj Case training set - not an original exhibit",
+    "compatibleTools": [
+      "VoiceProof",
+      "Metadata Forensics",
+      "Timeline Generator",
+      "Evidence Vault"
+    ],
+    "expectedOutput": "WAV parses as 16-bit PCM mono 8 kHz, 1.5s; RMS ≈ -11 dBFS; no clipping"
+  },
+  {
     "evidenceId": "f0000004-000-4000-9000-000000000000",
     "caseIndex": 4,
     "caseId": "CASE-IN-004",
@@ -715,6 +778,27 @@ export const TRAINING_FILES: TrainingFileRecord[] = [
       "Report Generator"
     ],
     "expectedOutput": "DOCX opens as ZIP; word/document.xml contains 3 paragraphs"
+  },
+  {
+    "evidenceId": "f0000004-080-4000-9000-000000000008",
+    "caseIndex": 4,
+    "caseId": "CASE-IN-004",
+    "caseSlug": "mumbai-2611",
+    "path": "training-datasets/mumbai-2611/data/mumbai-2611_reference.wav",
+    "filename": "mumbai-2611_reference.wav",
+    "mime": "audio/wav",
+    "category": "forensic-audio",
+    "size": 24044,
+    "sha256": "93f496b913493763a9fc168a3a1635e851f01842f77fd660b390316d65158051",
+    "classification": "SYNTHETIC-TRAINING",
+    "source": "Synthetic file generated for the 26/11 Mumbai Terror Attacks training set - not an original exhibit",
+    "compatibleTools": [
+      "VoiceProof",
+      "Metadata Forensics",
+      "Timeline Generator",
+      "Evidence Vault"
+    ],
+    "expectedOutput": "WAV parses as 16-bit PCM mono 8 kHz, 1.5s; RMS ≈ -11 dBFS; no clipping"
   },
   {
     "evidenceId": "f0000005-000-4000-9000-000000000000",
@@ -891,6 +975,27 @@ export const TRAINING_FILES: TrainingFileRecord[] = [
     "expectedOutput": "DOCX opens as ZIP; word/document.xml contains 3 paragraphs"
   },
   {
+    "evidenceId": "f0000005-080-4000-9000-000000000008",
+    "caseIndex": 5,
+    "caseId": "CASE-IN-005",
+    "caseSlug": "sheena-bora",
+    "path": "training-datasets/sheena-bora/data/sheena-bora_reference.wav",
+    "filename": "sheena-bora_reference.wav",
+    "mime": "audio/wav",
+    "category": "forensic-audio",
+    "size": 24044,
+    "sha256": "93f496b913493763a9fc168a3a1635e851f01842f77fd660b390316d65158051",
+    "classification": "SYNTHETIC-TRAINING",
+    "source": "Synthetic file generated for the Sheena Bora Murder Investigation training set - not an original exhibit",
+    "compatibleTools": [
+      "VoiceProof",
+      "Metadata Forensics",
+      "Timeline Generator",
+      "Evidence Vault"
+    ],
+    "expectedOutput": "WAV parses as 16-bit PCM mono 8 kHz, 1.5s; RMS ≈ -11 dBFS; no clipping"
+  },
+  {
     "evidenceId": "f0000006-000-4000-9000-000000000000",
     "caseIndex": 6,
     "caseId": "CASE-IN-006",
@@ -1063,6 +1168,27 @@ export const TRAINING_FILES: TrainingFileRecord[] = [
       "Report Generator"
     ],
     "expectedOutput": "DOCX opens as ZIP; word/document.xml contains 3 paragraphs"
+  },
+  {
+    "evidenceId": "f0000006-080-4000-9000-000000000008",
+    "caseIndex": 6,
+    "caseId": "CASE-IN-006",
+    "caseSlug": "narada",
+    "path": "training-datasets/narada/data/narada_reference.wav",
+    "filename": "narada_reference.wav",
+    "mime": "audio/wav",
+    "category": "forensic-audio",
+    "size": 24044,
+    "sha256": "93f496b913493763a9fc168a3a1635e851f01842f77fd660b390316d65158051",
+    "classification": "SYNTHETIC-TRAINING",
+    "source": "Synthetic file generated for the Narada Sting Operation Case training set - not an original exhibit",
+    "compatibleTools": [
+      "VoiceProof",
+      "Metadata Forensics",
+      "Timeline Generator",
+      "Evidence Vault"
+    ],
+    "expectedOutput": "WAV parses as 16-bit PCM mono 8 kHz, 1.5s; RMS ≈ -11 dBFS; no clipping"
   },
   {
     "evidenceId": "f0000007-000-4000-9000-000000000000",
@@ -1239,6 +1365,27 @@ export const TRAINING_FILES: TrainingFileRecord[] = [
     "expectedOutput": "DOCX opens as ZIP; word/document.xml contains 3 paragraphs"
   },
   {
+    "evidenceId": "f0000007-080-4000-9000-000000000008",
+    "caseIndex": 7,
+    "caseId": "CASE-IN-007",
+    "caseSlug": "nirav-modi-pnb",
+    "path": "training-datasets/nirav-modi-pnb/data/nirav-modi-pnb_reference.wav",
+    "filename": "nirav-modi-pnb_reference.wav",
+    "mime": "audio/wav",
+    "category": "forensic-audio",
+    "size": 24044,
+    "sha256": "93f496b913493763a9fc168a3a1635e851f01842f77fd660b390316d65158051",
+    "classification": "SYNTHETIC-TRAINING",
+    "source": "Synthetic file generated for the Nirav Modi-PNB Fraud Case training set - not an original exhibit",
+    "compatibleTools": [
+      "VoiceProof",
+      "Metadata Forensics",
+      "Timeline Generator",
+      "Evidence Vault"
+    ],
+    "expectedOutput": "WAV parses as 16-bit PCM mono 8 kHz, 1.5s; RMS ≈ -11 dBFS; no clipping"
+  },
+  {
     "evidenceId": "f0000008-000-4000-9000-000000000000",
     "caseIndex": 8,
     "caseId": "CASE-IN-008",
@@ -1411,6 +1558,27 @@ export const TRAINING_FILES: TrainingFileRecord[] = [
       "Report Generator"
     ],
     "expectedOutput": "DOCX opens as ZIP; word/document.xml contains 3 paragraphs"
+  },
+  {
+    "evidenceId": "f0000008-080-4000-9000-000000000008",
+    "caseIndex": 8,
+    "caseId": "CASE-IN-008",
+    "caseSlug": "kerala-gold",
+    "path": "training-datasets/kerala-gold/data/kerala-gold_reference.wav",
+    "filename": "kerala-gold_reference.wav",
+    "mime": "audio/wav",
+    "category": "forensic-audio",
+    "size": 24044,
+    "sha256": "93f496b913493763a9fc168a3a1635e851f01842f77fd660b390316d65158051",
+    "classification": "SYNTHETIC-TRAINING",
+    "source": "Synthetic file generated for the Kerala Gold Smuggling Case training set - not an original exhibit",
+    "compatibleTools": [
+      "VoiceProof",
+      "Metadata Forensics",
+      "Timeline Generator",
+      "Evidence Vault"
+    ],
+    "expectedOutput": "WAV parses as 16-bit PCM mono 8 kHz, 1.5s; RMS ≈ -11 dBFS; no clipping"
   },
   {
     "evidenceId": "f0000009-000-4000-9000-000000000000",
@@ -1587,6 +1755,27 @@ export const TRAINING_FILES: TrainingFileRecord[] = [
     "expectedOutput": "DOCX opens as ZIP; word/document.xml contains 3 paragraphs"
   },
   {
+    "evidenceId": "f0000009-080-4000-9000-000000000008",
+    "caseIndex": 9,
+    "caseId": "CASE-IN-009",
+    "caseSlug": "vyapam",
+    "path": "training-datasets/vyapam/data/vyapam_reference.wav",
+    "filename": "vyapam_reference.wav",
+    "mime": "audio/wav",
+    "category": "forensic-audio",
+    "size": 24044,
+    "sha256": "93f496b913493763a9fc168a3a1635e851f01842f77fd660b390316d65158051",
+    "classification": "SYNTHETIC-TRAINING",
+    "source": "Synthetic file generated for the Vyapam Recruitment Scam training set - not an original exhibit",
+    "compatibleTools": [
+      "VoiceProof",
+      "Metadata Forensics",
+      "Timeline Generator",
+      "Evidence Vault"
+    ],
+    "expectedOutput": "WAV parses as 16-bit PCM mono 8 kHz, 1.5s; RMS ≈ -11 dBFS; no clipping"
+  },
+  {
     "evidenceId": "f0000010-000-4000-9000-000000000000",
     "caseIndex": 10,
     "caseId": "CASE-IN-010",
@@ -1759,5 +1948,26 @@ export const TRAINING_FILES: TrainingFileRecord[] = [
       "Report Generator"
     ],
     "expectedOutput": "DOCX opens as ZIP; word/document.xml contains 3 paragraphs"
+  },
+  {
+    "evidenceId": "f0000010-080-4000-9000-000000000008",
+    "caseIndex": 10,
+    "caseId": "CASE-IN-010",
+    "caseSlug": "rajiv-gandhi",
+    "path": "training-datasets/rajiv-gandhi/data/rajiv-gandhi_reference.wav",
+    "filename": "rajiv-gandhi_reference.wav",
+    "mime": "audio/wav",
+    "category": "forensic-audio",
+    "size": 24044,
+    "sha256": "93f496b913493763a9fc168a3a1635e851f01842f77fd660b390316d65158051",
+    "classification": "SYNTHETIC-TRAINING",
+    "source": "Synthetic file generated for the Rajiv Gandhi Assassination Investigation training set - not an original exhibit",
+    "compatibleTools": [
+      "VoiceProof",
+      "Metadata Forensics",
+      "Timeline Generator",
+      "Evidence Vault"
+    ],
+    "expectedOutput": "WAV parses as 16-bit PCM mono 8 kHz, 1.5s; RMS ≈ -11 dBFS; no clipping"
   }
 ]

@@ -176,6 +176,27 @@
         "Report Generator"
       ],
       "expectedOutput": "DOCX opens as ZIP; word/document.xml contains 3 paragraphs"
+    },
+    {
+      "evidenceId": "f0000003-080-4000-9000-000000000008",
+      "caseIndex": 3,
+      "caseId": "CASE-IN-003",
+      "caseSlug": "aarushi-hemraj",
+      "path": "training-datasets/aarushi-hemraj/data/aarushi-hemraj_reference.wav",
+      "filename": "aarushi-hemraj_reference.wav",
+      "mime": "audio/wav",
+      "category": "forensic-audio",
+      "size": 24044,
+      "sha256": "93f496b913493763a9fc168a3a1635e851f01842f77fd660b390316d65158051",
+      "classification": "SYNTHETIC-TRAINING",
+      "source": "Synthetic file generated for the Aarushi Talwar-Hemraj Case training set - not an original exhibit",
+      "compatibleTools": [
+        "VoiceProof",
+        "Metadata Forensics",
+        "Timeline Generator",
+        "Evidence Vault"
+      ],
+      "expectedOutput": "WAV parses as 16-bit PCM mono 8 kHz, 1.5s; RMS ≈ -11 dBFS; no clipping"
     }
   ]
 }
