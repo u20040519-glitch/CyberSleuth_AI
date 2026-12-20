@@ -13,6 +13,7 @@
 // =============================================================================
 
 import { DEMO } from './demo/data'
+import { extendDemoSnapshot } from './demo/dataset'
 
 const ACCESS_KEY = 'cybersleuth_access_token'
 const REFRESH_KEY = 'cybersleuth_refresh_token'
@@ -115,6 +116,10 @@ function authError(message: string): never {
 // Snapshot helpers
 // ---------------------------------------------------------------------------
 const snapshot: any = DEMO as any
+// Extend the seeded snapshot with the real-case-archetype dataset (12 evidence
+// entries, 2 investigations, module results and reports), keeping it labelled
+// as demo data throughout.
+extendDemoSnapshot(snapshot)
 
 const investigationIds: string[] = Object.keys(snapshot.investigations)
 
