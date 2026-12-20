@@ -8,6 +8,7 @@
 // =============================================================================
 
 import type { ReactNode } from 'react'
+import { AlertTriangle, ShieldAlert, ShieldCheck } from 'lucide-react'
 
 export type ThreatState = 'collected' | 'suspicious' | 'threat' | 'analysing' | 'verified'
 
@@ -142,7 +143,7 @@ export function ThreatFileCard({
         className="relative flex w-full flex-col gap-3 p-4 text-left"
         aria-expanded={expanded}
       >
-        <div className="flex items-start gap-3">
+        <div className="flex items-start justify-between gap-3">
           <span
             className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border ${meta.border} bg-gradient-to-br from-white/10 via-white/[0.03] to-transparent shadow-[inset_0_0_14px_rgba(255,255,255,0.05)] ${state === 'threat' ? 'text-error' : state === 'suspicious' ? 'text-warning' : state === 'analysing' ? 'text-primary-purple' : state === 'verified' ? 'text-success' : 'text-primary-blue'}`}
           >
@@ -152,15 +153,6 @@ export function ThreatFileCard({
               icon
             )}
           </span>
-          <span className="min-w-0 flex-1">
-            <span className="block truncate text-sm font-semibold text-text-main" title={fileName}>
-              {fileName}
-            </span>
-            <span className="mt-0.5 block truncate text-[10px] text-text-secondary/70">
-              {fileType}
-              {fileSize ? ` · ${fileSize}` : ''}
-            </span>
-          </span>
           <span
             className={`shrink-0 rounded-full border px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wider ${meta.chip}`}
           >
@@ -169,26 +161,38 @@ export function ThreatFileCard({
           </span>
         </div>
 
-        <div className="grid grid-cols-2 gap-x-4 gap-y-1 text-[10px] text-text-secondary/80">
-          {caseId && (
-            <span className="truncate">
-              <span className="text-text-secondary/50">Case: </span>
-              <span className="font-mono text-success">{caseId}</span>
-            </span>
-          )}
-          {uploadedAt && (
-            <span className="truncate">
-              <span className="text-text-secondary/50">Uploaded: </span>
-              {uploadedAt}
-            </span>
-          )}
-          <span className="truncate">
-            <span className="text-text-secondary/50">Exam: </span>
-            {status || '—'}
+        <div className="min-w-0">
+          <span className="block truncate text-sm font-semibold text-text-main" title={fileName}>
+            {fileName}
           </span>
-          <span className="truncate" title="Hash verification checks file integrity, not malware safety">
-            <span className="text-text-secondary/50">Hash: </span>
-            <span className={hash ? 'text-success' : 'text-warning'}>{hash ? 'verified' : 'unavailable'}</span>
+          <span className="mt-1 block truncate text-[10px] uppercase tracking-wide text-text-secondary/80">
+            {fileType}
+            {fileSize ? ` · ${fileSize}` : ''}
+            {caseId ? ` · ${caseId}` : ''}
+          </span>
+        </div>
+
+        <div className="flex items-center justify-between gap-2 border-t border-white/10 pt-2.5">
+          <span className="min-w-0 truncate text-[10px] text-text-secondary/80">
+            {state === 'analysing'
+              ? 'Analysis in progress'
+              : state === 'threat'
+              ? 'Detection recorded'
+              : state === 'suspicious'
+              ? 'Requires examination'
+              : state === 'verified'
+              ? 'Hash comparison passed'
+              : hash
+              ? 'SHA-256 recorded'
+              : 'Awaiting examination'}
+            <span className="ml-2 text-text-secondary/40">· {status || '—'}</span>
+            {uploadedAt && <span className="ml-2 text-text-secondary/40">· {uploadedAt}</span>}
+          </span>
+          <span
+            className={state === 'threat' ? 'shrink-0 text-error' : state === 'suspicious' ? 'shrink-0 text-warning' : state === 'analysing' ? 'shrink-0 text-primary-purple' : state === 'verified' ? 'shrink-0 text-success' : 'shrink-0 text-primary-cyan'}
+            title="Hash verification checks file integrity, not malware safety"
+          >
+            {state === 'suspicious' ? <AlertTriangle size={13} /> : state === 'threat' ? <ShieldAlert size={13} /> : <ShieldCheck size={13} />}
           </span>
         </div>
       </button>
