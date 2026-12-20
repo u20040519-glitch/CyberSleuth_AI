@@ -12,9 +12,10 @@ import {
   ScanLine,
   ShieldAlert,
   ShieldCheck,
+  Network,
 } from 'lucide-react'
 import { useAuth } from '@/context/AuthContext'
-import { dashboardAPI, investigationsAPI, evidenceAPI } from '@/services/api'
+import { dashboardAPI, investigationsAPI, evidenceAPI, DEMO_MODE } from '@/services/api'
 
 const CHART_CYAN = '#00d9ff'
 const CHART_AMBER = '#f59e0b'
@@ -96,12 +97,27 @@ export function InvestigatorDashboardPage() {
     [investigations],
   )
 
+  // Real per-module analysis counts from the dashboard API ({ module: runs }).
+  const moduleEntries = useMemo(
+    () => Object.entries((stats?.module_runs || {}) as Record<string, number>)
+      .sort((a, b) => b[1] - a[1]),
+    [stats],
+  )
+  const maxModuleRuns = moduleEntries.length > 0 ? moduleEntries[0][1] : 1
+
   return (
     <div className="space-y-4">
       {/* Header with user info and role switch */}
       <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between">
         <div>
-          <h2 className="text-xl font-bold tracking-tight text-text-main">Investigator Dashboard</h2>
+          <div className="flex items-center gap-2">
+            <h2 className="text-xl font-bold tracking-tight text-text-main">Investigator Dashboard</h2>
+            {DEMO_MODE && (
+              <span className="rounded-full border border-primary-purple/40 bg-primary-purple/10 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-primary-purple">
+                Sample data
+              </span>
+            )}
+          </div>
           <p className="mt-1 text-xs text-text-secondary">Your case management and forensic analysis</p>
         </div>
         <div className="flex items-center gap-2">
@@ -109,7 +125,7 @@ export function InvestigatorDashboardPage() {
             {user?.full_name || 'Investigator'}
           </span>
           <button
-            onClick={() => navigate('/auth/login')}
+            onClick={() => navigate('/login')}
             className="rounded-lg border border-border p-2 text-text-secondary hover:text-text-main" title="Switch role or logout"
           >
             {(user.role as string) === 'supervisor' ? 'Switch to Investigator' : 'Supervisor Login'}
@@ -226,66 +242,45 @@ export function InvestigatorDashboardPage() {
 
         {/* CENTRE COLUMN - Analysis & Tools */}
         <div className="xl:col-span-5 space-y-4">
-          {/* Module Runs */}
+          {/* Module Runs - real analysis counts from the dashboard API */}
           <section className="panel">
             <div className="panel-head"><span className="panel-title">My Analyses</span></div>
             <div className="panel-body space-y-2">
-              {investigations.length === 0 ? (
+              {moduleEntries.length === 0 ? (
                 <p className="text-[11px] text-text-secondary/60">No analyses recorded.</p>
-              ) : investigations.slice(0, 4).map((m, i) => (
-                <div key={i} className="flex items-center gap-2 text-[10px]">
-                  <span className="w-14 truncate text-text-secondary">{m.module || 'Forensic'}</span>
+              ) : moduleEntries.map(([name, runs]) => (
+                <div key={name} className="flex items-center gap-2 text-[10px]">
+                  <span className="w-16 truncate capitalize text-text-secondary">{name}</span>
                   <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-secondary">
                     <div
                       className="h-full rounded-full bg-primary-cyan"
-                      style={{ width: `${Math.min(100, (i + 1) * 25)}%` }}/>
+                      style={{ width: `${Math.round((runs / maxModuleRuns) * 100)}%` }}/>
                   </div>
-                  <span className="w-4 text-right text-text-main">{m.runs || 0}</span>
+                  <span className="w-4 text-right text-text-main">{runs}</span>
                 </div>
               ))}
             </div>
           </section>
 
-          {/* Quick Access - Investigator Tools */}
+          {/* Quick Access - Investigator Tools (one card per tool) */}
           <section className="panel">
             <div className="panel-head"><span className="panel-title">Quick Actions</span></div>
             <div className="panel-body space-y-3">
-              {[1, 2, 3, 4].map((i) => (
-                <div key={i} className="flex items-center gap-3 p-3 bg-secondary/30 rounded-lg border border-border/30 hover:bg-secondary/50 hover:transition-all hover:duration-200">
+              {[
+                { to: '/deeptrace', icon: ScanLine, title: 'Forensic Analysis', sub: 'DeepTrace image/video analysis' },
+                { to: '/evidence/upload', icon: FileScan, title: 'Upload Evidence', sub: 'Add new evidence files' },
+                { to: '/reports', icon: FileText, title: 'View Reports', sub: 'My generated PDFs' },
+                { to: '/correlation', icon: Network, title: 'Correlation Map', sub: 'Link findings across modules' },
+              ].map((action) => (
+                <div key={action.to} className="flex items-center gap-3 p-3 bg-secondary/30 rounded-lg border border-border/30 hover:bg-secondary/50 hover:transition-all hover:duration-200">
                   <div className="w-10 h-10 rounded-lg bg-primary-cyan/20 flex items-center justify-center flex-shrink-0">
-                    <Link to={`/deeptrace`} className="text-primary-cyan text-xs">
-                      <ScanLine size={18} />
+                    <Link to={action.to} className="text-primary-cyan text-xs" aria-label={action.title}>
+                      <action.icon size={18} />
                     </Link>
                   </div>
                   <div>
-                    <div className="font-medium text-text-main">Forensic Analysis</div>
-                    <div className="text-[9px] text-text-secondary/60">DeepTrace image/video analysis</div>
-                  </div>
-                </div>
-              ))}
-              {[1, 2, 3].map((i) => (
-                <div key={i + 4} className="flex items-center gap-3 p-3 bg-secondary/30 rounded-lg border border-border/30 hover:bg-secondary/50 hover:transition-all hover:duration-200">
-                  <div className="w-10 h-10 rounded-lg bg-primary-cyan/20 flex items-center justify-center flex-shrink-0">
-                    <Link to={`/evidence/upload`} className="text-primary-cyan text-xs">
-                      <FileScan size={18} />
-                    </Link>
-                  </div>
-                  <div>
-                    <div className="font-medium text-text-main">Upload Evidence</div>
-                    <div className="text-[9px] text-text-secondary/60">Add new evidence files</div>
-                  </div>
-                </div>
-              ))}
-              {[1, 2].map((i) => (
-                <div key={i + 5} className="flex items-center gap-3 p-3 bg-secondary/30 rounded-lg border border-border/30 hover:bg-secondary/50 hover:transition-all hover:duration-200">
-                  <div className="w-10 h-10 rounded-lg bg-primary-cyan/20 flex items-center justify-center flex-shrink-0">
-                    <Link to={`/reports`} className="text-primary-cyan text-xs">
-                      <FileText size={18} />
-                    </Link>
-                  </div>
-                  <div>
-                    <div className="font-medium text-text-main">View Reports</div>
-                    <div className="text-[9px] text-text-secondary/60">My generated PDFs</div>
+                    <Link to={action.to} className="font-medium text-text-main hover:text-primary-cyan">{action.title}</Link>
+                    <div className="text-[9px] text-text-secondary/60">{action.sub}</div>
                   </div>
                 </div>
               ))}
@@ -331,8 +326,8 @@ export function InvestigatorDashboardPage() {
                     {i + 1}
                   </span>
                   <span className="min-w-0 flex-1 truncate text-[9px] text-text-main">{step.case_id}</span>
-                  <span className={`text-[8px] font-semibold uppercase ${step.state === 'Resolve' ? 'text-success' : step.state === 'Monitoring' ? 'text-warning' : 'text-error'}`}>
-                    {step.state}
+                  <span className={`text-[8px] font-semibold uppercase ${step.status === 'closed' ? 'text-success' : step.status === 'review' ? 'text-warning' : 'text-primary-cyan'}`}>
+                    {step.status}
                   </span>
                 </div>
               ))}

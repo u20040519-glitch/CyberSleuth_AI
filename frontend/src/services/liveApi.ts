@@ -165,13 +165,20 @@ export const investigationsAPI = {
 export const evidenceAPI = {
   list: (params?: { investigation_id?: string }) =>
     apiClient.get<any[]>('/evidence', { params }),
-  upload: (file: File, investigationId: string) => {
+  upload: (file: File, investigationId: string, onProgress?: (percent: number) => void) => {
     const formData = new FormData()
     formData.append('file', file)
     formData.append('investigation_id', investigationId)
     return apiClient.post<any>('/evidence/upload', formData, {
       headers: { 'Content-Type': 'multipart/form-data' },
       timeout: 300000,
+      ...(onProgress
+        ? {
+            onUploadProgress: (e: any) => {
+              if (e?.total) onProgress(Math.min(99, Math.round((e.loaded / e.total) * 100)))
+            },
+          }
+        : {}),
     })
   },
   get: (id: string) => apiClient.get<any>(`/evidence/${id}`),

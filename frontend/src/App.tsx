@@ -7,6 +7,9 @@ import { AuthProvider } from '@/context/AuthContext'
 import { Layout } from '@/components/layout/Layout'
 import { ProtectedRoute, GuestRoute } from '@/components/RouteGuard'
 
+// Public landing page (hero homepage)
+import { LandingPage } from '@/pages/LandingPage'
+
 // Auth pages (guest)
 import { LoginPage } from '@/pages/LoginPage'
 import { RegisterPage } from '@/pages/RegisterPage'
@@ -37,13 +40,15 @@ export default function App() {
     <AuthProvider>
       <BrowserRouter basename={basename}>
         <Routes>
+          {/* Public landing page - signed-in visitors are redirected inside */}
+          <Route path="/" element={<LandingPage />} />
+
           {/* Guest routes */}
           <Route path="/login" element={<GuestRoute><LoginPage /></GuestRoute>} />
           <Route path="/register" element={<GuestRoute><RegisterPage /></GuestRoute>} />
 
           {/* Protected routes (with layout) - role-based dashboard routing */}
           <Route element={<ProtectedRoute><Layout /></ProtectedRoute>}>
-            <Route index element={<Navigate to="/investigator" replace />} />
             <Route path="supervisor" element={<DashboardRouter />} />
             <Route path="investigator" element={<DashboardRouter />} />
             <Route path="investigations" element={<InvestigationsPage />} />

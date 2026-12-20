@@ -8,26 +8,27 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Premium dark palette - hex values match the CSS custom properties
-        // defined in src/index.css (:root and .dark blocks).
-        background: '#080B16',
-        sidebar: '#0e121a',
-        'sidebar-bg': '#0e121a',
+        // Premium palette (master prompt): deep midnight backgrounds,
+        // electric blue / cyan / violet accents, soft off-white text and
+        // translucent white borders. Values mirror src/index.css variables.
+        background: '#080B14',
+        sidebar: '#0B1020',
+        'sidebar-bg': '#0B1020',
         card: '#181E2F',
         'card-hover': '#212A3C',
-        secondary: '#101629',
-        border: '#1E293B',
+        secondary: '#101626',
+        border: 'rgba(255,255,255,0.10)',
         primary: {
-          blue: '#3867FF',
-          cyan: '#00D9FF',
-          purple: '#8B5CF6',
+          blue: '#477BFF',
+          cyan: '#38D9FF',
+          purple: '#8957FF',
         },
         text: {
-          main: '#F8FAFC',
-          secondary: '#94A3B8',
+          main: '#F7F8FC',
+          secondary: '#929CB2',
           muted: '#64748B',
         },
-        'muted-fg': '#94A3B8',
+        'muted-fg': '#929CB2',
         success: '#22C55E',
         warning: '#F59E0B',
         error: '#EF4444',
@@ -37,7 +38,9 @@ export default {
       fontFamily: {
         sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
         mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
-        display: ['Poppins', 'Georgia', 'serif'],
+        display: ['Syne', 'Inter', 'Georgia', 'serif'],
+        // Kept for any legacy `font-display` usage referring to the old stack.
+        poppins: ['Poppins', 'Inter', 'sans-serif'],
       },
       borderRadius: {
         lg: '0.6rem',
@@ -46,13 +49,13 @@ export default {
       },
       boxShadow: {
         'cyber': '0 4px 20px rgba(0, 0, 0, 0.45)',
-        'cyber-cyan': '0 0 24px rgba(0, 217, 255, 0.18)',
-        'cyber-cyan-strong': '0 0 36px rgba(0, 217, 255, 0.32)',
-        'glow-blue': '0 0 20px rgba(56, 103, 255, 0.35)',
-        'glow-cyan': '0 0 20px rgba(0, 217, 255, 0.30)',
-        'glow-purple': '0 0 20px rgba(139, 92, 246, 0.30)',
+        'cyber-cyan': '0 0 24px rgba(56, 217, 255, 0.18)',
+        'cyber-cyan-strong': '0 0 36px rgba(56, 217, 255, 0.32)',
+        'glow-blue': '0 0 20px rgba(71, 123, 255, 0.35)',
+        'glow-cyan': '0 0 20px rgba(56, 217, 255, 0.30)',
+        'glow-purple': '0 0 20px rgba(137, 87, 255, 0.30)',
         'glow-amber': '0 0 20px rgba(245, 158, 11, 0.28)',
-        'inset-glow': 'inset 0 0 20px rgba(0, 217, 255, 0.08)',
+        'inset-glow': 'inset 0 0 20px rgba(56, 217, 255, 0.08)',
         'card-shadow': '0 4px 20px rgba(0, 0, 0, 0.4)',
       },
       animation: {
@@ -101,26 +104,26 @@ export default {
           borderRadius: '0.6rem',
         },
         '.gradient-bg': {
-          background: 'linear-gradient(135deg, #080B16 0%, #101629 100%)',
+          background: 'linear-gradient(135deg, #080B14 0%, #101626 100%)',
         },
         '.cyber-hero': {
-          background: 'linear-gradient(180deg, #080B16, #101629)',
+          background: 'linear-gradient(180deg, #080B14, #101626)',
         },
         '.btn-primary': {
-          background: 'linear-gradient(135deg, #3867FF, #00D9FF)',
-          color: '#080B16',
+          background: 'linear-gradient(135deg, #477BFF, #38D9FF)',
+          color: '#080B14',
           '&:hover': {
-            background: 'linear-gradient(135deg, #00D9FF, #3867FF)',
-            boxShadow: '0 0 24px rgba(0, 217, 255, 0.4)',
+            background: 'linear-gradient(135deg, #38D9FF, #477BFF)',
+            boxShadow: '0 0 24px rgba(56, 217, 255, 0.4)',
           },
         },
         '.btn-secondary': {
-          background: 'rgba(139, 92, 246, 0.15)',
-          color: '#8B5CF6',
-          border: '1px solid rgba(139, 92, 246, 0.3)',
+          background: 'rgba(137, 87, 255, 0.15)',
+          color: '#8957FF',
+          border: '1px solid rgba(137, 87, 255, 0.3)',
           '&:hover': {
-            background: 'rgba(139, 92, 246, 0.25)',
-            borderColor: '#8B5CF6',
+            background: 'rgba(137, 87, 255, 0.25)',
+            borderColor: '#8957FF',
           },
         },
         '.nav-link': {
@@ -132,7 +135,7 @@ export default {
             left: '0',
             width: '0',
             height: '2px',
-            background: 'linear-gradient(90deg, #3867FF, #00D9FF)',
+            background: 'linear-gradient(90deg, #477BFF, #38D9FF)',
             transition: 'width 0.3s ease',
           },
           '&:hover::after': {

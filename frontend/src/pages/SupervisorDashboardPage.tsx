@@ -6,7 +6,9 @@ import {
   ChevronRight,
   Clock,
   Database,
+  FileBarChart,
   FileText,
+  FolderOpen,
   ShieldAlert,
   ShieldCheck,
   TrendingUp,
@@ -20,7 +22,7 @@ import {
   ResponsiveContainer,
 } from 'recharts'
 import { useAuth } from '@/context/AuthContext'
-import { dashboardAPI, investigationsAPI, evidenceAPI } from '@/services/api'
+import { dashboardAPI, investigationsAPI, evidenceAPI, DEMO_MODE } from '@/services/api'
 
 const CHART_GRID = '#1d333a'
 const CHART_TEXT = '#8aa4ac'
@@ -93,6 +95,14 @@ export function SupervisorDashboardPage() {
     [investigations],
   )
 
+  // Real per-module analysis counts from the dashboard API ({ module: runs }).
+  const moduleEntries = useMemo(
+    () => Object.entries((stats?.module_runs || {}) as Record<string, number>)
+      .sort((a, b) => b[1] - a[1]),
+    [stats],
+  )
+  const maxModuleRuns = moduleEntries.length > 0 ? moduleEntries[0][1] : 1
+
   const tooltipStyle = {
     background: '#101d22',
     border: '1px solid #1d333a',
@@ -106,7 +116,14 @@ export function SupervisorDashboardPage() {
       {/* Header with user info and logout */}
       <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between">
         <div>
-          <h2 className="text-xl font-bold tracking-tight text-text-main">Supervisor Dashboard</h2>
+          <div className="flex items-center gap-2">
+            <h2 className="text-xl font-bold tracking-tight text-text-main">Supervisor Dashboard</h2>
+            {DEMO_MODE && (
+              <span className="rounded-full border border-primary-purple/40 bg-primary-purple/10 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-primary-purple">
+                Sample data
+              </span>
+            )}
+          </div>
           <p className="mt-1 text-xs text-text-secondary">Investigation management and oversight</p>
         </div>
         <div className="flex items-center gap-2">
@@ -121,8 +138,8 @@ export function SupervisorDashboardPage() {
               <ArrowRight size={15} /> New Investigation
             </Link>
           </button>
-          <button onClick={() => navigate('/auth/login')} className="rounded-lg border border-border p-2 text-text-secondary hover:text-text-main" title="Switch role">
-            <Link to="/auth/login">
+          <button onClick={() => navigate('/login')} className="rounded-lg border border-border p-2 text-text-secondary hover:text-text-main" title="Switch role">
+            <Link to="/login">
               {user.role === 'supervisor' ? 'Switch to Investigator' : 'Supervisor Login'}
             </Link>
           </button>
@@ -333,7 +350,7 @@ export function SupervisorDashboardPage() {
                     {c.priority === 'critical' ? '!' : c.priority === 'high' ? '!!' : ''}
                   </span>
                   <span className="min-w-0 flex-1 truncate text-[10px] text-text-main">{c.title}</span>
-                  <span className="text-[8px] font-semibold uppercase ${c.status === 'review' ? 'text-warning' : c.status === 'closed' ? 'text-success' : 'text-text-secondary'}">
+                  <span className={`text-[8px] font-semibold uppercase ${c.status === 'review' ? 'text-warning' : c.status === 'closed' ? 'text-success' : 'text-text-secondary'}`}>
                     {c.status}
                   </span>
                 </div>
@@ -341,21 +358,21 @@ export function SupervisorDashboardPage() {
             </div>
           </section>
 
-          {/* Module Activity (Supervisor Overview) */}
+          {/* Module Activity (Supervisor Overview) - real analysis counts */}
           <section className="panel">
             <div className="panel-head"><span className="panel-title">Module Activity Overview</span></div>
             <div className="panel-body space-y-2">
-              {investigations.length === 0 ? (
-                <p className="text-[11px] text-text-secondary/60">No investigations recorded.</p>
-              ) : investigations.slice(0, 4).map((m, i) => (
-                <div key={i} className="flex items-center gap-2 text-[10px]">
-                  <span className="w-16 truncate text-text-secondary">{m.module || 'Unknown'}</span>
+              {moduleEntries.length === 0 ? (
+                <p className="text-[11px] text-text-secondary/60">No analyses recorded.</p>
+              ) : moduleEntries.map(([name, runs]) => (
+                <div key={name} className="flex items-center gap-2 text-[10px]">
+                  <span className="w-16 truncate capitalize text-text-secondary">{name}</span>
                   <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-secondary">
                     <div
                       className="h-full rounded-full bg-primary-cyan"
-                      style={{ width: `${Math.min(100, (i + 1) * 25)}%` }}/>
+                      style={{ width: `${Math.round((runs / maxModuleRuns) * 100)}%` }}/>
                   </div>
-                  <span className="w-5 text-right text-text-main">{m.runs || 0}</span>
+                  <span className="w-5 text-right text-text-main">{runs}</span>
                 </div>
               ))}
             </div>
@@ -364,42 +381,34 @@ export function SupervisorDashboardPage() {
 
         {/* RIGHT COLUMN - Supervisor Controls */}
         <div className="xl:col-span-3 space-y-4">
-          {/* Supervisor Actions */}
+          {/* Supervisor Actions - one card per control */}
           <section className="panel">
             <div className="panel-head"><span className="panel-title">Supervisor Controls</span></div>
             <div className="panel-body space-y-3">
-              {[1, 2, 3, 4, 5].map((i) => (
-                <div key={i} className="flex items-center gap-3 p-3 bg-secondary/30 rounded-lg border border-border/30 hover:bg-secondary/50 hover:transition-all hover:duration-200">
+              {[
+                { to: '/investigations', icon: FolderOpen, title: 'Manage Cases', sub: 'View and assign investigations' },
+                { to: '/investigations/create', icon: FileText, title: 'New Investigation', sub: 'Open a new case file' },
+                { to: '/reports', icon: FileBarChart, title: 'Generate Reports', sub: 'Batch PDF generation' },
+                { to: '/audit', icon: ShieldCheck, title: 'Audit Log', sub: 'Review custody events' },
+              ].map((action) => (
+                <div key={action.to} className="flex items-center gap-3 p-3 bg-secondary/30 rounded-lg border border-border/30 hover:bg-secondary/50 hover:transition-all hover:duration-200">
                   <div className="w-10 h-10 rounded-lg bg-primary-cyan/20 flex items-center justify-center flex-shrink-0">
-                    <Link to={`/investigations/create`} className="text-primary-cyan text-xs">
-                      <FileText size={18} />
+                    <Link to={action.to} className="text-primary-cyan text-xs" aria-label={action.title}>
+                      <action.icon size={18} />
                     </Link>
                   </div>
                   <div>
-                    <div className="font-medium text-text-main">Manage Cases</div>
-                    <div className="text-[9px] text-text-secondary/60">View and assign investigations</div>
-                  </div>
-                </div>
-              ))}
-              {[1, 2, 3].map((i) => (
-                <div key={i + 3} className="flex items-center gap-3 p-3 bg-secondary/30 rounded-lg border border-border/30 hover:bg-secondary/50 hover:transition-all hover:duration-200">
-                  <div className="w-10 h-10 rounded-lg bg-primary-cyan/20 flex items-center justify-center flex-shrink-0">
-                    <Link to={`/reports`} className="text-primary-cyan text-xs">
-                      <FileText size={18} />
-                    </Link>
-                  </div>
-                  <div>
-                    <div className="font-medium text-text-main">Generate Reports</div>
-                    <div className="text-[9px] text-text-secondary/60">Batch PDF generation</div>
+                    <Link to={action.to} className="font-medium text-text-main hover:text-primary-cyan">{action.title}</Link>
+                    <div className="text-[9px] text-text-secondary/60">{action.sub}</div>
                   </div>
                 </div>
               ))}
             </div>
           </section>
 
-          {/* Investigator Performance */}
+          {/* Case Workload - real per-case metrics (owner, evidence, analyses) */}
           <section className="panel">
-            <div className="panel-head"><span className="panel-title">Investigator Performance</span></div>
+            <div className="panel-head"><span className="panel-title">Case Workload</span></div>
             <div className="panel-body space-y-3">
               {investigations.length === 0 ? (
                 <p className="text-[10px] text-text-secondary/60">No investigator data available.</p>
@@ -408,7 +417,10 @@ export function SupervisorDashboardPage() {
                   {investigations.slice(0, 6).map((inv) => (
                     <div key={inv.id} className="p-2 rounded-lg bg-secondary border border-border/30">
                       <div className="text-[9px] font-medium text-text-main truncate">{inv.case_id}</div>
-                      <div className="text-[8px] text-text-secondary/60">Cases: {inv.total_cases || 0}</div>
+                      <div className="text-[8px] text-text-secondary/60 truncate">{inv.owner_name || 'Unassigned'}</div>
+                      <div className="text-[8px] text-text-secondary">
+                        {inv.evidence_count || 0} files · {inv.analysis_count || 0} runs
+                      </div>
                       <div className="text-[8px] text-text-secondary">Status: {inv.status}</div>
                     </div>
                   ))}
