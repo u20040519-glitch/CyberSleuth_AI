@@ -1,12 +1,9 @@
 import { useEffect, useState } from 'react'
 import { Card, CardHeader } from '@/ui/Card'
-import { Badge } from '@/ui/Badge'
 import { Button } from '@/ui/Button'
 import { EmptyState } from '@/ui/EmptyState'
-import { LoadingSpinner } from '@/ui/LoadingSpinner'
-import { FileText, Download, AlertCircle, ShieldCheck } from 'lucide-react'
+import { FileText } from 'lucide-react'
 import { investigationsAPI, reportsAPI } from '@/services/api'
-import { formatDateTime, truncateHash, formatBytes } from '@/utils/format'
 import { useNavigate } from 'react-router-dom'
 import { useNotification } from '@/components/ApiStatus'
 
@@ -16,35 +13,16 @@ export function ReportsPage() {
   const [investigations, setInvestigations] = useState<any[]>([])
   const [investigationId, setInvestigationId] = useState('')
   const [reports, setReports] = useState<any[]>([])
-  const [loading, setLoading] = useState(false)
-  const [generating, setGenerating] = useState(false)
   const [error, setError] = useState<string | null>(null)
-  const [downloadingId, setDownloadingId] = useState<string | null>(null)
+  const [generating, setGenerating] = useState(false)
 
   useEffect(() => {
-    investigationsAPI
-      .list()
-      .then((res) => setInvestigations(res.data || []))
-      .catch(() => setError('Investigations could not be loaded.'))
+    investigationsAPI.list().then((res) => setInvestigations(res.data || [])).catch(() => setError('Investigations could not be loaded.'))
   }, [])
 
   useEffect(() => {
-    if (!investigationId) {
-      setReports([])
-      return
-    }
-    setLoading(true)
-    setError(null)
-    reportsAPI
-      .list(investigationId)
-      .then((res) => {
-        setReports(res.data || [])
-        setLoading(false)
-      })
-      .catch(() => {
-        setError('Reports for this investigation could not be loaded.')
-        setLoading(false)
-      })
+    if (!investigationId) { setReports([]); return }
+    ;(async () => { const res = await reportsAPI.list(investigationId); setReports(res.data || []) })()
   }, [investigationId])
 
   const refreshReports = async () => {
@@ -55,198 +33,77 @@ export function ReportsPage() {
 
   const handleGenerate = async () => {
     if (!investigationId) return
-    setGenerating(true)
-    setError(null)
+    setGenerating(true); setError(null)
     try {
       await reportsAPI.generate(investigationId)
       await refreshReports()
       showSuccess('Report generation initiated')
     } catch (err: any) {
-      const detail = err?.response?.data?.detail
-      setError(typeof detail === 'string' ? detail : 'Report generation failed. See the server log for details.')
+      setError(err?.response?.data?.detail || 'Report generation failed')
       showError('Report generation failed')
-    } finally {
-      setGenerating(false)
-    }
+    } finally { setGenerating(false) }
   }
 
-  const handleDownload = async (report: any) => {
-    setDownloadingId(report.id)
-    try {
-      const res = await reportsAPI.download(report.id)
-      const url = URL.createObjectURL(res.data as Blob)
-      const link = document.createElement('a')
-      link.href = url
-      link.download = `${(report.title || 'cybersleuth-report').replace(/[^a-z0-9-_]+/gi, '_')}.pdf`
-      document.body.appendChild(link)
-      link.click()
-      link.remove()
-      URL.revokeObjectURL(url)
-      showSuccess('Report downloaded successfully')
-    } catch {
-      setError('The report could not be downloaded.')
-      showError('Download failed')
-    } finally {
-      setDownloadingId(null)
+  const selectedInvestigation = investigations.find((inv: any) => inv.id === investigationId)
+  const reportTitle = reports.length > 0 ? reports[0].title : selectedInvestigation?.title || 'Untitled Report'
+
+  const summaryRows = selectedInvestigation ? (
+    <div className="grid grid-cols-2 gap-4 mb-4">
+      <div><p className="text-[10px] font-bold uppercase tracking-widest text-secondary/70">Summary</p><p className="mt-1 text-main">{selectedInvestigation.title || ''}{' '}{selectedInvestigation.description || '' || 'No summary available'}</p></div>
+      <div><p className="text-[10px] font-bold uppercase tracking-widest text-secondary/70">Reference</p><p className="mt-1 text-secondary">{selectedInvestigation.case_id || '—'}</p></div>
+    </div>
+  ) : null
+
+  const tagPills = selectedInvestigation ? (
+    <div className="flex gap-2 mb-4">
+      {['critical','high','medium','low','info'].filter((tag) => selectedInvestigation.priority?.toLowerCase() === tag || selectedInvestigation.status?.toLowerCase() === tag).map((tag) => {
+        const bg = tag === 'critical'||tag === 'high' ? 'rgba(239,68,68,0.15)' : tag === 'medium' ? 'rgba(245,158,11,0.15)' : tag === 'low' ? 'rgba(34,197,94,0.15)' : 'rgba(56,217,255,0.15)'
+        const c = tag === 'critical'||tag === 'high' ? 'text-error' : tag === 'medium' ? 'text-warning' : tag === 'low' ? 'text-success' : 'text-primary-cyan'
+        return <span key={tag} className="rounded-full px-2.5 py-0.5 text-[9px] font-semibold uppercase tracking-wider" style={{background: bg, color: c}}>{tag}</span>
+      })}
+    </div>
+  ) : null
+
+  const fieldLabels = ['adversary','industry','targeted','malware']
+  const fieldRowElements: any[] = []
+  fieldLabels.forEach((f) => {
+    if (selectedInvestigation[f]) {
+      fieldRowElements.push(
+        <div key={f} className="space-y-1"><p className="text-[10px] font-bold uppercase tracking-widest text-secondary/70">{f}</p><p className="mt-1 text-secondary">{selectedInvestigation[f]}</p></div>
+      )
     }
-  }
+  })
+
+  const fieldRows = fieldRowElements.length > 0 ? (
+    <div className="grid grid-cols-2 gap-4 mb-4">{fieldRowElements}</div>
+  ) : null
+
+  const barMetrics = [
+    {label:'EVIDENCE FILES', value: investigations.length, bg: 'linear-gradient(135deg,#477BFF,#38BFFF)'},
+    {label:'SHA-256 VERIFIED', value: investigations.filter((inv: any)=>inv.evidence?.some((e: any)=>e.sha256_hash)).length, bg: 'linear-gradient(135deg,#F59E0B,#FBBF24)'},
+    {label:'REPORTS GENERATED', value: reports.length, bg: 'linear-gradient(135deg,#8957FF,#A78BFA)'},
+    {label:'MODULE FINDINGS', value: 0, bg: 'linear-gradient(135deg,#EC4899,#F472B6)'},
+    {label:'CHAIN EVENTS', value: 0, bg: 'linear-gradient(135deg,#38D9FF,#67E8F9)'},
+  ]
+  const maxV = barMetrics.reduce((a,c)=>Math.max(a,c.value),0)
+  const barW = barMetrics.map((m)=>maxV===0?0:Math.round((m.value/maxV)*10))
 
   return (
-    <div className="space-y-6 min-h-screen">
+    <div className="bg-[color:var(--bg)] min-h-screen">
       <div className="flex items-center gap-2">
-        <Button
-          variant="ghost"
-          onClick={() => navigate(-1)}
-          className="text-text-secondary/60 hover:text-text-main lg:hidden"
-          aria-label="Back"
-        >
-          <FileText size={20} />
-        </Button>
-        <div>
-          <h2 className="text-2xl font-bold text-text-main">Forensic Reports</h2>
-          <p className="text-text-secondary">
-            Generate professional PDF forensic reports with chain-of-custody and integrity information.
-          </p>
-        </div>
+        <Button variant="ghost" onClick={()=>navigate(-1)} className="text-secondary/60 hover:text-main lg:hidden" aria-label="Back"><FileText size={20}/></Button>
+        <div><h2 className="text-2xl font-bold text-main">Forensic Reports</h2><p className="text-secondary">Generate professional PDF forensic reports with chain-of-custody and integrity information.</p></div>
       </div>
-
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Report Generation Form */}
-        <div className="lg:col-span-1">
-          <Card>
-            <CardHeader title="Generate Report" />
-            <div className="space-y-4">
-              <div className="space-y-2">
-                <label className="label" htmlFor="report-investigation">Investigation</label>
-                <select
-                  id="report-investigation"
-                  className="input"
-                  value={investigationId}
-                  onChange={(e) => setInvestigationId(e.target.value)}
-                >
-                  <option value="">Select an investigation…</option>
-                  {investigations.map((inv) => (
-                    <option key={inv.id} value={inv.id}>
-                      {inv.case_id} — {inv.title}
-                    </option>
-                  ))}
-                </select>
-              </div>
-              <div className="p-3 rounded-lg bg-secondary/50 border border-border/50">
-                <p className="text-xs text-text-secondary/60 mb-2">Report includes</p>
-                <ul className="text-xs text-text-secondary space-y-1 list-disc list-inside">
-                  <li>Investigation & investigator details</li>
-                  <li>Evidence inventory with SHA-256 hashes</li>
-                  <li>Chain-of-custody events with the hash chain</li>
-                  <li>All four module findings (DeepTrace, SpyTrace, VoiceProof, CyberSleuth)</li>
-                  <li>Correlation connections</li>
-                  <li>Investigator review and limitations section</li>
-                </ul>
-              </div>
-              <div className="p-3 rounded-lg bg-error/5 border border-error/10">
-                <p className="text-xs text-error">
-                  <strong>Not court-certified.</strong> This report is an investigative aid, not legally conclusive.
-                </p>
-              </div>
-              {error && (
-                <p className="text-xs text-error flex items-center gap-1">
-                  <AlertCircle size={12} /> {error}
-                </p>
-              )}
-              <Button
-                variant="primary"
-                onClick={handleGenerate}
-                disabled={!investigationId || generating}
-                className="w-full"
-              >
-                {generating ? (
-                  <span className="flex items-center gap-2">
-                    <span className="animate-spin rounded-full border-2 border-current text-current h-4 w-4" />
-                    Generating PDF…
-                  </span>
-                ) : (
-                  <span className="flex items-center gap-2">
-                    <FileText size={16} /> Generate Report
-                  </span>
-                )}
-              </Button>
-            </div>
-          </Card>
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div className="lg:col-span-5 space-y-6">
+          <Card><CardHeader title="Generate Report"/><div className="p-4"><div className="space-y-2"><label className="label" htmlFor="report-investigation">Investigation</label><select id="report-investigation" className="input" value={investigationId} onChange={(e)=>setInvestigationId(e.target.value)}><option value="">Select an investigation…</option>{investigations.map((inv)=><option key={inv.id} value={inv.id}>{inv.case_id} — {inv.title}</option>)}</select></div><div className="p-3 rounded-lg bg-secondary/50 border border-border/50"><p className="text-xs text-secondary/60 mb-2">Report includes</p><ul className="text-xs text-secondary space-y-1 list-disc list-inside"><li>Investigation & investigator details</li><li>Evidence inventory with SHA-256 hashes</li><li>Chain-of-custody events with the hash chain</li><li>All four module findings (DeepTrace, SpyTrace, VoiceProof, CyberSleuth)</li><li>Correlation connections</li><li>Investigator review and limitations section</li></ul></div>{error && <p className="text-xs text-error flex items-center gap-1"><i className="alert-circle size-12"/>{error}</p>}<Button variant="primary" onClick={handleGenerate} disabled={!investigationId||generating} className="w-full">{generating?<span className="flex items-center gap-2"><span className="animate-spin rounded-full border-2 border-current text-current h-4 w-4"/><span>Generating PDF…</span></span>:<span className="flex items-center gap-2"><FileText size={16}/> Generate Report</span>}</Button></div></Card>
+          {investigationId ? (
+            <Card><CardHeader title="Report Details"/><div className="p-4"><h3 className="text-2xl font-bold text-primary-blue">{reportTitle}</h3>{summaryRows}{tagPills}{fieldRows}<div className="mt-4"><p className="text-[10px] font-bold uppercase tracking-widest text-secondary/70">Attack Patterns</p><div className="space-y-3">{barMetrics.map((m,i)=>(
+              <div key={i} className="flex items-baseline gap-2"><span className="text-[9px] font-semibold uppercase text-secondary/70">{m.label}</span><div className="flex-1 h-2.5 rounded-full bg-secondary" style={{width: barW[i]+'0%'}}><div className="h-full rounded-full" style={{width: barW[i]+'0%', background: m.bg}}/></div><span className="text-[9px] text-secondary/50">{barW[i]}</span></div>
+            ))}</div></div></div></Card>
+          ) : null}
         </div>
-
-        {/* Generated Reports List */}
-        <div className="lg:col-span-2">
-          <Card>
-            <CardHeader
-              title="Reports"
-              subtitle="Generated PDFs for the selected investigation"
-            />
-            {loading ? (
-              <div className="h-40 flex items-center justify-center">
-                <LoadingSpinner size="md" />
-              </div>
-            ) : !investigationId ? (
-              <EmptyState
-                icon={FileText}
-                title="Select an investigation"
-                description="Choose an investigation to see its generated reports, or generate a new one."
-                action={null}
-              />
-            ) : reports.length === 0 ? (
-              <EmptyState
-                icon={FileText}
-                title="No reports yet"
-                description="Generate the first forensic report for this investigation."
-                action={null}
-              />
-            ) : (
-              <div className="space-y-3">
-                {reports.map((report) => (
-                  <div
-                    key={report.id}
-                    className="p-4 rounded-lg bg-secondary border border-border"
-                  >
-                    <div className="flex items-start justify-between gap-4">
-                      <div className="min-w-0">
-                        <p className="text-sm font-semibold text-text-main">{report.title}</p>
-                        <p className="text-xs text-text-secondary/60 mt-1">
-                          {formatDateTime(report.generated_at)} · {formatBytes(report.file_size || 0)} KB
-                        </p>
-                        {report.sha256_hash && (
-                          <p className="text-[10px] font-mono text-text-secondary/50 mt-1">
-                            SHA-256 {truncateHash(report.sha256_hash, 24)}
-                          </p>
-                        )}
-                      </div>
-                      <Badge
-                        variant={
-                          report.status === 'ready' ? 'success' : report.status === 'generating' ? 'warning' : 'error'
-                        }
-                      >
-                        {report.status}
-                      </Badge>
-                    </div>
-                    <div className="mt-3 flex items-center justify-between gap-3">
-                      <p className="text-[10px] font-mono text-text-secondary/50 flex items-center gap-1 min-w-0">
-                        <ShieldCheck size={12} className="shrink-0" />
-                        <span className="truncate">{report.id}</span>
-                      </p>
-                      <Button
-                        variant="cyan"
-                        size="sm"
-                        disabled={report.status !== 'ready' || downloadingId === report.id}
-                        onClick={() => handleDownload(report)}
-                      >
-                        <Download size={14} className="mr-1" />
-                        {downloadingId === report.id ? 'Downloading…' : 'Download PDF'}
-                      </Button>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            )}
-          </Card>
-        </div>
+        <div className="lg:col-span-7 flex items-center justify-center">{investigationId?null:<EmptyState icon={FileText} title="Select an investigation" description="Choose an investigation to see its generated reports, or generate a new one." action={null}/>}</div>
       </div>
     </div>
   )

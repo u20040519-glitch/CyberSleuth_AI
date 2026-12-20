@@ -5,6 +5,7 @@ import {
   Image as ImageIcon,
   ScanFace,
   ScanLine,
+  Search,
   SlidersHorizontal,
   Upload,
   Zap,
@@ -71,6 +72,7 @@ export function DeepTracePage() {
   const [status, setStatus] = useState('')
   const [error, setError] = useState('')
   const [selectedRegion, setSelectedRegion] = useState<SuspiciousRegion | null>(null)
+  const [query, setQuery] = useState('')
   const fileInput = useRef<HTMLInputElement>(null)
   const objectUrl = useRef<string | null>(null)
   const autoScanned = useRef(false)
@@ -195,14 +197,90 @@ export function DeepTracePage() {
   const scannedEvidence = evidence.find((e) => e.id === currentEvidenceId) || null
   const scannedCase = investigations.find((i) => i.id === scannedEvidence?.investigation_id) || null
 
+  const findings: any[] = Array.isArray(result?.findings) ? result.findings : []
+  const timeline: any[] = Array.isArray(result?.timeline) ? result.timeline : []
+  const q = query.trim().toLowerCase()
+  const filteredFindings = q
+    ? findings.filter((f) => `${f.label || ''} ${f.detail || ''}`.toLowerCase().includes(q))
+    : findings
+  const severityCounts = findings.reduce<Record<string, number>>((acc, f) => {
+    const key = String(f.severity || 'info').toLowerCase()
+    acc[key] = (acc[key] || 0) + 1
+    return acc
+  }, {})
+  const severityTone = (s: string) => {
+    const key = s.toLowerCase()
+    if (['critical', 'high', 'danger', 'error'].includes(key)) return 'text-error border-error/40 bg-error/10'
+    if (['medium', 'warning', 'moderate'].includes(key)) return 'text-warning border-warning/40 bg-warning/10'
+    if (['success', 'ok', 'pass'].includes(key)) return 'text-success border-success/40 bg-success/10'
+    return 'text-primary-cyan border-primary-cyan/40 bg-primary-cyan/10'
+  }
+  const dotTone = (s: string) => {
+    const key = String(s || '').toLowerCase()
+    if (['critical', 'high', 'danger', 'error'].includes(key)) return 'bg-error'
+    if (['medium', 'warning', 'moderate'].includes(key)) return 'bg-warning'
+    if (['success', 'ok', 'pass'].includes(key)) return 'bg-success'
+    return 'bg-primary-cyan'
+  }
 
   return (
     <div className="space-y-4 min-h-screen">
+      {/* ---------------------------------------------------------- header */}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-3">
+          <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-primary-cyan/30 bg-primary-cyan/10 text-primary-cyan shadow-[0_0_20px_rgba(56,217,255,0.25)]">
+            <ImageIcon size={20} />
+          </span>
+          <div>
+            <h2 className="flex items-center gap-2 text-lg font-bold tracking-tight text-text-main">
+              DeepTrace AI
+              <span className="rounded-full border border-primary-purple/40 bg-primary-purple/10 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-primary-purple">
+                Image &amp; video forensics
+              </span>
+            </h2>
+            <p className="mt-0.5 text-xs text-text-secondary">Manipulation and authenticity analysis</p>
+          </div>
+        </div>
+        <div className="flex items-center gap-1 rounded-full border border-border bg-card p-1">
+          <button
+            onClick={() => setTab('analysis')}
+            className={`flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-semibold transition-all ${
+              tab === 'analysis'
+                ? 'bg-white text-[#080B14] shadow-[0_0_16px_rgba(255,255,255,0.25)]'
+                : 'text-text-secondary hover:text-text-main'
+            }`}
+          >
+            <ScanFace size={14} /> Analysis View
+          </button>
+          <button
+            onClick={() => setTab('run')}
+            className={`flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-semibold transition-all ${
+              tab === 'run'
+                ? 'bg-white text-[#080B14] shadow-[0_0_16px_rgba(255,255,255,0.25)]'
+                : 'text-text-secondary hover:text-text-main'
+            }`}
+          >
+            <SlidersHorizontal size={14} /> Run Analysis
+          </button>
+          <button
+            onClick={() => setTab('details')}
+            className={`flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-semibold transition-all ${
+              tab === 'details'
+                ? 'bg-white text-[#080B14] shadow-[0_0_16px_rgba(255,255,255,0.25)]'
+                : 'text-text-secondary hover:text-text-main'
+            }`}
+          >
+            <Zap size={14} /> Details
+          </button>
+        </div>
+      </div>
+
+      {/* --------------------------------------------------- scan controls */}
       <section className="panel">
         <div className="panel-head">
           <div className="flex items-center gap-2">
             <ScanLine size={15} className="text-primary-cyan" />
-            <span className="panel-title">Scan Image · Deepfake Detection</span>
+            <span className="panel-title uppercase tracking-[0.18em]">Preview · Scan Control</span>
           </div>
           <span className="text-[10px] text-text-secondary/60">
             {imageUrl ? `Loaded: ${imageName}` : 'Choose an uploaded image or a file to scan'}
@@ -268,43 +346,140 @@ export function DeepTracePage() {
         )}
       </section>
 
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h2 className="flex items-center gap-2 text-lg font-bold tracking-tight text-text-main">
-            <ImageIcon size={20} className="text-primary-cyan" /> DeepTrace AI
-          </h2>
-          <p className="mt-1 text-xs text-text-secondary">Image and video forensics · manipulation and authenticity analysis</p>
-        </div>
-        <div className="flex items-center gap-1 rounded-lg border border-border bg-card p-1">
-          <button
-            onClick={() => setTab('analysis')}
-            className={`flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs ${tab === 'analysis' ? 'bg-primary-cyan/15 text-primary-cyan' : 'text-text-secondary hover:text-text-main'}`}
-          >
-            <ScanFace size={14} /> Analysis View
-          </button>
-          <button
-            onClick={() => setTab('run')}
-            className={`flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs ${tab === 'run' ? 'bg-primary-cyan/15 text-primary-cyan' : 'text-text-secondary hover:text-text-main'}`}
-          >
-            <SlidersHorizontal size={14} /> Run Analysis
-          </button>
-          <button
-            onClick={() => setTab('details')}
-            className={`flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs ${tab === 'details' ? 'bg-primary-cyan/15 text-primary-cyan' : 'text-text-secondary hover:text-text-main'}`}
-          >
-            <Zap size={14} /> Details
-          </button>
-        </div>
-      </div>
-
       {tab === 'analysis' ? (
-        <div className="mt-4">
+        <div className="mt-1">
           {result ? (
-            <ForensicAnalysisView
-              result={result}
-              imageUrl={imageUrl}
-              imageName={imageName}
-            />
+            <div className="grid grid-cols-1 gap-4 lg:grid-cols-[1.7fr_1fr]">
+              {/* ------------------------------------------- PREVIEW stage */}
+              <section className="panel overflow-hidden">
+                <div className="panel-head">
+                  <span className="panel-title uppercase tracking-[0.22em]">Preview</span>
+                  <div className="flex items-center gap-2">
+                    <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-success" />
+                    <span className="max-w-[200px] truncate font-mono text-[10px] text-text-secondary/70">
+                      {imageName || 'evidence'}
+                    </span>
+                  </div>
+                </div>
+                <div className="panel-body">
+                  <ForensicAnalysisView
+                    result={result}
+                    imageUrl={imageUrl}
+                    imageName={imageName}
+                  />
+                </div>
+              </section>
+
+              {/* ------------------------------------------- LOGGING rail */}
+              <section className="panel h-fit lg:sticky lg:top-20">
+                <div className="panel-head">
+                  <span className="panel-title uppercase tracking-[0.22em]">Logging</span>
+                  <span className="text-[10px] text-text-secondary/60">{findings.length} findings</span>
+                </div>
+                <div className="panel-body space-y-4">
+                  {/* tag search */}
+                  <div className="relative">
+                    <Search size={13} className="absolute left-3 top-1/2 -translate-y-1/2 text-text-secondary/50" />
+                    <input
+                      value={query}
+                      onChange={(e) => setQuery(e.target.value)}
+                      placeholder="Search tags…"
+                      className="input !pl-9 text-xs"
+                      aria-label="Search findings"
+                    />
+                  </div>
+
+                  {/* findings */}
+                  <div>
+                    <p className="mb-2 text-[10px] font-bold uppercase tracking-widest text-text-secondary/70">
+                      Findings ({filteredFindings.length})
+                    </p>
+                    <div className="max-h-56 space-y-1.5 overflow-y-auto pr-1">
+                      {filteredFindings.length === 0 ? (
+                        <p className="text-[11px] text-text-secondary/60">No matching findings.</p>
+                      ) : (
+                        filteredFindings.map((f, i) => (
+                          <div
+                            key={i}
+                            className="flex items-start gap-2 rounded-lg border border-border/60 bg-secondary/40 px-2.5 py-2 transition-colors hover:border-primary-cyan/30"
+                          >
+                            <span className={`mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full ${dotTone(f.severity)}`} />
+                            <div className="min-w-0">
+                              <p className="truncate text-[11px] font-semibold text-text-main">{f.label}</p>
+                              <p className="text-[10px] leading-snug text-text-secondary/70">{f.detail}</p>
+                            </div>
+                          </div>
+                        ))
+                      )}
+                    </div>
+                  </div>
+
+                  {/* severity labels */}
+                  <div>
+                    <p className="mb-2 text-[10px] font-bold uppercase tracking-widest text-text-secondary/70">
+                      Labels ({Object.keys(severityCounts).length})
+                    </p>
+                    <div className="flex flex-wrap gap-1.5">
+                      {Object.entries(severityCounts).map(([sev, n]) => (
+                        <span
+                          key={sev}
+                          className={`rounded-full border px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide ${severityTone(sev)}`}
+                        >
+                          {sev} · {n}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* real meta as text chips */}
+                  <div>
+                    <p className="mb-2 text-[10px] font-bold uppercase tracking-widest text-text-secondary/70">Text</p>
+                    <div className="flex flex-wrap gap-1.5">
+                      {[
+                        result.status,
+                        result.dimensions,
+                        (result as any).mime,
+                        result.confidence_score !== null && result.confidence_score !== undefined
+                          ? `${Math.round(Number(result.confidence_score) * 100)}% confidence`
+                          : null,
+                        (result as any).filename,
+                      ]
+                        .filter(Boolean)
+                        .map((chip, i) => (
+                          <span
+                            key={i}
+                            className="rounded-full border border-primary-blue/40 bg-primary-blue/10 px-2.5 py-0.5 text-[10px] font-medium text-primary-blue"
+                          >
+                            {String(chip)}
+                          </span>
+                        ))}
+                    </div>
+                  </div>
+
+                  {/* timeline tracks */}
+                  <div>
+                    <p className="mb-2 text-[10px] font-bold uppercase tracking-widest text-text-secondary/70">
+                      Timeline ({timeline.length})
+                    </p>
+                    {timeline.length === 0 ? (
+                      <p className="text-[11px] text-text-secondary/60">No timeline events recorded.</p>
+                    ) : (
+                      <div className="max-h-44 space-y-1 overflow-y-auto pr-1">
+                        {timeline.slice(0, 20).map((ev, i) => (
+                          <div key={i} className="flex items-center gap-2 rounded-md px-1 py-1 hover:bg-secondary/60">
+                            <span className="w-24 shrink-0 font-mono text-[9px] text-primary-blue">
+                              {ev.timestamp ? new Date(ev.timestamp).toLocaleTimeString() : '--:--:--'}
+                            </span>
+                            <span className="h-px flex-1 bg-border/70" />
+                            <span className="max-w-[55%] truncate text-[10px] text-text-main">{ev.label}</span>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </section>
+            </div>
           ) : (
             <div className="empty-state">
               <FileIcon size={48} className="mx-auto text-primary-cyan/40 mb-3" />
