@@ -31,6 +31,34 @@ const STATE_FILTERS: { key: 'all' | ThreatState; label: string }[] = [
   { key: 'verified', label: 'Verified' },
 ]
 
+// Threat-themed filter tabs: each state keeps its own neon tone.
+const FILTER_TONES: Record<string, { active: string; idle: string }> = {
+  all: {
+    active: 'border-white/40 bg-white/10 text-white shadow-[0_0_16px_rgba(255,255,255,0.18)]',
+    idle: 'hover:border-white/30 hover:text-white',
+  },
+  collected: {
+    active: 'border-primary-cyan/60 bg-primary-cyan/15 text-primary-cyan shadow-[0_0_16px_rgba(56,217,255,0.35)]',
+    idle: 'hover:border-primary-cyan/40 hover:text-primary-cyan',
+  },
+  suspicious: {
+    active: 'border-warning/60 bg-warning/15 text-warning shadow-[0_0_16px_rgba(245,158,11,0.35)]',
+    idle: 'hover:border-warning/40 hover:text-warning',
+  },
+  threat: {
+    active: 'border-error/60 bg-error/15 text-error shadow-[0_0_16px_rgba(239,68,68,0.40)]',
+    idle: 'hover:border-error/40 hover:text-error',
+  },
+  analysing: {
+    active: 'border-primary-purple/60 bg-primary-purple/15 text-primary-purple shadow-[0_0_16px_rgba(137,87,255,0.40)]',
+    idle: 'hover:border-primary-purple/40 hover:text-primary-purple',
+  },
+  verified: {
+    active: 'border-success/60 bg-success/15 text-success shadow-[0_0_16px_rgba(34,197,94,0.35)]',
+    idle: 'hover:border-success/40 hover:text-success',
+  },
+}
+
 function capitalise(value: string): string {
   return value ? value.charAt(0).toUpperCase() + value.slice(1) : '—'
 }
@@ -177,14 +205,15 @@ export function EvidenceVaultPage() {
         {STATE_FILTERS.map((f) => {
           const active = stateFilter === f.key
           const count = stateCounts[f.key] ?? 0
+          const tone = FILTER_TONES[f.key]
           return (
             <button
               key={f.key}
               onClick={() => setStateFilter(f.key)}
-              className={`rounded-full border px-3 py-1 text-[10px] font-semibold uppercase tracking-wider transition ${
+              className={`rounded-full border px-3 py-1 text-[10px] font-semibold uppercase tracking-wider transition-all duration-200 ${
                 active
-                  ? 'border-primary-purple/50 bg-primary-purple/15 text-primary-purple'
-                  : 'border-border/60 text-text-secondary hover:border-primary-purple/40 hover:text-text-main'
+                  ? tone.active
+                  : `border-border/60 text-text-secondary ${tone.idle}`
               }`}
             >
               {f.label} <span className="opacity-60">{count}</span>

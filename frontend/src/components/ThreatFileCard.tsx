@@ -13,47 +13,52 @@ export type ThreatState = 'collected' | 'suspicious' | 'threat' | 'analysing' | 
 
 export const THREAT_STATE_META: Record<
   ThreatState,
-  { label: string; border: string; glow: string; tint: string; chip: string; dot: string }
+  { label: string; border: string; glow: string; tint: string; chip: string; dot: string; line: string }
 > = {
   collected: {
     label: 'Collected',
-    border: 'border-primary-cyan/50',
-    glow: 'shadow-[0_0_24px_rgba(56,217,255,0.16)]',
-    tint: 'bg-[#0B1220]/90',
-    chip: 'border-primary-cyan/40 bg-primary-cyan/10 text-primary-cyan',
+    border: 'border-primary-cyan/60',
+    glow: 'shadow-[0_0_30px_rgba(56,217,255,0.22)] hover:shadow-[0_0_46px_rgba(56,217,255,0.40)]',
+    tint: 'bg-gradient-to-br from-[#0A1424] via-[#0B1220] to-[#081A22]',
+    chip: 'border-primary-cyan/50 bg-primary-cyan/15 text-primary-cyan shadow-[0_0_12px_rgba(56,217,255,0.25)]',
     dot: 'bg-primary-cyan',
+    line: 'via-primary-cyan/70',
   },
   suspicious: {
     label: 'Review needed',
-    border: 'border-warning/60',
-    glow: 'shadow-[0_0_24px_rgba(245,158,11,0.18)]',
-    tint: 'bg-[#1A1408]/90',
-    chip: 'border-warning/40 bg-warning/10 text-warning',
+    border: 'border-warning/70',
+    glow: 'shadow-[0_0_30px_rgba(245,158,11,0.25)] hover:shadow-[0_0_46px_rgba(245,158,11,0.42)]',
+    tint: 'bg-gradient-to-br from-[#1E1505] via-[#1A1408] to-[#120D04]',
+    chip: 'border-warning/50 bg-warning/15 text-warning shadow-[0_0_12px_rgba(245,158,11,0.30)]',
     dot: 'bg-warning',
+    line: 'via-warning/70',
   },
   threat: {
     label: 'Confirmed threat',
-    border: 'border-error/70',
-    glow: 'shadow-[0_0_28px_rgba(239,68,68,0.28)]',
-    tint: 'bg-[#1A0808]/95',
-    chip: 'border-error/50 bg-error/15 text-error',
+    border: 'border-error/80',
+    glow: 'shadow-[0_0_34px_rgba(239,68,68,0.35)] hover:shadow-[0_0_52px_rgba(239,68,68,0.50)]',
+    tint: 'bg-gradient-to-br from-[#200808] via-[#1A0808] to-[#0F0404]',
+    chip: 'border-error/60 bg-error/20 text-error shadow-[0_0_14px_rgba(239,68,68,0.40)]',
     dot: 'bg-error',
+    line: 'via-error/70',
   },
   analysing: {
     label: 'Analysing',
-    border: 'border-primary-purple/60',
-    glow: 'shadow-[0_0_24px_rgba(137,87,255,0.20)]',
-    tint: 'bg-[#120B20]/90',
-    chip: 'border-primary-purple/40 bg-primary-purple/10 text-primary-purple',
+    border: 'border-primary-purple/70',
+    glow: 'shadow-[0_0_30px_rgba(137,87,255,0.28)] hover:shadow-[0_0_46px_rgba(137,87,255,0.45)]',
+    tint: 'bg-gradient-to-br from-[#150C26] via-[#120B20] to-[#0C0718]',
+    chip: 'border-primary-purple/50 bg-primary-purple/15 text-primary-purple shadow-[0_0_12px_rgba(137,87,255,0.35)]',
     dot: 'bg-primary-purple',
+    line: 'via-primary-purple/70',
   },
   verified: {
     label: 'Hash verified',
-    border: 'border-success/50',
-    glow: 'shadow-[0_0_24px_rgba(34,197,94,0.14)]',
-    tint: 'bg-[#08140F]/90',
-    chip: 'border-success/40 bg-success/10 text-success',
+    border: 'border-success/60',
+    glow: 'shadow-[0_0_30px_rgba(34,197,94,0.20)] hover:shadow-[0_0_44px_rgba(34,197,94,0.35)]',
+    tint: 'bg-gradient-to-br from-[#07180F] via-[#08140F] to-[#06110C]',
+    chip: 'border-success/50 bg-success/15 text-success shadow-[0_0_12px_rgba(34,197,94,0.25)]',
     dot: 'bg-success',
+    line: 'via-success/70',
   },
 }
 
@@ -118,6 +123,8 @@ export function ThreatFileCard({
     <div
       className={`group relative overflow-hidden rounded-2xl border ${meta.border} ${meta.tint} ${meta.glow} backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_10px_40px_rgba(0,0,0,0.45)]`}
     >
+      {/* top neon accent line */}
+      <span aria-hidden className={`pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent ${meta.line} to-transparent`} />
       {/* scanning line for in-progress analysis */}
       {state === 'analysing' && (
         <span aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-full">
@@ -137,7 +144,7 @@ export function ThreatFileCard({
       >
         <div className="flex items-start gap-3">
           <span
-            className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border ${meta.border} bg-black/30 ${state === 'threat' ? 'text-error' : state === 'suspicious' ? 'text-warning' : state === 'analysing' ? 'text-primary-purple' : state === 'verified' ? 'text-success' : 'text-primary-blue'}`}
+            className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border ${meta.border} bg-gradient-to-br from-white/10 via-white/[0.03] to-transparent shadow-[inset_0_0_14px_rgba(255,255,255,0.05)] ${state === 'threat' ? 'text-error' : state === 'suspicious' ? 'text-warning' : state === 'analysing' ? 'text-primary-purple' : state === 'verified' ? 'text-success' : 'text-primary-blue'}`}
           >
             {state === 'analysing' ? (
               <span className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
