@@ -69,22 +69,47 @@ export function LoginPage() {
       <div className="relative z-10 grid w-full max-w-6xl items-center gap-10 lg:grid-cols-2 lg:gap-14">
         {/* ------------------------------------------- left: brand visual */}
         <div className="hidden lg:flex lg:flex-col lg:items-center lg:text-center">
-          <h1
-            className="font-display text-[clamp(2rem,3.4vw,3.4rem)] font-extrabold uppercase leading-[0.95] tracking-tight"
-            style={{ ...HERO_GRADIENT, filter: 'drop-shadow(0 10px 34px rgba(137,87,255,0.3))' }}
-          >
-            Investigate deeper.
-            <br />
-            Discover More
-          </h1>
+          {/* merged 3D composition: text behind, brain middle, text weave in front */}
+          <div className="w-full">
+            <div className="relative">
+              <h1
+                className="relative z-10 font-display text-[clamp(1.75rem,2.6vw,2.75rem)] font-extrabold uppercase leading-[0.95] tracking-tight"
+                style={{ ...HERO_GRADIENT, filter: 'drop-shadow(0 10px 34px rgba(137,87,255,0.3))' }}
+              >
+                Investigate deeper.
+                <br />
+                Discover More
+              </h1>
 
-          <div className="-mt-6">
-            <div className="animate-brain-sway">
-              <HeroVisual className="w-[420px] max-w-full" />
+              {/* brain overlapping the headline */}
+              <div className="absolute left-1/2 top-[44%] z-20 w-[360px] -translate-x-1/2">
+                <div className="animate-brain-sway">
+                  <HeroVisual />
+                </div>
+              </div>
+
+              {/* headline weave in front of the brain */}
+              <h1
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 z-30 font-display text-[clamp(1.75rem,2.6vw,2.75rem)] font-extrabold uppercase leading-[0.95] tracking-tight"
+                style={{
+                  ...HERO_GRADIENT,
+                  filter: 'drop-shadow(0 10px 34px rgba(137,87,255,0.3))',
+                  clipPath: 'inset(58% 0 0 0)',
+                  WebkitClipPath: 'inset(58% 0 0 0)',
+                }}
+              >
+                Investigate deeper.
+                <br />
+                Discover More
+              </h1>
             </div>
+
+            {/* reserve the space the brain takes below the headline */}
+            <div className="h-[330px]" aria-hidden="true" />
           </div>
 
-          <p className="mt-4 max-w-md text-sm leading-relaxed text-text-secondary">
+          <p className="mt-2 max-w-md text-sm leading-relaxed text-text-secondary">
             An intelligent digital forensics platform that transforms complex digital evidence into
             actionable intelligence.
           </p>
