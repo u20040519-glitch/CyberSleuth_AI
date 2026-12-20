@@ -149,9 +149,11 @@ export function DeepTracePage() {
         setPreviewUrl(URL.createObjectURL(res.data as Blob))
         setImageName(name)
       } catch {
-        setError('The evidence image could not be loaded.')
-        setStatus('')
-        return
+        // The record exists but has no stored file in this snapshot: continue
+        // so the stored analysis result still runs, and say so plainly.
+        setPreviewUrl(null)
+        setImageName(name)
+        setStatus('Preview unavailable - this record has no stored file in the demo snapshot. Running its stored analysis…')
       }
     } else {
       setError('Choose an uploaded image or select a file to scan.')
