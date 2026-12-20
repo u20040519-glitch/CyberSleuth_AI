@@ -61,6 +61,7 @@ export const THREAT_STATE_META: Record<
 export function deriveEvidenceState(item: any, result?: any | null): ThreatState {
   const status = String(item?.status || '').toLowerCase()
   if (['processing', 'analyzing', 'analysing', 'pending', 'queued', 'running'].includes(status)) return 'analysing'
+  if (['error', 'failed'].includes(status)) return 'suspicious'
   const verdict = String(result?.verdict || result?._record?.verdict || '').toLowerCase()
   if (['malicious', 'confirmed', 'threat'].includes(verdict)) return 'threat'
   const findings: any[] = Array.isArray(result?.findings) ? result.findings : []

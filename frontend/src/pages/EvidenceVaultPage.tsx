@@ -214,12 +214,18 @@ export function EvidenceVaultPage() {
             const state = stateOf(e)
             const isOpen = expanded === e.id
             const categoryName = getFileCategory(String(e.original_filename || ''))
+            const categoryColor =
+              categoryName === 'image' ? 'text-primary-cyan' :
+              categoryName === 'audio' ? 'text-primary-purple' :
+              categoryName === 'video' ? 'text-[#EC4899]' :
+              categoryName === 'android' ? 'text-warning' :
+              'text-primary-blue'
             const icon =
               state === 'threat' ? <ShieldAlert size={20} /> :
               state === 'suspicious' ? <AlertTriangle size={20} /> :
               state === 'verified' ? <ShieldCheck size={20} /> :
-              categoryName === 'image' ? <ScanLine size={20} /> :
-              <FileText size={20} />
+              categoryName === 'image' ? <ScanLine size={20} className={categoryColor} /> :
+              <FileText size={20} className={categoryColor} />
             return (
               <ThreatFileCard
                 key={e.id}
