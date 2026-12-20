@@ -5,13 +5,13 @@
 // with the 3D evidence sphere on the left, glass form card on the right.
 // =============================================================================
 
-import { useState } from 'react'
+import { useState, lazy, Suspense } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 import { useAuth } from '@/context/AuthContext'
 import { Button } from '@/ui/Button'
 import { Input } from '@/ui/Input'
-import { HeroVisual } from '@/pages/LandingPage'
+const Brain3D = lazy(() => import('@/components/Brain3D'))
 import { ArrowRight, ArrowLeft } from 'lucide-react'
 
 const HERO_GRADIENT = {
@@ -99,7 +99,16 @@ export function RegisterPage() {
               {/* brain overlapping the headline */}
               <div className="absolute left-1/2 top-[44%] z-20 w-[360px] -translate-x-1/2">
                 <div className="relative z-20">
-                  <HeroVisual />
+                  <Suspense
+                    fallback={
+                      <div
+                        className="aspect-[4/3] w-full animate-glow-breathe rounded-[42%] bg-primary-purple/30 blur-2xl"
+                        aria-hidden="true"
+                      />
+                    }
+                  >
+                    <Brain3D />
+                  </Suspense>
                 </div>
               </div>
 

@@ -27,6 +27,15 @@ const allowedHosts = [
 export default defineConfig({
   base,
   plugins: [react()],
+  build: {
+    rollupOptions: {
+      output: {
+        // Keep three.js in its own long-lived chunk: the app shell stays small
+        // and the WebGL engine is cached independently across deploys.
+        manualChunks: { three: ['three'] },
+      },
+    },
+  },
   resolve: {
     // Regex aliases are order-independent and avoid prefix collisions
     // (e.g. '@/ui/Card' must not be captured by the '@/...' alias).

@@ -7,6 +7,7 @@
 // =============================================================================
 
 import { Navigate, Link } from 'react-router-dom'
+import { lazy, Suspense } from 'react'
 import { motion, useReducedMotion, useMotionValue, useSpring, useTransform } from 'framer-motion'
 import {
   ArrowRight,
@@ -24,6 +25,9 @@ import {
   Upload,
 } from 'lucide-react'
 import { useAuth } from '@/context/AuthContext'
+
+// WebGL brain engine loads async so the page paints instantly.
+const Brain3D = lazy(() => import('@/components/Brain3D'))
 
 const NAV_ITEMS = [
   { label: 'Overview', href: '#overview' },
@@ -95,64 +99,7 @@ const HEADLINE_STYLE = {
   filter: 'drop-shadow(0 12px 40px rgba(137,87,255,0.25))',
 }
 
-// Primary hero visual: the neural-core brain render, melted into the
-// background (feathered radial mask = no visible frame) and revolving
-// smoothly like a looping 3D video.
-export function HeroVisual({ className = '' }: { className?: string }) {
-  const FEATHER = 'radial-gradient(ellipse 68% 66% at 50% 50%, #000 46%, rgba(0,0,0,0.55) 68%, transparent 84%)'
-
-  return (
-    <div className={`relative ${className || 'w-[min(88vw,540px)]'}`} aria-hidden="true">
-      {/* breathing violet / blue halo — the "light" of the object */}
-      <div className="animate-halo-breathe absolute inset-[12%] rounded-full bg-primary-purple/45 blur-[85px]" />
-      <div className="animate-halo-breathe absolute inset-[30%] rounded-full bg-primary-blue/30 blur-[60px]" style={{ animationDelay: '-4s' }} />
-
-      {/* revolving brain with edges fused into the page background */}
-      <div className="animate-brain-revolve relative aspect-[16/11] w-full">
-        <img
-          src="/brain-hero.jpg"
-          alt=""
-          className="h-full w-full object-cover"
-          style={{
-            WebkitMaskImage: FEATHER,
-            maskImage: FEATHER,
-            filter: 'drop-shadow(0 24px 60px rgba(137,87,255,0.35)) saturate(1.08)',
-          }}
-          decoding="async"
-        />
-        {/* light sweep travelling across the surface (video-like) */}
-        <div
-          className="animate-scan-sweep pointer-events-none absolute inset-0"
-          style={{
-            WebkitMaskImage: FEATHER,
-            maskImage: FEATHER,
-            background: 'linear-gradient(105deg, transparent 38%, rgba(255,255,255,0.16) 50%, transparent 62%)',
-          }}
-        />
-      </div>
-
-      {/* floating glass shards around the brain */}
-      {[
-        { top: '4%', left: '6%', size: 16, rotate: 18, delay: '0s', accent: 'border-primary-purple/60 bg-primary-purple/15' },
-        { top: '84%', left: '90%', size: 14, rotate: -22, delay: '1.1s', accent: 'border-primary-cyan/50 bg-primary-cyan/10' },
-        { top: '-2%', left: '84%', size: 12, rotate: 34, delay: '2.2s', accent: 'border-white/25 bg-white/10' },
-      ].map((s, i) => (
-        <span
-          key={i}
-          className={`animate-float-slow absolute hidden rounded-lg border backdrop-blur-sm sm:block ${s.accent}`}
-          style={{
-            top: s.top,
-            left: s.left,
-            width: s.size,
-            height: s.size,
-            transform: `rotate(${s.rotate}deg)`,
-            animationDelay: s.delay,
-          }}
-        />
-      ))}
-    </div>
-  )
-}
+// Primary hero visual lives in @/components/Brain3D (real Three.js WebGL brain).
 
 export function LandingPage() {
   const { isAuthenticated, isLoading } = useAuth()
@@ -289,9 +236,18 @@ export function LandingPage() {
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.9, ease: 'easeOut', delay: 0.2 }}
               >
-                <div className="relative z-20">
-                  <HeroVisual />
-                </div>
+                  <div className="relative z-20">
+                    <Suspense
+                      fallback={
+                        <div
+                          className="aspect-[4/3] w-full animate-glow-breathe rounded-[42%] bg-primary-purple/30 blur-2xl"
+                          aria-hidden="true"
+                        />
+                      }
+                    >
+                      <Brain3D />
+                    </Suspense>
+                  </div>
               </motion.div>
             </div>
 
