@@ -476,6 +476,19 @@
   }
 }
 
+/* Chrome/Edge autofill paints fields light - force the dark theme. */
+.input:-webkit-autofill,
+.input:-webkit-autofill:hover,
+.input:-webkit-autofill:focus,
+textarea:-webkit-autofill,
+textarea:-webkit-autofill:hover,
+textarea:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px #0B1020 inset;
+  -webkit-text-fill-color: #F7F8FC;
+  caret-color: #F7F8FC;
+  transition: background-color 99999s ease-in-out 0s;
+}
+
 /* =============================================================================
    Premium landing helpers (master prompt - hybrid futuristic theme)
    ========================================================================== */

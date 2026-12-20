@@ -389,7 +389,7 @@ export function SupervisorDashboardPage() {
                 { to: '/investigations', icon: FolderOpen, title: 'Manage Cases', sub: 'View and assign investigations' },
                 { to: '/investigations/create', icon: FileText, title: 'New Investigation', sub: 'Open a new case file' },
                 { to: '/reports', icon: FileBarChart, title: 'Generate Reports', sub: 'Batch PDF generation' },
-                { to: '/audit', icon: ShieldCheck, title: 'Audit Log', sub: 'Review custody events' },
+                { to: '/audit-logs', icon: ShieldCheck, title: 'Audit Log', sub: 'Review custody events' },
               ].map((action) => (
                 <div key={action.to} className="flex items-center gap-3 p-3 bg-secondary/30 rounded-lg border border-border/30 hover:bg-secondary/50 hover:transition-all hover:duration-200">
                   <div className="w-10 h-10 rounded-lg bg-primary-cyan/20 flex items-center justify-center flex-shrink-0">

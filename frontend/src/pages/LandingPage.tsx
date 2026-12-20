@@ -87,10 +87,10 @@ const ANALYSIS_STATES = [
 
 const MODULES = ['DeepTrace', 'VoiceProof', 'SpyTrace', 'CyberSleuth', 'Correlation Engine', 'Reports']
 
-function EvidenceSphere() {
+export function EvidenceSphere({ className = '' }: { className?: string }) {
   return (
     <div
-      className="relative mx-auto aspect-square w-[min(74vw,460px)]"
+      className={`relative mx-auto aspect-square ${className || 'w-[min(74vw,460px)]'}`}
       style={{ perspective: '1000px' }}
       aria-hidden="true"
     >

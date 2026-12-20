@@ -1,6 +1,9 @@
 // =============================================================================
 // CYBERSLEUTH AI - Register Page
 // =============================================================================
+// Premium split-screen registration (matches the sign-in page): brand visual
+// with the 3D evidence sphere on the left, glass form card on the right.
+// =============================================================================
 
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
@@ -8,8 +11,16 @@ import { useForm } from 'react-hook-form'
 import { useAuth } from '@/context/AuthContext'
 import { Button } from '@/ui/Button'
 import { Input } from '@/ui/Input'
-import { Card, CardHeader } from '@/ui/Card'
-import { User, ArrowRight } from 'lucide-react'
+import { EvidenceSphere } from '@/pages/LandingPage'
+import { User, ArrowRight, ArrowLeft } from 'lucide-react'
+
+const HERO_GRADIENT = {
+  backgroundImage: 'linear-gradient(180deg, #FFFFFF 0%, #EAECF4 42%, #9AA3BA 100%)',
+  WebkitBackgroundClip: 'text' as const,
+  backgroundClip: 'text' as const,
+  color: 'transparent' as const,
+}
+
 export function RegisterPage() {
   const [error, setError] = useState<string | null>(null)
   const [isLoading, setIsLoading] = useState(false)
@@ -42,7 +53,8 @@ export function RegisterPage() {
         confirm_password: data.confirm_password,
         role: data.role as any,
       })
-      navigate('/dashboard', { replace: true })
+      // DashboardRouter picks the right dashboard for the role.
+      navigate('/investigator', { replace: true })
     } catch (err: any) {
       setError(err.message || 'Registration failed. Please try again.')
     } finally {
@@ -51,105 +63,147 @@ export function RegisterPage() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-background px-4">
-      <div className="w-full max-w-md">
-        <div className="mb-8 text-center">
-          <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-primary-blue to-primary-cyan flex items-center justify-center mx-auto mb-4 shadow-glow-blue">
-            <User size={24} className="text-[#080D18]" />
+    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-background px-4 py-16 lg:px-8">
+      {/* backdrop: faint grid + violet / blue nebula */}
+      <div className="hero-grid pointer-events-none absolute inset-0 opacity-40" />
+      <div className="pointer-events-none absolute -left-40 top-1/4 h-[480px] w-[480px] rounded-full bg-primary-purple/20 blur-[130px]" />
+      <div className="pointer-events-none absolute -right-32 bottom-0 h-[420px] w-[420px] rounded-full bg-primary-blue/15 blur-[120px]" />
+
+      {/* decorative outlined squares */}
+      <div className="pointer-events-none absolute right-[6%] top-[12%] hidden h-20 w-20 rounded-3xl border border-primary-purple/40 bg-primary-purple/5 xl:block" />
+      <div className="pointer-events-none absolute bottom-[16%] left-[5%] hidden h-16 w-16 rounded-2xl border border-white/10 bg-white/5 xl:block" />
+
+      {/* back home */}
+      <Link
+        to="/"
+        className="absolute left-4 top-4 z-20 flex items-center gap-1.5 rounded-full border border-white/10 bg-black/60 px-4 py-2 text-[13px] font-medium text-white/75 backdrop-blur transition-colors hover:text-white"
+      >
+        <ArrowLeft size={14} /> Home
+      </Link>
+
+      <div className="relative z-10 grid w-full max-w-6xl items-center gap-10 lg:grid-cols-2 lg:gap-14">
+        {/* ------------------------------------------- left: brand visual */}
+        <div className="hidden lg:flex lg:flex-col lg:items-center lg:text-center">
+          <h1
+            className="font-display text-[clamp(2rem,3.4vw,3.4rem)] font-extrabold uppercase leading-[0.95] tracking-tight"
+            style={{ ...HERO_GRADIENT, filter: 'drop-shadow(0 10px 34px rgba(137,87,255,0.3))' }}
+          >
+            Beyond the
+            <br />
+            Digital Evidence.
+          </h1>
+
+          <div className="-mt-8">
+            <EvidenceSphere className="w-[400px] max-w-full" />
           </div>
-          <h1 className="text-2xl font-bold text-text-main">Create Account</h1>
-          <p className="text-text-secondary text-sm">
-            Join the digital forensics platform
+
+          <p className="mt-4 max-w-md text-sm leading-relaxed text-text-secondary">
+            Create your investigator profile and open the seeded forensic workspace instantly.
           </p>
         </div>
 
-        <Card>
-          <CardHeader
-            title="Register"
-            subtitle="Create your investigator profile"
-          />
-
-          <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-            {error && (
-              <div className="p-3 rounded-lg bg-error/10 border border-error/20 text-sm text-error">
-                {error}
-              </div>
-            )}
-
-            <Input
-              label="Full Name"
-              placeholder="Jane Investigator"
-              {...register('full_name')}
-              error={errors.full_name?.message}
-            />
-
-            <Input
-              label="Email Address"
-              type="email"
-              placeholder="jane@agency.gov"
-              {...register('email')}
-              error={errors.email?.message}
-            />
-
-            <div className="grid grid-cols-2 gap-4">
-              <Input
-                label="Password"
-                type="password"
-                placeholder="••••••••"
-                {...register('password')}
-                error={errors.password?.message}
-              />
-              <Input
-                label="Confirm Password"
-                type="password"
-                placeholder="••••••••"
-                {...register('confirm_password')}
-                error={errors.confirm_password?.message}
-              />
+        {/* ------------------------------------------- right: register card */}
+        <div className="mx-auto w-full max-w-md">
+          {/* brand header */}
+          <div className="mb-6 flex items-center gap-3 lg:justify-end">
+            <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-primary-purple to-primary-blue shadow-[0_0_24px_rgba(137,87,255,0.5)]">
+              <User size={22} className="text-white" />
+            </span>
+            <div>
+              <h2 className="text-lg font-bold text-text-main">Create Account</h2>
+              <p className="text-xs text-text-secondary">Join the digital forensics platform</p>
             </div>
-
-            <div className="flex items-start gap-2">
-              <input
-                id="terms"
-                type="checkbox"
-                className="checkbox"
-                {...register('accept_terms')}
-              />
-              <label htmlFor="terms" className="text-sm text-text-secondary">
-                I accept the terms of service and privacy policy
-              </label>
-              {errors.accept_terms && (
-                <p className="ml-6 mt-1 text-xs text-error">Required</p>
-              )}
-            </div>
-
-            <Button
-              type="submit"
-              variant="primary"
-              className="w-full"
-              disabled={isLoading}
-            >
-              {isLoading ? (
-                <span className="flex items-center gap-2">
-                  <LoadingSpinnerInline size="sm" /> Creating account...
-                </span>
-              ) : (
-                <span className="flex items-center gap-2">
-                  <ArrowRight size={16} /> Create Account
-                </span>
-              )}
-            </Button>
-          </form>
-
-          <div className="mt-6 text-center">
-            <p className="text-text-secondary/60 text-sm">
-              Already have an account?{' '}
-              <Link to="/login" className="text-primary-blue hover:text-primary-cyan font-medium">
-                Sign in
-              </Link>
-            </p>
           </div>
-        </Card>
+
+          <div className="rounded-3xl border border-white/10 bg-white/5 p-6 shadow-[0_30px_80px_rgba(0,0,0,0.55)] backdrop-blur-xl sm:p-8">
+            <h3 className="text-xl font-bold text-text-main">Register</h3>
+            <p className="mt-1 text-sm text-text-secondary">Create your investigator profile</p>
+
+            <form onSubmit={handleSubmit(onSubmit)} className="mt-5 space-y-4">
+              {error && (
+                <div className="rounded-lg border border-error/30 bg-error/10 p-3 text-sm text-error">
+                  {error}
+                </div>
+              )}
+
+              <Input
+                label="Full Name"
+                placeholder="Jane Investigator"
+                autoComplete="name"
+                {...register('full_name')}
+                error={errors.full_name?.message}
+              />
+
+              <Input
+                label="Email Address"
+                type="email"
+                placeholder="jane@agency.gov"
+                autoComplete="username"
+                {...register('email')}
+                error={errors.email?.message}
+              />
+
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <Input
+                  label="Password"
+                  type="password"
+                  placeholder="••••••••"
+                  autoComplete="new-password"
+                  {...register('password')}
+                  error={errors.password?.message}
+                />
+                <Input
+                  label="Confirm Password"
+                  type="password"
+                  placeholder="••••••••"
+                  autoComplete="new-password"
+                  {...register('confirm_password')}
+                  error={errors.confirm_password?.message}
+                />
+              </div>
+
+              <div className="flex items-start gap-2">
+                <input
+                  id="terms"
+                  type="checkbox"
+                  className="checkbox"
+                  {...register('accept_terms')}
+                />
+                <label htmlFor="terms" className="text-sm text-text-secondary">
+                  I accept the terms of service and privacy policy
+                </label>
+                {errors.accept_terms && (
+                  <p className="ml-6 mt-1 text-xs text-error">Required</p>
+                )}
+              </div>
+
+              <Button
+                type="submit"
+                className="w-full !rounded-full bg-gradient-to-r from-primary-purple to-[#6C4BE8] py-3 text-white shadow-[0_0_24px_rgba(137,87,255,0.45)] hover:shadow-[0_0_36px_rgba(137,87,255,0.7)]"
+                disabled={isLoading}
+              >
+                {isLoading ? (
+                  <span className="flex items-center gap-2">
+                    <LoadingSpinnerInline size="sm" /> Creating account...
+                  </span>
+                ) : (
+                  <span className="flex items-center gap-2">
+                    Create Account <ArrowRight size={16} />
+                  </span>
+                )}
+              </Button>
+            </form>
+
+            <div className="mt-6 text-center">
+              <p className="text-sm text-text-secondary/70">
+                Already have an account?{' '}
+                <Link to="/login" className="font-medium text-[#B79CFF] hover:text-white">
+                  Sign in
+                </Link>
+              </p>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   )

@@ -1,6 +1,10 @@
 // =============================================================================
 // CYBERSLEUTH AI - Login Page
 // =============================================================================
+// Premium split-screen sign-in (master prompt): giant gradient headline and the
+// 3D evidence sphere on the left, glass sign-in card on the right. The auth
+// contract is unchanged - only presentation and the post-login redirect.
+// =============================================================================
 
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
@@ -8,9 +12,17 @@ import { useForm } from 'react-hook-form'
 import { useAuth } from '@/context/AuthContext'
 import { Button } from '@/ui/Button'
 import { Input } from '@/ui/Input'
-import { Card, CardHeader } from '@/ui/Card'
 import { ApiStatus } from '@/components/ApiStatus'
-import { ShieldCheck, ArrowRight } from 'lucide-react'
+import { EvidenceSphere } from '@/pages/LandingPage'
+import { ShieldCheck, ArrowRight, ArrowLeft } from 'lucide-react'
+
+const HERO_GRADIENT = {
+  backgroundImage: 'linear-gradient(180deg, #FFFFFF 0%, #EAECF4 42%, #9AA3BA 100%)',
+  WebkitBackgroundClip: 'text' as const,
+  backgroundClip: 'text' as const,
+  color: 'transparent' as const,
+}
+
 export function LoginPage() {
   const [error, setError] = useState<string | null>(null)
   const [isLoading, setIsLoading] = useState(false)
@@ -26,7 +38,8 @@ export function LoginPage() {
     setError(null)
     try {
       await login(data.email, data.password)
-      navigate('/dashboard', { replace: true })
+      // DashboardRouter picks the right dashboard for the role.
+      navigate('/investigator', { replace: true })
     } catch (err: any) {
       setError(err.message || 'Login failed. Please try again.')
     } finally {
@@ -34,82 +47,127 @@ export function LoginPage() {
     }
   }
 
-
-
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-background px-4">
-      <div className="w-full max-w-md">
-        <div className="mb-8 text-center">
-          <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-primary-blue to-primary-cyan flex items-center justify-center mx-auto mb-4 shadow-glow-blue">
-            <ShieldCheck size={24} className="text-[#080D18]" />
+    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-background px-4 py-16 lg:px-8">
+      {/* backdrop: faint grid + violet / blue nebula */}
+      <div className="hero-grid pointer-events-none absolute inset-0 opacity-40" />
+      <div className="pointer-events-none absolute -left-40 top-1/4 h-[480px] w-[480px] rounded-full bg-primary-purple/20 blur-[130px]" />
+      <div className="pointer-events-none absolute -right-32 bottom-0 h-[420px] w-[420px] rounded-full bg-primary-blue/15 blur-[120px]" />
+
+      {/* decorative outlined squares */}
+      <div className="pointer-events-none absolute right-[6%] top-[12%] hidden h-20 w-20 rounded-3xl border border-primary-purple/40 bg-primary-purple/5 xl:block" />
+      <div className="pointer-events-none absolute bottom-[16%] left-[5%] hidden h-16 w-16 rounded-2xl border border-white/10 bg-white/5 xl:block" />
+
+      {/* back home */}
+      <Link
+        to="/"
+        className="absolute left-4 top-4 z-20 flex items-center gap-1.5 rounded-full border border-white/10 bg-black/60 px-4 py-2 text-[13px] font-medium text-white/75 backdrop-blur transition-colors hover:text-white"
+      >
+        <ArrowLeft size={14} /> Home
+      </Link>
+
+      <div className="relative z-10 grid w-full max-w-6xl items-center gap-10 lg:grid-cols-2 lg:gap-14">
+        {/* ------------------------------------------- left: brand visual */}
+        <div className="hidden lg:flex lg:flex-col lg:items-center lg:text-center">
+          <h1
+            className="font-display text-[clamp(2rem,3.4vw,3.4rem)] font-extrabold uppercase leading-[0.95] tracking-tight"
+            style={{ ...HERO_GRADIENT, filter: 'drop-shadow(0 10px 34px rgba(137,87,255,0.3))' }}
+          >
+            Beyond the
+            <br />
+            Digital Evidence.
+          </h1>
+
+          <div className="-mt-8">
+            <EvidenceSphere className="w-[400px] max-w-full" />
           </div>
-          <h1 className="text-2xl font-bold text-text-main">CyberSleuth AI</h1>
-          <p className="text-text-secondary text-sm">
-            Multimodal Digital Forensics Platform
+
+          <p className="mt-4 max-w-md text-sm leading-relaxed text-text-secondary">
+            An intelligent digital forensics platform that transforms complex digital evidence into
+            actionable intelligence.
           </p>
         </div>
 
-        <Card>
-          <CardHeader
-            title="Sign In"
-            subtitle="Access your forensic investigation workspace"
-          />
-
-          <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-            <ApiStatus />
-
-            {error && (
-              <div
-                data-testid="login-error"
-                className="p-3 rounded-lg bg-error/10 border border-error/20 text-sm text-error"
-              >
-                {error}
-              </div>
-            )}
-
-            <Input
-              label="Email Address"
-              type="email"
-              placeholder="you@agency.gov"
-              {...register('email')}
-              error={errors.email?.message}
-            />
-
-            <Input
-              label="Password"
-              type="password"
-              placeholder="••••••••"
-              {...register('password')}
-              error={errors.password?.message}
-            />
-
-            <Button
-              type="submit"
-              variant="primary"
-              className="w-full"
-              disabled={isLoading}
-            >
-              {isLoading ? (
-                <span className="flex items-center gap-2">
-                  <LoadingSpinnerInline size="sm" /> Signing in...
-                </span>
-              ) : (
-                <span className="flex items-center gap-2">
-                  <ArrowRight size={16} /> Sign In
-                </span>
-              )}
-            </Button>
-          </form>
-
-          <div className="mt-6 text-center">
-            <p className="text-text-secondary/60 text-sm">
-              Don&apos;t have an account?{' '}
-              <Link to="/register" className="text-primary-blue hover:text-primary-cyan font-medium">
-                Create account
-              </Link>
-            </p>
+        {/* ------------------------------------------- right: sign-in card */}
+        <div className="mx-auto w-full max-w-md">
+          {/* brand header */}
+          <div className="mb-6 flex items-center gap-3 lg:justify-end">
+            <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-primary-purple to-primary-blue shadow-[0_0_24px_rgba(137,87,255,0.5)]">
+              <ShieldCheck size={22} className="text-white" />
+            </span>
+            <div>
+              <h2 className="text-lg font-bold text-text-main">CyberSleuth AI</h2>
+              <p className="text-xs text-text-secondary">Multimodal Digital Forensics Platform</p>
+            </div>
           </div>
-        </Card>
+
+          <div className="rounded-3xl border border-white/10 bg-white/5 p-6 shadow-[0_30px_80px_rgba(0,0,0,0.55)] backdrop-blur-xl sm:p-8">
+            <h3 className="text-xl font-bold text-text-main">Sign In</h3>
+            <p className="mt-1 text-sm text-text-secondary">
+              Access your forensic investigation workspace
+            </p>
+
+            <form onSubmit={handleSubmit(onSubmit)} className="mt-5 space-y-4">
+              <ApiStatus />
+
+              {error && (
+                <div
+                  data-testid="login-error"
+                  className="rounded-lg border border-error/30 bg-error/10 p-3 text-sm text-error"
+                >
+                  {error}
+                </div>
+              )}
+
+              <Input
+                label="Email Address"
+                type="email"
+                placeholder="you@agency.gov"
+                autoComplete="username"
+                {...register('email')}
+                error={errors.email?.message}
+              />
+
+              <Input
+                label="Password"
+                type="password"
+                placeholder="••••••••"
+                autoComplete="current-password"
+                {...register('password')}
+                error={errors.password?.message}
+              />
+
+              <Button
+                type="submit"
+                className="w-full !rounded-full bg-gradient-to-r from-primary-purple to-[#6C4BE8] py-3 text-white shadow-[0_0_24px_rgba(137,87,255,0.45)] hover:shadow-[0_0_36px_rgba(137,87,255,0.7)]"
+                disabled={isLoading}
+              >
+                {isLoading ? (
+                  <span className="flex items-center gap-2">
+                    <LoadingSpinnerInline size="sm" /> Signing in...
+                  </span>
+                ) : (
+                  <span className="flex items-center gap-2">
+                    Sign In <ArrowRight size={16} />
+                  </span>
+                )}
+              </Button>
+            </form>
+
+            <div className="mt-6 text-center">
+              <p className="text-sm text-text-secondary/70">
+                Don&apos;t have an account?{' '}
+                <Link to="/register" className="font-medium text-[#B79CFF] hover:text-white">
+                  Create account
+                </Link>
+              </p>
+            </div>
+          </div>
+
+          <p className="mt-5 text-center text-xs text-text-secondary/60">
+            Demo credentials are pre-filled for the seeded case.
+          </p>
+        </div>
       </div>
     </div>
   )
