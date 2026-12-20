@@ -30,6 +30,8 @@ export interface LocalScanResult {
   exif: Record<string, string>
   histogram: { mean: number; bins: number[] }
   ela: { meanError: number; maxError: number; peakRegion: { x: number; y: number; mean: number } | null }
+  copyMove: { ratio: number; regions: CopyMoveRegion[] }
+  compression: { estimatedQuality: number; blockiness: number }
   findings: LocalFinding[]
   limitations: string[]
 }
@@ -164,6 +166,140 @@ export function parseExifJpeg(bytes: Uint8Array): Record<string, string> {
 }
 
 // ---------------------------------------------------------------------------
+// Copy-move detection (pure, node-testable)
+// ---------------------------------------------------------------------------
+export interface GrayImage {
+  width: number
+  height: number
+  data: Uint8Array
+}
+
+export interface CopyMoveRegion {
+  x1: number
+  y1: number
+  x2: number
+  y2: number
+  score: number
+}
+
+/**
+ * Block-matching copy-move detector. Blocks are matched by a quantised
+ * signature and verified by SAD; a shift must repeat enough times to count as
+ * a copied region. Deterministic for the same input.
+ */
+export function detectCopyMove(
+  img: GrayImage,
+  blockSize = 16,
+  stride = 8,
+): { ratio: number; regions: CopyMoveRegion[]; matchedBlocks: number } {
+  const { width, height, data } = img
+  const bw = Math.floor((width - blockSize) / stride) + 1
+  const bh = Math.floor((height - blockSize) / stride) + 1
+  if (bw < 2 || bh < 2) return { ratio: 0, regions: [], matchedBlocks: 0 }
+
+  const blockMean = (x: number, y: number) => {
+    let s = 0
+    for (let j = 0; j < blockSize; j += 2)
+      for (let i = 0; i < blockSize; i += 2) s += data[(y + j) * width + (x + i)]
+    return s / ((blockSize / 2) * (blockSize / 2))
+  }
+
+  // Bucket blocks by a coarse 4-quadrant signature.
+  const buckets = new Map<string, { x: number; y: number }[]>()
+  for (let by = 0; by < bh; by++)
+    for (let bx = 0; bx < bw; bx++) {
+      const x = bx * stride
+      const y = by * stride
+      const q = [
+        blockMean(x, y),
+        blockMean(x + blockSize / 2, y),
+        blockMean(x, y + blockSize / 2),
+        blockMean(x + blockSize / 2, y + blockSize / 2),
+      ].map((v) => Math.round(v / 16))
+      const key = q.join(',')
+      if (!buckets.has(key)) buckets.set(key, [])
+      buckets.get(key)!.push({ x, y })
+    }
+
+  const sad = (ax: number, ay: number, bx2: number, by2: number) => {
+    let s = 0
+    for (let j = 0; j < blockSize; j += 2)
+      for (let i = 0; i < blockSize; i += 2)
+        s += Math.abs(data[(ay + j) * width + ax + i] - data[(by2 + j) * width + bx2 + i])
+    return s / ((blockSize / 2) * (blockSize / 2))
+  }
+
+  const votes = new Map<string, { dx: number; dy: number; pairs: { x1: number; y1: number; x2: number; y2: number }[] }>()
+  for (const positions of buckets.values()) {
+    if (positions.length < 2 || positions.length > 12) continue
+    for (let a = 0; a < positions.length; a++)
+      for (let b = a + 1; b < positions.length; b++) {
+        const p = positions[a]
+        const q = positions[b]
+        const dx = q.x - p.x
+        const dy = q.y - p.y
+        if (Math.abs(dx) < blockSize && Math.abs(dy) < blockSize) continue
+        if (sad(p.x, p.y, q.x, q.y) > 6) continue
+        const key = `${dx},${dy}`
+        if (!votes.has(key)) votes.set(key, { dx, dy, pairs: [] })
+        votes.get(key)!.pairs.push({ x1: p.x, y1: p.y, x2: q.x, y2: q.y })
+      }
+  }
+
+  const regions: CopyMoveRegion[] = []
+  let matchedBlocks = 0
+  for (const v of votes.values()) {
+    if (v.pairs.length < 3) continue
+    matchedBlocks += v.pairs.length
+    const xs = v.pairs.flatMap((p) => [p.x1, p.x2])
+    const ys = v.pairs.flatMap((p) => [p.y1, p.y2])
+    regions.push({
+      x1: Math.min(...xs),
+      y1: Math.min(...ys),
+      x2: Math.max(...xs) + blockSize,
+      y2: Math.max(...ys) + blockSize,
+      score: v.pairs.length,
+    })
+  }
+  regions.sort((a, b) => b.score - a.score)
+  return {
+    ratio: Math.round((matchedBlocks / (bw * bh)) * 10000) / 100,
+    regions: regions.slice(0, 10),
+    matchedBlocks,
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Mask metrics (ground-truth validation, pure)
+// ---------------------------------------------------------------------------
+export function maskMetrics(
+  predicted: Uint8Array,
+  truth: Uint8Array,
+): { iou: number; dice: number; precision: number; recall: number; tp: number; fp: number; fn: number } {
+  let tp = 0
+  let fp = 0
+  let fn = 0
+  const n = Math.min(predicted.length, truth.length)
+  for (let i = 0; i < n; i++) {
+    const p = predicted[i] > 127
+    const t = truth[i] > 127
+    if (p && t) tp++
+    else if (p && !t) fp++
+    else if (!p && t) fn++
+  }
+  const union = tp + fp + fn
+  return {
+    iou: union === 0 ? 1 : Math.round((tp / union) * 1000) / 1000,
+    dice: tp * 2 + fp + fn === 0 ? 1 : Math.round(((2 * tp) / (2 * tp + fp + fn)) * 1000) / 1000,
+    precision: tp + fp === 0 ? 1 : Math.round((tp / (tp + fp)) * 1000) / 1000,
+    recall: tp + fn === 0 ? 1 : Math.round((tp / (tp + fn)) * 1000) / 1000,
+    tp,
+    fp,
+    fn,
+  }
+}
+
+// ---------------------------------------------------------------------------
 // Canvas helpers (browser only)
 // ---------------------------------------------------------------------------
 function loadImage(blob: Blob): Promise<HTMLImageElement> {
@@ -278,10 +414,82 @@ export async function compareImages(a: Blob, b: Blob): Promise<{ similarity: num
   }
 }
 
+/** Grayscale downscale for block-level algorithms. */
+export function toGray(img: HTMLImageElement, maxSide = 256): GrayImage {
+  const scale = Math.min(1, maxSide / Math.max(img.naturalWidth, img.naturalHeight))
+  const w = Math.max(1, Math.round(img.naturalWidth * scale))
+  const h = Math.max(1, Math.round(img.naturalHeight * scale))
+  const canvas = drawTo(img, w, h)
+  const d = canvas.getContext('2d')!.getImageData(0, 0, w, h).data
+  const gray = new Uint8Array(w * h)
+  for (let i = 0; i < gray.length; i++)
+    gray[i] = Math.round(0.299 * d[i * 4] + 0.587 * d[i * 4 + 1] + 0.114 * d[i * 4 + 2])
+  return { width: w, height: h, data: gray }
+}
+
+/** JPEG compression profile: blockiness + estimated last-save quality. */
+export async function compressionProfile(img: HTMLImageElement): Promise<{ estimatedQuality: number; blockiness: number }> {
+  const gray = toGray(img)
+  let boundary = 0
+  let boundaryN = 0
+  let inner = 0
+  let innerN = 0
+  for (let y = 0; y < gray.height; y++)
+    for (let x = 1; x < gray.width; x++) {
+      const diff = Math.abs(gray.data[y * gray.width + x] - gray.data[y * gray.width + x - 1])
+      if (x % 8 === 0) { boundary += diff; boundaryN++ } else { inner += diff; innerN++ }
+    }
+  const blockiness = Math.round((boundary / Math.max(1, boundaryN) - inner / Math.max(1, innerN)) * 100) / 100
+
+  const canvas = drawTo(img, Math.min(160, img.naturalWidth), Math.min(160, img.naturalHeight))
+  const ctx = canvas.getContext('2d')!
+  const ref = ctx.getImageData(0, 0, canvas.width, canvas.height).data
+  let best = { q: 0, err: Infinity }
+  for (const q of [95, 90, 80, 70, 60]) {
+    const blob = await new Promise<Blob>((res) => canvas.toBlob((b) => res(b!), 'image/jpeg', q / 100))
+    const re = await loadImage(blob)
+    const rd = drawTo(re, canvas.width, canvas.height).getContext('2d')!.getImageData(0, 0, canvas.width, canvas.height).data
+    let err = 0
+    for (let i = 0; i < ref.length; i += 4) err += Math.abs(ref[i] - rd[i])
+    err /= ref.length / 4
+    if (err < best.err) best = { q, err }
+  }
+  return { estimatedQuality: best.q, blockiness }
+}
+
+/** Presentation-only enhancement; returns a data URL preview. */
+export function enhanceImage(
+  img: HTMLImageElement,
+  opts: { grayscale?: boolean; brightness?: number; contrast?: number } = {},
+): string {
+  const canvas = drawTo(img)
+  const ctx = canvas.getContext('2d')!
+  const filters: string[] = []
+  if (opts.grayscale) filters.push('grayscale(1)')
+  if (opts.brightness !== undefined) filters.push(`brightness(${opts.brightness})`)
+  if (opts.contrast !== undefined) filters.push(`contrast(${opts.contrast})`)
+  if (filters.length === 0) return canvas.toDataURL('image/png')
+  const out = document.createElement('canvas')
+  out.width = canvas.width
+  out.height = canvas.height
+  const octx = out.getContext('2d')!
+  octx.filter = filters.join(' ')
+  octx.drawImage(canvas, 0, 0)
+  return out.toDataURL('image/png')
+}
+
 // ---------------------------------------------------------------------------
 // Orchestrator
 // ---------------------------------------------------------------------------
 export async function analyzeImageLocally(file: File): Promise<LocalScanResult> {
+  const supported =
+    /^image\/(png|jpe?g|webp|bmp|gif)$/i.test(file.type) ||
+    /\.(png|jpe?g|webp|bmp|gif)$/i.test(file.name)
+  if (!supported) {
+    throw new Error(
+      `Unsupported file type "${file.type || file.name}". DeepTrace accepts JPG, JPEG, PNG, WEBP, BMP and GIF (TIFF is not decodable by browsers).`,
+    )
+  }
   const bytes = new Uint8Array(await file.arrayBuffer())
   const [sha256, md5Hex] = [await sha256Hex(bytes), md5(bytes)]
   const img = await loadImage(file)
@@ -290,6 +498,8 @@ export async function analyzeImageLocally(file: File): Promise<LocalScanResult> 
   const dHash = dHashOf(img)
   const histogram = histogramOf(img)
   const ela = await elaOf(img)
+  const copyMove = detectCopyMove(toGray(img))
+  const compression = await compressionProfile(img)
 
   const findings: LocalFinding[] = []
   const exifKeys = Object.keys(exif)
@@ -313,6 +523,21 @@ export async function analyzeImageLocally(file: File): Promise<LocalScanResult> 
     detail: `Mean recompression error ${ela.meanError}, max ${ela.maxError}${ela.peakRegion ? `, hottest 32x32 region at x=${ela.peakRegion.x}, y=${ela.peakRegion.y} (mean ${ela.peakRegion.mean})` : ''}. A hot region is an indicator for review only - high-quality recompression, resizing or noise can mimic edits.`,
     method: 'heuristic',
     severity: ela.peakRegion && ela.peakRegion.mean > Math.max(8, ela.meanError * 4) ? 'warning' : 'info',
+  })
+  findings.push({
+    label: 'Copy-move detection (block matching)',
+    detail:
+      copyMove.matchedBlocks === 0
+        ? 'No repeated block pairs found at the current thresholds.'
+        : `${copyMove.regions.length} repeated region(s), ${copyMove.ratio}% of blocks matched. A duplicated region is an indicator for review - legitimate repeated textures (bricks, text, tiles) also match.`,
+    method: 'heuristic',
+    severity: copyMove.regions.length > 0 ? 'warning' : 'info',
+  })
+  findings.push({
+    label: 'Compression analysis',
+    detail: `Estimated last-save JPEG quality ≈ ${compression.estimatedQuality}, blockiness ${compression.blockiness}. A re-encode at a different quality than the original capture can indicate re-saving - it does not prove manipulation.`,
+    method: 'heuristic',
+    severity: 'info',
   })
   findings.push({
     label: 'Perceptual hash (dHash)',
@@ -346,6 +571,8 @@ export async function analyzeImageLocally(file: File): Promise<LocalScanResult> 
     exif,
     histogram,
     ela,
+    copyMove: { ratio: copyMove.ratio, regions: copyMove.regions },
+    compression,
     findings,
     limitations: [
       'ELA and EXIF checks indicate areas for review; they never prove manipulation.',
