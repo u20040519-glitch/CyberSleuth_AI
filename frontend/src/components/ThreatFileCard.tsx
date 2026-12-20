@@ -1,0 +1,197 @@
+// =============================================================================
+// CYBERSLEUTH AI - Threat-intelligence file card
+// =============================================================================
+// Shared glassmorphism card for evidence and report files. Visual state is
+// derived ONLY from real fields (examination status, analysis findings, hash
+// presence, explicit verdict). A file is never labelled malicious from its
+// extension, and hash verification is shown as integrity, never as safety.
+// =============================================================================
+
+import type { ReactNode } from 'react'
+
+export type ThreatState = 'collected' | 'suspicious' | 'threat' | 'analysing' | 'verified'
+
+export const THREAT_STATE_META: Record<
+  ThreatState,
+  { label: string; border: string; glow: string; tint: string; chip: string; dot: string }
+> = {
+  collected: {
+    label: 'Collected',
+    border: 'border-primary-cyan/50',
+    glow: 'shadow-[0_0_24px_rgba(56,217,255,0.16)]',
+    tint: 'bg-[#0B1220]/90',
+    chip: 'border-primary-cyan/40 bg-primary-cyan/10 text-primary-cyan',
+    dot: 'bg-primary-cyan',
+  },
+  suspicious: {
+    label: 'Review needed',
+    border: 'border-warning/60',
+    glow: 'shadow-[0_0_24px_rgba(245,158,11,0.18)]',
+    tint: 'bg-[#1A1408]/90',
+    chip: 'border-warning/40 bg-warning/10 text-warning',
+    dot: 'bg-warning',
+  },
+  threat: {
+    label: 'Confirmed threat',
+    border: 'border-error/70',
+    glow: 'shadow-[0_0_28px_rgba(239,68,68,0.28)]',
+    tint: 'bg-[#1A0808]/95',
+    chip: 'border-error/50 bg-error/15 text-error',
+    dot: 'bg-error',
+  },
+  analysing: {
+    label: 'Analysing',
+    border: 'border-primary-purple/60',
+    glow: 'shadow-[0_0_24px_rgba(137,87,255,0.20)]',
+    tint: 'bg-[#120B20]/90',
+    chip: 'border-primary-purple/40 bg-primary-purple/10 text-primary-purple',
+    dot: 'bg-primary-purple',
+  },
+  verified: {
+    label: 'Hash verified',
+    border: 'border-success/50',
+    glow: 'shadow-[0_0_24px_rgba(34,197,94,0.14)]',
+    tint: 'bg-[#08140F]/90',
+    chip: 'border-success/40 bg-success/10 text-success',
+    dot: 'bg-success',
+  },
+}
+
+/** Evidence state from real fields only: status, analysis findings, explicit verdict, hash. */
+export function deriveEvidenceState(item: any, result?: any | null): ThreatState {
+  const status = String(item?.status || '').toLowerCase()
+  if (['processing', 'analyzing', 'analysing', 'pending', 'queued', 'running'].includes(status)) return 'analysing'
+  const verdict = String(result?.verdict || result?._record?.verdict || '').toLowerCase()
+  if (['malicious', 'confirmed', 'threat'].includes(verdict)) return 'threat'
+  const findings: any[] = Array.isArray(result?.findings) ? result.findings : []
+  const flagged = findings.some((f) =>
+    ['high', 'critical', 'medium', 'warning', 'error'].includes(String(f?.severity || '').toLowerCase()),
+  )
+  if (flagged) return 'suspicious'
+  if (item?.sha256_hash) return 'verified'
+  return 'collected'
+}
+
+/** Report state: generating -> analysing, failed -> review needed, hashed -> verified. */
+export function deriveReportState(report: any): ThreatState {
+  const status = String(report?.status || '').toLowerCase()
+  if (['generating', 'processing', 'pending'].includes(status)) return 'analysing'
+  if (['error', 'failed'].includes(status)) return 'suspicious'
+  if (report?.sha256_hash) return 'verified'
+  return 'collected'
+}
+
+interface ThreatFileCardProps {
+  fileName: string
+  fileType: string
+  fileSize?: string
+  caseId?: string
+  uploadedAt?: string
+  hash?: string | null
+  status: string
+  state: ThreatState
+  icon?: ReactNode
+  actions?: ReactNode
+  onOpen?: () => void
+  expandedContent?: ReactNode
+  expanded?: boolean
+}
+
+export function ThreatFileCard({
+  fileName,
+  fileType,
+  fileSize,
+  caseId,
+  uploadedAt,
+  hash,
+  status,
+  state,
+  icon,
+  actions,
+  onOpen,
+  expandedContent,
+  expanded,
+}: ThreatFileCardProps) {
+  const meta = THREAT_STATE_META[state]
+  return (
+    <div
+      className={`group relative overflow-hidden rounded-2xl border ${meta.border} ${meta.tint} ${meta.glow} backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_10px_40px_rgba(0,0,0,0.45)]`}
+    >
+      {/* scanning line for in-progress analysis */}
+      {state === 'analysing' && (
+        <span aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-full">
+          <span className="absolute inset-x-0 h-10 animate-scan-sweep bg-gradient-to-b from-transparent via-primary-purple/25 to-transparent" />
+        </span>
+      )}
+      {/* subtle pulse for confirmed threats */}
+      {state === 'threat' && (
+        <span aria-hidden className="pointer-events-none absolute inset-0 animate-pulse rounded-2xl ring-1 ring-error/40" />
+      )}
+
+      <button
+        type="button"
+        onClick={onOpen}
+        className="relative flex w-full flex-col gap-3 p-4 text-left"
+        aria-expanded={expanded}
+      >
+        <div className="flex items-start gap-3">
+          <span
+            className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border ${meta.border} bg-black/30 ${state === 'threat' ? 'text-error' : state === 'suspicious' ? 'text-warning' : state === 'analysing' ? 'text-primary-purple' : state === 'verified' ? 'text-success' : 'text-primary-blue'}`}
+          >
+            {state === 'analysing' ? (
+              <span className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
+            ) : (
+              icon
+            )}
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block truncate text-sm font-semibold text-text-main" title={fileName}>
+              {fileName}
+            </span>
+            <span className="mt-0.5 block truncate text-[10px] text-text-secondary/70">
+              {fileType}
+              {fileSize ? ` · ${fileSize}` : ''}
+            </span>
+          </span>
+          <span
+            className={`shrink-0 rounded-full border px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wider ${meta.chip}`}
+          >
+            <span className={`mr-1 inline-block h-1.5 w-1.5 rounded-full ${meta.dot}`} />
+            {meta.label}
+          </span>
+        </div>
+
+        <div className="grid grid-cols-2 gap-x-4 gap-y-1 text-[10px] text-text-secondary/80">
+          {caseId && (
+            <span className="truncate">
+              <span className="text-text-secondary/50">Case: </span>
+              <span className="font-mono text-success">{caseId}</span>
+            </span>
+          )}
+          {uploadedAt && (
+            <span className="truncate">
+              <span className="text-text-secondary/50">Uploaded: </span>
+              {uploadedAt}
+            </span>
+          )}
+          <span className="truncate">
+            <span className="text-text-secondary/50">Exam: </span>
+            {status || '—'}
+          </span>
+          <span className="truncate" title="Hash verification checks file integrity, not malware safety">
+            <span className="text-text-secondary/50">Hash: </span>
+            <span className={hash ? 'text-success' : 'text-warning'}>{hash ? 'verified' : 'unavailable'}</span>
+          </span>
+        </div>
+      </button>
+
+      {actions && (
+        <div className="relative flex items-center gap-2 border-t border-white/5 px-4 py-2.5">{actions}</div>
+      )}
+
+      {expanded && expandedContent && (
+        <div className="relative border-t border-white/10 bg-black/20 p-4">{expandedContent}</div>
+      )}
+    </div>
+  )
+}

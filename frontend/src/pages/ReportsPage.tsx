@@ -2,10 +2,12 @@ import { useEffect, useState } from 'react'
 import { Card, CardHeader } from '@/ui/Card'
 import { Button } from '@/ui/Button'
 import { EmptyState } from '@/ui/EmptyState'
-import { FileText } from 'lucide-react'
+import { FileText, Download } from 'lucide-react'
 import { investigationsAPI, reportsAPI } from '@/services/api'
+import { formatDateTime, formatBytes } from '@/utils/format'
 import { useNavigate } from 'react-router-dom'
 import { useNotification } from '@/components/ApiStatus'
+import { ThreatFileCard, deriveReportState } from '@/components/ThreatFileCard'
 
 export function ReportsPage() {
   const navigate = useNavigate()
@@ -46,6 +48,23 @@ export function ReportsPage() {
 
   const selectedInvestigation = investigations.find((inv: any) => inv.id === investigationId)
   const reportTitle = reports.length > 0 ? reports[0].title : selectedInvestigation?.title || 'Untitled Report'
+
+  const handleDownload = async (report: any) => {
+    try {
+      const res = await reportsAPI.download(report.id)
+      const url = URL.createObjectURL(res.data as Blob)
+      const link = document.createElement('a')
+      link.href = url
+      link.download = (report.title || 'cybersleuth-report').replace(/[^a-z0-9-_]+/gi, '_') + '.pdf'
+      document.body.appendChild(link)
+      link.click()
+      link.remove()
+      URL.revokeObjectURL(url)
+      showSuccess('Report downloaded successfully')
+    } catch {
+      showError('Download failed')
+    }
+  }
 
   const summaryRows = selectedInvestigation ? (
     <div className="grid grid-cols-2 gap-4 mb-4">
@@ -103,7 +122,46 @@ export function ReportsPage() {
             ))}</div></div></div></Card>
           ) : null}
         </div>
-        <div className="lg:col-span-7 flex items-center justify-center">{investigationId?null:<EmptyState icon={FileText} title="Select an investigation" description="Choose an investigation to see its generated reports, or generate a new one." action={null}/>}</div>
+        <div className="lg:col-span-7">
+          {!investigationId ? (
+            <div className="flex h-full items-center justify-center">
+              <EmptyState icon={FileText} title="Select an investigation" description="Choose an investigation to see its generated reports, or generate a new one." action={null} />
+            </div>
+          ) : reports.length === 0 ? (
+            <div className="flex h-full items-center justify-center">
+              <EmptyState icon={FileText} title="No reports yet" description="Generate the first forensic report for this investigation." action={null} />
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+              {reports.map((report: any) => (
+                <ThreatFileCard
+                  key={report.id}
+                  fileName={report.title || 'Forensic report'}
+                  fileType="PDF report"
+                  fileSize={report.file_size ? formatBytes(report.file_size) : undefined}
+                  caseId={selectedInvestigation?.case_id}
+                  uploadedAt={formatDateTime(report.generated_at)}
+                  hash={report.sha256_hash || null}
+                  status={report.status || 'ready'}
+                  state={deriveReportState(report)}
+                  icon={<FileText size={20} />}
+                  actions={
+                    <>
+                      <button
+                        onClick={() => handleDownload(report)}
+                        disabled={report.status !== 'ready'}
+                        className="rounded-md border border-border/60 px-2 py-1 text-[10px] text-text-secondary transition hover:border-primary-purple/40 hover:text-primary-purple disabled:cursor-not-allowed disabled:opacity-40"
+                      >
+                        <Download size={11} className="mr-1 inline" /> Download PDF
+                      </button>
+                      <span className="ml-auto truncate font-mono text-[9px] text-text-secondary/40" title={report.id}>{report.id}</span>
+                    </>
+                  }
+                />
+              ))}
+            </div>
+          )}
+        </div>
       </div>
     </div>
   )
