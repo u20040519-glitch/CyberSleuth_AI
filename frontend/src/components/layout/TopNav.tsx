@@ -50,7 +50,7 @@ const pageTitles: Record<string, string> = {
 function resolveTitle(pathname: string): string {
   if (pageTitles[pathname]) return pageTitles[pathname]
   if (pathname.startsWith('/investigations/')) return 'Investigation Details'
-  return 'CyberSleuth AI'
+  return 'Synora AI'
 }
 
 const pages = [

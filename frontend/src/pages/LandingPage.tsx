@@ -18,7 +18,6 @@ import {
   Fingerprint,
   FolderOpen,
   Layers,
-  Network,
   ScanLine,
   ShieldCheck,
   Sparkles,
@@ -87,98 +86,41 @@ const ANALYSIS_STATES = [
 
 const MODULES = ['DeepTrace', 'VoiceProof', 'SpyTrace', 'CyberSleuth', 'Correlation Engine', 'Reports']
 
-export function EvidenceSphere({ className = '' }: { className?: string }) {
+// Primary hero visual: the neural-core brain render framed as a hologram.
+export function HeroVisual({ className = '' }: { className?: string }) {
   return (
-    <div
-      className={`relative mx-auto aspect-square ${className || 'w-[min(74vw,460px)]'}`}
-      style={{ perspective: '1000px' }}
-      aria-hidden="true"
-    >
-      {/* Ambient violet / blue nebula behind the orb */}
-      <div className="absolute inset-[4%] rounded-full bg-primary-purple/45 blur-[70px]" />
-      <div className="absolute inset-[26%] rounded-full bg-primary-blue/35 blur-[45px]" />
+    <div className={`relative ${className || 'w-[min(88vw,540px)]'}`} aria-hidden="true">
+      {/* violet / blue nebula glow behind the frame */}
+      <div className="absolute inset-[6%] rounded-[2.5rem] bg-primary-purple/35 blur-[80px]" />
+      <div className="absolute inset-[24%] rounded-full bg-primary-blue/25 blur-[60px]" />
 
-      {/* 3D orbit rings (perspective-tilted ellipses) */}
-      <div className="absolute inset-0 animate-orbit">
-        <div
-          className="absolute inset-[1%] rounded-full border border-dashed border-primary-purple/70"
-          style={{ transform: 'rotateX(74deg) rotateZ(14deg)' }}
+      {/* framed hologram */}
+      <div className="animate-float-slow relative overflow-hidden rounded-[1.75rem] border border-white/10 shadow-[0_40px_100px_rgba(0,0,0,0.65),0_0_60px_rgba(137,87,255,0.28)]">
+        <img
+          src="/brain-hero.jpg"
+          alt=""
+          className="block w-full"
+          decoding="async"
         />
-        <span className="absolute left-1/2 top-[1%] h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#C4AEFF] shadow-[0_0_14px_#8957FF]" />
-      </div>
-      <div className="absolute inset-0 animate-orbit-reverse">
-        <div
-          className="absolute inset-[9%] rounded-full border border-primary-cyan/45"
-          style={{ transform: 'rotateX(66deg) rotateZ(-26deg)' }}
-        />
-        <span className="absolute left-[9%] top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary-cyan shadow-[0_0_12px_#38D9FF]" />
+        {/* top sheen + scan sweep */}
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/10 via-transparent to-primary-purple/10" />
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-14 animate-scan-sweep bg-gradient-to-b from-transparent via-white/20 to-transparent" />
+        {/* corner brackets */}
+        <span className="pointer-events-none absolute left-3 top-3 h-6 w-6 border-l-2 border-t-2 border-primary-cyan/70" />
+        <span className="pointer-events-none absolute right-3 top-3 h-6 w-6 border-r-2 border-t-2 border-primary-cyan/70" />
+        <span className="pointer-events-none absolute bottom-3 left-3 h-6 w-6 border-b-2 border-l-2 border-primary-cyan/70" />
+        <span className="pointer-events-none absolute bottom-3 right-3 h-6 w-6 border-b-2 border-r-2 border-primary-cyan/70" />
       </div>
 
-      {/* The orb itself */}
-      <div
-        className="absolute inset-[15%] overflow-hidden rounded-full"
-        style={{
-          background:
-            'radial-gradient(circle at 32% 26%, #D3C3FF 0%, #9D7BFF 22%, #6D4DE8 46%, #33207E 72%, #120B33 100%)',
-          boxShadow:
-            'inset -24px -32px 70px rgba(0,0,0,0.82), inset 12px 14px 40px rgba(255,255,255,0.16), 0 0 110px rgba(137,87,255,0.55), 0 34px 70px rgba(0,0,0,0.65)',
-        }}
-      >
-        {/* Fingerprint ridges + circuit traces */}
-        <svg viewBox="0 0 200 200" className="absolute inset-0 h-full w-full">
-          <g fill="none" stroke="rgba(255,255,255,0.5)" strokeWidth="2.6" strokeLinecap="round">
-            <path d="M52 122 q48 -82 96 0" />
-            <path d="M62 134 q38 -64 76 0" />
-            <path d="M72 146 q28 -46 56 0" />
-            <path d="M82 158 q18 -28 36 0" />
-          </g>
-          <g fill="none" stroke="rgba(56,217,255,0.75)" strokeWidth="1.6">
-            <path d="M34 66 h36 l12 12 h30" />
-            <path d="M166 92 h-28 l-10 -10 h-26" />
-            <path d="M50 172 h44" />
-          </g>
-          <g fill="#38D9FF">
-            <circle cx="112" cy="78" r="3.2" />
-            <circle cx="130" cy="82" r="3.2" />
-            <circle cx="94" cy="172" r="3.2" />
-          </g>
-          <g fill="rgba(255,255,255,0.85)">
-            <circle cx="34" cy="66" r="2.6" />
-            <circle cx="166" cy="92" r="2.6" />
-          </g>
-        </svg>
-
-        {/* Scan sweep */}
-        <div className="animate-scan-sweep absolute inset-x-0 top-0 h-12 bg-gradient-to-b from-transparent via-white/30 to-transparent" />
-
-        {/* Terminator shadow (bottom-right darkness = 3D volume) */}
-        <div
-          className="absolute inset-0 rounded-full"
-          style={{ background: 'radial-gradient(circle at 74% 80%, rgba(0,0,0,0.6) 0%, transparent 55%)' }}
-        />
-        {/* Specular highlight (top-left) */}
-        <div
-          className="absolute inset-0 rounded-full"
-          style={{ background: 'radial-gradient(circle at 30% 22%, rgba(255,255,255,0.35) 0%, transparent 32%)' }}
-        />
-      </div>
-
-      {/* Inner rim light */}
-      <div
-        className="absolute inset-[15%] rounded-full"
-        style={{ boxShadow: 'inset 7px 9px 26px rgba(255,255,255,0.16)' }}
-      />
-
-      {/* Floating glass shards */}
+      {/* floating glass shards around the frame */}
       {[
-        { top: '10%', left: '78%', size: 18, rotate: 18, delay: '0s', accent: 'border-primary-purple/60 bg-primary-purple/15' },
-        { top: '72%', left: '8%', size: 15, rotate: -22, delay: '1.1s', accent: 'border-primary-cyan/50 bg-primary-cyan/10' },
-        { top: '84%', left: '76%', size: 13, rotate: 34, delay: '2.2s', accent: 'border-white/25 bg-white/10' },
-        { top: '26%', left: '4%', size: 12, rotate: -12, delay: '1.6s', accent: 'border-primary-blue/50 bg-primary-blue/10' },
+        { top: '-4%', left: '-4%', size: 16, rotate: 18, delay: '0s', accent: 'border-primary-purple/60 bg-primary-purple/15' },
+        { top: '88%', left: '94%', size: 14, rotate: -22, delay: '1.1s', accent: 'border-primary-cyan/50 bg-primary-cyan/10' },
+        { top: '-6%', left: '88%', size: 12, rotate: 34, delay: '2.2s', accent: 'border-white/25 bg-white/10' },
       ].map((s, i) => (
         <span
           key={i}
-          className={`animate-float-slow absolute rounded-lg border backdrop-blur-sm ${s.accent}`}
+          className={`animate-float-slow absolute hidden rounded-lg border backdrop-blur-sm sm:block ${s.accent}`}
           style={{
             top: s.top,
             left: s.left,
@@ -218,11 +160,16 @@ export function LandingPage() {
       <header className="fixed inset-x-0 top-0 z-50 flex justify-center px-3 pt-3 sm:px-4 sm:pt-4">
         <div className="flex w-full max-w-6xl items-center justify-between gap-3 rounded-full border border-white/10 bg-black/70 py-1.5 pl-4 pr-1.5 shadow-[0_8px_40px_rgba(0,0,0,0.55)] backdrop-blur-xl sm:pl-5 sm:pr-2">
           <a href="#top" className="flex shrink-0 items-center gap-2.5">
-            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-primary-purple to-primary-blue text-white shadow-[0_0_20px_rgba(137,87,255,0.55)]">
-              <Network size={17} />
-            </span>
+            <img
+              src="/synora-logo.png"
+              alt="Synora AI logo"
+              className="h-9 w-9 rounded-xl object-cover shadow-[0_0_18px_rgba(137,87,255,0.5)]"
+            />
             <span className="text-[15px] font-bold tracking-tight">
-              CyberSleuth<span className="text-[#B79CFF]"> AI</span>
+              Synora<span className="text-[#B79CFF]"> AI</span>
+              <span className="ml-2 hidden text-[9px] font-semibold uppercase tracking-[0.18em] text-white/45 xl:inline">
+                The Cyber Sigil
+              </span>
             </span>
           </a>
 
@@ -285,9 +232,9 @@ export function LandingPage() {
             filter: 'drop-shadow(0 12px 40px rgba(137,87,255,0.25))',
           }}
         >
-          Beyond the
+          Investigate deeper.
           <br />
-          Digital Evidence.
+          Discover More
         </motion.h1>
 
         {/* 3D evidence sphere overlapping the headline */}
@@ -295,9 +242,9 @@ export function LandingPage() {
           initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.9, y: 30 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ duration: 1, ease: 'easeOut', delay: 0.25 }}
-          className="relative z-20 -mt-[13vw] sm:-mt-[11vw]"
+          className="relative z-20 -mt-[6vw] sm:-mt-[5vw]"
         >
-          <EvidenceSphere />
+          <HeroVisual />
         </motion.div>
 
         {/* supporting copy + CTAs */}
@@ -563,11 +510,16 @@ export function LandingPage() {
       <footer className="border-t border-border/60 py-10">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-4 sm:px-6 md:flex-row lg:px-8">
           <div className="flex items-center gap-2.5">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-primary-cyan/30 bg-primary-cyan/10 text-primary-cyan">
-              <Network size={16} />
-            </span>
+            <img
+              src="/synora-logo.png"
+              alt="Synora AI logo"
+              className="h-8 w-8 rounded-lg object-cover shadow-[0_0_16px_rgba(137,87,255,0.45)]"
+            />
             <span className="text-sm font-bold">
-              CyberSleuth<span className="text-primary-cyan"> AI</span>
+              Synora<span className="text-[#B79CFF]"> AI</span>
+              <span className="ml-2 text-[9px] font-semibold uppercase tracking-[0.18em] text-white/40">
+                The Cyber Sigil
+              </span>
             </span>
           </div>
           <nav className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-xs text-text-secondary" aria-label="Footer">
@@ -577,7 +529,7 @@ export function LandingPage() {
               </a>
             ))}
           </nav>
-          <p className="text-xs text-text-secondary/70">© 2026 CyberSleuth AI · Digital forensics platform</p>
+          <p className="text-xs text-text-secondary/70">© 2026 Synora AI · The Cyber Sigil · Digital forensics platform</p>
         </div>
       </footer>
     </div>

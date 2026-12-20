@@ -11,8 +11,8 @@ import { useForm } from 'react-hook-form'
 import { useAuth } from '@/context/AuthContext'
 import { Button } from '@/ui/Button'
 import { Input } from '@/ui/Input'
-import { EvidenceSphere } from '@/pages/LandingPage'
-import { User, ArrowRight, ArrowLeft } from 'lucide-react'
+import { HeroVisual } from '@/pages/LandingPage'
+import { ArrowRight, ArrowLeft } from 'lucide-react'
 
 const HERO_GRADIENT = {
   backgroundImage: 'linear-gradient(180deg, #FFFFFF 0%, #EAECF4 42%, #9AA3BA 100%)',
@@ -88,13 +88,13 @@ export function RegisterPage() {
             className="font-display text-[clamp(2rem,3.4vw,3.4rem)] font-extrabold uppercase leading-[0.95] tracking-tight"
             style={{ ...HERO_GRADIENT, filter: 'drop-shadow(0 10px 34px rgba(137,87,255,0.3))' }}
           >
-            Beyond the
+            Investigate deeper.
             <br />
-            Digital Evidence.
+            Discover More
           </h1>
 
-          <div className="-mt-8">
-            <EvidenceSphere className="w-[400px] max-w-full" />
+          <div className="-mt-6">
+            <HeroVisual className="w-[420px] max-w-full" />
           </div>
 
           <p className="mt-4 max-w-md text-sm leading-relaxed text-text-secondary">
@@ -106,12 +106,16 @@ export function RegisterPage() {
         <div className="mx-auto w-full max-w-md">
           {/* brand header */}
           <div className="mb-6 flex items-center gap-3 lg:justify-end">
-            <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-primary-purple to-primary-blue shadow-[0_0_24px_rgba(137,87,255,0.5)]">
-              <User size={22} className="text-white" />
-            </span>
+            <img
+              src="/synora-logo.png"
+              alt="Synora AI logo"
+              className="h-11 w-11 rounded-xl object-cover shadow-[0_0_22px_rgba(137,87,255,0.55)]"
+            />
             <div>
-              <h2 className="text-lg font-bold text-text-main">Create Account</h2>
-              <p className="text-xs text-text-secondary">Join the digital forensics platform</p>
+              <h2 className="text-lg font-bold text-text-main">
+                Synora<span className="text-[#B79CFF]"> AI</span>
+              </h2>
+              <p className="text-xs uppercase tracking-[0.16em] text-text-secondary">The Cyber Sigil</p>
             </div>
           </div>
 

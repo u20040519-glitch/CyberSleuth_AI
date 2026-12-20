@@ -9,7 +9,7 @@ export function CyberSleuthPage() {
   return (
     <ModuleAnalysisPage
       module="cybersleuth"
-      title="CyberSleuth AI"
+      title="CyberSleuth"
       tagline="Digital evidence extraction. Timestamps, named entities, regex indicators and relationship candidates from text artefacts."
       purpose="Pull structured facts out of chat exports, logs and notes for correlation."
       outputs="Structured records with senders/timestamps, regex entities (emails, URLs, IPs, hashes, phones), spaCy NER counts, event timeline."

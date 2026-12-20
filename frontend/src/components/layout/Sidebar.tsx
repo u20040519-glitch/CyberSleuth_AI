@@ -143,13 +143,15 @@ export function Sidebar({ collapsed }: { collapsed: boolean }) {
       >
         {/* Brand */}
         <div className={cn('flex h-14 items-center border-b border-border/70', compact ? 'justify-center px-2' : 'justify-between px-4')}>
-          <Link to="/dashboard" className="flex items-center gap-2.5 min-w-0">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-primary-cyan/30 bg-primary-cyan/10 text-primary-cyan shadow-glow-cyan">
-              <Network size={19} />
-            </span>
+          <Link to="/investigator" className="flex items-center gap-2.5 min-w-0">
+            <img
+              src="/synora-logo.png"
+              alt="Synora AI logo"
+              className="h-9 w-9 shrink-0 rounded-lg object-cover shadow-[0_0_16px_rgba(137,87,255,0.5)]"
+            />
             {!compact && (
               <span className="truncate text-[15px] font-bold tracking-tight text-text-main">
-                CyberSleuth<span className="text-primary-cyan"> AI</span>
+                Synora<span className="text-[#B79CFF]"> AI</span>
               </span>
             )}
           </Link>

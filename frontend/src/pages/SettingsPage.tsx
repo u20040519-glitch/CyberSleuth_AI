@@ -64,7 +64,7 @@ export function SettingsPage() {
               <p className="text-xs text-text-secondary/60">
                 Role: <span className="capitalize">{user?.role ?? 'investigator'}</span>
               </p>
-              <p className="text-xs text-text-secondary">Platform: CyberSleuth AI v1.0.0</p>
+              <p className="text-xs text-text-secondary">Platform: Synora AI v1.0.0 — The Cyber Sigil</p>
             </div>
           </div>
         </div>

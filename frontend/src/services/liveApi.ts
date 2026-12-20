@@ -1,7 +1,7 @@
 // =============================================================================
 // CYBERSLEUTH AI - API Service Layer
 // =============================================================================
-// Typed wrappers around the CyberSleuth AI backend. No secrets are exposed
+// Typed wrappers around the Synora AI backend. No secrets are exposed
 // here: authentication uses short-lived access tokens issued by the backend
 // and stored in the browser's localStorage; the refresh token is used only to
 // obtain a new access token on 401.

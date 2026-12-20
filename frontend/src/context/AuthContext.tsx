@@ -84,7 +84,7 @@ export function describeAuthError(err: any, fallback: string): string {
   // at the CyberSleuth API (a static host answers 404 with an HTML page).
   return (
     `The API answered ${status} instead of the expected response. ` +
-    'The configured address does not point at the CyberSleuth API - check the "API status" above.'
+    'The configured address does not point at the Synora API - check the "API status" above.'
   )
 }
 

@@ -267,7 +267,7 @@ export function InvestigationDetailPage() {
               <Button variant="secondary" className="w-full" asChild>
                 <Link to="/cybersleuth">
                   <Activity size={16} className="mr-2" />
-                  Run CyberSleuth AI
+                  Run CyberSleuth
                 </Link>
               </Button>
             </div>
