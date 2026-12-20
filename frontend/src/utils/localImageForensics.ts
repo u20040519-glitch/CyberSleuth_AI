@@ -463,7 +463,6 @@ export function enhanceImage(
   opts: { grayscale?: boolean; brightness?: number; contrast?: number } = {},
 ): string {
   const canvas = drawTo(img)
-  const ctx = canvas.getContext('2d')!
   const filters: string[] = []
   if (opts.grayscale) filters.push('grayscale(1)')
   if (opts.brightness !== undefined) filters.push(`brightness(${opts.brightness})`)
