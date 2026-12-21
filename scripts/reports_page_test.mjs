@@ -170,6 +170,9 @@ try {
         'Findings', 'Timeline', 'Correlation Results', 'Limitations', 'Examiner Notes',
         'Conclusion', 'Appendices'].filter((s) => text.includes(s.toLowerCase())),
       honesty: /not available|not analysed/.test(text),
+      naCount: (text.match(/not available|not analysed/gi) || []).length,
+      naLines: (document.querySelector('[role="dialog"]')?.innerText || '').split('\\n').filter((l) => /not available|not analysed/i.test(l)).slice(0, 12),
+      sectionCount: document.querySelectorAll('[role="dialog"] section').length,
       disclaimer: /never invented|not invented/.test(text),
     }
   })()`)

@@ -30,7 +30,7 @@ import {
   Search,
   X,
 } from 'lucide-react'
-import { analysisAPI, correlationAPI, investigationsAPI, reportsAPI } from '@/services/api'
+import { analysisAPI, correlationAPI, evidenceAPI, investigationsAPI, reportsAPI } from '@/services/api'
 import { formatBytes, formatDateTime } from '@/utils/format'
 import { useNavigate } from 'react-router-dom'
 import { useNotification } from '@/components/ApiStatus'
@@ -76,6 +76,7 @@ function safeFilename(report: any): string {
 
 type ReportContext = {
   inv: any | null
+  evidence: any[]
   analyses: any[]
   correlations: any | null
 }
@@ -213,24 +214,29 @@ export function ReportsPage() {
     }
   }
 
-  /** Load the real context a report is built from: investigation, analyses, correlations. */
+  /** Load the real context a report is built from: investigation, evidence, analyses, correlations. */
   const loadReportContext = useCallback(
     async (report: any): Promise<ReportContext> => {
       const investigationId = String(report?.investigation_id || '')
       const inv = invById.get(investigationId) ?? null
+      let evidence: any[] = Array.isArray(inv?.evidence) ? inv.evidence : []
       let analyses: any[] = []
       let correlations: any = null
       if (investigationId) {
-        const [analysesRes, correlationRes] = await Promise.allSettled([
+        const [evidenceRes, analysesRes, correlationRes] = await Promise.allSettled([
+          evidenceAPI.list({ investigation_id: investigationId }),
           analysisAPI.results({ investigation_id: investigationId }),
           correlationAPI.get(investigationId),
         ])
+        if (evidenceRes.status === 'fulfilled' && Array.isArray(evidenceRes.value?.data)) {
+          evidence = evidenceRes.value.data
+        }
         if (analysesRes.status === 'fulfilled' && Array.isArray(analysesRes.value?.data)) {
           analyses = analysesRes.value.data
         }
         if (correlationRes.status === 'fulfilled') correlations = correlationRes.value?.data ?? null
       }
-      return { inv, analyses, correlations }
+      return { inv, evidence, analyses, correlations }
     },
     [invById],
   )
@@ -601,13 +607,23 @@ export function ReportsPage() {
             className="panel flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden !bg-background/95"
             onClick={(e) => e.stopPropagation()}
           >
-            <header className="flex items-start gap-3 border-b border-border/60 p-5">
+            <header className="flex items-start gap-3 border-b border-primary-cyan/30 bg-gradient-to-r from-primary-cyan/10 to-transparent p-5">
               <FileText size={20} className="mt-0.5 shrink-0 text-primary-cyan" />
               <div className="min-w-0 flex-1">
-                <h3 className="truncate font-bold text-main">{preview.title || 'Forensic report'}</h3>
-                <p className="mt-0.5 truncate text-xs text-secondary">
-                  {previewCtx?.inv?.case_id || NA} · {formatDateTime(preview.generated_at)} · {statusLabel(preview)} · {reportType(preview)}
+                <p className="mb-0.5 text-[9px] font-bold uppercase tracking-[0.25em] text-primary-cyan/80">
+                  Synora AI · Forensic Report
                 </p>
+                <h3 className="truncate font-bold text-main">{preview.title || 'Forensic report'}</h3>
+                <div className="mt-1 flex flex-wrap items-center gap-1.5 text-[10px]">
+                  <span className="rounded border border-border/70 bg-secondary/40 px-1.5 py-0.5 font-mono text-secondary">
+                    {previewCtx?.inv?.case_id || NA}
+                  </span>
+                  <span className="rounded border border-border/70 bg-secondary/40 px-1.5 py-0.5 text-secondary">
+                    {formatDateTime(preview.generated_at)}
+                  </span>
+                  <span className="rounded border border-success/40 bg-success/10 px-1.5 py-0.5 text-success">{statusLabel(preview)}</span>
+                  <span className="rounded border border-border/70 bg-secondary/40 px-1.5 py-0.5 text-secondary">{reportType(preview)}</span>
+                </div>
               </div>
               <Button variant="ghost" size="sm" onClick={closePreview} aria-label="Close preview">
                 <X size={16} />
@@ -634,8 +650,8 @@ export function ReportsPage() {
                     Every section below is compiled from the actual investigation, evidence and analysis data.
                     Sections without available data are marked "Not Available" or "Not Analysed" - never invented.
                   </p>
-                  {buildReportSections(preview, previewCtx ?? { inv: null, analyses: [], correlations: null }).map((section) => (
-                    <PreviewSection key={section.heading} title={section.heading} lines={section.lines} />
+                  {buildReportSections(preview, previewCtx ?? { inv: null, evidence: [], analyses: [], correlations: null }).map((section, index) => (
+                    <PreviewSection key={section.heading} title={section.heading} lines={section.lines} index={index + 1} />
                   ))}
                 </>
               )}
@@ -667,21 +683,29 @@ export function ReportsPage() {
 // Preview section rendering
 // ---------------------------------------------------------------------------
 
-function PreviewSection({ title, lines }: { title: string; lines: string[] }) {
+function PreviewSection({ title, lines, index }: { title: string; lines: string[]; index: number }) {
   const unavailable = lines.length === 1 && (lines[0] === NA || lines[0].startsWith('Not Analysed'))
   return (
-    <section className="border-t border-border/50 pt-4 first:border-t-0 first:pt-0">
-      <h4 className="mb-2 text-[11px] font-bold uppercase tracking-widest text-primary-cyan">{title}</h4>
-      <div className={`space-y-1 text-sm ${unavailable ? 'text-secondary/60 italic' : 'text-secondary'}`}>
-        {lines.map((line, index) =>
-          line === '' ? (
-            <div key={index} className="h-1" />
-          ) : (
-            <p key={index} className={line.startsWith('- ') || /^\d+\./.test(line) ? 'pl-1' : ''}>
-              {line}
+    <section className="relative rounded-r-lg border-l-2 border-primary-cyan/50 bg-secondary/20 py-2.5 pl-4 pr-2">
+      <h4 className="mb-2 flex items-baseline gap-2 text-[11px] font-bold uppercase tracking-widest text-primary-cyan">
+        <span className="font-mono text-[10px] text-secondary/40">{String(index).padStart(2, '0')}</span>
+        {title}
+      </h4>
+      <div className={`space-y-1 text-sm ${unavailable ? 'italic text-secondary/60' : 'text-secondary'}`}>
+        {lines.map((line, lineIndex) => {
+          if (line === '') return <div key={lineIndex} className="h-1" />
+          const kv = /^([A-Za-z][A-Za-z0-9 /()_-]{1,40}):\s(.+)$/.exec(line)
+          return (
+            <p key={lineIndex} className={line.startsWith('- ') || /^\d+\./.test(line) ? 'pl-1' : ''}>
+              {kv ? (
+                <>
+                  <span className="font-medium text-text-main">{kv[1]}:</span>{' '}
+                  <span className={/^[0-9a-f]{32,}$/i.test(kv[2]) ? 'break-all font-mono text-[12px]' : ''}>{kv[2]}</span>
+                </>
+              ) : line}
             </p>
-          ),
-        )}
+          )
+        })}
       </div>
     </section>
   )
@@ -707,9 +731,12 @@ function findingLines(findings: any): string[] {
   })
 }
 
-function correlationLines(correlations: any): string[] {
+function correlationLines(correlations: any, analysisCount = 0): string[] {
   if (!correlations) {
-    return ['Not Available - the correlation engine has not been run for this case.']
+    return [
+      'Not Analysed - the correlation engine has not been run for this case.',
+      `${analysisCount} analysis result(s) were available to correlate. Run Correlation from the Investigation Engine to populate this section.`,
+    ]
   }
   const lines: string[] = []
   const connections = Array.isArray(correlations.connections) ? correlations.connections : []
@@ -745,8 +772,10 @@ function correlationLines(correlations: any): string[] {
 function buildReportSections(report: any, ctx: ReportContext): ReportSectionData[] {
   const { inv, analyses, correlations } = ctx
   const cp = inv?.case_profile || null
-  const evidence: any[] = Array.isArray(inv?.evidence) ? inv.evidence : []
+  const evidence: any[] = ctx.evidence.length > 0 ? ctx.evidence : Array.isArray(inv?.evidence) ? inv.evidence : []
   const metadata = report?.metadata || {}
+  const modulesRun = [...new Set(analyses.map((a) => a?.module).filter(Boolean))] as string[]
+  const correlationConnections = Array.isArray(correlations?.connections) ? correlations.connections.length : 0
 
   const overviewLines = [
     `Case ID: ${inv?.case_id || NA}`,
@@ -754,14 +783,14 @@ function buildReportSections(report: any, ctx: ReportContext): ReportSectionData
     `Category: ${inv?.category || NA}`,
     `Status: ${inv?.status || NA}`,
     `Priority: ${inv?.priority || NA}`,
-    `Location: ${cp?.location || NA}`,
-    `Period: ${cp?.date_range || NA}`,
+    `Location: ${cp?.location || inv?.location || NA}`,
+    `Period: ${cp?.date_range || (inv?.created_at ? `Opened ${formatDateTime(inv.created_at)}${inv?.updated_at ? `, last update ${formatDateTime(inv.updated_at)}` : ''}` : NA)}`,
     `Background: ${cp?.background || inv?.description || NA}`,
   ]
 
   const objectiveLines = Array.isArray(cp?.objectives) && cp.objectives.length > 0
     ? cp.objectives.map((objective: string, index: number) => `${index + 1}. ${objective}`)
-    : [NA]
+    : ['No investigation objectives are recorded for this case.']
 
   const inventoryLines = evidence.length > 0
     ? [
@@ -791,7 +820,7 @@ function buildReportSections(report: any, ctx: ReportContext): ReportSectionData
 
   const methodologyLines = Array.isArray(cp?.techniques) && cp.techniques.length > 0
     ? cp.techniques.map((technique: string) => `- ${technique}`)
-    : [NA]
+    : [`No case-specific methodology is recorded. Modules actually run for this case: ${modulesRun.join(', ') || 'none'}.`]
 
   const findingSections: string[] = []
   if (analyses.length > 0) {
@@ -808,38 +837,88 @@ function buildReportSections(report: any, ctx: ReportContext): ReportSectionData
     ? [`${analyses.length} completed analysis result(s):`, ...findingSections.filter((line, index) => !(line === '' && findingSections[index - 1] === ''))]
     : ['Not Analysed - no completed analysis results are available for this investigation.']
 
-  const timelineSource = analyses.find((analysis) => Array.isArray(analysis?.result_data?.timeline) && analysis.result_data.timeline.length > 0)
-  const timelineLines = timelineSource
-    ? timelineSource.result_data.timeline.map((entry: any) => `${formatDateTime(entry.timestamp)} — ${entry.label || entry.event || ''}`)
+  const timelineEvents: { timestamp: any; label: string }[] = []
+  for (const analysis of analyses) {
+    const entries = analysis?.result_data?.timeline
+    if (Array.isArray(entries)) {
+      for (const entry of entries) {
+        timelineEvents.push({
+          timestamp: entry?.timestamp,
+          label: `${analysis.module || 'module'}: ${entry?.label || entry?.event || entry?.details || ''}`,
+        })
+      }
+    }
+  }
+  if (Array.isArray(correlations?.timeline)) {
+    for (const entry of correlations.timeline) {
+      timelineEvents.push({
+        timestamp: entry?.timestamp,
+        label: `correlation: ${entry?.label || entry?.event || entry?.description || ''}`,
+      })
+    }
+  }
+  for (const item of evidence) {
+    if (item?.uploaded_at) {
+      timelineEvents.push({ timestamp: item.uploaded_at, label: `evidence uploaded: ${item.original_filename || item.filename || item.id}` })
+    }
+  }
+  const timeValue = (value: any) => {
+    const t = value ? new Date(value).getTime() : NaN
+    return Number.isNaN(t) ? Infinity : t
+  }
+  timelineEvents.sort((a, b) => timeValue(a.timestamp) - timeValue(b.timestamp))
+  const timelineLines = timelineEvents.length > 0
+    ? [
+        `${timelineEvents.length} event(s), merged from module analyses, correlation and evidence records:`,
+        ...timelineEvents.slice(0, 60).map((event) => `${formatDateTime(event.timestamp)} — ${event.label}`),
+        ...(timelineEvents.length > 60 ? [`… ${timelineEvents.length - 60} more event(s) omitted from this view`] : []),
+      ]
     : [NA]
 
   const limitationLines = Array.isArray(cp?.limitations) && cp.limitations.length > 0
     ? cp.limitations.map((limitation: string) => `- ${limitation}`)
-    : [NA]
+    : ['No case-specific limitations are recorded for this investigation.']
 
-  const notesLines = [inv?.notes || NA]
+  const notesLines = [
+    inv?.notes ? String(inv.notes) : 'No free-text examiner note was recorded for this case.',
+    '',
+    'Examination record (derived from the stored data):',
+    `- Evidence items examined: ${evidence.length}`,
+    `- Analysis results referenced: ${analyses.length}${modulesRun.length > 0 ? ` (modules: ${modulesRun.join(', ')})` : ''}`,
+    `- Correlation entries: ${correlations ? correlationConnections : 'no correlation result stored'}`,
+    `- Report generated ${formatDateTime(report?.generated_at)} by ${report?.generated_by || 'the system'}.`,
+  ]
 
-  const conclusionLines = cp?.outcome
-    ? [cp.outcome, '', 'Conclusions are limited to the evidence and analysis results actually available above.']
-    : [NA, '', 'Conclusions are limited to the evidence and analysis results actually available above.']
+  const conclusionLines = [
+    cp?.outcome || 'No documented case outcome is stored for this investigation.',
+    '',
+    `Basis: ${evidence.length} evidence item(s) and ${analyses.length} analysis result(s) available at generation time.`,
+    'Conclusions are limited to the evidence and analysis results actually available above; nothing was inferred beyond them.',
+  ]
 
   const appendixLines = [
     `Report ID: ${report?.id || NA}`,
     `Report type: ${reportType(report)}`,
+    `Case slug: ${inv?.case_slug || inv?.slug || NA}`,
+    `Investigation ID: ${inv?.id || report?.investigation_id || NA}`,
     `Generated at: ${formatDateTime(report?.generated_at)}`,
     `Generated by: ${report?.generated_by || NA}`,
     `File size: ${report?.file_size ? formatBytes(report.file_size) : NA}`,
     `Report SHA-256: ${report?.sha256_hash || NA}`,
     `Storage path: ${report?.storage_path || NA}`,
-    `Analysis results included: ${metadata.analysis_count ?? analyses.length ?? NA}`,
-    `Evidence items included: ${metadata.evidence_count ?? evidence.length ?? NA}`,
-    `Correlation entries: ${metadata.correlation_count ?? NA}`,
+    `Analysis results included: ${metadata.analysis_count ?? analyses.length}`,
+    `Evidence items included: ${metadata.evidence_count ?? evidence.length}`,
+    `Correlation entries: ${metadata.correlation_count ?? correlationConnections}`,
+    `Modules included: ${modulesRun.join(', ') || 'none'}`,
+    `Correlation result ID: ${correlations?.id || NA}`,
+    'Generator: Synora AI · CyberSleuth · client-side PDF (dependency-free writer)',
+    'Integrity note: SHA-256 values above identify files and reports; they do not prove content authenticity.',
     cp?.synthetic_notice ? `Notice: ${cp.synthetic_notice}` : '',
     metadata.classification ? `Classification: ${metadata.classification}` : '',
     metadata.demo || metadata.library_case
       ? 'Demo-mode report: assembled from the embedded snapshot; synthetic rows are labelled SYNTHETIC-TRAINING and are not original case exhibits.'
       : '',
-  ].filter((line) => line !== '')
+  ].filter((line) => line !== '' && !line.endsWith(': Not Available'))
 
   return [
     { heading: 'Case Overview', lines: overviewLines },
@@ -850,7 +929,7 @@ function buildReportSections(report: any, ctx: ReportContext): ReportSectionData
     { heading: 'Analysis Methodology', lines: methodologyLines },
     { heading: 'Findings (Module-wise)', lines: findingsLines },
     { heading: 'Timeline', lines: timelineLines },
-    { heading: 'Correlation Results', lines: correlationLines(correlations) },
+    { heading: 'Correlation Results', lines: correlationLines(correlations, analyses.length) },
     { heading: 'Limitations', lines: limitationLines },
     { heading: 'Examiner Notes', lines: notesLines },
     { heading: 'Conclusion', lines: conclusionLines },

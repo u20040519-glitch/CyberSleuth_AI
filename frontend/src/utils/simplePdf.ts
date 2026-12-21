@@ -1,11 +1,14 @@
 // =============================================================================
-// CYBERSLEUTH AI - Minimal dependency-free PDF writer
+// CYBERSLEUTH AI - Dependency-free PDF writer (forensic report layout)
 // =============================================================================
-// Produces a real, valid PDF (text-only, Helvetica/WinAnsi) from structured
-// sections. Used as the client-side fallback for "Download PDF" when the
-// server has no rendered file for a report (demo snapshot reports) - the
-// content is always built from the actual report/investigation data that is
-// loaded, never from invented findings.
+// Produces a real, valid PDF from structured sections with a report-style
+// layout: cover block, dark-red section headings with rules, and a running
+// header/footer with page numbers on every page.
+//
+// Used as the client-side path for "Download PDF" when the server has no
+// rendered file for a report (demo snapshot reports). The content is always
+// built from the actual report/investigation data that is loaded - sections
+// without data stay explicitly "Not Available"/"Not Analysed", never invented.
 // =============================================================================
 
 export interface PdfSection {
@@ -16,13 +19,17 @@ export interface PdfSection {
 const PAGE_W = 595 // A4 width in points
 const PAGE_H = 842 // A4 height in points
 const MARGIN_X = 56
-const MARGIN_TOP = 64
-const MARGIN_BOTTOM = 56
+const MARGIN_TOP = 86 // space reserved for the running header
+const MARGIN_BOTTOM = 66 // space reserved for the running footer
 const BODY_SIZE = 9.5
 const LINE_H = 13.2
-const HEADING_SIZE = 11
-const TITLE_SIZE = 16
-const WRAP_COLS = 96
+const HEADING_SIZE = 11.5
+const TITLE_SIZE = 19
+
+// SYNORA palette (RGB 0-1): deep crimson for headings/brand.
+const CRIMSON: [number, number, number] = [0.62, 0.08, 0.13]
+const INK: [number, number, number] = [0.1, 0.1, 0.12]
+const MUTED: [number, number, number] = [0.42, 0.42, 0.45]
 
 /** Make a string safe for a WinAnsi PDF string literal (ASCII + common chars). */
 function sanitize(input: string): string {
@@ -55,29 +62,37 @@ function wrap(text: string, cols: number): string[] {
   return lines
 }
 
-type Op = { text: string; size: number; bold?: boolean; gap?: number; gapBefore?: number }
+type Op =
+  | { type: 'text'; text: string; size: number; bold?: boolean; gap: number; gapBefore?: number; color?: [number, number, number]; ruleAfter?: boolean }
+  | { type: 'space'; gap: number }
 
 function layout(title: string, subtitle: string, sections: PdfSection[]): Op[][] {
   const pages: Op[][] = [[]]
+  const usable = PAGE_H - MARGIN_TOP - MARGIN_BOTTOM
   const push = (op: Op) => {
     const page = pages[pages.length - 1]
-    const used = page.reduce((sum, o) => sum + (o.gapBefore ?? 0) + (o.gap ?? LINE_H), 0)
-    if (MARGIN_TOP + used + LINE_H > PAGE_H - MARGIN_BOTTOM) pages.push([op])
+    const used = page.reduce((sum, o) => sum + (o.type === 'space' ? o.gap : (o.gapBefore ?? 0) + o.gap), 0)
+    const need = op.type === 'space' ? op.gap : (op.gapBefore ?? 0) + op.gap
+    if (used + need > usable && page.length > 0) pages.push([op])
     else page.push(op)
   }
 
-  for (const line of wrap(title, 70)) push({ text: line, size: TITLE_SIZE, bold: true, gapBefore: 0, gap: 20 })
-  for (const line of wrap(subtitle, 90)) push({ text: line, size: BODY_SIZE, gap: 14 })
+  // Cover block
+  for (const line of wrap(title, 56)) push({ type: 'text', text: line, size: TITLE_SIZE, bold: true, gap: 26, color: CRIMSON })
+  for (const line of wrap(subtitle, 92)) push({ type: 'text', text: line, size: BODY_SIZE, gap: 14, color: MUTED })
+  push({ type: 'text', text: 'Forensic examination report - generated from the recorded case data', size: 8.5, gap: 12, color: MUTED, ruleAfter: true })
 
   for (const section of sections) {
-    push({ text: '', size: BODY_SIZE, gapBefore: 8, gap: 4 })
-    for (const line of wrap(section.heading, 80)) push({ text: line, size: HEADING_SIZE, bold: true, gap: 14 })
+    push({ type: 'space', gap: 10 })
+    for (const line of wrap(section.heading.toUpperCase(), 78)) {
+      push({ type: 'text', text: line, size: HEADING_SIZE, bold: true, gap: 15, color: CRIMSON, ruleAfter: true })
+    }
     for (const raw of section.lines) {
       if (raw === '') {
-        push({ text: '', size: BODY_SIZE, gap: 6 })
+        push({ type: 'space', gap: 5 })
         continue
       }
-      for (const line of wrap(raw, WRAP_COLS)) push({ text: line, size: BODY_SIZE, gap: LINE_H })
+      for (const line of wrap(raw, 96)) push({ type: 'text', text: line, size: BODY_SIZE, gap: LINE_H, color: INK })
     }
   }
   return pages
@@ -85,6 +100,20 @@ function layout(title: string, subtitle: string, sections: PdfSection[]): Op[][]
 
 function escapeText(text: string): string {
   return sanitize(text)
+}
+
+function colorOp(color?: [number, number, number]): string {
+  if (!color) return ''
+  return `${color[0]} ${color[1]} ${color[2]} rg `
+}
+
+function textOp(op: Extract<Op, { type: 'text' }>, x: number, y: number): string {
+  const font = op.bold ? '/F2' : '/F1'
+  return `BT ${colorOp(op.color)}${font} ${op.size} Tf 1 0 0 1 ${x} ${y.toFixed(1)} Tm (${escapeText(op.text)}) Tj ET\n`
+}
+
+function ruleOp(y: number, color: [number, number, number], width = 0.6): string {
+  return `q ${width} w ${color[0]} ${color[1]} ${color[2]} RG ${MARGIN_X} ${y.toFixed(1)} m ${PAGE_W - MARGIN_X} ${y.toFixed(1)} l S Q\n`
 }
 
 /**
@@ -115,16 +144,31 @@ export function buildPdf(title: string, subtitle: string, sections: PdfSection[]
 
   pages.forEach((ops, index) => {
     let stream = ''
+
+    // Running header
+    stream += `BT ${colorOp(CRIMSON)}/F2 8.5 Tf 1 0 0 1 ${MARGIN_X} ${PAGE_H - 44} Tm (SYNORA AI - THE CYBER SIGIL) Tj ET\n`
+    stream += `BT ${colorOp(MUTED)}/F1 7.5 Tf 1 0 0 1 ${PAGE_W - MARGIN_X - 150} ${PAGE_H - 44} Tm (FORENSIC REPORT - CONFIDENTIAL) Tj ET\n`
+    stream += ruleOp(PAGE_H - 52, CRIMSON, 0.8)
+
     let y = PAGE_H - MARGIN_TOP
     for (const op of ops) {
+      if (op.type === 'space') {
+        y -= op.gap
+        continue
+      }
       y -= op.gapBefore ?? 0
-      y -= op.gap ?? LINE_H
-      if (op.text === '') continue
-      const font = op.bold ? '/F2' : '/F1'
-      stream += `BT ${font} ${op.size} Tf 1 0 0 1 ${MARGIN_X} ${y.toFixed(1)} Tm (${escapeText(op.text)}) Tj ET\n`
+      y -= op.gap
+      stream += textOp(op, MARGIN_X, y)
+      if (op.ruleAfter) stream += ruleOp(y - 4, CRIMSON, 0.5)
     }
+
+    // Running footer
+    stream += ruleOp(46, MUTED, 0.5)
+    stream += `BT ${colorOp(MUTED)}/F1 7 Tf 1 0 0 1 ${MARGIN_X} 34 Tm (Generated from actual case data - unavailable sections are marked Not Available / Not Analysed.) Tj ET\n`
+    const pageLabel = `Page ${index + 1} / ${pages.length}`
+    stream += `BT ${colorOp(MUTED)}/F2 7.5 Tf 1 0 0 1 ${PAGE_W - MARGIN_X - pageLabel.length * 4.2} 34 Tm (${pageLabel}) Tj ET\n`
+
     const content = stream
-    // Page object is placed at contentObjIds[i] - 1 because ids alternate.
     const pageId = pageObjIds[index]
     const contentId = contentObjIds[index]
     objects[pageId - 1] =
