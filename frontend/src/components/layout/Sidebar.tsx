@@ -128,11 +128,11 @@ export function Sidebar({ collapsed }: { collapsed: boolean }) {
         key={item.name}
         to={item.href}
         title={compact ? item.name : undefined}
-        className={cn('nav-item text-[13px]', active ? 'nav-item-active' : 'nav-item-inactive')}
+        className={cn('nav-item text-[14px]', active ? 'nav-item-active' : 'nav-item-inactive')}
       >
-        <Icon size={16} className="shrink-0" />
+        <Icon size={17} className="shrink-0" />
         {!compact && <span className="truncate">{item.name}</span>}
-        {active && !compact && <span className="ml-auto h-1.5 w-1.5 rounded-full bg-primary-cyan" />}
+        {active && !compact && <span className="ml-auto h-1.5 w-1.5 rounded-full bg-[#FF3D55] shadow-[0_0_8px_rgba(255,61,85,0.8)]" />}
       </Link>
     )
   }
@@ -141,7 +141,7 @@ export function Sidebar({ collapsed }: { collapsed: boolean }) {
     <>
       <aside
         className={cn(
-          'fixed left-0 top-0 z-40 h-full transform border-r border-border bg-sidebar transition-all duration-300',
+          'fixed left-0 top-0 z-40 h-full transform border-r border-border sidebar-shell transition-all duration-300',
           hidden ? '-translate-x-full' : 'translate-x-0',
           compact ? 'w-16' : 'w-64',
         )}
@@ -152,11 +152,11 @@ export function Sidebar({ collapsed }: { collapsed: boolean }) {
             <img
               src="/synora-logo.png"
               alt="Synora AI logo"
-              className="h-9 w-9 shrink-0 rounded-lg object-cover shadow-[0_0_16px_rgba(137,87,255,0.5)]"
+              className="h-9 w-9 shrink-0 rounded-lg object-cover shadow-[0_0_16px_rgba(255,45,85,0.55)]"
             />
             {!compact && (
-              <span className="truncate text-[15px] font-bold tracking-tight text-text-main">
-                Synora<span className="text-[#B79CFF]"> AI</span>
+              <span className="truncate text-[16px] font-bold tracking-tight text-text-main">
+                Synora<span className="text-[#FF5A6E]"> AI</span>
               </span>
             )}
           </Link>
@@ -184,7 +184,7 @@ export function Sidebar({ collapsed }: { collapsed: boolean }) {
                   onClick={() => !compact && toggleGroup(group.label)}
                   title={compact ? group.label : undefined}
                   className={cn(
-                    'flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-text-secondary/70 transition-colors hover:text-text-main',
+                    'flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#FF7A8C]/80 transition-colors hover:text-[#FF9AA8]',
                     compact && 'justify-center',
                   )}
                 >
@@ -214,7 +214,7 @@ export function Sidebar({ collapsed }: { collapsed: boolean }) {
               className="flex items-center gap-2 rounded-lg px-2 py-2 text-text-secondary hover:bg-secondary hover:text-text-main"
             >
               {isLight ? <Sun size={16} /> : <Moon size={16} />}
-              {!compact && <span className="text-xs">Theme</span>}
+              {!compact && <span className="text-[13px]">Theme</span>}
             </button>
             <button
               onClick={handleLogout}
@@ -222,19 +222,19 @@ export function Sidebar({ collapsed }: { collapsed: boolean }) {
               className="flex items-center gap-2 rounded-lg px-2 py-2 text-error/80 hover:bg-error/10 hover:text-error"
             >
               <LogOut size={16} />
-              {!compact && <span className="text-xs">Log out</span>}
+              {!compact && <span className="text-[13px]">Log out</span>}
             </button>
           </div>
           {!compact && (
             <div className="mt-2 flex items-center gap-2 border-t border-border/60 pt-3">
-              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-primary-cyan/30 bg-secondary text-xs font-semibold text-primary-cyan">
+              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#FF3D55]/40 bg-secondary text-xs font-semibold text-[#FF6B7E]">
                 {user?.full_name?.charAt(0) || 'U'}
               </div>
               <div className="min-w-0">
-                <p className="truncate text-xs font-semibold text-text-main">{user?.full_name || 'Investigator'}</p>
-                <p className="truncate text-[10px] text-text-secondary/70">{user?.email || '—'}</p>
+                <p className="truncate text-[13px] font-semibold text-text-main">{user?.full_name || 'Investigator'}</p>
+                <p className="truncate text-[11px] text-text-secondary/70">{user?.email || '—'}</p>
               </div>
-              <Link to="/settings" className="ml-auto text-[11px] text-primary-cyan hover:underline" title="Profile">
+              <Link to="/settings" className="ml-auto text-xs text-[#FF6B7E] hover:underline" title="Profile">
                 Profile
               </Link>
             </div>

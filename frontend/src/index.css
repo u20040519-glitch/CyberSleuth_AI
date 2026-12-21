@@ -311,6 +311,34 @@
     @apply bg-primary-cyan/10 text-primary-cyan font-medium;
   }
 
+  /* Sidebar nav items - red theme (was missing from the bundle) */
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    cursor: pointer;
+    border-radius: 0.6rem;
+    padding: 0.55rem 0.75rem;
+    border: 1px solid transparent;
+    transition: all 0.2s ease;
+  }
+
+  .nav-item-active {
+    border-color: rgba(255, 61, 85, 0.35);
+    background: linear-gradient(90deg, rgba(255, 61, 85, 0.18), rgba(255, 61, 85, 0.03));
+    color: #ff6b7e;
+    box-shadow: 0 0 16px rgba(255, 61, 85, 0.18);
+  }
+
+  .nav-item-inactive {
+    color: var(--text-secondary);
+  }
+
+  .nav-item-inactive:hover {
+    background: rgba(255, 61, 85, 0.08);
+    color: #ff8a9b;
+  }
+
   .divider {
     @apply my-4 border-y border-border/30;
   }
@@ -668,4 +696,28 @@ html.light textarea:-webkit-autofill:focus {
   -webkit-box-shadow: 0 0 0 1000px #ffffff inset;
   -webkit-text-fill-color: #1a1526;
   caret-color: #1a1526;
+}
+
+/* Sidebar: extra-dark red shell (dark theme) */
+.sidebar-shell {
+  background: linear-gradient(180deg, #0b0507 0%, #070304 55%, #0a0405 100%);
+  border-right-color: rgba(255, 61, 85, 0.16);
+}
+
+html.light .sidebar-shell {
+  background: linear-gradient(180deg, #fff5f6 0%, #ffffff 100%);
+  border-right-color: rgba(220, 38, 38, 0.16);
+}
+
+/* Sidebar nav active/hover states on the light theme */
+html.light .nav-item-active {
+  border-color: rgba(220, 38, 38, 0.35);
+  background: linear-gradient(90deg, rgba(220, 38, 38, 0.12), rgba(220, 38, 38, 0.02));
+  color: #d1273f;
+  box-shadow: none;
+}
+
+html.light .nav-item-inactive:hover {
+  background: rgba(220, 38, 38, 0.07);
+  color: #b91c3c;
 }
