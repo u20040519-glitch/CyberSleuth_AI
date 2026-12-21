@@ -1,0 +1,11 @@
+# SYNTHETIC EDUCATIONAL EVIDENCE — NOT ORIGINAL CASE EXHIBIT
+
+INVESTIGATOR NOTES
+
+Public record: Jamtara (Jharkhand) became widely known as a phishing and vishing hub; the pattern is publicly documented.
+
+This pack is a synthetic reconstruction: lookalike domains (.invalid), fictional 90000-series numbers, invented victims. It is NOT a police record.
+
+Analytical tasks: parse the EML headers (Received chain, Authentication-Results absence), extract URLs/domains/phones, correlate SMS timestamps with call records, correlate the final call with the UPI transaction window, inspect PNG metadata.
+
+All audio is a generated tone pattern, not a real conversation; no speaker identification is possible or claimed.

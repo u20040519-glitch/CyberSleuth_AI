@@ -1,0 +1,5 @@
+device_id,artifact,hash_before,hash_after,match
+SYNTH-DEV-01,/sdcard/Download/synthetic-note.txt,4de88ba95f4485da28069f24f30a8c55e15d2f82158f5ebc3f8b852c3590a16f,dcb99b94055e185a60f54f19751e415a8045531ea09013590db1b83f8437277e,NO
+SYNTH-DEV-01,/data/app/com.synthetic.app/base.apk,52d27efb195f12c97b6b1fb428988fdd2ecd2b60a8650f55c4eba9a3bc5e4c82,52d27efb195f12c97b6b1fb428988fdd2ecd2b60a8650f55c4eba9a3bc5e4c82,YES
+SYNTH-DEV-02,/sdcard/DCIM/.thumbnails/index.jpg,a0f14ac726f0f39e3324be644b14e8648ef79d5d3c09e3051eddf8529ba702a8,a0f14ac726f0f39e3324be644b14e8648ef79d5d3c09e3051eddf8529ba702a8,YES
+SYNTHETIC EDUCATIONAL EVIDENCE — NOT ORIGINAL CASE EXHIBIT,,,,

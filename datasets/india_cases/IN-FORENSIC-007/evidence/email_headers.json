@@ -1,0 +1,24 @@
+{
+  "synthetic_notice": "SYNTHETIC EDUCATIONAL EVIDENCE — NOT ORIGINAL CASE EXHIBIT",
+  "case_id": "IN-FORENSIC-007",
+  "messages": [
+    {
+      "message": "synthetic_email_01.eml",
+      "message_id_domain": "educational-simulation.invalid",
+      "received_hops": 2,
+      "spf": "none (absent)",
+      "dkim": "absent",
+      "date": "2008-07-24T18:22:41+05:30"
+    },
+    {
+      "message": "synthetic_email_02.eml",
+      "message_id_domain": "educational-simulation.invalid",
+      "received_hops": 1,
+      "spf": "none (absent)",
+      "dkim": "absent",
+      "date": "2008-07-25T09:03:12+05:30"
+    }
+  ],
+  "delta_hours": 14.68,
+  "note": "SYNTHETIC EDUCATIONAL EVIDENCE — NOT ORIGINAL CASE EXHIBIT"
+}

@@ -1,0 +1,9 @@
+# SYNTHETIC EDUCATIONAL EVIDENCE — NOT ORIGINAL CASE EXHIBIT
+
+INVESTIGATOR NOTES
+
+Public record: AIIMS Delhi was hit by a ransomware attack in November 2022 that disrupted server services; the incident and investigation are publicly documented. No attacker identity, ransom amount or specific indicator of compromise is asserted here - none is known from this exercise.
+
+This pack contains NO malicious executables, NO ransomware sample and NO harmful payload - only synthetic logs and integrity tables.
+
+Analytical tasks: identify the rename-to-.locked burst, correlate SMB allows with the burst window, compare file_integrity before/after (expect 8 mismatches), verify backup results (expect 4 verified / 2 flagged), reconstruct the incident timeline.

@@ -1,0 +1,21 @@
+{
+  "synthetic_notice": "SYNTHETIC EDUCATIONAL EVIDENCE — NOT ORIGINAL CASE EXHIBIT",
+  "case_id": "IN-CYBER-003",
+  "points": [
+    {
+      "ts": "2008-11-26T16:00:00+05:30",
+      "lat": 19.076,
+      "lon": 72.8777,
+      "precision_m": 5000,
+      "source": "cell-site level (dummy)"
+    },
+    {
+      "ts": "2008-11-26T18:00:00+05:30",
+      "lat": 19.0896,
+      "lon": 72.8656,
+      "precision_m": 5000,
+      "source": "cell-site level (dummy)"
+    }
+  ],
+  "disclaimer": "Sanitised dummy coordinates at cell-site granularity for metadata-handling exercises only. These are NOT the locations of any real event."
+}

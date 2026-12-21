@@ -1,0 +1,9 @@
+# SYNTHETIC EDUCATIONAL EVIDENCE — NOT ORIGINAL CASE EXHIBIT
+
+INVESTIGATOR NOTES
+
+Public record: the 26/11 Mumbai attacks (2008) are extensively documented; mobile communication evidence featured in the public proceedings.
+
+This pack deliberately excludes tactical routes, movement sequences, entry points and any real sensitive locations. Devices, IMEIs, numbers and coordinates are synthetic.
+
+Analytical tasks: normalise timestamps to IST, verify device integrity hashes (expect one mismatch), correlate call/SMS artefacts into the communication timeline, and confirm GPS entries are flagged as sanitised dummies.

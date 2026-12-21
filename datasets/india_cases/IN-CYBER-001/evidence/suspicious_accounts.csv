@@ -1,0 +1,10 @@
+account_id,synthetic_holder,kyc_status,opened_date,first_flag_date,total_outward_inr,note
+CBA-000111222,SYNTH-HOLDER-01,limited,2018-06-02,2018-08-11,87470000,mule account receiving SWIFT-tagged credits
+OSA-9000,SYNTH-HOLDER-02,dormant-recent,2017-11-19,2018-08-11,19100000,outward remittance beneficiary
+OSA-9001,SYNTH-HOLDER-03,dormant-recent,2018-01-07,2018-08-11,19100000,outward remittance beneficiary
+OSA-9002,SYNTH-HOLDER-04,dormant-recent,2018-02-23,2018-08-11,19100000,outward remittance beneficiary
+OSA-9003,SYNTH-HOLDER-05,dormant-recent,2018-03-14,2018-08-11,19100000,outward remittance beneficiary
+ATM-ACT-7000,SYNTH-HOLDER-06,regular,2016-04-01,2018-08-11,2400000,cash withdrawal bursts
+ATM-ACT-7001,SYNTH-HOLDER-07,regular,2015-09-12,2018-08-11,2400000,cash withdrawal bursts
+ATM-ACT-7002,SYNTH-HOLDER-08,regular,2017-02-28,2018-08-11,2400000,cash withdrawal bursts
+SYNTHETIC EDUCATIONAL EVIDENCE — NOT ORIGINAL CASE EXHIBIT,,,,,,

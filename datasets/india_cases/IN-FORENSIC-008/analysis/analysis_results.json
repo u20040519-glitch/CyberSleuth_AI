@@ -1,0 +1,1413 @@
+{
+  "case_id": "IN-FORENSIC-008",
+  "generated_at": "2026-12-21T09:00:18.648715+00:00",
+  "generator": "scripts/run_case_engines.py",
+  "disclaimer": "ACTUAL ENGINE OUTPUT from the existing CyberSleuth/Synora forensic modules. SYNTHETIC_TRAINING_EVIDENCE inputs; results describe only the synthetic corpus.",
+  "runs": [
+    {
+      "evidence_id": "IN-FORENSIC-008-E001",
+      "filename": "mobile_extraction.json",
+      "relative_path": "evidence/mobile_extraction.json",
+      "module": "cybersleuth",
+      "ran_at": "2026-12-21T09:00:18.627805+00:00",
+      "status": "completed",
+      "module_result": {
+        "module": "cybersleuth",
+        "status": "completed",
+        "reason": null,
+        "summary": "mobile_extraction.json: structure=json, 5 timeline events, 6 regex entities, 0 NER examples.",
+        "confidence_score": null,
+        "filename": "mobile_extraction.json",
+        "sha256": "7804a2913e84ac731022a6b478339939e372e403df6d24c7eda543ceb7d59f3b",
+        "mime": "application/json",
+        "dimensions": null,
+        "findings": [
+          {
+            "label": "Phone numbers found",
+            "detail": "6 unique phone numbers in the artefact: +91-90000-00201, +91-90000-00202, +91-90000-00203, 2012-04-24, 2012-04-25, 350000000000008",
+            "method": "measured",
+            "severity": "info",
+            "value": {
+              "count": 6,
+              "examples": [
+                "+91-90000-00201",
+                "+91-90000-00202",
+                "+91-90000-00203",
+                "2012-04-24",
+                "2012-04-25",
+                "350000000000008"
+              ]
+            }
+          },
+          {
+            "label": "NER unavailable",
+            "detail": "Named-entity recognition did not run: No module named 'spacy'. Regex extraction is unaffected.",
+            "method": "measured",
+            "severity": "warning",
+            "value": {
+              "error": "No module named 'spacy'"
+            }
+          },
+          {
+            "label": "Artefact structure",
+            "detail": "Detected structure: json. 0 structured record(s), 5 timeline event(s), 0 distinct sender(s), 42 line(s).",
+            "method": "measured",
+            "severity": "info",
+            "value": {
+              "structure": "json",
+              "chat_records": 0,
+              "senders": [],
+              "timeline_events": 5,
+              "lines": 42
+            }
+          }
+        ],
+        "timeline": [
+          {
+            "timestamp": "2012-04-24T18:12:00+05:30",
+            "label": "Timestamped record",
+            "source": "mobile_extraction.json",
+            "details": "\"ts\": \"2012-04-24T18:12:00+05:30\",",
+            "confidence": null
+          },
+          {
+            "timestamp": "2012-04-24T19:40:00+05:30",
+            "label": "Timestamped record",
+            "source": "mobile_extraction.json",
+            "details": "\"ts\": \"2012-04-24T19:40:00+05:30\",",
+            "confidence": null
+          },
+          {
+            "timestamp": "2012-04-25T09:05:00+05:30",
+            "label": "Timestamped record",
+            "source": "mobile_extraction.json",
+            "details": "\"ts\": \"2012-04-25T09:05:00+05:30\",",
+            "confidence": null
+          },
+          {
+            "timestamp": "2012-04-24T19:52:00+05:30",
+            "label": "Timestamped record",
+            "source": "mobile_extraction.json",
+            "details": "\"ts\": \"2012-04-24T19:52:00+05:30\",",
+            "confidence": null
+          },
+          {
+            "timestamp": "2012-04-25T11:15:00+05:30",
+            "label": "Timestamped record",
+            "source": "mobile_extraction.json",
+            "details": "\"ts\": \"2012-04-25T11:15:00+05:30\",",
+            "confidence": null
+          }
+        ],
+        "metadata": {
+          "truncated": false,
+          "bytes": 1036,
+          "structure": "json",
+          "regex_entities": {
+            "emails": [],
+            "urls": [],
+            "ip_addresses": [],
+            "phone_numbers": [
+              "+91-90000-00201",
+              "+91-90000-00202",
+              "+91-90000-00203",
+              "2012-04-24",
+              "2012-04-25",
+              "350000000000008"
+            ],
+            "sha256": []
+          },
+          "regex_counts": {
+            "emails": 0,
+            "urls": 0,
+            "ip_addresses": 0,
+            "phone_numbers": 6,
+            "sha256": 0
+          },
+          "ner": {
+            "entities": {},
+            "error": "No module named 'spacy'",
+            "model": null
+          },
+          "records": {
+            "structure": "json",
+            "chat_records": 0,
+            "senders": [],
+            "timeline_events": 5,
+            "lines": 42
+          }
+        },
+        "derived_files": [
+          {
+            "name": "cybersleuth-summary.json",
+            "path": "C:\\Users\\Nona\\Desktop\\cybersleuth-ai-local\\backend\\datasets\\india_cases\\IN-FORENSIC-008\\analysis\\artifacts\\cybersleuth\\cybersleuth-summary.json",
+            "kind": "summary"
+          }
+        ]
+      },
+      "finding_count": 3
+    },
+    {
+      "evidence_id": "IN-FORENSIC-008-E002",
+      "filename": "sms_records.csv",
+      "relative_path": "evidence/sms_records.csv",
+      "module": "cybersleuth",
+      "ran_at": "2026-12-21T09:00:18.629650+00:00",
+      "status": "completed",
+      "module_result": {
+        "module": "cybersleuth",
+        "status": "completed",
+        "reason": null,
+        "summary": "sms_records.csv: structure=csv, 4 timeline events, 4 regex entities, 0 NER examples.",
+        "confidence_score": null,
+        "filename": "sms_records.csv",
+        "sha256": "9af500125e1df226524eab7f58bde3e44433a7393ec4ada4789c9270c49cf57b",
+        "mime": "text/csv",
+        "dimensions": null,
+        "findings": [
+          {
+            "label": "Phone numbers found",
+            "detail": "4 unique phone numbers in the artefact: +91-90000-00201, +91-90000-00202, 2012-04-24, 2012-04-25",
+            "method": "measured",
+            "severity": "info",
+            "value": {
+              "count": 4,
+              "examples": [
+                "+91-90000-00201",
+                "+91-90000-00202",
+                "2012-04-24",
+                "2012-04-25"
+              ]
+            }
+          },
+          {
+            "label": "NER unavailable",
+            "detail": "Named-entity recognition did not run: No module named 'spacy'. Regex extraction is unaffected.",
+            "method": "measured",
+            "severity": "warning",
+            "value": {
+              "error": "No module named 'spacy'"
+            }
+          },
+          {
+            "label": "Artefact structure",
+            "detail": "Detected structure: csv. 4 structured record(s), 4 timeline event(s), 0 distinct sender(s), 6 line(s).",
+            "method": "measured",
+            "severity": "info",
+            "value": {
+              "structure": "csv",
+              "chat_records": 4,
+              "senders": [],
+              "timeline_events": 4,
+              "lines": 6
+            }
+          }
+        ],
+        "timeline": [
+          {
+            "timestamp": "2012-04-24T18:12:00+05:30",
+            "label": "Message from unknown sender",
+            "source": "sms_records.csv (csv)",
+            "details": "unknown sender: are you coming tonight? (synthetic)",
+            "confidence": null
+          },
+          {
+            "timestamp": "2012-04-24T19:40:00+05:30",
+            "label": "Message from unknown sender",
+            "source": "sms_records.csv (csv)",
+            "details": "unknown sender: running late, will confirm (synthetic)",
+            "confidence": null
+          },
+          {
+            "timestamp": "2012-04-25T09:05:00+05:30",
+            "label": "Message from unknown sender",
+            "source": "sms_records.csv (csv)",
+            "details": "unknown sender: call me when free (synthetic)",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "sms_records.csv (csv)",
+            "details": "unknown sender: address=SYNTHETIC EDUCATIONAL EVIDENCE — NOT ORIGINAL CASE EXHIBIT",
+            "confidence": null
+          }
+        ],
+        "metadata": {
+          "truncated": false,
+          "bytes": 342,
+          "structure": "csv",
+          "regex_entities": {
+            "emails": [],
+            "urls": [],
+            "ip_addresses": [],
+            "phone_numbers": [
+              "+91-90000-00201",
+              "+91-90000-00202",
+              "2012-04-24",
+              "2012-04-25"
+            ],
+            "sha256": []
+          },
+          "regex_counts": {
+            "emails": 0,
+            "urls": 0,
+            "ip_addresses": 0,
+            "phone_numbers": 4,
+            "sha256": 0
+          },
+          "ner": {
+            "entities": {},
+            "error": "No module named 'spacy'",
+            "model": null
+          },
+          "records": {
+            "structure": "csv",
+            "chat_records": 4,
+            "senders": [],
+            "timeline_events": 4,
+            "lines": 6
+          }
+        },
+        "derived_files": [
+          {
+            "name": "cybersleuth-summary.json",
+            "path": "C:\\Users\\Nona\\Desktop\\cybersleuth-ai-local\\backend\\datasets\\india_cases\\IN-FORENSIC-008\\analysis\\artifacts\\cybersleuth\\cybersleuth-summary.json",
+            "kind": "summary"
+          }
+        ]
+      },
+      "finding_count": 3
+    },
+    {
+      "evidence_id": "IN-FORENSIC-008-E003",
+      "filename": "email_archive.json",
+      "relative_path": "evidence/email_archive.json",
+      "module": "cybersleuth",
+      "ran_at": "2026-12-21T09:00:18.631350+00:00",
+      "status": "completed",
+      "module_result": {
+        "module": "cybersleuth",
+        "status": "completed",
+        "reason": null,
+        "summary": "email_archive.json: structure=json, 2 timeline events, 6 regex entities, 0 NER examples.",
+        "confidence_score": null,
+        "filename": "email_archive.json",
+        "sha256": "c19fb70b5db74a5c9564531db735725c80b0a8937c096b634542323e8e4ad43a",
+        "mime": "application/json",
+        "dimensions": null,
+        "findings": [
+          {
+            "label": "Emails found",
+            "detail": "4 unique emails in the artefact: synth-001@educational-simulation.invalid, synth-002@educational-simulation.invalid, synth-a@synthetic-person.invalid, synth-b@synthetic-person.invalid",
+            "method": "measured",
+            "severity": "info",
+            "value": {
+              "count": 4,
+              "examples": [
+                "synth-001@educational-simulation.invalid",
+                "synth-002@educational-simulation.invalid",
+                "synth-a@synthetic-person.invalid",
+                "synth-b@synthetic-person.invalid"
+              ]
+            }
+          },
+          {
+            "label": "Phone numbers found",
+            "detail": "2 unique phone numbers in the artefact: 2012-04-20, 2012-04-23",
+            "method": "measured",
+            "severity": "info",
+            "value": {
+              "count": 2,
+              "examples": [
+                "2012-04-20",
+                "2012-04-23"
+              ]
+            }
+          },
+          {
+            "label": "NER unavailable",
+            "detail": "Named-entity recognition did not run: No module named 'spacy'. Regex extraction is unaffected.",
+            "method": "measured",
+            "severity": "warning",
+            "value": {
+              "error": "No module named 'spacy'"
+            }
+          },
+          {
+            "label": "Artefact structure",
+            "detail": "Detected structure: json. 0 structured record(s), 2 timeline event(s), 0 distinct sender(s), 22 line(s).",
+            "method": "measured",
+            "severity": "info",
+            "value": {
+              "structure": "json",
+              "chat_records": 0,
+              "senders": [],
+              "timeline_events": 2,
+              "lines": 22
+            }
+          }
+        ],
+        "timeline": [
+          {
+            "timestamp": "2012-04-20T12:00:00+05:30",
+            "label": "Timestamped record",
+            "source": "email_archive.json",
+            "details": "\"date\": \"2012-04-20T12:00:00+05:30\",",
+            "confidence": null
+          },
+          {
+            "timestamp": "2012-04-23T17:30:00+05:30",
+            "label": "Timestamped record",
+            "source": "email_archive.json",
+            "details": "\"date\": \"2012-04-23T17:30:00+05:30\",",
+            "confidence": null
+          }
+        ],
+        "metadata": {
+          "truncated": false,
+          "bytes": 745,
+          "structure": "json",
+          "regex_entities": {
+            "emails": [
+              "synth-001@educational-simulation.invalid",
+              "synth-002@educational-simulation.invalid",
+              "synth-a@synthetic-person.invalid",
+              "synth-b@synthetic-person.invalid"
+            ],
+            "urls": [],
+            "ip_addresses": [],
+            "phone_numbers": [
+              "2012-04-20",
+              "2012-04-23"
+            ],
+            "sha256": []
+          },
+          "regex_counts": {
+            "emails": 4,
+            "urls": 0,
+            "ip_addresses": 0,
+            "phone_numbers": 2,
+            "sha256": 0
+          },
+          "ner": {
+            "entities": {},
+            "error": "No module named 'spacy'",
+            "model": null
+          },
+          "records": {
+            "structure": "json",
+            "chat_records": 0,
+            "senders": [],
+            "timeline_events": 2,
+            "lines": 22
+          }
+        },
+        "derived_files": [
+          {
+            "name": "cybersleuth-summary.json",
+            "path": "C:\\Users\\Nona\\Desktop\\cybersleuth-ai-local\\backend\\datasets\\india_cases\\IN-FORENSIC-008\\analysis\\artifacts\\cybersleuth\\cybersleuth-summary.json",
+            "kind": "summary"
+          }
+        ]
+      },
+      "finding_count": 4
+    },
+    {
+      "evidence_id": "IN-FORENSIC-008-E004",
+      "filename": "laptop_artifact_inventory.csv",
+      "relative_path": "evidence/laptop_artifact_inventory.csv",
+      "module": "cybersleuth",
+      "ran_at": "2026-12-21T09:00:18.632912+00:00",
+      "status": "completed",
+      "module_result": {
+        "module": "cybersleuth",
+        "status": "completed",
+        "reason": null,
+        "summary": "laptop_artifact_inventory.csv: structure=csv, 5 timeline events, 4 regex entities, 0 NER examples.",
+        "confidence_score": null,
+        "filename": "laptop_artifact_inventory.csv",
+        "sha256": "77cb0336b3424bfc4fc54fa490644a9341cfb9081093fb680313bd31c5745d32",
+        "mime": "text/csv",
+        "dimensions": null,
+        "findings": [
+          {
+            "label": "Phone numbers found",
+            "detail": "4 unique phone numbers in the artefact: 2012-04-19, 2012-04-23, 2012-04-24, 2012-04-25",
+            "method": "measured",
+            "severity": "info",
+            "value": {
+              "count": 4,
+              "examples": [
+                "2012-04-19",
+                "2012-04-23",
+                "2012-04-24",
+                "2012-04-25"
+              ]
+            }
+          },
+          {
+            "label": "NER unavailable",
+            "detail": "Named-entity recognition did not run: No module named 'spacy'. Regex extraction is unaffected.",
+            "method": "measured",
+            "severity": "warning",
+            "value": {
+              "error": "No module named 'spacy'"
+            }
+          },
+          {
+            "label": "Artefact structure",
+            "detail": "Detected structure: csv. 5 structured record(s), 5 timeline event(s), 0 distinct sender(s), 7 line(s).",
+            "method": "measured",
+            "severity": "info",
+            "value": {
+              "structure": "csv",
+              "chat_records": 5,
+              "senders": [],
+              "timeline_events": 5,
+              "lines": 7
+            }
+          }
+        ],
+        "timeline": [
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "laptop_artifact_inventory.csv (csv)",
+            "details": "unknown sender: artifact_path=/Users/synth/Documents/trip-notes.docx; artifact_type=document; last_modified=2012-04-23T16:00:00+05:30; size_bytes=18432; status=present",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "laptop_artifact_inventory.csv (csv)",
+            "details": "unknown sender: artifact_path=/Users/synth/Downloads/synthetic-photo.jpg; artifact_type=image; last_modified=2012-04-24T20:10:00+05:30; size_bytes=245760; status=present",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "laptop_artifact_inventory.csv (csv)",
+            "details": "unknown sender: artifact_path=/Users/synth/Library/Mail/inbox.sqlite; artifact_type=mail-store; last_modified=2012-04-25T08:00:00+05:30; size_bytes=1048576; status=present",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "laptop_artifact_inventory.csv (csv)",
+            "details": "unknown sender: artifact_path=/Users/synth/.Trash/old-schedule.pdf; artifact_type=deleted; last_modified=2012-04-19T10:00:00+05:30; size_bytes=9216; status=deleted-recoverable",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "laptop_artifact_inventory.csv (csv)",
+            "details": "unknown sender: artifact_path=SYNTHETIC EDUCATIONAL EVIDENCE — NOT ORIGINAL CASE EXHIBIT",
+            "confidence": null
+          }
+        ],
+        "metadata": {
+          "truncated": false,
+          "bytes": 497,
+          "structure": "csv",
+          "regex_entities": {
+            "emails": [],
+            "urls": [],
+            "ip_addresses": [],
+            "phone_numbers": [
+              "2012-04-19",
+              "2012-04-23",
+              "2012-04-24",
+              "2012-04-25"
+            ],
+            "sha256": []
+          },
+          "regex_counts": {
+            "emails": 0,
+            "urls": 0,
+            "ip_addresses": 0,
+            "phone_numbers": 4,
+            "sha256": 0
+          },
+          "ner": {
+            "entities": {},
+            "error": "No module named 'spacy'",
+            "model": null
+          },
+          "records": {
+            "structure": "csv",
+            "chat_records": 5,
+            "senders": [],
+            "timeline_events": 5,
+            "lines": 7
+          }
+        },
+        "derived_files": [
+          {
+            "name": "cybersleuth-summary.json",
+            "path": "C:\\Users\\Nona\\Desktop\\cybersleuth-ai-local\\backend\\datasets\\india_cases\\IN-FORENSIC-008\\analysis\\artifacts\\cybersleuth\\cybersleuth-summary.json",
+            "kind": "summary"
+          }
+        ]
+      },
+      "finding_count": 3
+    },
+    {
+      "evidence_id": "IN-FORENSIC-008-E005",
+      "filename": "call_records.csv",
+      "relative_path": "evidence/call_records.csv",
+      "module": "cybersleuth",
+      "ran_at": "2026-12-21T09:00:18.634796+00:00",
+      "status": "completed",
+      "module_result": {
+        "module": "cybersleuth",
+        "status": "completed",
+        "reason": null,
+        "summary": "call_records.csv: structure=csv, 4 timeline events, 4 regex entities, 0 NER examples.",
+        "confidence_score": null,
+        "filename": "call_records.csv",
+        "sha256": "06e3957506adb5c933ab9ed1a3287d5c1a516ad2a1ed760a4132c4d8d93bbe94",
+        "mime": "text/csv",
+        "dimensions": null,
+        "findings": [
+          {
+            "label": "Phone numbers found",
+            "detail": "4 unique phone numbers in the artefact: +91-90000-00202, +91-90000-00203, 2012-04-24, 2012-04-25",
+            "method": "measured",
+            "severity": "info",
+            "value": {
+              "count": 4,
+              "examples": [
+                "+91-90000-00202",
+                "+91-90000-00203",
+                "2012-04-24",
+                "2012-04-25"
+              ]
+            }
+          },
+          {
+            "label": "NER unavailable",
+            "detail": "Named-entity recognition did not run: No module named 'spacy'. Regex extraction is unaffected.",
+            "method": "measured",
+            "severity": "warning",
+            "value": {
+              "error": "No module named 'spacy'"
+            }
+          },
+          {
+            "label": "Artefact structure",
+            "detail": "Detected structure: csv. 4 structured record(s), 4 timeline event(s), 0 distinct sender(s), 6 line(s).",
+            "method": "measured",
+            "severity": "info",
+            "value": {
+              "structure": "csv",
+              "chat_records": 4,
+              "senders": [],
+              "timeline_events": 4,
+              "lines": 6
+            }
+          }
+        ],
+        "timeline": [
+          {
+            "timestamp": "2012-04-24T19:52:00+05:30",
+            "label": "Message from unknown sender",
+            "source": "call_records.csv (csv)",
+            "details": "unknown sender: number=+91-90000-00202; timestamp=2012-04-24T19:52:00+05:30; duration_s=240; direction=outgoing",
+            "confidence": null
+          },
+          {
+            "timestamp": "2012-04-25T11:15:00+05:30",
+            "label": "Message from unknown sender",
+            "source": "call_records.csv (csv)",
+            "details": "unknown sender: number=+91-90000-00203; timestamp=2012-04-25T11:15:00+05:30; duration_s=41; direction=incoming",
+            "confidence": null
+          },
+          {
+            "timestamp": "2012-04-25T12:02:00+05:30",
+            "label": "Message from unknown sender",
+            "source": "call_records.csv (csv)",
+            "details": "unknown sender: number=+91-90000-00202; timestamp=2012-04-25T12:02:00+05:30; duration_s=0; direction=missed",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "call_records.csv (csv)",
+            "details": "unknown sender: number=SYNTHETIC EDUCATIONAL EVIDENCE — NOT ORIGINAL CASE EXHIBIT",
+            "confidence": null
+          }
+        ],
+        "metadata": {
+          "truncated": false,
+          "bytes": 267,
+          "structure": "csv",
+          "regex_entities": {
+            "emails": [],
+            "urls": [],
+            "ip_addresses": [],
+            "phone_numbers": [
+              "+91-90000-00202",
+              "+91-90000-00203",
+              "2012-04-24",
+              "2012-04-25"
+            ],
+            "sha256": []
+          },
+          "regex_counts": {
+            "emails": 0,
+            "urls": 0,
+            "ip_addresses": 0,
+            "phone_numbers": 4,
+            "sha256": 0
+          },
+          "ner": {
+            "entities": {},
+            "error": "No module named 'spacy'",
+            "model": null
+          },
+          "records": {
+            "structure": "csv",
+            "chat_records": 4,
+            "senders": [],
+            "timeline_events": 4,
+            "lines": 6
+          }
+        },
+        "derived_files": [
+          {
+            "name": "cybersleuth-summary.json",
+            "path": "C:\\Users\\Nona\\Desktop\\cybersleuth-ai-local\\backend\\datasets\\india_cases\\IN-FORENSIC-008\\analysis\\artifacts\\cybersleuth\\cybersleuth-summary.json",
+            "kind": "summary"
+          }
+        ]
+      },
+      "finding_count": 3
+    },
+    {
+      "evidence_id": "IN-FORENSIC-008-E006",
+      "filename": "deleted_artifact_sample.json",
+      "relative_path": "evidence/deleted_artifact_sample.json",
+      "module": "cybersleuth",
+      "ran_at": "2026-12-21T09:00:18.636574+00:00",
+      "status": "completed",
+      "module_result": {
+        "module": "cybersleuth",
+        "status": "completed",
+        "reason": null,
+        "summary": "deleted_artifact_sample.json: structure=json, 0 timeline events, 0 regex entities, 0 NER examples.",
+        "confidence_score": null,
+        "filename": "deleted_artifact_sample.json",
+        "sha256": "0b832acd4aec71030bf8d6bb178aedf926123c94eced86333be0a8ba7241213f",
+        "mime": "application/json",
+        "dimensions": null,
+        "findings": [
+          {
+            "label": "NER unavailable",
+            "detail": "Named-entity recognition did not run: No module named 'spacy'. Regex extraction is unaffected.",
+            "method": "measured",
+            "severity": "warning",
+            "value": {
+              "error": "No module named 'spacy'"
+            }
+          },
+          {
+            "label": "Artefact structure",
+            "detail": "Detected structure: json. 0 structured record(s), 0 timeline event(s), 0 distinct sender(s), 20 line(s).",
+            "method": "measured",
+            "severity": "info",
+            "value": {
+              "structure": "json",
+              "chat_records": 0,
+              "senders": [],
+              "timeline_events": 0,
+              "lines": 20
+            }
+          },
+          {
+            "label": "No timestamps detected",
+            "detail": "No ISO/EU/WhatsApp-style timestamps were found; the correlation engine will have nothing to anchor on for this artefact.",
+            "method": "measured",
+            "severity": "warning",
+            "value": {}
+          }
+        ],
+        "timeline": [],
+        "metadata": {
+          "truncated": false,
+          "bytes": 694,
+          "structure": "json",
+          "regex_entities": {
+            "emails": [],
+            "urls": [],
+            "ip_addresses": [],
+            "phone_numbers": [],
+            "sha256": []
+          },
+          "regex_counts": {
+            "emails": 0,
+            "urls": 0,
+            "ip_addresses": 0,
+            "phone_numbers": 0,
+            "sha256": 0
+          },
+          "ner": {
+            "entities": {},
+            "error": "No module named 'spacy'",
+            "model": null
+          },
+          "records": {
+            "structure": "json",
+            "chat_records": 0,
+            "senders": [],
+            "timeline_events": 0,
+            "lines": 20
+          }
+        },
+        "derived_files": [
+          {
+            "name": "cybersleuth-summary.json",
+            "path": "C:\\Users\\Nona\\Desktop\\cybersleuth-ai-local\\backend\\datasets\\india_cases\\IN-FORENSIC-008\\analysis\\artifacts\\cybersleuth\\cybersleuth-summary.json",
+            "kind": "summary"
+          }
+        ]
+      },
+      "finding_count": 3
+    },
+    {
+      "evidence_id": "IN-FORENSIC-008-E008",
+      "filename": "chain_of_custody.json",
+      "relative_path": "evidence/chain_of_custody.json",
+      "module": "cybersleuth",
+      "ran_at": "2026-12-21T09:00:18.638049+00:00",
+      "status": "completed",
+      "module_result": {
+        "module": "cybersleuth",
+        "status": "completed",
+        "reason": null,
+        "summary": "chain_of_custody.json: structure=json, 5 timeline events, 5 regex entities, 0 NER examples.",
+        "confidence_score": null,
+        "filename": "chain_of_custody.json",
+        "sha256": "371f1de7a58cc08f7300544898b3be36d57c7bb42282b13ed22a21b9fdbdc932",
+        "mime": "application/json",
+        "dimensions": null,
+        "findings": [
+          {
+            "label": "Phone numbers found",
+            "detail": "3 unique phone numbers in the artefact: 2012-05-01, 2012-05-02, 2012-05-03",
+            "method": "measured",
+            "severity": "info",
+            "value": {
+              "count": 3,
+              "examples": [
+                "2012-05-01",
+                "2012-05-02",
+                "2012-05-03"
+              ]
+            }
+          },
+          {
+            "label": "Sha256 found",
+            "detail": "2 unique sha256 in the artefact: 38b1ed5c96df8c8ede73c596ed87f00118cc235e43b15beea88686a21d40a7b9, c762aee733f0078f9dbd05fdb44c55b0bea531f92e485cdf73586fc51c5be90a",
+            "method": "measured",
+            "severity": "info",
+            "value": {
+              "count": 2,
+              "examples": [
+                "38b1ed5c96df8c8ede73c596ed87f00118cc235e43b15beea88686a21d40a7b9",
+                "c762aee733f0078f9dbd05fdb44c55b0bea531f92e485cdf73586fc51c5be90a"
+              ]
+            }
+          },
+          {
+            "label": "NER unavailable",
+            "detail": "Named-entity recognition did not run: No module named 'spacy'. Regex extraction is unaffected.",
+            "method": "measured",
+            "severity": "warning",
+            "value": {
+              "error": "No module named 'spacy'"
+            }
+          },
+          {
+            "label": "Artefact structure",
+            "detail": "Detected structure: json. 0 structured record(s), 5 timeline event(s), 0 distinct sender(s), 45 line(s).",
+            "method": "measured",
+            "severity": "info",
+            "value": {
+              "structure": "json",
+              "chat_records": 0,
+              "senders": [],
+              "timeline_events": 5,
+              "lines": 45
+            }
+          }
+        ],
+        "timeline": [
+          {
+            "timestamp": "2012-05-01T10:00:00+05:30",
+            "label": "Timestamped record",
+            "source": "chain_of_custody.json",
+            "details": "\"ts\": \"2012-05-01T10:00:00+05:30\",",
+            "confidence": null
+          },
+          {
+            "timestamp": "2012-05-01T12:00:00+05:30",
+            "label": "Timestamped record",
+            "source": "chain_of_custody.json",
+            "details": "\"ts\": \"2012-05-01T12:00:00+05:30\",",
+            "confidence": null
+          },
+          {
+            "timestamp": "2012-05-02T09:00:00+05:30",
+            "label": "Timestamped record",
+            "source": "chain_of_custody.json",
+            "details": "\"ts\": \"2012-05-02T09:00:00+05:30\",",
+            "confidence": null
+          },
+          {
+            "timestamp": "2012-05-03T14:00:00+05:30",
+            "label": "Timestamped record",
+            "source": "chain_of_custody.json",
+            "details": "\"ts\": \"2012-05-03T14:00:00+05:30\",",
+            "confidence": null
+          },
+          {
+            "timestamp": "2012-05-03T16:30:00+05:30",
+            "label": "Timestamped record",
+            "source": "chain_of_custody.json",
+            "details": "\"ts\": \"2012-05-03T16:30:00+05:30\",",
+            "confidence": null
+          }
+        ],
+        "metadata": {
+          "truncated": false,
+          "bytes": 1226,
+          "structure": "json",
+          "regex_entities": {
+            "emails": [],
+            "urls": [],
+            "ip_addresses": [],
+            "phone_numbers": [
+              "2012-05-01",
+              "2012-05-02",
+              "2012-05-03"
+            ],
+            "sha256": [
+              "38b1ed5c96df8c8ede73c596ed87f00118cc235e43b15beea88686a21d40a7b9",
+              "c762aee733f0078f9dbd05fdb44c55b0bea531f92e485cdf73586fc51c5be90a"
+            ]
+          },
+          "regex_counts": {
+            "emails": 0,
+            "urls": 0,
+            "ip_addresses": 0,
+            "phone_numbers": 3,
+            "sha256": 2
+          },
+          "ner": {
+            "entities": {},
+            "error": "No module named 'spacy'",
+            "model": null
+          },
+          "records": {
+            "structure": "json",
+            "chat_records": 0,
+            "senders": [],
+            "timeline_events": 5,
+            "lines": 45
+          }
+        },
+        "derived_files": [
+          {
+            "name": "cybersleuth-summary.json",
+            "path": "C:\\Users\\Nona\\Desktop\\cybersleuth-ai-local\\backend\\datasets\\india_cases\\IN-FORENSIC-008\\analysis\\artifacts\\cybersleuth\\cybersleuth-summary.json",
+            "kind": "summary"
+          }
+        ]
+      },
+      "finding_count": 4
+    },
+    {
+      "evidence_id": "IN-FORENSIC-008-E009",
+      "filename": "investigator_notes.txt",
+      "relative_path": "evidence/investigator_notes.txt",
+      "module": "cybersleuth",
+      "ran_at": "2026-12-21T09:00:18.639621+00:00",
+      "status": "completed",
+      "module_result": {
+        "module": "cybersleuth",
+        "status": "completed",
+        "reason": null,
+        "summary": "investigator_notes.txt: structure=csv, 4 timeline events, 0 regex entities, 0 NER examples.",
+        "confidence_score": null,
+        "filename": "investigator_notes.txt",
+        "sha256": "fe7baa4f0935bd9b5790438e23821c0989e2681ab178213f9e8c9df5b55a1393",
+        "mime": "text/plain",
+        "dimensions": null,
+        "findings": [
+          {
+            "label": "NER unavailable",
+            "detail": "Named-entity recognition did not run: No module named 'spacy'. Regex extraction is unaffected.",
+            "method": "measured",
+            "severity": "warning",
+            "value": {
+              "error": "No module named 'spacy'"
+            }
+          },
+          {
+            "label": "Artefact structure",
+            "detail": "Detected structure: csv. 4 structured record(s), 4 timeline event(s), 0 distinct sender(s), 10 line(s).",
+            "method": "measured",
+            "severity": "info",
+            "value": {
+              "structure": "csv",
+              "chat_records": 4,
+              "senders": [],
+              "timeline_events": 4,
+              "lines": 10
+            }
+          }
+        ],
+        "timeline": [
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "investigator_notes.txt (csv)",
+            "details": "unknown sender: # SYNTHETIC EDUCATIONAL EVIDENCE — NOT ORIGINAL CASE EXHIBIT=INVESTIGATOR NOTES",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "investigator_notes.txt (csv)",
+            "details": "unknown sender: # SYNTHETIC EDUCATIONAL EVIDENCE — NOT ORIGINAL CASE EXHIBIT=Public record: the Sheena Bora case (2012 disappearance/murder investigation; None=[' 2015 arrest) …",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "investigator_notes.txt (csv)",
+            "details": "unknown sender: # SYNTHETIC EDUCATIONAL EVIDENCE — NOT ORIGINAL CASE EXHIBIT=All messages; None=[' devices', ' numbers and DNA content in this pack are SYNTHETIC. No real priva…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "investigator_notes.txt (csv)",
+            "details": "unknown sender: # SYNTHETIC EDUCATIONAL EVIDENCE — NOT ORIGINAL CASE EXHIBIT=Analytical tasks: parse mobile extraction (3 SMS + 2 calls); None=[' build an SMS/call timeline', '…",
+            "confidence": null
+          }
+        ],
+        "metadata": {
+          "truncated": false,
+          "bytes": 655,
+          "structure": "csv",
+          "regex_entities": {
+            "emails": [],
+            "urls": [],
+            "ip_addresses": [],
+            "phone_numbers": [],
+            "sha256": []
+          },
+          "regex_counts": {
+            "emails": 0,
+            "urls": 0,
+            "ip_addresses": 0,
+            "phone_numbers": 0,
+            "sha256": 0
+          },
+          "ner": {
+            "entities": {},
+            "error": "No module named 'spacy'",
+            "model": null
+          },
+          "records": {
+            "structure": "csv",
+            "chat_records": 4,
+            "senders": [],
+            "timeline_events": 4,
+            "lines": 10
+          }
+        },
+        "derived_files": [
+          {
+            "name": "cybersleuth-summary.json",
+            "path": "C:\\Users\\Nona\\Desktop\\cybersleuth-ai-local\\backend\\datasets\\india_cases\\IN-FORENSIC-008\\analysis\\artifacts\\cybersleuth\\cybersleuth-summary.json",
+            "kind": "summary"
+          }
+        ]
+      },
+      "finding_count": 2
+    }
+  ],
+  "run_count": 8,
+  "status_counts": {
+    "completed": 8
+  },
+  "correlation": {
+    "timeline": [
+      {
+        "timestamp": "2012-04-20T12:00:00+05:30",
+        "label": "Timestamped record",
+        "source": "email_archive.json",
+        "module": "cybersleuth",
+        "details": "\"date\": \"2012-04-20T12:00:00+05:30\",",
+        "evidence_id": "IN-FORENSIC-008-E003",
+        "entities": [
+          "sha256:c19fb70b5db74a5c9564531db735725c80b0a8937c096b634542323e8e4ad43a"
+        ]
+      },
+      {
+        "timestamp": "2012-04-23T17:30:00+05:30",
+        "label": "Timestamped record",
+        "source": "email_archive.json",
+        "module": "cybersleuth",
+        "details": "\"date\": \"2012-04-23T17:30:00+05:30\",",
+        "evidence_id": "IN-FORENSIC-008-E003",
+        "entities": [
+          "sha256:c19fb70b5db74a5c9564531db735725c80b0a8937c096b634542323e8e4ad43a"
+        ]
+      },
+      {
+        "timestamp": "2012-04-24T18:12:00+05:30",
+        "label": "Timestamped record",
+        "source": "mobile_extraction.json",
+        "module": "cybersleuth",
+        "details": "\"ts\": \"2012-04-24T18:12:00+05:30\",",
+        "evidence_id": "IN-FORENSIC-008-E001",
+        "entities": [
+          "sha256:7804a2913e84ac731022a6b478339939e372e403df6d24c7eda543ceb7d59f3b"
+        ]
+      },
+      {
+        "timestamp": "2012-04-24T18:12:00+05:30",
+        "label": "Message from unknown sender",
+        "source": "sms_records.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: are you coming tonight? (synthetic)",
+        "evidence_id": "IN-FORENSIC-008-E002",
+        "entities": [
+          "sha256:9af500125e1df226524eab7f58bde3e44433a7393ec4ada4789c9270c49cf57b"
+        ]
+      },
+      {
+        "timestamp": "2012-04-24T19:40:00+05:30",
+        "label": "Timestamped record",
+        "source": "mobile_extraction.json",
+        "module": "cybersleuth",
+        "details": "\"ts\": \"2012-04-24T19:40:00+05:30\",",
+        "evidence_id": "IN-FORENSIC-008-E001",
+        "entities": [
+          "sha256:7804a2913e84ac731022a6b478339939e372e403df6d24c7eda543ceb7d59f3b"
+        ]
+      },
+      {
+        "timestamp": "2012-04-24T19:40:00+05:30",
+        "label": "Message from unknown sender",
+        "source": "sms_records.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: running late, will confirm (synthetic)",
+        "evidence_id": "IN-FORENSIC-008-E002",
+        "entities": [
+          "sha256:9af500125e1df226524eab7f58bde3e44433a7393ec4ada4789c9270c49cf57b"
+        ]
+      },
+      {
+        "timestamp": "2012-04-24T19:52:00+05:30",
+        "label": "Timestamped record",
+        "source": "mobile_extraction.json",
+        "module": "cybersleuth",
+        "details": "\"ts\": \"2012-04-24T19:52:00+05:30\",",
+        "evidence_id": "IN-FORENSIC-008-E001",
+        "entities": [
+          "sha256:7804a2913e84ac731022a6b478339939e372e403df6d24c7eda543ceb7d59f3b"
+        ]
+      },
+      {
+        "timestamp": "2012-04-24T19:52:00+05:30",
+        "label": "Message from unknown sender",
+        "source": "call_records.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: number=+91-90000-00202; timestamp=2012-04-24T19:52:00+05:30; duration_s=240; direction=outgoing",
+        "evidence_id": "IN-FORENSIC-008-E005",
+        "entities": [
+          "sha256:06e3957506adb5c933ab9ed1a3287d5c1a516ad2a1ed760a4132c4d8d93bbe94"
+        ]
+      },
+      {
+        "timestamp": "2012-04-25T09:05:00+05:30",
+        "label": "Timestamped record",
+        "source": "mobile_extraction.json",
+        "module": "cybersleuth",
+        "details": "\"ts\": \"2012-04-25T09:05:00+05:30\",",
+        "evidence_id": "IN-FORENSIC-008-E001",
+        "entities": [
+          "sha256:7804a2913e84ac731022a6b478339939e372e403df6d24c7eda543ceb7d59f3b"
+        ]
+      },
+      {
+        "timestamp": "2012-04-25T09:05:00+05:30",
+        "label": "Message from unknown sender",
+        "source": "sms_records.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: call me when free (synthetic)",
+        "evidence_id": "IN-FORENSIC-008-E002",
+        "entities": [
+          "sha256:9af500125e1df226524eab7f58bde3e44433a7393ec4ada4789c9270c49cf57b"
+        ]
+      },
+      {
+        "timestamp": "2012-04-25T11:15:00+05:30",
+        "label": "Timestamped record",
+        "source": "mobile_extraction.json",
+        "module": "cybersleuth",
+        "details": "\"ts\": \"2012-04-25T11:15:00+05:30\",",
+        "evidence_id": "IN-FORENSIC-008-E001",
+        "entities": [
+          "sha256:7804a2913e84ac731022a6b478339939e372e403df6d24c7eda543ceb7d59f3b"
+        ]
+      },
+      {
+        "timestamp": "2012-04-25T11:15:00+05:30",
+        "label": "Message from unknown sender",
+        "source": "call_records.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: number=+91-90000-00203; timestamp=2012-04-25T11:15:00+05:30; duration_s=41; direction=incoming",
+        "evidence_id": "IN-FORENSIC-008-E005",
+        "entities": [
+          "sha256:06e3957506adb5c933ab9ed1a3287d5c1a516ad2a1ed760a4132c4d8d93bbe94"
+        ]
+      },
+      {
+        "timestamp": "2012-04-25T12:02:00+05:30",
+        "label": "Message from unknown sender",
+        "source": "call_records.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: number=+91-90000-00202; timestamp=2012-04-25T12:02:00+05:30; duration_s=0; direction=missed",
+        "evidence_id": "IN-FORENSIC-008-E005",
+        "entities": [
+          "sha256:06e3957506adb5c933ab9ed1a3287d5c1a516ad2a1ed760a4132c4d8d93bbe94"
+        ]
+      },
+      {
+        "timestamp": "2012-05-01T10:00:00+05:30",
+        "label": "Timestamped record",
+        "source": "chain_of_custody.json",
+        "module": "cybersleuth",
+        "details": "\"ts\": \"2012-05-01T10:00:00+05:30\",",
+        "evidence_id": "IN-FORENSIC-008-E008",
+        "entities": [
+          "sha256:371f1de7a58cc08f7300544898b3be36d57c7bb42282b13ed22a21b9fdbdc932"
+        ]
+      },
+      {
+        "timestamp": "2012-05-01T12:00:00+05:30",
+        "label": "Timestamped record",
+        "source": "chain_of_custody.json",
+        "module": "cybersleuth",
+        "details": "\"ts\": \"2012-05-01T12:00:00+05:30\",",
+        "evidence_id": "IN-FORENSIC-008-E008",
+        "entities": [
+          "sha256:371f1de7a58cc08f7300544898b3be36d57c7bb42282b13ed22a21b9fdbdc932"
+        ]
+      },
+      {
+        "timestamp": "2012-05-02T09:00:00+05:30",
+        "label": "Timestamped record",
+        "source": "chain_of_custody.json",
+        "module": "cybersleuth",
+        "details": "\"ts\": \"2012-05-02T09:00:00+05:30\",",
+        "evidence_id": "IN-FORENSIC-008-E008",
+        "entities": [
+          "sha256:371f1de7a58cc08f7300544898b3be36d57c7bb42282b13ed22a21b9fdbdc932"
+        ]
+      },
+      {
+        "timestamp": "2012-05-03T14:00:00+05:30",
+        "label": "Timestamped record",
+        "source": "chain_of_custody.json",
+        "module": "cybersleuth",
+        "details": "\"ts\": \"2012-05-03T14:00:00+05:30\",",
+        "evidence_id": "IN-FORENSIC-008-E008",
+        "entities": [
+          "sha256:371f1de7a58cc08f7300544898b3be36d57c7bb42282b13ed22a21b9fdbdc932"
+        ]
+      },
+      {
+        "timestamp": "2012-05-03T16:30:00+05:30",
+        "label": "Timestamped record",
+        "source": "chain_of_custody.json",
+        "module": "cybersleuth",
+        "details": "\"ts\": \"2012-05-03T16:30:00+05:30\",",
+        "evidence_id": "IN-FORENSIC-008-E008",
+        "entities": [
+          "sha256:371f1de7a58cc08f7300544898b3be36d57c7bb42282b13ed22a21b9fdbdc932"
+        ]
+      }
+    ],
+    "undated_events": 36,
+    "connections": [],
+    "graph": {
+      "nodes": [
+        {
+          "id": "IN-FORENSIC-008-E001",
+          "type": "evidence",
+          "label": "mobile_extraction.json",
+          "count": 1,
+          "module": null
+        },
+        {
+          "id": "IN-FORENSIC-008-E002",
+          "type": "evidence",
+          "label": "sms_records.csv",
+          "count": 1,
+          "module": null
+        },
+        {
+          "id": "IN-FORENSIC-008-E003",
+          "type": "evidence",
+          "label": "email_archive.json",
+          "count": 1,
+          "module": null
+        },
+        {
+          "id": "IN-FORENSIC-008-E004",
+          "type": "evidence",
+          "label": "laptop_artifact_inventory.csv",
+          "count": 1,
+          "module": null
+        },
+        {
+          "id": "IN-FORENSIC-008-E005",
+          "type": "evidence",
+          "label": "call_records.csv",
+          "count": 1,
+          "module": null
+        },
+        {
+          "id": "IN-FORENSIC-008-E006",
+          "type": "evidence",
+          "label": "deleted_artifact_sample.json",
+          "count": 1,
+          "module": null
+        },
+        {
+          "id": "IN-FORENSIC-008-E007",
+          "type": "evidence",
+          "label": "synthetic_dna_summary.pdf",
+          "count": 1,
+          "module": null
+        },
+        {
+          "id": "IN-FORENSIC-008-E008",
+          "type": "evidence",
+          "label": "chain_of_custody.json",
+          "count": 1,
+          "module": null
+        },
+        {
+          "id": "IN-FORENSIC-008-E009",
+          "type": "evidence",
+          "label": "investigator_notes.txt",
+          "count": 1,
+          "module": null
+        },
+        {
+          "id": "event:mobile_extraction.json:Timestamped record",
+          "type": "event",
+          "label": "Timestamped record",
+          "count": 5,
+          "module": "cybersleuth"
+        },
+        {
+          "id": "event:cybersleuth:Phone numbers found",
+          "type": "event",
+          "label": "Phone numbers found",
+          "count": 6,
+          "module": "cybersleuth"
+        },
+        {
+          "id": "event:cybersleuth:NER unavailable",
+          "type": "event",
+          "label": "NER unavailable",
+          "count": 8,
+          "module": "cybersleuth"
+        },
+        {
+          "id": "event:cybersleuth:Artefact structure",
+          "type": "event",
+          "label": "Artefact structure",
+          "count": 8,
+          "module": "cybersleuth"
+        },
+        {
+          "id": "event:sms_records.csv (csv):Message from unknown sender",
+          "type": "event",
+          "label": "Message from unknown sender",
+          "count": 4,
+          "module": "cybersleuth"
+        },
+        {
+          "id": "event:email_archive.json:Timestamped record",
+          "type": "event",
+          "label": "Timestamped record",
+          "count": 2,
+          "module": "cybersleuth"
+        },
+        {
+          "id": "event:cybersleuth:Emails found",
+          "type": "event",
+          "label": "Emails found",
+          "count": 1,
+          "module": "cybersleuth"
+        },
+        {
+          "id": "event:laptop_artifact_inventory.csv (csv):Message from unknown sender",
+          "type": "event",
+          "label": "Message from unknown sender",
+          "count": 5,
+          "module": "cybersleuth"
+        },
+        {
+          "id": "event:call_records.csv (csv):Message from unknown sender",
+          "type": "event",
+          "label": "Message from unknown sender",
+          "count": 4,
+          "module": "cybersleuth"
+        },
+        {
+          "id": "event:cybersleuth:No timestamps detected",
+          "type": "event",
+          "label": "No timestamps detected",
+          "count": 1,
+          "module": "cybersleuth"
+        },
+        {
+          "id": "event:chain_of_custody.json:Timestamped record",
+          "type": "event",
+          "label": "Timestamped record",
+          "count": 5,
+          "module": "cybersleuth"
+        },
+        {
+          "id": "event:cybersleuth:Sha256 found",
+          "type": "event",
+          "label": "Sha256 found",
+          "count": 1,
+          "module": "cybersleuth"
+        },
+        {
+          "id": "event:investigator_notes.txt (csv):Message from unknown sender",
+          "type": "event",
+          "label": "Message from unknown sender",
+          "count": 4,
+          "module": "cybersleuth"
+        }
+      ],
+      "edges": []
+    },
+    "totalConnections": 0,
+    "total_events": 54,
+    "explanation": null
+  }
+}

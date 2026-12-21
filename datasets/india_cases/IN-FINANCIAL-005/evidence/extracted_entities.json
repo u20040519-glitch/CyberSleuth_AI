@@ -1,0 +1,27 @@
+{
+  "synthetic_notice": "SYNTHETIC EDUCATIONAL EVIDENCE — NOT ORIGINAL CASE EXHIBIT",
+  "case_id": "IN-FINANCIAL-005",
+  "entities": {
+    "firms": [
+      "SYNTH-FIRM-A",
+      "SYNTH-FIRM-B"
+    ],
+    "individuals": [
+      "SYNTH-INDIV-09"
+    ],
+    "accounts": [
+      "SYNTH-CUR-A",
+      "SYNTH-CUR-B"
+    ],
+    "invoice_refs": [
+      "INV-S-1001",
+      "INV-S-1002",
+      "INV-S-1003"
+    ],
+    "locations": [
+      "TRV-PORT-01",
+      "TRV-AIR-02"
+    ]
+  },
+  "note": "Synthetic entities only; derived from this pack's exhibits."
+}

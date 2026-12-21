@@ -1,0 +1,11 @@
+# SYNTHETIC EDUCATIONAL EVIDENCE — NOT ORIGINAL CASE EXHIBIT
+
+INVESTIGATOR NOTES
+
+Public record: the May 2024 Pune Porsche crash case is widely reported; legal proceedings and allegations continue per public record. Allegations are not presented as established facts.
+
+The videos in this pack are COMPUTER-GENERATED scenes created specifically for this educational simulation. They are NOT the original accident CCTV or dashcam footage. The toxicology file is a BLANK template - no test result exists.
+
+Limitation: the application has no dedicated video-forensics engine. Video exhibits are validated by container metadata, burned-in timestamp comparison and derived JPEG frames (which DeepTrace CAN analyse).
+
+Analytical tasks: verify both MP4 containers decode and match video_metadata.json hashes, extract/verify the 5 frames, reconcile burned-in timestamps in timestamp_comparison.csv, and confirm the toxicology template contains no result.

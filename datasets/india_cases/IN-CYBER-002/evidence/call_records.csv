@@ -1,0 +1,6 @@
+number,name,timestamp,duration_s,direction,synthetic_note
++91-90000-00011,UNKNOWN,2024-02-12T09:05:11+05:30,47,incoming,first social-engineering call
++91-90000-00011,UNKNOWN,2024-02-12T09:31:02+05:30,112,incoming,second call after OTP request
++91-90000-00022,UNKNOWN,2024-02-12T10:02:44+05:30,18,outgoing,victim callback attempt
++91-90000-00011,UNKNOWN,2024-02-12T10:15:09+05:30,63,incoming,final call before transaction
+SYNTHETIC EDUCATIONAL EVIDENCE — NOT ORIGINAL CASE EXHIBIT,,,,,

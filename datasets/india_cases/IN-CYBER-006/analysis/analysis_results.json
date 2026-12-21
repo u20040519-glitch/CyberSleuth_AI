@@ -1,0 +1,3084 @@
+{
+  "case_id": "IN-CYBER-006",
+  "generated_at": "2026-12-21T09:00:17.756692+00:00",
+  "generator": "scripts/run_case_engines.py",
+  "disclaimer": "ACTUAL ENGINE OUTPUT from the existing CyberSleuth/Synora forensic modules. SYNTHETIC_TRAINING_EVIDENCE inputs; results describe only the synthetic corpus.",
+  "runs": [
+    {
+      "evidence_id": "IN-CYBER-006-E001",
+      "filename": "server_logs.log",
+      "relative_path": "evidence/server_logs.log",
+      "module": "cybersleuth",
+      "ran_at": "2026-12-21T09:00:17.720305+00:00",
+      "status": "completed",
+      "module_result": {
+        "module": "cybersleuth",
+        "status": "completed",
+        "reason": null,
+        "summary": "server_logs.log: structure=text, 30 timeline events, 15 regex entities, 0 NER examples.",
+        "confidence_score": null,
+        "filename": "server_logs.log",
+        "sha256": "df37e7c10c552654e4bc18f878ec4e27d6df0646247d71dfe9f8c429bd24c03a",
+        "mime": "text/plain",
+        "dimensions": null,
+        "findings": [
+          {
+            "label": "Ip addresses found",
+            "detail": "7 unique ip addresses in the artefact: 10.20.3.0, 10.20.3.1, 10.20.3.2, 10.20.3.3, 10.20.3.4, 10.20.3.99",
+            "method": "measured",
+            "severity": "info",
+            "value": {
+              "count": 7,
+              "examples": [
+                "10.20.3.0",
+                "10.20.3.1",
+                "10.20.3.2",
+                "10.20.3.3",
+                "10.20.3.4",
+                "10.20.3.99",
+                "203.0.113.77"
+              ]
+            }
+          },
+          {
+            "label": "Phone numbers found",
+            "detail": "8 unique phone numbers in the artefact: 10.20.3.0, 10.20.3.1, 10.20.3.2, 10.20.3.3, 10.20.3.4, 10.20.3.99\n2022-11-23",
+            "method": "measured",
+            "severity": "info",
+            "value": {
+              "count": 8,
+              "examples": [
+                "10.20.3.0",
+                "10.20.3.1",
+                "10.20.3.2",
+                "10.20.3.3",
+                "10.20.3.4",
+                "10.20.3.99\n2022-11-23",
+                "2022-11-23",
+                "203.0.113.77"
+              ]
+            }
+          },
+          {
+            "label": "NER unavailable",
+            "detail": "Named-entity recognition did not run: No module named 'spacy'. Regex extraction is unaffected.",
+            "method": "measured",
+            "severity": "warning",
+            "value": {
+              "error": "No module named 'spacy'"
+            }
+          },
+          {
+            "label": "Artefact structure",
+            "detail": "Detected structure: text. 0 structured record(s), 30 timeline event(s), 0 distinct sender(s), 34 line(s).",
+            "method": "measured",
+            "severity": "info",
+            "value": {
+              "structure": "text",
+              "chat_records": 0,
+              "senders": [],
+              "timeline_events": 30,
+              "lines": 34
+            }
+          }
+        ],
+        "timeline": [
+          {
+            "timestamp": "2022-11-23T10:00:00+00:00",
+            "label": "Timestamped record",
+            "source": "server_logs.log",
+            "details": "2022-11-23T10:00:00Z auth user=svc_backup src=10.20.3.0 result=success action=login",
+            "confidence": null
+          },
+          {
+            "timestamp": "2022-11-23T10:07:00+00:00",
+            "label": "Timestamped record",
+            "source": "server_logs.log",
+            "details": "2022-11-23T10:07:00Z auth user=svc_backup src=10.20.3.1 result=success action=login",
+            "confidence": null
+          },
+          {
+            "timestamp": "2022-11-23T10:14:00+00:00",
+            "label": "Timestamped record",
+            "source": "server_logs.log",
+            "details": "2022-11-23T10:14:00Z auth user=svc_backup src=10.20.3.2 result=success action=login",
+            "confidence": null
+          },
+          {
+            "timestamp": "2022-11-23T10:21:00+00:00",
+            "label": "Timestamped record",
+            "source": "server_logs.log",
+            "details": "2022-11-23T10:21:00Z auth user=svc_backup src=10.20.3.3 result=success action=login",
+            "confidence": null
+          },
+          {
+            "timestamp": "2022-11-23T10:28:00+00:00",
+            "label": "Timestamped record",
+            "source": "server_logs.log",
+            "details": "2022-11-23T10:28:00Z auth user=svc_backup src=10.20.3.4 result=success action=login",
+            "confidence": null
+          },
+          {
+            "timestamp": "2022-11-23T10:35:00+00:00",
+            "label": "Timestamped record",
+            "source": "server_logs.log",
+            "details": "2022-11-23T10:35:00Z auth user=svc_backup src=10.20.3.0 result=success action=login",
+            "confidence": null
+          },
+          {
+            "timestamp": "2022-11-23T11:42:00+00:00",
+            "label": "Timestamped record",
+            "source": "server_logs.log",
+            "details": "2022-11-23T11:42:00Z auth user=svc_backup src=10.20.3.1 result=success action=login",
+            "confidence": null
+          },
+          {
+            "timestamp": "2022-11-23T11:49:00+00:00",
+            "label": "Timestamped record",
+            "source": "server_logs.log",
+            "details": "2022-11-23T11:49:00Z auth user=svc_backup src=10.20.3.2 result=success action=login",
+            "confidence": null
+          },
+          {
+            "timestamp": "2022-11-23T11:56:00+00:00",
+            "label": "Timestamped record",
+            "source": "server_logs.log",
+            "details": "2022-11-23T11:56:00Z auth user=svc_backup src=10.20.3.3 result=success action=login",
+            "confidence": null
+          },
+          {
+            "timestamp": "2022-11-23T11:03:00+00:00",
+            "label": "Timestamped record",
+            "source": "server_logs.log",
+            "details": "2022-11-23T11:03:00Z auth user=svc_backup src=10.20.3.4 result=success action=login",
+            "confidence": null
+          },
+          {
+            "timestamp": "2022-11-23T11:10:00+00:00",
+            "label": "Timestamped record",
+            "source": "server_logs.log",
+            "details": "2022-11-23T11:10:00Z auth user=svc_backup src=10.20.3.0 result=success action=login",
+            "confidence": null
+          },
+          {
+            "timestamp": "2022-11-23T11:17:00+00:00",
+            "label": "Timestamped record",
+            "source": "server_logs.log",
+            "details": "2022-11-23T11:17:00Z auth user=svc_backup src=10.20.3.1 result=success action=login",
+            "confidence": null
+          },
+          {
+            "timestamp": "2022-11-23T12:00:00+00:00",
+            "label": "Timestamped record",
+            "source": "server_logs.log",
+            "details": "2022-11-23T12:00:00Z fs write path=/srv/records/doc_000.pdf action=encrypt-rename newpath=/srv/records/doc_000.pdf.locked src=10.20.3.99",
+            "confidence": null
+          },
+          {
+            "timestamp": "2022-11-23T12:11:00+00:00",
+            "label": "Timestamped record",
+            "source": "server_logs.log",
+            "details": "2022-11-23T12:11:00Z fs write path=/srv/records/doc_001.pdf action=encrypt-rename newpath=/srv/records/doc_001.pdf.locked src=10.20.3.99",
+            "confidence": null
+          },
+          {
+            "timestamp": "2022-11-23T12:22:00+00:00",
+            "label": "Timestamped record",
+            "source": "server_logs.log",
+            "details": "2022-11-23T12:22:00Z fs write path=/srv/records/doc_002.pdf action=encrypt-rename newpath=/srv/records/doc_002.pdf.locked src=10.20.3.99",
+            "confidence": null
+          },
+          {
+            "timestamp": "2022-11-23T12:33:00+00:00",
+            "label": "Timestamped record",
+            "source": "server_logs.log",
+            "details": "2022-11-23T12:33:00Z fs write path=/srv/records/doc_003.pdf action=encrypt-rename newpath=/srv/records/doc_003.pdf.locked src=10.20.3.99",
+            "confidence": null
+          },
+          {
+            "timestamp": "2022-11-23T12:44:00+00:00",
+            "label": "Timestamped record",
+            "source": "server_logs.log",
+            "details": "2022-11-23T12:44:00Z fs write path=/srv/records/doc_004.pdf action=encrypt-rename newpath=/srv/records/doc_004.pdf.locked src=10.20.3.99",
+            "confidence": null
+          },
+          {
+            "timestamp": "2022-11-23T12:55:00+00:00",
+            "label": "Timestamped record",
+            "source": "server_logs.log",
+            "details": "2022-11-23T12:55:00Z fs write path=/srv/records/doc_005.pdf action=encrypt-rename newpath=/srv/records/doc_005.pdf.locked src=10.20.3.99",
+            "confidence": null
+          },
+          {
+            "timestamp": "2022-11-23T13:06:00+00:00",
+            "label": "Timestamped record",
+            "source": "server_logs.log",
+            "details": "2022-11-23T13:06:00Z fs write path=/srv/records/doc_006.pdf action=encrypt-rename newpath=/srv/records/doc_006.pdf.locked src=10.20.3.99",
+            "confidence": null
+          },
+          {
+            "timestamp": "2022-11-23T13:17:00+00:00",
+            "label": "Timestamped record",
+            "source": "server_logs.log",
+            "details": "2022-11-23T13:17:00Z fs write path=/srv/records/doc_007.pdf action=encrypt-rename newpath=/srv/records/doc_007.pdf.locked src=10.20.3.99",
+            "confidence": null
+          },
+          {
+            "timestamp": "2022-11-23T13:28:00+00:00",
+            "label": "Timestamped record",
+            "source": "server_logs.log",
+            "details": "2022-11-23T13:28:00Z fs write path=/srv/records/doc_008.pdf action=encrypt-rename newpath=/srv/records/doc_008.pdf.locked src=10.20.3.99",
+            "confidence": null
+          },
+          {
+            "timestamp": "2022-11-23T13:39:00+00:00",
+            "label": "Timestamped record",
+            "source": "server_logs.log",
+            "details": "2022-11-23T13:39:00Z fs write path=/srv/records/doc_009.pdf action=encrypt-rename newpath=/srv/records/doc_009.pdf.locked src=10.20.3.99",
+            "confidence": null
+          },
+          {
+            "timestamp": "2022-11-23T13:50:00+00:00",
+            "label": "Timestamped record",
+            "source": "server_logs.log",
+            "details": "2022-11-23T13:50:00Z fs write path=/srv/records/doc_010.pdf action=encrypt-rename newpath=/srv/records/doc_010.pdf.locked src=10.20.3.99",
+            "confidence": null
+          },
+          {
+            "timestamp": "2022-11-23T13:01:00+00:00",
+            "label": "Timestamped record",
+            "source": "server_logs.log",
+            "details": "2022-11-23T13:01:00Z fs write path=/srv/records/doc_011.pdf action=encrypt-rename newpath=/srv/records/doc_011.pdf.locked src=10.20.3.99",
+            "confidence": null
+          },
+          {
+            "timestamp": "2022-11-23T14:00:00+00:00",
+            "label": "Timestamped record",
+            "source": "server_logs.log",
+            "details": "2022-11-23T14:00:00Z net conn dst=203.0.113.77 dpt=443 proto=tls action=allowed process=synthetic_svc",
+            "confidence": null
+          },
+          {
+            "timestamp": "2022-11-23T14:05:00+00:00",
+            "label": "Timestamped record",
+            "source": "server_logs.log",
+            "details": "2022-11-23T14:05:00Z net conn dst=203.0.113.77 dpt=443 proto=tls action=allowed process=synthetic_svc",
+            "confidence": null
+          },
+          {
+            "timestamp": "2022-11-23T14:10:00+00:00",
+            "label": "Timestamped record",
+            "source": "server_logs.log",
+            "details": "2022-11-23T14:10:00Z net conn dst=203.0.113.77 dpt=443 proto=tls action=allowed process=synthetic_svc",
+            "confidence": null
+          },
+          {
+            "timestamp": "2022-11-23T14:15:00+00:00",
+            "label": "Timestamped record",
+            "source": "server_logs.log",
+            "details": "2022-11-23T14:15:00Z net conn dst=203.0.113.77 dpt=443 proto=tls action=allowed process=synthetic_svc",
+            "confidence": null
+          },
+          {
+            "timestamp": "2022-11-23T14:20:00+00:00",
+            "label": "Timestamped record",
+            "source": "server_logs.log",
+            "details": "2022-11-23T14:20:00Z net conn dst=203.0.113.77 dpt=443 proto=tls action=allowed process=synthetic_svc",
+            "confidence": null
+          },
+          {
+            "timestamp": "2022-11-23T14:25:00+00:00",
+            "label": "Timestamped record",
+            "source": "server_logs.log",
+            "details": "2022-11-23T14:25:00Z net conn dst=203.0.113.77 dpt=443 proto=tls action=allowed process=synthetic_svc",
+            "confidence": null
+          }
+        ],
+        "metadata": {
+          "truncated": false,
+          "bytes": 3378,
+          "structure": "text",
+          "regex_entities": {
+            "emails": [],
+            "urls": [],
+            "ip_addresses": [
+              "10.20.3.0",
+              "10.20.3.1",
+              "10.20.3.2",
+              "10.20.3.3",
+              "10.20.3.4",
+              "10.20.3.99",
+              "203.0.113.77"
+            ],
+            "phone_numbers": [
+              "10.20.3.0",
+              "10.20.3.1",
+              "10.20.3.2",
+              "10.20.3.3",
+              "10.20.3.4",
+              "10.20.3.99\n2022-11-23",
+              "2022-11-23",
+              "203.0.113.77"
+            ],
+            "sha256": []
+          },
+          "regex_counts": {
+            "emails": 0,
+            "urls": 0,
+            "ip_addresses": 7,
+            "phone_numbers": 8,
+            "sha256": 0
+          },
+          "ner": {
+            "entities": {},
+            "error": "No module named 'spacy'",
+            "model": null
+          },
+          "records": {
+            "structure": "text",
+            "chat_records": 0,
+            "senders": [],
+            "timeline_events": 30,
+            "lines": 34
+          }
+        },
+        "derived_files": [
+          {
+            "name": "cybersleuth-summary.json",
+            "path": "C:\\Users\\Nona\\Desktop\\cybersleuth-ai-local\\backend\\datasets\\india_cases\\IN-CYBER-006\\analysis\\artifacts\\cybersleuth\\cybersleuth-summary.json",
+            "kind": "summary"
+          }
+        ]
+      },
+      "finding_count": 4
+    },
+    {
+      "evidence_id": "IN-CYBER-006-E002",
+      "filename": "firewall_events.log",
+      "relative_path": "evidence/firewall_events.log",
+      "module": "cybersleuth",
+      "ran_at": "2026-12-21T09:00:17.722567+00:00",
+      "status": "completed",
+      "module_result": {
+        "module": "cybersleuth",
+        "status": "completed",
+        "reason": null,
+        "summary": "firewall_events.log: structure=text, 14 timeline events, 7 regex entities, 0 NER examples.",
+        "confidence_score": null,
+        "filename": "firewall_events.log",
+        "sha256": "590063abab5dc390bf5d2da4589711eefbe44c2da68ea2f61b6f9838c7c87e25",
+        "mime": "text/plain",
+        "dimensions": null,
+        "findings": [
+          {
+            "label": "Ip addresses found",
+            "detail": "3 unique ip addresses in the artefact: 10.20.3.99, 10.20.9.10, 203.0.113.77",
+            "method": "measured",
+            "severity": "info",
+            "value": {
+              "count": 3,
+              "examples": [
+                "10.20.3.99",
+                "10.20.9.10",
+                "203.0.113.77"
+              ]
+            }
+          },
+          {
+            "label": "Phone numbers found",
+            "detail": "4 unique phone numbers in the artefact: 10.20.3.99, 10.20.9.10, 2022-11-23, 203.0.113.77",
+            "method": "measured",
+            "severity": "info",
+            "value": {
+              "count": 4,
+              "examples": [
+                "10.20.3.99",
+                "10.20.9.10",
+                "2022-11-23",
+                "203.0.113.77"
+              ]
+            }
+          },
+          {
+            "label": "NER unavailable",
+            "detail": "Named-entity recognition did not run: No module named 'spacy'. Regex extraction is unaffected.",
+            "method": "measured",
+            "severity": "warning",
+            "value": {
+              "error": "No module named 'spacy'"
+            }
+          },
+          {
+            "label": "Artefact structure",
+            "detail": "Detected structure: text. 0 structured record(s), 14 timeline event(s), 0 distinct sender(s), 18 line(s).",
+            "method": "measured",
+            "severity": "info",
+            "value": {
+              "structure": "text",
+              "chat_records": 0,
+              "senders": [],
+              "timeline_events": 14,
+              "lines": 18
+            }
+          }
+        ],
+        "timeline": [
+          {
+            "timestamp": "2022-11-23T11:00:00+00:00",
+            "label": "Timestamped record",
+            "source": "firewall_events.log",
+            "details": "2022-11-23T11:00:00Z fw action=ALLOW src=10.20.3.99 dst=10.20.9.10 dpt=445 proto=smb rule=internal",
+            "confidence": null
+          },
+          {
+            "timestamp": "2022-11-23T11:13:00+00:00",
+            "label": "Timestamped record",
+            "source": "firewall_events.log",
+            "details": "2022-11-23T11:13:00Z fw action=ALLOW src=10.20.3.99 dst=10.20.9.10 dpt=445 proto=smb rule=internal",
+            "confidence": null
+          },
+          {
+            "timestamp": "2022-11-23T11:26:00+00:00",
+            "label": "Timestamped record",
+            "source": "firewall_events.log",
+            "details": "2022-11-23T11:26:00Z fw action=ALLOW src=10.20.3.99 dst=10.20.9.10 dpt=445 proto=smb rule=internal",
+            "confidence": null
+          },
+          {
+            "timestamp": "2022-11-23T11:39:00+00:00",
+            "label": "Timestamped record",
+            "source": "firewall_events.log",
+            "details": "2022-11-23T11:39:00Z fw action=ALLOW src=10.20.3.99 dst=10.20.9.10 dpt=445 proto=smb rule=internal",
+            "confidence": null
+          },
+          {
+            "timestamp": "2022-11-23T12:52:00+00:00",
+            "label": "Timestamped record",
+            "source": "firewall_events.log",
+            "details": "2022-11-23T12:52:00Z fw action=ALLOW src=10.20.3.99 dst=10.20.9.10 dpt=445 proto=smb rule=internal",
+            "confidence": null
+          },
+          {
+            "timestamp": "2022-11-23T12:05:00+00:00",
+            "label": "Timestamped record",
+            "source": "firewall_events.log",
+            "details": "2022-11-23T12:05:00Z fw action=ALLOW src=10.20.3.99 dst=10.20.9.10 dpt=445 proto=smb rule=internal",
+            "confidence": null
+          },
+          {
+            "timestamp": "2022-11-23T12:18:00+00:00",
+            "label": "Timestamped record",
+            "source": "firewall_events.log",
+            "details": "2022-11-23T12:18:00Z fw action=ALLOW src=10.20.3.99 dst=10.20.9.10 dpt=445 proto=smb rule=internal",
+            "confidence": null
+          },
+          {
+            "timestamp": "2022-11-23T12:31:00+00:00",
+            "label": "Timestamped record",
+            "source": "firewall_events.log",
+            "details": "2022-11-23T12:31:00Z fw action=ALLOW src=10.20.3.99 dst=10.20.9.10 dpt=445 proto=smb rule=internal",
+            "confidence": null
+          },
+          {
+            "timestamp": "2022-11-23T13:00:00+00:00",
+            "label": "Timestamped record",
+            "source": "firewall_events.log",
+            "details": "2022-11-23T13:00:00Z fw action=ALLOW src=203.0.113.77 dst=10.20.9.10 dpt=443 proto=tls rule=egress-generic",
+            "confidence": null
+          },
+          {
+            "timestamp": "2022-11-23T13:07:00+00:00",
+            "label": "Timestamped record",
+            "source": "firewall_events.log",
+            "details": "2022-11-23T13:07:00Z fw action=ALLOW src=203.0.113.77 dst=10.20.9.10 dpt=443 proto=tls rule=egress-generic",
+            "confidence": null
+          },
+          {
+            "timestamp": "2022-11-23T13:14:00+00:00",
+            "label": "Timestamped record",
+            "source": "firewall_events.log",
+            "details": "2022-11-23T13:14:00Z fw action=ALLOW src=203.0.113.77 dst=10.20.9.10 dpt=443 proto=tls rule=egress-generic",
+            "confidence": null
+          },
+          {
+            "timestamp": "2022-11-23T13:21:00+00:00",
+            "label": "Timestamped record",
+            "source": "firewall_events.log",
+            "details": "2022-11-23T13:21:00Z fw action=ALLOW src=203.0.113.77 dst=10.20.9.10 dpt=443 proto=tls rule=egress-generic",
+            "confidence": null
+          },
+          {
+            "timestamp": "2022-11-23T13:28:00+00:00",
+            "label": "Timestamped record",
+            "source": "firewall_events.log",
+            "details": "2022-11-23T13:28:00Z fw action=ALLOW src=203.0.113.77 dst=10.20.9.10 dpt=443 proto=tls rule=egress-generic",
+            "confidence": null
+          },
+          {
+            "timestamp": "2022-11-23T13:35:00+00:00",
+            "label": "Timestamped record",
+            "source": "firewall_events.log",
+            "details": "2022-11-23T13:35:00Z fw action=ALLOW src=203.0.113.77 dst=10.20.9.10 dpt=443 proto=tls rule=egress-generic",
+            "confidence": null
+          }
+        ],
+        "metadata": {
+          "truncated": false,
+          "bytes": 1537,
+          "structure": "text",
+          "regex_entities": {
+            "emails": [],
+            "urls": [],
+            "ip_addresses": [
+              "10.20.3.99",
+              "10.20.9.10",
+              "203.0.113.77"
+            ],
+            "phone_numbers": [
+              "10.20.3.99",
+              "10.20.9.10",
+              "2022-11-23",
+              "203.0.113.77"
+            ],
+            "sha256": []
+          },
+          "regex_counts": {
+            "emails": 0,
+            "urls": 0,
+            "ip_addresses": 3,
+            "phone_numbers": 4,
+            "sha256": 0
+          },
+          "ner": {
+            "entities": {},
+            "error": "No module named 'spacy'",
+            "model": null
+          },
+          "records": {
+            "structure": "text",
+            "chat_records": 0,
+            "senders": [],
+            "timeline_events": 14,
+            "lines": 18
+          }
+        },
+        "derived_files": [
+          {
+            "name": "cybersleuth-summary.json",
+            "path": "C:\\Users\\Nona\\Desktop\\cybersleuth-ai-local\\backend\\datasets\\india_cases\\IN-CYBER-006\\analysis\\artifacts\\cybersleuth\\cybersleuth-summary.json",
+            "kind": "summary"
+          }
+        ]
+      },
+      "finding_count": 4
+    },
+    {
+      "evidence_id": "IN-CYBER-006-E003",
+      "filename": "synthetic_ransom_note.txt",
+      "relative_path": "evidence/synthetic_ransom_note.txt",
+      "module": "cybersleuth",
+      "ran_at": "2026-12-21T09:00:17.729284+00:00",
+      "status": "completed",
+      "module_result": {
+        "module": "cybersleuth",
+        "status": "completed",
+        "reason": null,
+        "summary": "synthetic_ransom_note.txt: structure=csv, 4 timeline events, 0 regex entities, 0 NER examples.",
+        "confidence_score": null,
+        "filename": "synthetic_ransom_note.txt",
+        "sha256": "4604b2a0442f9774c8e038714d705731b0a30da0d8db03341b16dcbb6a2b476a",
+        "mime": "text/plain",
+        "dimensions": null,
+        "findings": [
+          {
+            "label": "NER unavailable",
+            "detail": "Named-entity recognition did not run: No module named 'spacy'. Regex extraction is unaffected.",
+            "method": "measured",
+            "severity": "warning",
+            "value": {
+              "error": "No module named 'spacy'"
+            }
+          },
+          {
+            "label": "Artefact structure",
+            "detail": "Detected structure: csv. 4 structured record(s), 4 timeline event(s), 0 distinct sender(s), 10 line(s).",
+            "method": "measured",
+            "severity": "info",
+            "value": {
+              "structure": "csv",
+              "chat_records": 4,
+              "senders": [],
+              "timeline_events": 4,
+              "lines": 10
+            }
+          }
+        ],
+        "timeline": [
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "synthetic_ransom_note.txt (csv)",
+            "details": "unknown sender: # SYNTHETIC EDUCATIONAL EVIDENCE — NOT ORIGINAL CASE EXHIBIT=SYNTHETIC RANSOM-NOTE STYLE FILE - FOR LOG-TEXTURE EXERCISES ONLY",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "synthetic_ransom_note.txt (csv)",
+            "details": "unknown sender: # SYNTHETIC EDUCATIONAL EVIDENCE — NOT ORIGINAL CASE EXHIBIT=THIS IS NOT A REAL RANSOM NOTE. It contains no payment instructions; None=[' no wallet addresses an…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "synthetic_ransom_note.txt (csv)",
+            "details": "unknown sender: # SYNTHETIC EDUCATIONAL EVIDENCE — NOT ORIGINAL CASE EXHIBIT=Your files have been renamed with a .locked extension in this simulation. Restore from backup and r…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "synthetic_ransom_note.txt (csv)",
+            "details": "unknown sender: # SYNTHETIC EDUCATIONAL EVIDENCE — NOT ORIGINAL CASE EXHIBIT=Purpose: give the text-analysis engine realistic short-note texture to classify.",
+            "confidence": null
+          }
+        ],
+        "metadata": {
+          "truncated": false,
+          "bytes": 480,
+          "structure": "csv",
+          "regex_entities": {
+            "emails": [],
+            "urls": [],
+            "ip_addresses": [],
+            "phone_numbers": [],
+            "sha256": []
+          },
+          "regex_counts": {
+            "emails": 0,
+            "urls": 0,
+            "ip_addresses": 0,
+            "phone_numbers": 0,
+            "sha256": 0
+          },
+          "ner": {
+            "entities": {},
+            "error": "No module named 'spacy'",
+            "model": null
+          },
+          "records": {
+            "structure": "csv",
+            "chat_records": 4,
+            "senders": [],
+            "timeline_events": 4,
+            "lines": 10
+          }
+        },
+        "derived_files": [
+          {
+            "name": "cybersleuth-summary.json",
+            "path": "C:\\Users\\Nona\\Desktop\\cybersleuth-ai-local\\backend\\datasets\\india_cases\\IN-CYBER-006\\analysis\\artifacts\\cybersleuth\\cybersleuth-summary.json",
+            "kind": "summary"
+          }
+        ]
+      },
+      "finding_count": 2
+    },
+    {
+      "evidence_id": "IN-CYBER-006-E004",
+      "filename": "file_integrity_before.csv",
+      "relative_path": "evidence/file_integrity_before.csv",
+      "module": "cybersleuth",
+      "ran_at": "2026-12-21T09:00:17.733543+00:00",
+      "status": "completed",
+      "module_result": {
+        "module": "cybersleuth",
+        "status": "completed",
+        "reason": null,
+        "summary": "file_integrity_before.csv: structure=csv, 11 timeline events, 14 regex entities, 0 NER examples.",
+        "confidence_score": null,
+        "filename": "file_integrity_before.csv",
+        "sha256": "dcb90fc37875f6fbc76753a07588b6a8d06dc38e61b0ea1f48a07775362db18d",
+        "mime": "text/csv",
+        "dimensions": null,
+        "findings": [
+          {
+            "label": "Phone numbers found",
+            "detail": "4 unique phone numbers in the artefact: 045856602, 550626894906, 73994353893, 7732502046924",
+            "method": "measured",
+            "severity": "info",
+            "value": {
+              "count": 4,
+              "examples": [
+                "045856602",
+                "550626894906",
+                "73994353893",
+                "7732502046924"
+              ]
+            }
+          },
+          {
+            "label": "Sha256 found",
+            "detail": "10 unique sha256 in the artefact: 01c7780fe75def9a37304a0c21437311c47b79fbb2ee34c207708add9ac4a233, 045856602b36960e73994353893c8cbc68c5f7a03f6aee253a6a9df8f30abadb, 3a10c55363b758f3e90486b88449ee72f832d612811de2072edc6228c074bebe, 3c002c9c4a849429a6dbab7c9810e23a55249ed6be47b086559adcb96fc42054, 43007b3374c3392cb0b9fed035b7d1a99e4147a47a760112a54e7daae480fc7e, 8849f9e5fc8e09000e212f15932d8d8886a3a19a8c0e13a6081009bb10773ecf",
+            "method": "measured",
+            "severity": "info",
+            "value": {
+              "count": 10,
+              "examples": [
+                "01c7780fe75def9a37304a0c21437311c47b79fbb2ee34c207708add9ac4a233",
+                "045856602b36960e73994353893c8cbc68c5f7a03f6aee253a6a9df8f30abadb",
+                "3a10c55363b758f3e90486b88449ee72f832d612811de2072edc6228c074bebe",
+                "3c002c9c4a849429a6dbab7c9810e23a55249ed6be47b086559adcb96fc42054",
+                "43007b3374c3392cb0b9fed035b7d1a99e4147a47a760112a54e7daae480fc7e",
+                "8849f9e5fc8e09000e212f15932d8d8886a3a19a8c0e13a6081009bb10773ecf",
+                "9470daee664caff7f6b48a05d970e2b22f62a0ec0e38c4e9938f90aa02976f00",
+                "a20db2a9fafc9c8b6f7732502046924d15426c05c9c5dbaf74855bb97c14e1c7",
+                "cd72ce4b9122222ec475020aa2d14e806b4260fa2ddc0ec7c713fb7136b4ba8f",
+                "df0fe2d550626894906c7593e380504b053c96fc40a5b3fa223d20bdca7f8d2d"
+              ]
+            }
+          },
+          {
+            "label": "NER unavailable",
+            "detail": "Named-entity recognition did not run: No module named 'spacy'. Regex extraction is unaffected.",
+            "method": "measured",
+            "severity": "warning",
+            "value": {
+              "error": "No module named 'spacy'"
+            }
+          },
+          {
+            "label": "Artefact structure",
+            "detail": "Detected structure: csv. 11 structured record(s), 11 timeline event(s), 0 distinct sender(s), 13 line(s).",
+            "method": "measured",
+            "severity": "info",
+            "value": {
+              "structure": "csv",
+              "chat_records": 11,
+              "senders": [],
+              "timeline_events": 11,
+              "lines": 13
+            }
+          }
+        ],
+        "timeline": [
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "file_integrity_before.csv (csv)",
+            "details": "unknown sender: path=/srv/records/doc_000.pdf; size_bytes=2048; sha256=9470daee664caff7f6b48a05d970e2b22f62a0ec0e38c4e9938f90aa02976f00",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "file_integrity_before.csv (csv)",
+            "details": "unknown sender: path=/srv/records/doc_001.pdf; size_bytes=2085; sha256=045856602b36960e73994353893c8cbc68c5f7a03f6aee253a6a9df8f30abadb",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "file_integrity_before.csv (csv)",
+            "details": "unknown sender: path=/srv/records/doc_002.pdf; size_bytes=2122; sha256=a20db2a9fafc9c8b6f7732502046924d15426c05c9c5dbaf74855bb97c14e1c7",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "file_integrity_before.csv (csv)",
+            "details": "unknown sender: path=/srv/records/doc_003.pdf; size_bytes=2159; sha256=01c7780fe75def9a37304a0c21437311c47b79fbb2ee34c207708add9ac4a233",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "file_integrity_before.csv (csv)",
+            "details": "unknown sender: path=/srv/records/doc_004.pdf; size_bytes=2196; sha256=43007b3374c3392cb0b9fed035b7d1a99e4147a47a760112a54e7daae480fc7e",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "file_integrity_before.csv (csv)",
+            "details": "unknown sender: path=/srv/records/doc_005.pdf; size_bytes=2233; sha256=3c002c9c4a849429a6dbab7c9810e23a55249ed6be47b086559adcb96fc42054",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "file_integrity_before.csv (csv)",
+            "details": "unknown sender: path=/srv/records/doc_006.pdf; size_bytes=2270; sha256=8849f9e5fc8e09000e212f15932d8d8886a3a19a8c0e13a6081009bb10773ecf",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "file_integrity_before.csv (csv)",
+            "details": "unknown sender: path=/srv/records/doc_007.pdf; size_bytes=2307; sha256=3a10c55363b758f3e90486b88449ee72f832d612811de2072edc6228c074bebe",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "file_integrity_before.csv (csv)",
+            "details": "unknown sender: path=/srv/records/doc_008.pdf; size_bytes=2344; sha256=df0fe2d550626894906c7593e380504b053c96fc40a5b3fa223d20bdca7f8d2d",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "file_integrity_before.csv (csv)",
+            "details": "unknown sender: path=/srv/records/doc_009.pdf; size_bytes=2381; sha256=cd72ce4b9122222ec475020aa2d14e806b4260fa2ddc0ec7c713fb7136b4ba8f",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "file_integrity_before.csv (csv)",
+            "details": "unknown sender: path=SYNTHETIC EDUCATIONAL EVIDENCE — NOT ORIGINAL CASE EXHIBIT",
+            "confidence": null
+          }
+        ],
+        "metadata": {
+          "truncated": false,
+          "bytes": 1048,
+          "structure": "csv",
+          "regex_entities": {
+            "emails": [],
+            "urls": [],
+            "ip_addresses": [],
+            "phone_numbers": [
+              "045856602",
+              "550626894906",
+              "73994353893",
+              "7732502046924"
+            ],
+            "sha256": [
+              "01c7780fe75def9a37304a0c21437311c47b79fbb2ee34c207708add9ac4a233",
+              "045856602b36960e73994353893c8cbc68c5f7a03f6aee253a6a9df8f30abadb",
+              "3a10c55363b758f3e90486b88449ee72f832d612811de2072edc6228c074bebe",
+              "3c002c9c4a849429a6dbab7c9810e23a55249ed6be47b086559adcb96fc42054",
+              "43007b3374c3392cb0b9fed035b7d1a99e4147a47a760112a54e7daae480fc7e",
+              "8849f9e5fc8e09000e212f15932d8d8886a3a19a8c0e13a6081009bb10773ecf",
+              "9470daee664caff7f6b48a05d970e2b22f62a0ec0e38c4e9938f90aa02976f00",
+              "a20db2a9fafc9c8b6f7732502046924d15426c05c9c5dbaf74855bb97c14e1c7",
+              "cd72ce4b9122222ec475020aa2d14e806b4260fa2ddc0ec7c713fb7136b4ba8f",
+              "df0fe2d550626894906c7593e380504b053c96fc40a5b3fa223d20bdca7f8d2d"
+            ]
+          },
+          "regex_counts": {
+            "emails": 0,
+            "urls": 0,
+            "ip_addresses": 0,
+            "phone_numbers": 4,
+            "sha256": 10
+          },
+          "ner": {
+            "entities": {},
+            "error": "No module named 'spacy'",
+            "model": null
+          },
+          "records": {
+            "structure": "csv",
+            "chat_records": 11,
+            "senders": [],
+            "timeline_events": 11,
+            "lines": 13
+          }
+        },
+        "derived_files": [
+          {
+            "name": "cybersleuth-summary.json",
+            "path": "C:\\Users\\Nona\\Desktop\\cybersleuth-ai-local\\backend\\datasets\\india_cases\\IN-CYBER-006\\analysis\\artifacts\\cybersleuth\\cybersleuth-summary.json",
+            "kind": "summary"
+          }
+        ]
+      },
+      "finding_count": 4
+    },
+    {
+      "evidence_id": "IN-CYBER-006-E005",
+      "filename": "file_integrity_after.csv",
+      "relative_path": "evidence/file_integrity_after.csv",
+      "module": "cybersleuth",
+      "ran_at": "2026-12-21T09:00:17.736845+00:00",
+      "status": "completed",
+      "module_result": {
+        "module": "cybersleuth",
+        "status": "completed",
+        "reason": null,
+        "summary": "file_integrity_after.csv: structure=csv, 11 timeline events, 11 regex entities, 0 NER examples.",
+        "confidence_score": null,
+        "filename": "file_integrity_after.csv",
+        "sha256": "cb8b587c4088d4e407375422bc6c391eaaa3035dcdff5865069468d60dce35c8",
+        "mime": "text/csv",
+        "dimensions": null,
+        "findings": [
+          {
+            "label": "Phone numbers found",
+            "detail": "1 unique phone numbers in the artefact: 550626894906",
+            "method": "measured",
+            "severity": "info",
+            "value": {
+              "count": 1,
+              "examples": [
+                "550626894906"
+              ]
+            }
+          },
+          {
+            "label": "Sha256 found",
+            "detail": "10 unique sha256 in the artefact: 0fb029ffba2431d5b015b1ea0231e0bbdb6cb24d257de72af54f3dea5cee91b9, 23768dbb006d783f11a6108d9daa28ed46cd7829c1751f352d46b30016d23301, 3efcdf82be9b9faf37d554ce1aa68b25b041928d523ded4968fb5e46d33e342e, 6bbb22a3830fa49c3c0b00d322d34da2c47b94254679ba6767dd814f24761446, 86b49ef02cb1966f60f9dfe23a0b58e0dffe10671667bc18ed769677ec4ea71d, 88895b3c21ff246815a3e1d521219d7963d11ddc58550b4d46bf424b7079b657",
+            "method": "measured",
+            "severity": "info",
+            "value": {
+              "count": 10,
+              "examples": [
+                "0fb029ffba2431d5b015b1ea0231e0bbdb6cb24d257de72af54f3dea5cee91b9",
+                "23768dbb006d783f11a6108d9daa28ed46cd7829c1751f352d46b30016d23301",
+                "3efcdf82be9b9faf37d554ce1aa68b25b041928d523ded4968fb5e46d33e342e",
+                "6bbb22a3830fa49c3c0b00d322d34da2c47b94254679ba6767dd814f24761446",
+                "86b49ef02cb1966f60f9dfe23a0b58e0dffe10671667bc18ed769677ec4ea71d",
+                "88895b3c21ff246815a3e1d521219d7963d11ddc58550b4d46bf424b7079b657",
+                "cd72ce4b9122222ec475020aa2d14e806b4260fa2ddc0ec7c713fb7136b4ba8f",
+                "d8161f15da292c576298dd06c90365f7f6bb259d50ab03ba6440b39cc15fd74c",
+                "db018e72ad483167f47e3c540140b61b75a21b3e30546ebd9601e3208d5c022a",
+                "df0fe2d550626894906c7593e380504b053c96fc40a5b3fa223d20bdca7f8d2d"
+              ]
+            }
+          },
+          {
+            "label": "NER unavailable",
+            "detail": "Named-entity recognition did not run: No module named 'spacy'. Regex extraction is unaffected.",
+            "method": "measured",
+            "severity": "warning",
+            "value": {
+              "error": "No module named 'spacy'"
+            }
+          },
+          {
+            "label": "Artefact structure",
+            "detail": "Detected structure: csv. 11 structured record(s), 11 timeline event(s), 0 distinct sender(s), 13 line(s).",
+            "method": "measured",
+            "severity": "info",
+            "value": {
+              "structure": "csv",
+              "chat_records": 11,
+              "senders": [],
+              "timeline_events": 11,
+              "lines": 13
+            }
+          }
+        ],
+        "timeline": [
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "file_integrity_after.csv (csv)",
+            "details": "unknown sender: path=/srv/records/doc_000.pdf.locked; size_bytes=0; sha256=6bbb22a3830fa49c3c0b00d322d34da2c47b94254679ba6767dd814f24761446",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "file_integrity_after.csv (csv)",
+            "details": "unknown sender: path=/srv/records/doc_001.pdf.locked; size_bytes=0; sha256=d8161f15da292c576298dd06c90365f7f6bb259d50ab03ba6440b39cc15fd74c",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "file_integrity_after.csv (csv)",
+            "details": "unknown sender: path=/srv/records/doc_002.pdf.locked; size_bytes=0; sha256=23768dbb006d783f11a6108d9daa28ed46cd7829c1751f352d46b30016d23301",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "file_integrity_after.csv (csv)",
+            "details": "unknown sender: path=/srv/records/doc_003.pdf.locked; size_bytes=0; sha256=3efcdf82be9b9faf37d554ce1aa68b25b041928d523ded4968fb5e46d33e342e",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "file_integrity_after.csv (csv)",
+            "details": "unknown sender: path=/srv/records/doc_004.pdf.locked; size_bytes=0; sha256=88895b3c21ff246815a3e1d521219d7963d11ddc58550b4d46bf424b7079b657",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "file_integrity_after.csv (csv)",
+            "details": "unknown sender: path=/srv/records/doc_005.pdf.locked; size_bytes=0; sha256=86b49ef02cb1966f60f9dfe23a0b58e0dffe10671667bc18ed769677ec4ea71d",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "file_integrity_after.csv (csv)",
+            "details": "unknown sender: path=/srv/records/doc_006.pdf.locked; size_bytes=0; sha256=0fb029ffba2431d5b015b1ea0231e0bbdb6cb24d257de72af54f3dea5cee91b9",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "file_integrity_after.csv (csv)",
+            "details": "unknown sender: path=/srv/records/doc_007.pdf.locked; size_bytes=0; sha256=db018e72ad483167f47e3c540140b61b75a21b3e30546ebd9601e3208d5c022a",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "file_integrity_after.csv (csv)",
+            "details": "unknown sender: path=/srv/records/doc_008.pdf.locked; size_bytes=2344; sha256=df0fe2d550626894906c7593e380504b053c96fc40a5b3fa223d20bdca7f8d2d",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "file_integrity_after.csv (csv)",
+            "details": "unknown sender: path=/srv/records/doc_009.pdf.locked; size_bytes=2381; sha256=cd72ce4b9122222ec475020aa2d14e806b4260fa2ddc0ec7c713fb7136b4ba8f",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "file_integrity_after.csv (csv)",
+            "details": "unknown sender: path=SYNTHETIC EDUCATIONAL EVIDENCE — NOT ORIGINAL CASE EXHIBIT",
+            "confidence": null
+          }
+        ],
+        "metadata": {
+          "truncated": false,
+          "bytes": 1094,
+          "structure": "csv",
+          "regex_entities": {
+            "emails": [],
+            "urls": [],
+            "ip_addresses": [],
+            "phone_numbers": [
+              "550626894906"
+            ],
+            "sha256": [
+              "0fb029ffba2431d5b015b1ea0231e0bbdb6cb24d257de72af54f3dea5cee91b9",
+              "23768dbb006d783f11a6108d9daa28ed46cd7829c1751f352d46b30016d23301",
+              "3efcdf82be9b9faf37d554ce1aa68b25b041928d523ded4968fb5e46d33e342e",
+              "6bbb22a3830fa49c3c0b00d322d34da2c47b94254679ba6767dd814f24761446",
+              "86b49ef02cb1966f60f9dfe23a0b58e0dffe10671667bc18ed769677ec4ea71d",
+              "88895b3c21ff246815a3e1d521219d7963d11ddc58550b4d46bf424b7079b657",
+              "cd72ce4b9122222ec475020aa2d14e806b4260fa2ddc0ec7c713fb7136b4ba8f",
+              "d8161f15da292c576298dd06c90365f7f6bb259d50ab03ba6440b39cc15fd74c",
+              "db018e72ad483167f47e3c540140b61b75a21b3e30546ebd9601e3208d5c022a",
+              "df0fe2d550626894906c7593e380504b053c96fc40a5b3fa223d20bdca7f8d2d"
+            ]
+          },
+          "regex_counts": {
+            "emails": 0,
+            "urls": 0,
+            "ip_addresses": 0,
+            "phone_numbers": 1,
+            "sha256": 10
+          },
+          "ner": {
+            "entities": {},
+            "error": "No module named 'spacy'",
+            "model": null
+          },
+          "records": {
+            "structure": "csv",
+            "chat_records": 11,
+            "senders": [],
+            "timeline_events": 11,
+            "lines": 13
+          }
+        },
+        "derived_files": [
+          {
+            "name": "cybersleuth-summary.json",
+            "path": "C:\\Users\\Nona\\Desktop\\cybersleuth-ai-local\\backend\\datasets\\india_cases\\IN-CYBER-006\\analysis\\artifacts\\cybersleuth\\cybersleuth-summary.json",
+            "kind": "summary"
+          }
+        ]
+      },
+      "finding_count": 4
+    },
+    {
+      "evidence_id": "IN-CYBER-006-E006",
+      "filename": "encrypted_file_metadata.json",
+      "relative_path": "evidence/encrypted_file_metadata.json",
+      "module": "cybersleuth",
+      "ran_at": "2026-12-21T09:00:17.739601+00:00",
+      "status": "completed",
+      "module_result": {
+        "module": "cybersleuth",
+        "status": "completed",
+        "reason": null,
+        "summary": "encrypted_file_metadata.json: structure=json, 0 timeline events, 0 regex entities, 0 NER examples.",
+        "confidence_score": null,
+        "filename": "encrypted_file_metadata.json",
+        "sha256": "24934237c561a993eb537d3edb3cbf119674a834669c49cdba22902aa9bd7c41",
+        "mime": "application/json",
+        "dimensions": null,
+        "findings": [
+          {
+            "label": "NER unavailable",
+            "detail": "Named-entity recognition did not run: No module named 'spacy'. Regex extraction is unaffected.",
+            "method": "measured",
+            "severity": "warning",
+            "value": {
+              "error": "No module named 'spacy'"
+            }
+          },
+          {
+            "label": "Artefact structure",
+            "detail": "Detected structure: json. 0 structured record(s), 0 timeline event(s), 0 distinct sender(s), 68 line(s).",
+            "method": "measured",
+            "severity": "info",
+            "value": {
+              "structure": "json",
+              "chat_records": 0,
+              "senders": [],
+              "timeline_events": 0,
+              "lines": 68
+            }
+          },
+          {
+            "label": "No timestamps detected",
+            "detail": "No ISO/EU/WhatsApp-style timestamps were found; the correlation engine will have nothing to anchor on for this artefact.",
+            "method": "measured",
+            "severity": "warning",
+            "value": {}
+          }
+        ],
+        "timeline": [],
+        "metadata": {
+          "truncated": false,
+          "bytes": 1812,
+          "structure": "json",
+          "regex_entities": {
+            "emails": [],
+            "urls": [],
+            "ip_addresses": [],
+            "phone_numbers": [],
+            "sha256": []
+          },
+          "regex_counts": {
+            "emails": 0,
+            "urls": 0,
+            "ip_addresses": 0,
+            "phone_numbers": 0,
+            "sha256": 0
+          },
+          "ner": {
+            "entities": {},
+            "error": "No module named 'spacy'",
+            "model": null
+          },
+          "records": {
+            "structure": "json",
+            "chat_records": 0,
+            "senders": [],
+            "timeline_events": 0,
+            "lines": 68
+          }
+        },
+        "derived_files": [
+          {
+            "name": "cybersleuth-summary.json",
+            "path": "C:\\Users\\Nona\\Desktop\\cybersleuth-ai-local\\backend\\datasets\\india_cases\\IN-CYBER-006\\analysis\\artifacts\\cybersleuth\\cybersleuth-summary.json",
+            "kind": "summary"
+          }
+        ]
+      },
+      "finding_count": 3
+    },
+    {
+      "evidence_id": "IN-CYBER-006-E007",
+      "filename": "backup_verification.json",
+      "relative_path": "evidence/backup_verification.json",
+      "module": "cybersleuth",
+      "ran_at": "2026-12-21T09:00:17.741876+00:00",
+      "status": "completed",
+      "module_result": {
+        "module": "cybersleuth",
+        "status": "completed",
+        "reason": null,
+        "summary": "backup_verification.json: structure=json, 6 timeline events, 3 regex entities, 0 NER examples.",
+        "confidence_score": null,
+        "filename": "backup_verification.json",
+        "sha256": "ba059da7cd6ca802b514cf3420d1c04473ac98f57b78d4f28e21384516510896",
+        "mime": "application/json",
+        "dimensions": null,
+        "findings": [
+          {
+            "label": "Phone numbers found",
+            "detail": "3 unique phone numbers in the artefact: 2022-11-20, 2022-11-21, 2022-11-22",
+            "method": "measured",
+            "severity": "info",
+            "value": {
+              "count": 3,
+              "examples": [
+                "2022-11-20",
+                "2022-11-21",
+                "2022-11-22"
+              ]
+            }
+          },
+          {
+            "label": "NER unavailable",
+            "detail": "Named-entity recognition did not run: No module named 'spacy'. Regex extraction is unaffected.",
+            "method": "measured",
+            "severity": "warning",
+            "value": {
+              "error": "No module named 'spacy'"
+            }
+          },
+          {
+            "label": "Artefact structure",
+            "detail": "Detected structure: json. 0 structured record(s), 6 timeline event(s), 0 distinct sender(s), 44 line(s).",
+            "method": "measured",
+            "severity": "info",
+            "value": {
+              "structure": "json",
+              "chat_records": 0,
+              "senders": [],
+              "timeline_events": 6,
+              "lines": 44
+            }
+          }
+        ],
+        "timeline": [
+          {
+            "timestamp": "2022-11-20T02:00:00+00:00",
+            "label": "Timestamped record",
+            "source": "backup_verification.json",
+            "details": "\"snapshot_ts\": \"2022-11-20T02:00:00Z\",",
+            "confidence": null
+          },
+          {
+            "timestamp": "2022-11-21T02:00:00+00:00",
+            "label": "Timestamped record",
+            "source": "backup_verification.json",
+            "details": "\"snapshot_ts\": \"2022-11-21T02:00:00Z\",",
+            "confidence": null
+          },
+          {
+            "timestamp": "2022-11-22T02:00:00+00:00",
+            "label": "Timestamped record",
+            "source": "backup_verification.json",
+            "details": "\"snapshot_ts\": \"2022-11-22T02:00:00Z\",",
+            "confidence": null
+          },
+          {
+            "timestamp": "2022-11-20T02:00:00+00:00",
+            "label": "Timestamped record",
+            "source": "backup_verification.json",
+            "details": "\"snapshot_ts\": \"2022-11-20T02:00:00Z\",",
+            "confidence": null
+          },
+          {
+            "timestamp": "2022-11-21T02:00:00+00:00",
+            "label": "Timestamped record",
+            "source": "backup_verification.json",
+            "details": "\"snapshot_ts\": \"2022-11-21T02:00:00Z\",",
+            "confidence": null
+          },
+          {
+            "timestamp": "2022-11-22T02:00:00+00:00",
+            "label": "Timestamped record",
+            "source": "backup_verification.json",
+            "details": "\"snapshot_ts\": \"2022-11-22T02:00:00Z\",",
+            "confidence": null
+          }
+        ],
+        "metadata": {
+          "truncated": false,
+          "bytes": 1128,
+          "structure": "json",
+          "regex_entities": {
+            "emails": [],
+            "urls": [],
+            "ip_addresses": [],
+            "phone_numbers": [
+              "2022-11-20",
+              "2022-11-21",
+              "2022-11-22"
+            ],
+            "sha256": []
+          },
+          "regex_counts": {
+            "emails": 0,
+            "urls": 0,
+            "ip_addresses": 0,
+            "phone_numbers": 3,
+            "sha256": 0
+          },
+          "ner": {
+            "entities": {},
+            "error": "No module named 'spacy'",
+            "model": null
+          },
+          "records": {
+            "structure": "json",
+            "chat_records": 0,
+            "senders": [],
+            "timeline_events": 6,
+            "lines": 44
+          }
+        },
+        "derived_files": [
+          {
+            "name": "cybersleuth-summary.json",
+            "path": "C:\\Users\\Nona\\Desktop\\cybersleuth-ai-local\\backend\\datasets\\india_cases\\IN-CYBER-006\\analysis\\artifacts\\cybersleuth\\cybersleuth-summary.json",
+            "kind": "summary"
+          }
+        ]
+      },
+      "finding_count": 3
+    },
+    {
+      "evidence_id": "IN-CYBER-006-E008",
+      "filename": "incident_timeline.json",
+      "relative_path": "evidence/incident_timeline.json",
+      "module": "cybersleuth",
+      "ran_at": "2026-12-21T09:00:17.743818+00:00",
+      "status": "completed",
+      "module_result": {
+        "module": "cybersleuth",
+        "status": "completed",
+        "reason": null,
+        "summary": "incident_timeline.json: structure=json, 5 timeline events, 5 regex entities, 0 NER examples.",
+        "confidence_score": null,
+        "filename": "incident_timeline.json",
+        "sha256": "47361c2b8af8dfbf60d02d04d9726cbd9be28d3a43f341f59146fc36d12d264d",
+        "mime": "application/json",
+        "dimensions": null,
+        "findings": [
+          {
+            "label": "Ip addresses found",
+            "detail": "1 unique ip addresses in the artefact: 203.0.113.77",
+            "method": "measured",
+            "severity": "info",
+            "value": {
+              "count": 1,
+              "examples": [
+                "203.0.113.77"
+              ]
+            }
+          },
+          {
+            "label": "Phone numbers found",
+            "detail": "4 unique phone numbers in the artefact: 10.20.3.0, 2022-11-23, 2022-11-24, 203.0.113.77",
+            "method": "measured",
+            "severity": "info",
+            "value": {
+              "count": 4,
+              "examples": [
+                "10.20.3.0",
+                "2022-11-23",
+                "2022-11-24",
+                "203.0.113.77"
+              ]
+            }
+          },
+          {
+            "label": "NER unavailable",
+            "detail": "Named-entity recognition did not run: No module named 'spacy'. Regex extraction is unaffected.",
+            "method": "measured",
+            "severity": "warning",
+            "value": {
+              "error": "No module named 'spacy'"
+            }
+          },
+          {
+            "label": "Artefact structure",
+            "detail": "Detected structure: json. 0 structured record(s), 5 timeline event(s), 0 distinct sender(s), 28 line(s).",
+            "method": "measured",
+            "severity": "info",
+            "value": {
+              "structure": "json",
+              "chat_records": 0,
+              "senders": [],
+              "timeline_events": 5,
+              "lines": 28
+            }
+          }
+        ],
+        "timeline": [
+          {
+            "timestamp": "2022-11-23T10:00:00+00:00",
+            "label": "Timestamped record",
+            "source": "incident_timeline.json",
+            "details": "\"ts\": \"2022-11-23T10:00:00Z\",",
+            "confidence": null
+          },
+          {
+            "timestamp": "2022-11-23T12:00:00+00:00",
+            "label": "Timestamped record",
+            "source": "incident_timeline.json",
+            "details": "\"ts\": \"2022-11-23T12:00:00Z\",",
+            "confidence": null
+          },
+          {
+            "timestamp": "2022-11-23T13:00:00+00:00",
+            "label": "Timestamped record",
+            "source": "incident_timeline.json",
+            "details": "\"ts\": \"2022-11-23T13:00:00Z\",",
+            "confidence": null
+          },
+          {
+            "timestamp": "2022-11-23T14:00:00+00:00",
+            "label": "Timestamped record",
+            "source": "incident_timeline.json",
+            "details": "\"ts\": \"2022-11-23T14:00:00Z\",",
+            "confidence": null
+          },
+          {
+            "timestamp": "2022-11-24T02:00:00+00:00",
+            "label": "Timestamped record",
+            "source": "incident_timeline.json",
+            "details": "\"ts\": \"2022-11-24T02:00:00Z\",",
+            "confidence": null
+          }
+        ],
+        "metadata": {
+          "truncated": false,
+          "bytes": 747,
+          "structure": "json",
+          "regex_entities": {
+            "emails": [],
+            "urls": [],
+            "ip_addresses": [
+              "203.0.113.77"
+            ],
+            "phone_numbers": [
+              "10.20.3.0",
+              "2022-11-23",
+              "2022-11-24",
+              "203.0.113.77"
+            ],
+            "sha256": []
+          },
+          "regex_counts": {
+            "emails": 0,
+            "urls": 0,
+            "ip_addresses": 1,
+            "phone_numbers": 4,
+            "sha256": 0
+          },
+          "ner": {
+            "entities": {},
+            "error": "No module named 'spacy'",
+            "model": null
+          },
+          "records": {
+            "structure": "json",
+            "chat_records": 0,
+            "senders": [],
+            "timeline_events": 5,
+            "lines": 28
+          }
+        },
+        "derived_files": [
+          {
+            "name": "cybersleuth-summary.json",
+            "path": "C:\\Users\\Nona\\Desktop\\cybersleuth-ai-local\\backend\\datasets\\india_cases\\IN-CYBER-006\\analysis\\artifacts\\cybersleuth\\cybersleuth-summary.json",
+            "kind": "summary"
+          }
+        ]
+      },
+      "finding_count": 4
+    },
+    {
+      "evidence_id": "IN-CYBER-006-E009",
+      "filename": "investigator_notes.txt",
+      "relative_path": "evidence/investigator_notes.txt",
+      "module": "cybersleuth",
+      "ran_at": "2026-12-21T09:00:17.745331+00:00",
+      "status": "completed",
+      "module_result": {
+        "module": "cybersleuth",
+        "status": "completed",
+        "reason": null,
+        "summary": "investigator_notes.txt: structure=csv, 4 timeline events, 0 regex entities, 0 NER examples.",
+        "confidence_score": null,
+        "filename": "investigator_notes.txt",
+        "sha256": "990f48d42e4edbbf3664caee26be280a47087262d389236eb00a880a70cda917",
+        "mime": "text/plain",
+        "dimensions": null,
+        "findings": [
+          {
+            "label": "NER unavailable",
+            "detail": "Named-entity recognition did not run: No module named 'spacy'. Regex extraction is unaffected.",
+            "method": "measured",
+            "severity": "warning",
+            "value": {
+              "error": "No module named 'spacy'"
+            }
+          },
+          {
+            "label": "Artefact structure",
+            "detail": "Detected structure: csv. 4 structured record(s), 4 timeline event(s), 0 distinct sender(s), 10 line(s).",
+            "method": "measured",
+            "severity": "info",
+            "value": {
+              "structure": "csv",
+              "chat_records": 4,
+              "senders": [],
+              "timeline_events": 4,
+              "lines": 10
+            }
+          }
+        ],
+        "timeline": [
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "investigator_notes.txt (csv)",
+            "details": "unknown sender: # SYNTHETIC EDUCATIONAL EVIDENCE — NOT ORIGINAL CASE EXHIBIT=INVESTIGATOR NOTES",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "investigator_notes.txt (csv)",
+            "details": "unknown sender: # SYNTHETIC EDUCATIONAL EVIDENCE — NOT ORIGINAL CASE EXHIBIT=Public record: AIIMS Delhi was hit by a ransomware attack in November 2022 that disrupted server se…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "investigator_notes.txt (csv)",
+            "details": "unknown sender: # SYNTHETIC EDUCATIONAL EVIDENCE — NOT ORIGINAL CASE EXHIBIT=This pack contains NO malicious executables; None=[' NO ransomware sample and NO harmful payload - …",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "investigator_notes.txt (csv)",
+            "details": "unknown sender: # SYNTHETIC EDUCATIONAL EVIDENCE — NOT ORIGINAL CASE EXHIBIT=Analytical tasks: identify the rename-to-.locked burst; None=[' correlate SMB allows with the burst…",
+            "confidence": null
+          }
+        ],
+        "metadata": {
+          "truncated": false,
+          "bytes": 756,
+          "structure": "csv",
+          "regex_entities": {
+            "emails": [],
+            "urls": [],
+            "ip_addresses": [],
+            "phone_numbers": [],
+            "sha256": []
+          },
+          "regex_counts": {
+            "emails": 0,
+            "urls": 0,
+            "ip_addresses": 0,
+            "phone_numbers": 0,
+            "sha256": 0
+          },
+          "ner": {
+            "entities": {},
+            "error": "No module named 'spacy'",
+            "model": null
+          },
+          "records": {
+            "structure": "csv",
+            "chat_records": 4,
+            "senders": [],
+            "timeline_events": 4,
+            "lines": 10
+          }
+        },
+        "derived_files": [
+          {
+            "name": "cybersleuth-summary.json",
+            "path": "C:\\Users\\Nona\\Desktop\\cybersleuth-ai-local\\backend\\datasets\\india_cases\\IN-CYBER-006\\analysis\\artifacts\\cybersleuth\\cybersleuth-summary.json",
+            "kind": "summary"
+          }
+        ]
+      },
+      "finding_count": 2
+    }
+  ],
+  "run_count": 9,
+  "status_counts": {
+    "completed": 9
+  },
+  "correlation": {
+    "timeline": [
+      {
+        "timestamp": "2022-11-20T02:00:00+00:00",
+        "label": "Timestamped record",
+        "source": "backup_verification.json",
+        "module": "cybersleuth",
+        "details": "\"snapshot_ts\": \"2022-11-20T02:00:00Z\",",
+        "evidence_id": "IN-CYBER-006-E007",
+        "entities": [
+          "sha256:ba059da7cd6ca802b514cf3420d1c04473ac98f57b78d4f28e21384516510896"
+        ]
+      },
+      {
+        "timestamp": "2022-11-20T02:00:00+00:00",
+        "label": "Timestamped record",
+        "source": "backup_verification.json",
+        "module": "cybersleuth",
+        "details": "\"snapshot_ts\": \"2022-11-20T02:00:00Z\",",
+        "evidence_id": "IN-CYBER-006-E007",
+        "entities": [
+          "sha256:ba059da7cd6ca802b514cf3420d1c04473ac98f57b78d4f28e21384516510896"
+        ]
+      },
+      {
+        "timestamp": "2022-11-21T02:00:00+00:00",
+        "label": "Timestamped record",
+        "source": "backup_verification.json",
+        "module": "cybersleuth",
+        "details": "\"snapshot_ts\": \"2022-11-21T02:00:00Z\",",
+        "evidence_id": "IN-CYBER-006-E007",
+        "entities": [
+          "sha256:ba059da7cd6ca802b514cf3420d1c04473ac98f57b78d4f28e21384516510896"
+        ]
+      },
+      {
+        "timestamp": "2022-11-21T02:00:00+00:00",
+        "label": "Timestamped record",
+        "source": "backup_verification.json",
+        "module": "cybersleuth",
+        "details": "\"snapshot_ts\": \"2022-11-21T02:00:00Z\",",
+        "evidence_id": "IN-CYBER-006-E007",
+        "entities": [
+          "sha256:ba059da7cd6ca802b514cf3420d1c04473ac98f57b78d4f28e21384516510896"
+        ]
+      },
+      {
+        "timestamp": "2022-11-22T02:00:00+00:00",
+        "label": "Timestamped record",
+        "source": "backup_verification.json",
+        "module": "cybersleuth",
+        "details": "\"snapshot_ts\": \"2022-11-22T02:00:00Z\",",
+        "evidence_id": "IN-CYBER-006-E007",
+        "entities": [
+          "sha256:ba059da7cd6ca802b514cf3420d1c04473ac98f57b78d4f28e21384516510896"
+        ]
+      },
+      {
+        "timestamp": "2022-11-22T02:00:00+00:00",
+        "label": "Timestamped record",
+        "source": "backup_verification.json",
+        "module": "cybersleuth",
+        "details": "\"snapshot_ts\": \"2022-11-22T02:00:00Z\",",
+        "evidence_id": "IN-CYBER-006-E007",
+        "entities": [
+          "sha256:ba059da7cd6ca802b514cf3420d1c04473ac98f57b78d4f28e21384516510896"
+        ]
+      },
+      {
+        "timestamp": "2022-11-23T10:00:00+00:00",
+        "label": "Timestamped record",
+        "source": "server_logs.log",
+        "module": "cybersleuth",
+        "details": "2022-11-23T10:00:00Z auth user=svc_backup src=10.20.3.0 result=success action=login",
+        "evidence_id": "IN-CYBER-006-E001",
+        "entities": [
+          "ip:10.20.3.0",
+          "sha256:df37e7c10c552654e4bc18f878ec4e27d6df0646247d71dfe9f8c429bd24c03a"
+        ]
+      },
+      {
+        "timestamp": "2022-11-23T10:00:00+00:00",
+        "label": "Timestamped record",
+        "source": "incident_timeline.json",
+        "module": "cybersleuth",
+        "details": "\"ts\": \"2022-11-23T10:00:00Z\",",
+        "evidence_id": "IN-CYBER-006-E008",
+        "entities": [
+          "sha256:47361c2b8af8dfbf60d02d04d9726cbd9be28d3a43f341f59146fc36d12d264d"
+        ]
+      },
+      {
+        "timestamp": "2022-11-23T10:07:00+00:00",
+        "label": "Timestamped record",
+        "source": "server_logs.log",
+        "module": "cybersleuth",
+        "details": "2022-11-23T10:07:00Z auth user=svc_backup src=10.20.3.1 result=success action=login",
+        "evidence_id": "IN-CYBER-006-E001",
+        "entities": [
+          "ip:10.20.3.1",
+          "sha256:df37e7c10c552654e4bc18f878ec4e27d6df0646247d71dfe9f8c429bd24c03a"
+        ]
+      },
+      {
+        "timestamp": "2022-11-23T10:14:00+00:00",
+        "label": "Timestamped record",
+        "source": "server_logs.log",
+        "module": "cybersleuth",
+        "details": "2022-11-23T10:14:00Z auth user=svc_backup src=10.20.3.2 result=success action=login",
+        "evidence_id": "IN-CYBER-006-E001",
+        "entities": [
+          "ip:10.20.3.2",
+          "sha256:df37e7c10c552654e4bc18f878ec4e27d6df0646247d71dfe9f8c429bd24c03a"
+        ]
+      },
+      {
+        "timestamp": "2022-11-23T10:21:00+00:00",
+        "label": "Timestamped record",
+        "source": "server_logs.log",
+        "module": "cybersleuth",
+        "details": "2022-11-23T10:21:00Z auth user=svc_backup src=10.20.3.3 result=success action=login",
+        "evidence_id": "IN-CYBER-006-E001",
+        "entities": [
+          "ip:10.20.3.3",
+          "sha256:df37e7c10c552654e4bc18f878ec4e27d6df0646247d71dfe9f8c429bd24c03a"
+        ]
+      },
+      {
+        "timestamp": "2022-11-23T10:28:00+00:00",
+        "label": "Timestamped record",
+        "source": "server_logs.log",
+        "module": "cybersleuth",
+        "details": "2022-11-23T10:28:00Z auth user=svc_backup src=10.20.3.4 result=success action=login",
+        "evidence_id": "IN-CYBER-006-E001",
+        "entities": [
+          "ip:10.20.3.4",
+          "sha256:df37e7c10c552654e4bc18f878ec4e27d6df0646247d71dfe9f8c429bd24c03a"
+        ]
+      },
+      {
+        "timestamp": "2022-11-23T10:35:00+00:00",
+        "label": "Timestamped record",
+        "source": "server_logs.log",
+        "module": "cybersleuth",
+        "details": "2022-11-23T10:35:00Z auth user=svc_backup src=10.20.3.0 result=success action=login",
+        "evidence_id": "IN-CYBER-006-E001",
+        "entities": [
+          "ip:10.20.3.0",
+          "sha256:df37e7c10c552654e4bc18f878ec4e27d6df0646247d71dfe9f8c429bd24c03a"
+        ]
+      },
+      {
+        "timestamp": "2022-11-23T11:00:00+00:00",
+        "label": "Timestamped record",
+        "source": "firewall_events.log",
+        "module": "cybersleuth",
+        "details": "2022-11-23T11:00:00Z fw action=ALLOW src=10.20.3.99 dst=10.20.9.10 dpt=445 proto=smb rule=internal",
+        "evidence_id": "IN-CYBER-006-E002",
+        "entities": [
+          "ip:10.20.3.99",
+          "ip:10.20.9.10",
+          "sha256:590063abab5dc390bf5d2da4589711eefbe44c2da68ea2f61b6f9838c7c87e25"
+        ]
+      },
+      {
+        "timestamp": "2022-11-23T11:03:00+00:00",
+        "label": "Timestamped record",
+        "source": "server_logs.log",
+        "module": "cybersleuth",
+        "details": "2022-11-23T11:03:00Z auth user=svc_backup src=10.20.3.4 result=success action=login",
+        "evidence_id": "IN-CYBER-006-E001",
+        "entities": [
+          "ip:10.20.3.4",
+          "sha256:df37e7c10c552654e4bc18f878ec4e27d6df0646247d71dfe9f8c429bd24c03a"
+        ]
+      },
+      {
+        "timestamp": "2022-11-23T11:10:00+00:00",
+        "label": "Timestamped record",
+        "source": "server_logs.log",
+        "module": "cybersleuth",
+        "details": "2022-11-23T11:10:00Z auth user=svc_backup src=10.20.3.0 result=success action=login",
+        "evidence_id": "IN-CYBER-006-E001",
+        "entities": [
+          "ip:10.20.3.0",
+          "sha256:df37e7c10c552654e4bc18f878ec4e27d6df0646247d71dfe9f8c429bd24c03a"
+        ]
+      },
+      {
+        "timestamp": "2022-11-23T11:13:00+00:00",
+        "label": "Timestamped record",
+        "source": "firewall_events.log",
+        "module": "cybersleuth",
+        "details": "2022-11-23T11:13:00Z fw action=ALLOW src=10.20.3.99 dst=10.20.9.10 dpt=445 proto=smb rule=internal",
+        "evidence_id": "IN-CYBER-006-E002",
+        "entities": [
+          "ip:10.20.3.99",
+          "ip:10.20.9.10",
+          "sha256:590063abab5dc390bf5d2da4589711eefbe44c2da68ea2f61b6f9838c7c87e25"
+        ]
+      },
+      {
+        "timestamp": "2022-11-23T11:17:00+00:00",
+        "label": "Timestamped record",
+        "source": "server_logs.log",
+        "module": "cybersleuth",
+        "details": "2022-11-23T11:17:00Z auth user=svc_backup src=10.20.3.1 result=success action=login",
+        "evidence_id": "IN-CYBER-006-E001",
+        "entities": [
+          "ip:10.20.3.1",
+          "sha256:df37e7c10c552654e4bc18f878ec4e27d6df0646247d71dfe9f8c429bd24c03a"
+        ]
+      },
+      {
+        "timestamp": "2022-11-23T11:26:00+00:00",
+        "label": "Timestamped record",
+        "source": "firewall_events.log",
+        "module": "cybersleuth",
+        "details": "2022-11-23T11:26:00Z fw action=ALLOW src=10.20.3.99 dst=10.20.9.10 dpt=445 proto=smb rule=internal",
+        "evidence_id": "IN-CYBER-006-E002",
+        "entities": [
+          "ip:10.20.3.99",
+          "ip:10.20.9.10",
+          "sha256:590063abab5dc390bf5d2da4589711eefbe44c2da68ea2f61b6f9838c7c87e25"
+        ]
+      },
+      {
+        "timestamp": "2022-11-23T11:39:00+00:00",
+        "label": "Timestamped record",
+        "source": "firewall_events.log",
+        "module": "cybersleuth",
+        "details": "2022-11-23T11:39:00Z fw action=ALLOW src=10.20.3.99 dst=10.20.9.10 dpt=445 proto=smb rule=internal",
+        "evidence_id": "IN-CYBER-006-E002",
+        "entities": [
+          "ip:10.20.3.99",
+          "ip:10.20.9.10",
+          "sha256:590063abab5dc390bf5d2da4589711eefbe44c2da68ea2f61b6f9838c7c87e25"
+        ]
+      },
+      {
+        "timestamp": "2022-11-23T11:42:00+00:00",
+        "label": "Timestamped record",
+        "source": "server_logs.log",
+        "module": "cybersleuth",
+        "details": "2022-11-23T11:42:00Z auth user=svc_backup src=10.20.3.1 result=success action=login",
+        "evidence_id": "IN-CYBER-006-E001",
+        "entities": [
+          "ip:10.20.3.1",
+          "sha256:df37e7c10c552654e4bc18f878ec4e27d6df0646247d71dfe9f8c429bd24c03a"
+        ]
+      },
+      {
+        "timestamp": "2022-11-23T11:49:00+00:00",
+        "label": "Timestamped record",
+        "source": "server_logs.log",
+        "module": "cybersleuth",
+        "details": "2022-11-23T11:49:00Z auth user=svc_backup src=10.20.3.2 result=success action=login",
+        "evidence_id": "IN-CYBER-006-E001",
+        "entities": [
+          "ip:10.20.3.2",
+          "sha256:df37e7c10c552654e4bc18f878ec4e27d6df0646247d71dfe9f8c429bd24c03a"
+        ]
+      },
+      {
+        "timestamp": "2022-11-23T11:56:00+00:00",
+        "label": "Timestamped record",
+        "source": "server_logs.log",
+        "module": "cybersleuth",
+        "details": "2022-11-23T11:56:00Z auth user=svc_backup src=10.20.3.3 result=success action=login",
+        "evidence_id": "IN-CYBER-006-E001",
+        "entities": [
+          "ip:10.20.3.3",
+          "sha256:df37e7c10c552654e4bc18f878ec4e27d6df0646247d71dfe9f8c429bd24c03a"
+        ]
+      },
+      {
+        "timestamp": "2022-11-23T12:00:00+00:00",
+        "label": "Timestamped record",
+        "source": "server_logs.log",
+        "module": "cybersleuth",
+        "details": "2022-11-23T12:00:00Z fs write path=/srv/records/doc_000.pdf action=encrypt-rename newpath=/srv/records/doc_000.pdf.locked src=10.20.3.99",
+        "evidence_id": "IN-CYBER-006-E001",
+        "entities": [
+          "filename:doc_000.pdf",
+          "ip:10.20.3.99",
+          "sha256:df37e7c10c552654e4bc18f878ec4e27d6df0646247d71dfe9f8c429bd24c03a"
+        ]
+      },
+      {
+        "timestamp": "2022-11-23T12:00:00+00:00",
+        "label": "Timestamped record",
+        "source": "incident_timeline.json",
+        "module": "cybersleuth",
+        "details": "\"ts\": \"2022-11-23T12:00:00Z\",",
+        "evidence_id": "IN-CYBER-006-E008",
+        "entities": [
+          "sha256:47361c2b8af8dfbf60d02d04d9726cbd9be28d3a43f341f59146fc36d12d264d"
+        ]
+      },
+      {
+        "timestamp": "2022-11-23T12:05:00+00:00",
+        "label": "Timestamped record",
+        "source": "firewall_events.log",
+        "module": "cybersleuth",
+        "details": "2022-11-23T12:05:00Z fw action=ALLOW src=10.20.3.99 dst=10.20.9.10 dpt=445 proto=smb rule=internal",
+        "evidence_id": "IN-CYBER-006-E002",
+        "entities": [
+          "ip:10.20.3.99",
+          "ip:10.20.9.10",
+          "sha256:590063abab5dc390bf5d2da4589711eefbe44c2da68ea2f61b6f9838c7c87e25"
+        ]
+      },
+      {
+        "timestamp": "2022-11-23T12:11:00+00:00",
+        "label": "Timestamped record",
+        "source": "server_logs.log",
+        "module": "cybersleuth",
+        "details": "2022-11-23T12:11:00Z fs write path=/srv/records/doc_001.pdf action=encrypt-rename newpath=/srv/records/doc_001.pdf.locked src=10.20.3.99",
+        "evidence_id": "IN-CYBER-006-E001",
+        "entities": [
+          "filename:doc_001.pdf",
+          "ip:10.20.3.99",
+          "sha256:df37e7c10c552654e4bc18f878ec4e27d6df0646247d71dfe9f8c429bd24c03a"
+        ]
+      },
+      {
+        "timestamp": "2022-11-23T12:18:00+00:00",
+        "label": "Timestamped record",
+        "source": "firewall_events.log",
+        "module": "cybersleuth",
+        "details": "2022-11-23T12:18:00Z fw action=ALLOW src=10.20.3.99 dst=10.20.9.10 dpt=445 proto=smb rule=internal",
+        "evidence_id": "IN-CYBER-006-E002",
+        "entities": [
+          "ip:10.20.3.99",
+          "ip:10.20.9.10",
+          "sha256:590063abab5dc390bf5d2da4589711eefbe44c2da68ea2f61b6f9838c7c87e25"
+        ]
+      },
+      {
+        "timestamp": "2022-11-23T12:22:00+00:00",
+        "label": "Timestamped record",
+        "source": "server_logs.log",
+        "module": "cybersleuth",
+        "details": "2022-11-23T12:22:00Z fs write path=/srv/records/doc_002.pdf action=encrypt-rename newpath=/srv/records/doc_002.pdf.locked src=10.20.3.99",
+        "evidence_id": "IN-CYBER-006-E001",
+        "entities": [
+          "filename:doc_002.pdf",
+          "ip:10.20.3.99",
+          "sha256:df37e7c10c552654e4bc18f878ec4e27d6df0646247d71dfe9f8c429bd24c03a"
+        ]
+      },
+      {
+        "timestamp": "2022-11-23T12:31:00+00:00",
+        "label": "Timestamped record",
+        "source": "firewall_events.log",
+        "module": "cybersleuth",
+        "details": "2022-11-23T12:31:00Z fw action=ALLOW src=10.20.3.99 dst=10.20.9.10 dpt=445 proto=smb rule=internal",
+        "evidence_id": "IN-CYBER-006-E002",
+        "entities": [
+          "ip:10.20.3.99",
+          "ip:10.20.9.10",
+          "sha256:590063abab5dc390bf5d2da4589711eefbe44c2da68ea2f61b6f9838c7c87e25"
+        ]
+      },
+      {
+        "timestamp": "2022-11-23T12:33:00+00:00",
+        "label": "Timestamped record",
+        "source": "server_logs.log",
+        "module": "cybersleuth",
+        "details": "2022-11-23T12:33:00Z fs write path=/srv/records/doc_003.pdf action=encrypt-rename newpath=/srv/records/doc_003.pdf.locked src=10.20.3.99",
+        "evidence_id": "IN-CYBER-006-E001",
+        "entities": [
+          "filename:doc_003.pdf",
+          "ip:10.20.3.99",
+          "sha256:df37e7c10c552654e4bc18f878ec4e27d6df0646247d71dfe9f8c429bd24c03a"
+        ]
+      },
+      {
+        "timestamp": "2022-11-23T12:44:00+00:00",
+        "label": "Timestamped record",
+        "source": "server_logs.log",
+        "module": "cybersleuth",
+        "details": "2022-11-23T12:44:00Z fs write path=/srv/records/doc_004.pdf action=encrypt-rename newpath=/srv/records/doc_004.pdf.locked src=10.20.3.99",
+        "evidence_id": "IN-CYBER-006-E001",
+        "entities": [
+          "filename:doc_004.pdf",
+          "ip:10.20.3.99",
+          "sha256:df37e7c10c552654e4bc18f878ec4e27d6df0646247d71dfe9f8c429bd24c03a"
+        ]
+      },
+      {
+        "timestamp": "2022-11-23T12:52:00+00:00",
+        "label": "Timestamped record",
+        "source": "firewall_events.log",
+        "module": "cybersleuth",
+        "details": "2022-11-23T12:52:00Z fw action=ALLOW src=10.20.3.99 dst=10.20.9.10 dpt=445 proto=smb rule=internal",
+        "evidence_id": "IN-CYBER-006-E002",
+        "entities": [
+          "ip:10.20.3.99",
+          "ip:10.20.9.10",
+          "sha256:590063abab5dc390bf5d2da4589711eefbe44c2da68ea2f61b6f9838c7c87e25"
+        ]
+      },
+      {
+        "timestamp": "2022-11-23T12:55:00+00:00",
+        "label": "Timestamped record",
+        "source": "server_logs.log",
+        "module": "cybersleuth",
+        "details": "2022-11-23T12:55:00Z fs write path=/srv/records/doc_005.pdf action=encrypt-rename newpath=/srv/records/doc_005.pdf.locked src=10.20.3.99",
+        "evidence_id": "IN-CYBER-006-E001",
+        "entities": [
+          "filename:doc_005.pdf",
+          "ip:10.20.3.99",
+          "sha256:df37e7c10c552654e4bc18f878ec4e27d6df0646247d71dfe9f8c429bd24c03a"
+        ]
+      },
+      {
+        "timestamp": "2022-11-23T13:00:00+00:00",
+        "label": "Timestamped record",
+        "source": "firewall_events.log",
+        "module": "cybersleuth",
+        "details": "2022-11-23T13:00:00Z fw action=ALLOW src=203.0.113.77 dst=10.20.9.10 dpt=443 proto=tls rule=egress-generic",
+        "evidence_id": "IN-CYBER-006-E002",
+        "entities": [
+          "ip:10.20.9.10",
+          "ip:203.0.113.77",
+          "sha256:590063abab5dc390bf5d2da4589711eefbe44c2da68ea2f61b6f9838c7c87e25"
+        ]
+      },
+      {
+        "timestamp": "2022-11-23T13:00:00+00:00",
+        "label": "Timestamped record",
+        "source": "incident_timeline.json",
+        "module": "cybersleuth",
+        "details": "\"ts\": \"2022-11-23T13:00:00Z\",",
+        "evidence_id": "IN-CYBER-006-E008",
+        "entities": [
+          "sha256:47361c2b8af8dfbf60d02d04d9726cbd9be28d3a43f341f59146fc36d12d264d"
+        ]
+      },
+      {
+        "timestamp": "2022-11-23T13:01:00+00:00",
+        "label": "Timestamped record",
+        "source": "server_logs.log",
+        "module": "cybersleuth",
+        "details": "2022-11-23T13:01:00Z fs write path=/srv/records/doc_011.pdf action=encrypt-rename newpath=/srv/records/doc_011.pdf.locked src=10.20.3.99",
+        "evidence_id": "IN-CYBER-006-E001",
+        "entities": [
+          "filename:doc_011.pdf",
+          "ip:10.20.3.99",
+          "sha256:df37e7c10c552654e4bc18f878ec4e27d6df0646247d71dfe9f8c429bd24c03a"
+        ]
+      },
+      {
+        "timestamp": "2022-11-23T13:06:00+00:00",
+        "label": "Timestamped record",
+        "source": "server_logs.log",
+        "module": "cybersleuth",
+        "details": "2022-11-23T13:06:00Z fs write path=/srv/records/doc_006.pdf action=encrypt-rename newpath=/srv/records/doc_006.pdf.locked src=10.20.3.99",
+        "evidence_id": "IN-CYBER-006-E001",
+        "entities": [
+          "filename:doc_006.pdf",
+          "ip:10.20.3.99",
+          "sha256:df37e7c10c552654e4bc18f878ec4e27d6df0646247d71dfe9f8c429bd24c03a"
+        ]
+      },
+      {
+        "timestamp": "2022-11-23T13:07:00+00:00",
+        "label": "Timestamped record",
+        "source": "firewall_events.log",
+        "module": "cybersleuth",
+        "details": "2022-11-23T13:07:00Z fw action=ALLOW src=203.0.113.77 dst=10.20.9.10 dpt=443 proto=tls rule=egress-generic",
+        "evidence_id": "IN-CYBER-006-E002",
+        "entities": [
+          "ip:10.20.9.10",
+          "ip:203.0.113.77",
+          "sha256:590063abab5dc390bf5d2da4589711eefbe44c2da68ea2f61b6f9838c7c87e25"
+        ]
+      },
+      {
+        "timestamp": "2022-11-23T13:14:00+00:00",
+        "label": "Timestamped record",
+        "source": "firewall_events.log",
+        "module": "cybersleuth",
+        "details": "2022-11-23T13:14:00Z fw action=ALLOW src=203.0.113.77 dst=10.20.9.10 dpt=443 proto=tls rule=egress-generic",
+        "evidence_id": "IN-CYBER-006-E002",
+        "entities": [
+          "ip:10.20.9.10",
+          "ip:203.0.113.77",
+          "sha256:590063abab5dc390bf5d2da4589711eefbe44c2da68ea2f61b6f9838c7c87e25"
+        ]
+      },
+      {
+        "timestamp": "2022-11-23T13:17:00+00:00",
+        "label": "Timestamped record",
+        "source": "server_logs.log",
+        "module": "cybersleuth",
+        "details": "2022-11-23T13:17:00Z fs write path=/srv/records/doc_007.pdf action=encrypt-rename newpath=/srv/records/doc_007.pdf.locked src=10.20.3.99",
+        "evidence_id": "IN-CYBER-006-E001",
+        "entities": [
+          "filename:doc_007.pdf",
+          "ip:10.20.3.99",
+          "sha256:df37e7c10c552654e4bc18f878ec4e27d6df0646247d71dfe9f8c429bd24c03a"
+        ]
+      },
+      {
+        "timestamp": "2022-11-23T13:21:00+00:00",
+        "label": "Timestamped record",
+        "source": "firewall_events.log",
+        "module": "cybersleuth",
+        "details": "2022-11-23T13:21:00Z fw action=ALLOW src=203.0.113.77 dst=10.20.9.10 dpt=443 proto=tls rule=egress-generic",
+        "evidence_id": "IN-CYBER-006-E002",
+        "entities": [
+          "ip:10.20.9.10",
+          "ip:203.0.113.77",
+          "sha256:590063abab5dc390bf5d2da4589711eefbe44c2da68ea2f61b6f9838c7c87e25"
+        ]
+      },
+      {
+        "timestamp": "2022-11-23T13:28:00+00:00",
+        "label": "Timestamped record",
+        "source": "server_logs.log",
+        "module": "cybersleuth",
+        "details": "2022-11-23T13:28:00Z fs write path=/srv/records/doc_008.pdf action=encrypt-rename newpath=/srv/records/doc_008.pdf.locked src=10.20.3.99",
+        "evidence_id": "IN-CYBER-006-E001",
+        "entities": [
+          "filename:doc_008.pdf",
+          "ip:10.20.3.99",
+          "sha256:df37e7c10c552654e4bc18f878ec4e27d6df0646247d71dfe9f8c429bd24c03a"
+        ]
+      },
+      {
+        "timestamp": "2022-11-23T13:28:00+00:00",
+        "label": "Timestamped record",
+        "source": "firewall_events.log",
+        "module": "cybersleuth",
+        "details": "2022-11-23T13:28:00Z fw action=ALLOW src=203.0.113.77 dst=10.20.9.10 dpt=443 proto=tls rule=egress-generic",
+        "evidence_id": "IN-CYBER-006-E002",
+        "entities": [
+          "ip:10.20.9.10",
+          "ip:203.0.113.77",
+          "sha256:590063abab5dc390bf5d2da4589711eefbe44c2da68ea2f61b6f9838c7c87e25"
+        ]
+      },
+      {
+        "timestamp": "2022-11-23T13:35:00+00:00",
+        "label": "Timestamped record",
+        "source": "firewall_events.log",
+        "module": "cybersleuth",
+        "details": "2022-11-23T13:35:00Z fw action=ALLOW src=203.0.113.77 dst=10.20.9.10 dpt=443 proto=tls rule=egress-generic",
+        "evidence_id": "IN-CYBER-006-E002",
+        "entities": [
+          "ip:10.20.9.10",
+          "ip:203.0.113.77",
+          "sha256:590063abab5dc390bf5d2da4589711eefbe44c2da68ea2f61b6f9838c7c87e25"
+        ]
+      },
+      {
+        "timestamp": "2022-11-23T13:39:00+00:00",
+        "label": "Timestamped record",
+        "source": "server_logs.log",
+        "module": "cybersleuth",
+        "details": "2022-11-23T13:39:00Z fs write path=/srv/records/doc_009.pdf action=encrypt-rename newpath=/srv/records/doc_009.pdf.locked src=10.20.3.99",
+        "evidence_id": "IN-CYBER-006-E001",
+        "entities": [
+          "filename:doc_009.pdf",
+          "ip:10.20.3.99",
+          "sha256:df37e7c10c552654e4bc18f878ec4e27d6df0646247d71dfe9f8c429bd24c03a"
+        ]
+      },
+      {
+        "timestamp": "2022-11-23T13:50:00+00:00",
+        "label": "Timestamped record",
+        "source": "server_logs.log",
+        "module": "cybersleuth",
+        "details": "2022-11-23T13:50:00Z fs write path=/srv/records/doc_010.pdf action=encrypt-rename newpath=/srv/records/doc_010.pdf.locked src=10.20.3.99",
+        "evidence_id": "IN-CYBER-006-E001",
+        "entities": [
+          "filename:doc_010.pdf",
+          "ip:10.20.3.99",
+          "sha256:df37e7c10c552654e4bc18f878ec4e27d6df0646247d71dfe9f8c429bd24c03a"
+        ]
+      },
+      {
+        "timestamp": "2022-11-23T14:00:00+00:00",
+        "label": "Timestamped record",
+        "source": "server_logs.log",
+        "module": "cybersleuth",
+        "details": "2022-11-23T14:00:00Z net conn dst=203.0.113.77 dpt=443 proto=tls action=allowed process=synthetic_svc",
+        "evidence_id": "IN-CYBER-006-E001",
+        "entities": [
+          "ip:203.0.113.77",
+          "sha256:df37e7c10c552654e4bc18f878ec4e27d6df0646247d71dfe9f8c429bd24c03a"
+        ]
+      },
+      {
+        "timestamp": "2022-11-23T14:00:00+00:00",
+        "label": "Timestamped record",
+        "source": "incident_timeline.json",
+        "module": "cybersleuth",
+        "details": "\"ts\": \"2022-11-23T14:00:00Z\",",
+        "evidence_id": "IN-CYBER-006-E008",
+        "entities": [
+          "sha256:47361c2b8af8dfbf60d02d04d9726cbd9be28d3a43f341f59146fc36d12d264d"
+        ]
+      },
+      {
+        "timestamp": "2022-11-23T14:05:00+00:00",
+        "label": "Timestamped record",
+        "source": "server_logs.log",
+        "module": "cybersleuth",
+        "details": "2022-11-23T14:05:00Z net conn dst=203.0.113.77 dpt=443 proto=tls action=allowed process=synthetic_svc",
+        "evidence_id": "IN-CYBER-006-E001",
+        "entities": [
+          "ip:203.0.113.77",
+          "sha256:df37e7c10c552654e4bc18f878ec4e27d6df0646247d71dfe9f8c429bd24c03a"
+        ]
+      },
+      {
+        "timestamp": "2022-11-23T14:10:00+00:00",
+        "label": "Timestamped record",
+        "source": "server_logs.log",
+        "module": "cybersleuth",
+        "details": "2022-11-23T14:10:00Z net conn dst=203.0.113.77 dpt=443 proto=tls action=allowed process=synthetic_svc",
+        "evidence_id": "IN-CYBER-006-E001",
+        "entities": [
+          "ip:203.0.113.77",
+          "sha256:df37e7c10c552654e4bc18f878ec4e27d6df0646247d71dfe9f8c429bd24c03a"
+        ]
+      },
+      {
+        "timestamp": "2022-11-23T14:15:00+00:00",
+        "label": "Timestamped record",
+        "source": "server_logs.log",
+        "module": "cybersleuth",
+        "details": "2022-11-23T14:15:00Z net conn dst=203.0.113.77 dpt=443 proto=tls action=allowed process=synthetic_svc",
+        "evidence_id": "IN-CYBER-006-E001",
+        "entities": [
+          "ip:203.0.113.77",
+          "sha256:df37e7c10c552654e4bc18f878ec4e27d6df0646247d71dfe9f8c429bd24c03a"
+        ]
+      },
+      {
+        "timestamp": "2022-11-23T14:20:00+00:00",
+        "label": "Timestamped record",
+        "source": "server_logs.log",
+        "module": "cybersleuth",
+        "details": "2022-11-23T14:20:00Z net conn dst=203.0.113.77 dpt=443 proto=tls action=allowed process=synthetic_svc",
+        "evidence_id": "IN-CYBER-006-E001",
+        "entities": [
+          "ip:203.0.113.77",
+          "sha256:df37e7c10c552654e4bc18f878ec4e27d6df0646247d71dfe9f8c429bd24c03a"
+        ]
+      },
+      {
+        "timestamp": "2022-11-23T14:25:00+00:00",
+        "label": "Timestamped record",
+        "source": "server_logs.log",
+        "module": "cybersleuth",
+        "details": "2022-11-23T14:25:00Z net conn dst=203.0.113.77 dpt=443 proto=tls action=allowed process=synthetic_svc",
+        "evidence_id": "IN-CYBER-006-E001",
+        "entities": [
+          "ip:203.0.113.77",
+          "sha256:df37e7c10c552654e4bc18f878ec4e27d6df0646247d71dfe9f8c429bd24c03a"
+        ]
+      },
+      {
+        "timestamp": "2022-11-24T02:00:00+00:00",
+        "label": "Timestamped record",
+        "source": "incident_timeline.json",
+        "module": "cybersleuth",
+        "details": "\"ts\": \"2022-11-24T02:00:00Z\",",
+        "evidence_id": "IN-CYBER-006-E008",
+        "entities": [
+          "sha256:47361c2b8af8dfbf60d02d04d9726cbd9be28d3a43f341f59146fc36d12d264d"
+        ]
+      }
+    ],
+    "undated_events": 60,
+    "connections": [
+      {
+        "source": "cybersleuth:Timestamped record",
+        "target": "cybersleuth:Phone numbers found",
+        "type": "shared_entity",
+        "connection_type": "shared_entity",
+        "description": "Both observations reference the same ip '10.20.3.0'.",
+        "confidence": 0.9,
+        "evidence_ids": [
+          "IN-CYBER-006-E001",
+          "IN-CYBER-006-E008"
+        ],
+        "timestamp": "2022-11-23T10:00:00+00:00"
+      },
+      {
+        "source": "cybersleuth:Timestamped record",
+        "target": "cybersleuth:Message from unknown sender",
+        "type": "shared_entity",
+        "connection_type": "shared_entity",
+        "description": "Both observations reference the same filename 'doc_000.pdf'.",
+        "confidence": 0.9,
+        "evidence_ids": [
+          "IN-CYBER-006-E001",
+          "IN-CYBER-006-E004"
+        ],
+        "timestamp": "2022-11-23T12:00:00+00:00"
+      },
+      {
+        "source": "cybersleuth:Timestamped record",
+        "target": "cybersleuth:Message from unknown sender",
+        "type": "shared_entity",
+        "connection_type": "shared_entity",
+        "description": "Both observations reference the same filename 'doc_000.pdf'.",
+        "confidence": 0.9,
+        "evidence_ids": [
+          "IN-CYBER-006-E001",
+          "IN-CYBER-006-E005"
+        ],
+        "timestamp": "2022-11-23T12:00:00+00:00"
+      },
+      {
+        "source": "cybersleuth:Message from unknown sender",
+        "target": "cybersleuth:Message from unknown sender",
+        "type": "shared_entity",
+        "connection_type": "shared_entity",
+        "description": "Both observations reference the same filename 'doc_000.pdf'.",
+        "confidence": 0.9,
+        "evidence_ids": [
+          "IN-CYBER-006-E004",
+          "IN-CYBER-006-E005"
+        ],
+        "timestamp": null
+      },
+      {
+        "source": "cybersleuth:Timestamped record",
+        "target": "cybersleuth:Timestamped record",
+        "type": "shared_entity",
+        "connection_type": "shared_entity",
+        "description": "Both observations reference the same ip '10.20.3.99'.",
+        "confidence": 0.9,
+        "evidence_ids": [
+          "IN-CYBER-006-E001",
+          "IN-CYBER-006-E002"
+        ],
+        "timestamp": "2022-11-23T12:00:00+00:00"
+      },
+      {
+        "source": "cybersleuth:Timestamped record",
+        "target": "cybersleuth:Message from unknown sender",
+        "type": "shared_entity",
+        "connection_type": "shared_entity",
+        "description": "Both observations reference the same filename 'doc_001.pdf'.",
+        "confidence": 0.9,
+        "evidence_ids": [
+          "IN-CYBER-006-E001",
+          "IN-CYBER-006-E004"
+        ],
+        "timestamp": "2022-11-23T12:11:00+00:00"
+      },
+      {
+        "source": "cybersleuth:Timestamped record",
+        "target": "cybersleuth:Message from unknown sender",
+        "type": "shared_entity",
+        "connection_type": "shared_entity",
+        "description": "Both observations reference the same filename 'doc_001.pdf'.",
+        "confidence": 0.9,
+        "evidence_ids": [
+          "IN-CYBER-006-E001",
+          "IN-CYBER-006-E005"
+        ],
+        "timestamp": "2022-11-23T12:11:00+00:00"
+      },
+      {
+        "source": "cybersleuth:Message from unknown sender",
+        "target": "cybersleuth:Message from unknown sender",
+        "type": "shared_entity",
+        "connection_type": "shared_entity",
+        "description": "Both observations reference the same filename 'doc_001.pdf'.",
+        "confidence": 0.9,
+        "evidence_ids": [
+          "IN-CYBER-006-E004",
+          "IN-CYBER-006-E005"
+        ],
+        "timestamp": null
+      },
+      {
+        "source": "cybersleuth:Timestamped record",
+        "target": "cybersleuth:Message from unknown sender",
+        "type": "shared_entity",
+        "connection_type": "shared_entity",
+        "description": "Both observations reference the same filename 'doc_002.pdf'.",
+        "confidence": 0.9,
+        "evidence_ids": [
+          "IN-CYBER-006-E001",
+          "IN-CYBER-006-E004"
+        ],
+        "timestamp": "2022-11-23T12:22:00+00:00"
+      },
+      {
+        "source": "cybersleuth:Timestamped record",
+        "target": "cybersleuth:Message from unknown sender",
+        "type": "shared_entity",
+        "connection_type": "shared_entity",
+        "description": "Both observations reference the same filename 'doc_002.pdf'.",
+        "confidence": 0.9,
+        "evidence_ids": [
+          "IN-CYBER-006-E001",
+          "IN-CYBER-006-E005"
+        ],
+        "timestamp": "2022-11-23T12:22:00+00:00"
+      },
+      {
+        "source": "cybersleuth:Message from unknown sender",
+        "target": "cybersleuth:Message from unknown sender",
+        "type": "shared_entity",
+        "connection_type": "shared_entity",
+        "description": "Both observations reference the same filename 'doc_002.pdf'.",
+        "confidence": 0.9,
+        "evidence_ids": [
+          "IN-CYBER-006-E004",
+          "IN-CYBER-006-E005"
+        ],
+        "timestamp": null
+      },
+      {
+        "source": "cybersleuth:Timestamped record",
+        "target": "cybersleuth:Message from unknown sender",
+        "type": "shared_entity",
+        "connection_type": "shared_entity",
+        "description": "Both observations reference the same filename 'doc_003.pdf'.",
+        "confidence": 0.9,
+        "evidence_ids": [
+          "IN-CYBER-006-E001",
+          "IN-CYBER-006-E004"
+        ],
+        "timestamp": "2022-11-23T12:33:00+00:00"
+      },
+      {
+        "source": "cybersleuth:Timestamped record",
+        "target": "cybersleuth:Message from unknown sender",
+        "type": "shared_entity",
+        "connection_type": "shared_entity",
+        "description": "Both observations reference the same filename 'doc_003.pdf'.",
+        "confidence": 0.9,
+        "evidence_ids": [
+          "IN-CYBER-006-E001",
+          "IN-CYBER-006-E005"
+        ],
+        "timestamp": "2022-11-23T12:33:00+00:00"
+      },
+      {
+        "source": "cybersleuth:Message from unknown sender",
+        "target": "cybersleuth:Message from unknown sender",
+        "type": "shared_entity",
+        "connection_type": "shared_entity",
+        "description": "Both observations reference the same filename 'doc_003.pdf'.",
+        "confidence": 0.9,
+        "evidence_ids": [
+          "IN-CYBER-006-E004",
+          "IN-CYBER-006-E005"
+        ],
+        "timestamp": null
+      },
+      {
+        "source": "cybersleuth:Timestamped record",
+        "target": "cybersleuth:Message from unknown sender",
+        "type": "shared_entity",
+        "connection_type": "shared_entity",
+        "description": "Both observations reference the same filename 'doc_004.pdf'.",
+        "confidence": 0.9,
+        "evidence_ids": [
+          "IN-CYBER-006-E001",
+          "IN-CYBER-006-E004"
+        ],
+        "timestamp": "2022-11-23T12:44:00+00:00"
+      },
+      {
+        "source": "cybersleuth:Timestamped record",
+        "target": "cybersleuth:Message from unknown sender",
+        "type": "shared_entity",
+        "connection_type": "shared_entity",
+        "description": "Both observations reference the same filename 'doc_004.pdf'.",
+        "confidence": 0.9,
+        "evidence_ids": [
+          "IN-CYBER-006-E001",
+          "IN-CYBER-006-E005"
+        ],
+        "timestamp": "2022-11-23T12:44:00+00:00"
+      },
+      {
+        "source": "cybersleuth:Message from unknown sender",
+        "target": "cybersleuth:Message from unknown sender",
+        "type": "shared_entity",
+        "connection_type": "shared_entity",
+        "description": "Both observations reference the same filename 'doc_004.pdf'.",
+        "confidence": 0.9,
+        "evidence_ids": [
+          "IN-CYBER-006-E004",
+          "IN-CYBER-006-E005"
+        ],
+        "timestamp": null
+      },
+      {
+        "source": "cybersleuth:Timestamped record",
+        "target": "cybersleuth:Message from unknown sender",
+        "type": "shared_entity",
+        "connection_type": "shared_entity",
+        "description": "Both observations reference the same filename 'doc_005.pdf'.",
+        "confidence": 0.9,
+        "evidence_ids": [
+          "IN-CYBER-006-E001",
+          "IN-CYBER-006-E004"
+        ],
+        "timestamp": "2022-11-23T12:55:00+00:00"
+      },
+      {
+        "source": "cybersleuth:Timestamped record",
+        "target": "cybersleuth:Message from unknown sender",
+        "type": "shared_entity",
+        "connection_type": "shared_entity",
+        "description": "Both observations reference the same filename 'doc_005.pdf'.",
+        "confidence": 0.9,
+        "evidence_ids": [
+          "IN-CYBER-006-E001",
+          "IN-CYBER-006-E005"
+        ],
+        "timestamp": "2022-11-23T12:55:00+00:00"
+      },
+      {
+        "source": "cybersleuth:Message from unknown sender",
+        "target": "cybersleuth:Message from unknown sender",
+        "type": "shared_entity",
+        "connection_type": "shared_entity",
+        "description": "Both observations reference the same filename 'doc_005.pdf'.",
+        "confidence": 0.9,
+        "evidence_ids": [
+          "IN-CYBER-006-E004",
+          "IN-CYBER-006-E005"
+        ],
+        "timestamp": null
+      },
+      {
+        "source": "cybersleuth:Timestamped record",
+        "target": "cybersleuth:Message from unknown sender",
+        "type": "shared_entity",
+        "connection_type": "shared_entity",
+        "description": "Both observations reference the same filename 'doc_006.pdf'.",
+        "confidence": 0.9,
+        "evidence_ids": [
+          "IN-CYBER-006-E001",
+          "IN-CYBER-006-E004"
+        ],
+        "timestamp": "2022-11-23T13:06:00+00:00"
+      },
+      {
+        "source": "cybersleuth:Timestamped record",
+        "target": "cybersleuth:Message from unknown sender",
+        "type": "shared_entity",
+        "connection_type": "shared_entity",
+        "description": "Both observations reference the same filename 'doc_006.pdf'.",
+        "confidence": 0.9,
+        "evidence_ids": [
+          "IN-CYBER-006-E001",
+          "IN-CYBER-006-E005"
+        ],
+        "timestamp": "2022-11-23T13:06:00+00:00"
+      },
+      {
+        "source": "cybersleuth:Message from unknown sender",
+        "target": "cybersleuth:Message from unknown sender",
+        "type": "shared_entity",
+        "connection_type": "shared_entity",
+        "description": "Both observations reference the same filename 'doc_006.pdf'.",
+        "confidence": 0.9,
+        "evidence_ids": [
+          "IN-CYBER-006-E004",
+          "IN-CYBER-006-E005"
+        ],
+        "timestamp": null
+      },
+      {
+        "source": "cybersleuth:Timestamped record",
+        "target": "cybersleuth:Message from unknown sender",
+        "type": "shared_entity",
+        "connection_type": "shared_entity",
+        "description": "Both observations reference the same filename 'doc_007.pdf'.",
+        "confidence": 0.9,
+        "evidence_ids": [
+          "IN-CYBER-006-E001",
+          "IN-CYBER-006-E004"
+        ],
+        "timestamp": "2022-11-23T13:17:00+00:00"
+      },
+      {
+        "source": "cybersleuth:Timestamped record",
+        "target": "cybersleuth:Message from unknown sender",
+        "type": "shared_entity",
+        "connection_type": "shared_entity",
+        "description": "Both observations reference the same filename 'doc_007.pdf'.",
+        "confidence": 0.9,
+        "evidence_ids": [
+          "IN-CYBER-006-E001",
+          "IN-CYBER-006-E005"
+        ],
+        "timestamp": "2022-11-23T13:17:00+00:00"
+      },
+      {
+        "source": "cybersleuth:Message from unknown sender",
+        "target": "cybersleuth:Message from unknown sender",
+        "type": "shared_entity",
+        "connection_type": "shared_entity",
+        "description": "Both observations reference the same filename 'doc_007.pdf'.",
+        "confidence": 0.9,
+        "evidence_ids": [
+          "IN-CYBER-006-E004",
+          "IN-CYBER-006-E005"
+        ],
+        "timestamp": null
+      },
+      {
+        "source": "cybersleuth:Timestamped record",
+        "target": "cybersleuth:Message from unknown sender",
+        "type": "shared_entity",
+        "connection_type": "shared_entity",
+        "description": "Both observations reference the same filename 'doc_008.pdf'.",
+        "confidence": 0.9,
+        "evidence_ids": [
+          "IN-CYBER-006-E001",
+          "IN-CYBER-006-E004"
+        ],
+        "timestamp": "2022-11-23T13:28:00+00:00"
+      },
+      {
+        "source": "cybersleuth:Timestamped record",
+        "target": "cybersleuth:Message from unknown sender",
+        "type": "shared_entity",
+        "connection_type": "shared_entity",
+        "description": "Both observations reference the same filename 'doc_008.pdf'.",
+        "confidence": 0.9,
+        "evidence_ids": [
+          "IN-CYBER-006-E001",
+          "IN-CYBER-006-E005"
+        ],
+        "timestamp": "2022-11-23T13:28:00+00:00"
+      },
+      {
+        "source": "cybersleuth:Message from unknown sender",
+        "target": "cybersleuth:Message from unknown sender",
+        "type": "shared_entity",
+        "connection_type": "shared_entity",
+        "description": "Both observations reference the same filename 'doc_008.pdf'.",
+        "confidence": 0.9,
+        "evidence_ids": [
+          "IN-CYBER-006-E004",
+          "IN-CYBER-006-E005"
+        ],
+        "timestamp": null
+      },
+      {
+        "source": "cybersleuth:Timestamped record",
+        "target": "cybersleuth:Message from unknown sender",
+        "type": "shared_entity",
+        "connection_type": "shared_entity",
+        "description": "Both observations reference the same filename 'doc_009.pdf'.",
+        "confidence": 0.9,
+        "evidence_ids": [
+          "IN-CYBER-006-E001",
+          "IN-CYBER-006-E004"
+        ],
+        "timestamp": "2022-11-23T13:39:00+00:00"
+      },
+      {
+        "source": "cybersleuth:Timestamped record",
+        "target": "cybersleuth:Message from unknown sender",
+        "type": "shared_entity",
+        "connection_type": "shared_entity",
+        "description": "Both observations reference the same filename 'doc_009.pdf'.",
+        "confidence": 0.9,
+        "evidence_ids": [
+          "IN-CYBER-006-E001",
+          "IN-CYBER-006-E005"
+        ],
+        "timestamp": "2022-11-23T13:39:00+00:00"
+      },
+      {
+        "source": "cybersleuth:Message from unknown sender",
+        "target": "cybersleuth:Message from unknown sender",
+        "type": "shared_entity",
+        "connection_type": "shared_entity",
+        "description": "Both observations reference the same filename 'doc_009.pdf'.",
+        "confidence": 0.9,
+        "evidence_ids": [
+          "IN-CYBER-006-E004",
+          "IN-CYBER-006-E005"
+        ],
+        "timestamp": null
+      },
+      {
+        "source": "cybersleuth:Timestamped record",
+        "target": "cybersleuth:Timestamped record",
+        "type": "shared_entity",
+        "connection_type": "shared_entity",
+        "description": "Both observations reference the same ip '203.0.113.77'.",
+        "confidence": 0.9,
+        "evidence_ids": [
+          "IN-CYBER-006-E001",
+          "IN-CYBER-006-E002"
+        ],
+        "timestamp": "2022-11-23T14:00:00+00:00"
+      },
+      {
+        "source": "cybersleuth:Timestamped record",
+        "target": "cybersleuth:Ip addresses found",
+        "type": "shared_entity",
+        "connection_type": "shared_entity",
+        "description": "Both observations reference the same ip '203.0.113.77'.",
+        "confidence": 0.9,
+        "evidence_ids": [
+          "IN-CYBER-006-E001",
+          "IN-CYBER-006-E008"
+        ],
+        "timestamp": "2022-11-23T14:00:00+00:00"
+      },
+      {
+        "source": "cybersleuth:Timestamped record",
+        "target": "cybersleuth:Ip addresses found",
+        "type": "shared_entity",
+        "connection_type": "shared_entity",
+        "description": "Both observations reference the same ip '203.0.113.77'.",
+        "confidence": 0.9,
+        "evidence_ids": [
+          "IN-CYBER-006-E002",
+          "IN-CYBER-006-E008"
+        ],
+        "timestamp": "2022-11-23T13:00:00+00:00"
+      },
+      {
+        "source": "cybersleuth:Message from unknown sender",
+        "target": "cybersleuth:Message from unknown sender",
+        "type": "shared_entity",
+        "connection_type": "shared_entity",
+        "description": "Both observations reference the same sha256 'df0fe2d550626894906c7593e380504b053c96fc40a5b3fa223d20bdca7f8d2d'.",
+        "confidence": 0.9,
+        "evidence_ids": [
+          "IN-CYBER-006-E004",
+          "IN-CYBER-006-E005"
+        ],
+        "timestamp": null
+      },
+      {
+        "source": "cybersleuth:Message from unknown sender",
+        "target": "cybersleuth:Message from unknown sender",
+        "type": "shared_entity",
+        "connection_type": "shared_entity",
+        "description": "Both observations reference the same sha256 'cd72ce4b9122222ec475020aa2d14e806b4260fa2ddc0ec7c713fb7136b4ba8f'.",
+        "confidence": 0.9,
+        "evidence_ids": [
+          "IN-CYBER-006-E004",
+          "IN-CYBER-006-E005"
+        ],
+        "timestamp": null
+      }
+    ],
+    "graph": {
+      "nodes": [
+        {
+          "id": "IN-CYBER-006-E001",
+          "type": "evidence",
+          "label": "server_logs.log",
+          "count": 1,
+          "module": null
+        },
+        {
+          "id": "IN-CYBER-006-E002",
+          "type": "evidence",
+          "label": "firewall_events.log",
+          "count": 1,
+          "module": null
+        },
+        {
+          "id": "IN-CYBER-006-E003",
+          "type": "evidence",
+          "label": "synthetic_ransom_note.txt",
+          "count": 1,
+          "module": null
+        },
+        {
+          "id": "IN-CYBER-006-E004",
+          "type": "evidence",
+          "label": "file_integrity_before.csv",
+          "count": 1,
+          "module": null
+        },
+        {
+          "id": "IN-CYBER-006-E005",
+          "type": "evidence",
+          "label": "file_integrity_after.csv",
+          "count": 1,
+          "module": null
+        },
+        {
+          "id": "IN-CYBER-006-E006",
+          "type": "evidence",
+          "label": "encrypted_file_metadata.json",
+          "count": 1,
+          "module": null
+        },
+        {
+          "id": "IN-CYBER-006-E007",
+          "type": "evidence",
+          "label": "backup_verification.json",
+          "count": 1,
+          "module": null
+        },
+        {
+          "id": "IN-CYBER-006-E008",
+          "type": "evidence",
+          "label": "incident_timeline.json",
+          "count": 1,
+          "module": null
+        },
+        {
+          "id": "IN-CYBER-006-E009",
+          "type": "evidence",
+          "label": "investigator_notes.txt",
+          "count": 1,
+          "module": null
+        },
+        {
+          "id": "event:server_logs.log:Timestamped record",
+          "type": "event",
+          "label": "Timestamped record",
+          "count": 30,
+          "module": "cybersleuth"
+        },
+        {
+          "id": "event:cybersleuth:Ip addresses found",
+          "type": "event",
+          "label": "Ip addresses found",
+          "count": 5,
+          "module": "cybersleuth"
+        },
+        {
+          "id": "event:cybersleuth:Phone numbers found",
+          "type": "event",
+          "label": "Phone numbers found",
+          "count": 7,
+          "module": "cybersleuth"
+        },
+        {
+          "id": "event:cybersleuth:NER unavailable",
+          "type": "event",
+          "label": "NER unavailable",
+          "count": 9,
+          "module": "cybersleuth"
+        },
+        {
+          "id": "event:cybersleuth:Artefact structure",
+          "type": "event",
+          "label": "Artefact structure",
+          "count": 9,
+          "module": "cybersleuth"
+        },
+        {
+          "id": "event:firewall_events.log:Timestamped record",
+          "type": "event",
+          "label": "Timestamped record",
+          "count": 14,
+          "module": "cybersleuth"
+        },
+        {
+          "id": "event:synthetic_ransom_note.txt (csv):Message from unknown sender",
+          "type": "event",
+          "label": "Message from unknown sender",
+          "count": 4,
+          "module": "cybersleuth"
+        },
+        {
+          "id": "event:file_integrity_before.csv (csv):Message from unknown sender",
+          "type": "event",
+          "label": "Message from unknown sender",
+          "count": 11,
+          "module": "cybersleuth"
+        },
+        {
+          "id": "event:cybersleuth:Sha256 found",
+          "type": "event",
+          "label": "Sha256 found",
+          "count": 2,
+          "module": "cybersleuth"
+        },
+        {
+          "id": "event:file_integrity_after.csv (csv):Message from unknown sender",
+          "type": "event",
+          "label": "Message from unknown sender",
+          "count": 11,
+          "module": "cybersleuth"
+        },
+        {
+          "id": "event:cybersleuth:No timestamps detected",
+          "type": "event",
+          "label": "No timestamps detected",
+          "count": 1,
+          "module": "cybersleuth"
+        },
+        {
+          "id": "event:backup_verification.json:Timestamped record",
+          "type": "event",
+          "label": "Timestamped record",
+          "count": 6,
+          "module": "cybersleuth"
+        },
+        {
+          "id": "event:incident_timeline.json:Timestamped record",
+          "type": "event",
+          "label": "Timestamped record",
+          "count": 5,
+          "module": "cybersleuth"
+        },
+        {
+          "id": "event:investigator_notes.txt (csv):Message from unknown sender",
+          "type": "event",
+          "label": "Message from unknown sender",
+          "count": 4,
+          "module": "cybersleuth"
+        },
+        {
+          "id": "event:cybersleuth:Timestamped record",
+          "type": "event",
+          "label": "Timestamped record",
+          "count": 27,
+          "module": "cybersleuth"
+        },
+        {
+          "id": "event:cybersleuth:Message from unknown sender",
+          "type": "event",
+          "label": "Message from unknown sender",
+          "count": 44,
+          "module": "cybersleuth"
+        }
+      ],
+      "edges": [
+        {
+          "source": "IN-CYBER-006-E001",
+          "target": "event:cybersleuth:Timestamped record",
+          "type": "origin",
+          "weight": 1,
+          "label": "produced"
+        },
+        {
+          "source": "IN-CYBER-006-E001",
+          "target": "event:cybersleuth:Phone numbers found",
+          "type": "origin",
+          "weight": 1,
+          "label": "produced"
+        },
+        {
+          "source": "IN-CYBER-006-E008",
+          "target": "event:cybersleuth:Timestamped record",
+          "type": "origin",
+          "weight": 1,
+          "label": "produced"
+        },
+        {
+          "source": "IN-CYBER-006-E008",
+          "target": "event:cybersleuth:Phone numbers found",
+          "type": "origin",
+          "weight": 1,
+          "label": "produced"
+        },
+        {
+          "source": "event:cybersleuth:Timestamped record",
+          "target": "event:cybersleuth:Phone numbers found",
+          "type": "shared_entity",
+          "weight": 0.9,
+          "label": "Both observations reference the same ip '10.20.3.0'."
+        },
+        {
+          "source": "IN-CYBER-006-E001",
+          "target": "event:cybersleuth:Message from unknown sender",
+          "type": "origin",
+          "weight": 1,
+          "label": "produced"
+        },
+        {
+          "source": "IN-CYBER-006-E004",
+          "target": "event:cybersleuth:Timestamped record",
+          "type": "origin",
+          "weight": 1,
+          "label": "produced"
+        },
+        {
+          "source": "IN-CYBER-006-E004",
+          "target": "event:cybersleuth:Message from unknown sender",
+          "type": "origin",
+          "weight": 1,
+          "label": "produced"
+        },
+        {
+          "source": "event:cybersleuth:Timestamped record",
+          "target": "event:cybersleuth:Message from unknown sender",
+          "type": "shared_entity",
+          "weight": 0.9,
+          "label": "Both observations reference the same filename 'doc_000.pdf'."
+        },
+        {
+          "source": "IN-CYBER-006-E005",
+          "target": "event:cybersleuth:Timestamped record",
+          "type": "origin",
+          "weight": 1,
+          "label": "produced"
+        },
+        {
+          "source": "IN-CYBER-006-E005",
+          "target": "event:cybersleuth:Message from unknown sender",
+          "type": "origin",
+          "weight": 1,
+          "label": "produced"
+        },
+        {
+          "source": "event:cybersleuth:Message from unknown sender",
+          "target": "event:cybersleuth:Message from unknown sender",
+          "type": "shared_entity",
+          "weight": 0.9,
+          "label": "Both observations reference the same filename 'doc_000.pdf'."
+        },
+        {
+          "source": "IN-CYBER-006-E002",
+          "target": "event:cybersleuth:Timestamped record",
+          "type": "origin",
+          "weight": 1,
+          "label": "produced"
+        },
+        {
+          "source": "event:cybersleuth:Timestamped record",
+          "target": "event:cybersleuth:Timestamped record",
+          "type": "shared_entity",
+          "weight": 0.9,
+          "label": "Both observations reference the same ip '10.20.3.99'."
+        },
+        {
+          "source": "IN-CYBER-006-E001",
+          "target": "event:cybersleuth:Ip addresses found",
+          "type": "origin",
+          "weight": 1,
+          "label": "produced"
+        },
+        {
+          "source": "IN-CYBER-006-E008",
+          "target": "event:cybersleuth:Ip addresses found",
+          "type": "origin",
+          "weight": 1,
+          "label": "produced"
+        },
+        {
+          "source": "event:cybersleuth:Timestamped record",
+          "target": "event:cybersleuth:Ip addresses found",
+          "type": "shared_entity",
+          "weight": 0.9,
+          "label": "Both observations reference the same ip '203.0.113.77'."
+        },
+        {
+          "source": "IN-CYBER-006-E002",
+          "target": "event:cybersleuth:Ip addresses found",
+          "type": "origin",
+          "weight": 1,
+          "label": "produced"
+        }
+      ]
+    },
+    "totalConnections": 37,
+    "total_events": 115,
+    "explanation": null
+  }
+}

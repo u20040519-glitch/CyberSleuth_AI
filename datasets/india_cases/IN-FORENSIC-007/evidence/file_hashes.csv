@@ -1,0 +1,4 @@
+file,sha256,expected_relation
+original_sample.png,53003aea8c2a07a4799b84e1f4dedd1d17073fcef98af59c3c1d78dac3081f1a,clean synthetic scene
+modified_sample.png,6b939993c7f8a73e24e424e2eda0c8888045b58a7200f729c10d7da26594bbe3,"copy-move: source region pasted at offset (+60,+45)"
+SYNTHETIC EDUCATIONAL EVIDENCE — NOT ORIGINAL CASE EXHIBIT,,

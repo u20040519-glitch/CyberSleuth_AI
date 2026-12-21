@@ -1,0 +1,19 @@
+{
+  "synthetic_notice": "SYNTHETIC EDUCATIONAL EVIDENCE — NOT ORIGINAL CASE EXHIBIT",
+  "case_id": "IN-FORENSIC-008",
+  "recovered_artifacts": [
+    {
+      "path": "/Users/synth/.Trash/old-schedule.pdf",
+      "recovery_method": "filesystem slack scan (simulated)",
+      "content_summary": "placeholder text for deletion-recovery exercise",
+      "reliability": "low - synthetic"
+    },
+    {
+      "path": "/Users/synth/Library/Mail/.synth-index",
+      "recovery_method": "index remnant (simulated)",
+      "content_summary": "message-id remnant synth-001",
+      "reliability": "medium - synthetic"
+    }
+  ],
+  "notice": "SYNTHETIC EDUCATIONAL EVIDENCE — NOT ORIGINAL CASE EXHIBIT"
+}

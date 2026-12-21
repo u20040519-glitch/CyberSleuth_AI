@@ -1,0 +1,9 @@
+# SYNTHETIC EDUCATIONAL EVIDENCE — NOT ORIGINAL CASE EXHIBIT
+
+SYNTHETIC RANSOM-NOTE STYLE FILE - FOR LOG-TEXTURE EXERCISES ONLY
+
+THIS IS NOT A REAL RANSOM NOTE. It contains no payment instructions, no wallet addresses and no executable content.
+
+Your files have been renamed with a .locked extension in this simulation. Restore from backup and report the incident per your organisation's policy.
+
+Purpose: give the text-analysis engine realistic short-note texture to classify.

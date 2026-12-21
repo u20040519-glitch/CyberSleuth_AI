@@ -1,0 +1,29 @@
+{
+  "synthetic_notice": "SYNTHETIC EDUCATIONAL EVIDENCE — NOT ORIGINAL CASE EXHIBIT",
+  "case_id": "IN-FORENSIC-010",
+  "videos": [
+    {
+      "file": "synthetic_cctv.mp4",
+      "codec": "mp4v",
+      "fps": 10,
+      "width": 320,
+      "height": 240,
+      "frames": 40,
+      "duration_s": 4.0,
+      "sha256": "ae6988a599b72bb7875294eb23029ab69b791396de11005d40d25654a5caee10",
+      "notice_embedded": true
+    },
+    {
+      "file": "synthetic_dashcam.mp4",
+      "codec": "mp4v",
+      "fps": 10,
+      "width": 320,
+      "height": 240,
+      "frames": 30,
+      "duration_s": 3.0,
+      "sha256": "a23b04f40b06a803553f02df22a31179de2a71c3ea43e3187788af0dea26173e",
+      "notice_embedded": true
+    }
+  ],
+  "disclaimer": "Both videos are computer-generated scenes created for this exercise. They are NOT the original accident CCTV or dashcam footage."
+}

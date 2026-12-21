@@ -1,0 +1,26 @@
+{
+  "synthetic_notice": "SYNTHETIC EDUCATIONAL EVIDENCE — NOT ORIGINAL CASE EXHIBIT",
+  "case_id": "IN-CYBER-001",
+  "network_indicators": {
+    "ips": [
+      "198.51.100.20",
+      "198.51.100.21",
+      "198.51.100.22",
+      "198.51.100.23",
+      "198.51.100.24",
+      "203.0.113.40",
+      "203.0.113.41",
+      "203.0.113.42",
+      "203.0.113.43"
+    ],
+    "domains": [
+      "update-swift-portal.invalid",
+      "secure-bankauth.invalid"
+    ],
+    "ports": [
+      102,
+      443
+    ],
+    "note": "Documentation-range IPs (RFC 5737) and .invalid domains - deliberately non-routable synthetic indicators."
+  }
+}

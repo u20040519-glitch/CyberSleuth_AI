@@ -1,0 +1,37 @@
+{
+  "case_id": "IN-CYBER-006",
+  "disclaimer": "SYNTHETIC EDUCATIONAL EVIDENCE — NOT ORIGINAL CASE EXHIBIT",
+  "VERIFIED_PUBLIC_FACTS": [
+    "AIIMS Delhi servers were hit by a ransomware attack in November 2022 as publicly reported.",
+    "The attack disrupted hospital server services and was investigated by authorities."
+  ],
+  "SYNTHETIC_TRAINING_EVIDENCE": [
+    "server_logs.log",
+    "firewall_events.log",
+    "synthetic_ransom_note.txt",
+    "file_integrity_before.csv",
+    "file_integrity_after.csv",
+    "encrypted_file_metadata.json",
+    "backup_verification.json",
+    "incident_timeline.json",
+    "investigator_notes.txt"
+  ],
+  "SIMULATED_ANALYSIS_RESULTS": [],
+  "EXPECTED_TEST_RESULTS": [
+    {
+      "module": "cybersleuth",
+      "expectation": "before/after comparison yields exactly 8 SHA-256 mismatches."
+    },
+    {
+      "module": "cybersleuth",
+      "expectation": "server log contains a contiguous 12-event rename burst and 6 egress events."
+    },
+    {
+      "module": "cybersleuth",
+      "expectation": "backup verification: 4 restorable, 2 flagged."
+    }
+  ],
+  "limitations": [
+    "No malware sample, no real indicators, no attacker identity or ransom figure is present."
+  ]
+}

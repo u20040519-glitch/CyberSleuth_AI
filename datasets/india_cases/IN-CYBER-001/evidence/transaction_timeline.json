@@ -1,0 +1,27 @@
+{
+  "synthetic_notice": "SYNTHETIC EDUCATIONAL EVIDENCE — NOT ORIGINAL CASE EXHIBIT",
+  "case_id": "IN-CYBER-001",
+  "timeline": [
+    {
+      "timestamp": "2018-08-11T02:10:00Z",
+      "event": "SWIFT outward remittance burst begins (18 transfers, shared reference pattern)",
+      "correlation_ref": "SWFT-2018-0811-A"
+    },
+    {
+      "timestamp": "2018-08-11T03:05:00Z",
+      "event": "Firewall allows repeated sessions from 198.51.100.0/29 to SWIFT gateway",
+      "correlation_ref": "SWIFT-GW-allow"
+    },
+    {
+      "timestamp": "2018-08-11T03:22:00Z",
+      "event": "ATM cash withdrawal bursts begin across 4 synthetic locations",
+      "correlation_ref": "ATMSW-20180811-0"
+    },
+    {
+      "timestamp": "2018-08-11T04:40:00Z",
+      "event": "Withdrawal attempts start hitting per-card limits (resp=51)",
+      "correlation_ref": "ATMSW-20180811-1"
+    }
+  ],
+  "note": "SYNTHETIC EDUCATIONAL EVIDENCE — NOT ORIGINAL CASE EXHIBIT"
+}

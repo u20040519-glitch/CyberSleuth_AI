@@ -1,0 +1,21 @@
+{
+  "synthetic_notice": "SYNTHETIC EDUCATIONAL EVIDENCE — NOT ORIGINAL CASE EXHIBIT",
+  "case_id": "IN-FORENSIC-008",
+  "messages": [
+    {
+      "message_id": "<synth-001@educational-simulation.invalid>",
+      "from": "synth-a@synthetic-person.invalid",
+      "to": "synth-b@synthetic-person.invalid",
+      "date": "2012-04-20T12:00:00+05:30",
+      "subject": "trip plans (synthetic)"
+    },
+    {
+      "message_id": "<synth-002@educational-simulation.invalid>",
+      "from": "synth-b@synthetic-person.invalid",
+      "to": "synth-a@synthetic-person.invalid",
+      "date": "2012-04-23T17:30:00+05:30",
+      "subject": "re: trip plans (synthetic)"
+    }
+  ],
+  "notice": "SYNTHETIC EDUCATIONAL EVIDENCE — NOT ORIGINAL CASE EXHIBIT"
+}

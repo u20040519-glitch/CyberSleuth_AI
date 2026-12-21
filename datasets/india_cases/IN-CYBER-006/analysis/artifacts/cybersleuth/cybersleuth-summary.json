@@ -1,0 +1,10 @@
+{
+  "records": {
+    "structure": "csv",
+    "chat_records": 4,
+    "senders": [],
+    "timeline_events": 4,
+    "lines": 10
+  },
+  "ner": {}
+}

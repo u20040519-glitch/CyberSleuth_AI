@@ -1,0 +1,44 @@
+{
+  "synthetic_notice": "SYNTHETIC EDUCATIONAL EVIDENCE — NOT ORIGINAL CASE EXHIBIT",
+  "case_id": "IN-FORENSIC-008",
+  "chain_of_custody": [
+    {
+      "item": "SYNTH-DEV-08",
+      "events": [
+        {
+          "ts": "2012-05-01T10:00:00+05:30",
+          "action": "seized",
+          "handler": "SYNTH-EXAMINER-03"
+        },
+        {
+          "ts": "2012-05-01T12:00:00+05:30",
+          "action": "imaged",
+          "handler": "SYNTH-EXAMINER-03",
+          "hash": "c762aee733f0078f9dbd05fdb44c55b0bea531f92e485cdf73586fc51c5be90a"
+        },
+        {
+          "ts": "2012-05-02T09:00:00+05:30",
+          "action": "analysis-handover",
+          "handler": "SYNTH-EXAMINER-04"
+        }
+      ]
+    },
+    {
+      "item": "LAPTOP-08",
+      "events": [
+        {
+          "ts": "2012-05-03T14:00:00+05:30",
+          "action": "seized",
+          "handler": "SYNTH-EXAMINER-04"
+        },
+        {
+          "ts": "2012-05-03T16:30:00+05:30",
+          "action": "imaged",
+          "handler": "SYNTH-EXAMINER-04",
+          "hash": "38b1ed5c96df8c8ede73c596ed87f00118cc235e43b15beea88686a21d40a7b9"
+        }
+      ]
+    }
+  ],
+  "notice": "SYNTHETIC EDUCATIONAL EVIDENCE — NOT ORIGINAL CASE EXHIBIT"
+}

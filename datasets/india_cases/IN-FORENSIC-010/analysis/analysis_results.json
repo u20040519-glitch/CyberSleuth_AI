@@ -1,0 +1,1944 @@
+{
+  "case_id": "IN-FORENSIC-010",
+  "generated_at": "2026-12-21T09:00:20.498437+00:00",
+  "generator": "scripts/run_case_engines.py",
+  "disclaimer": "ACTUAL ENGINE OUTPUT from the existing CyberSleuth/Synora forensic modules. SYNTHETIC_TRAINING_EVIDENCE inputs; results describe only the synthetic corpus.",
+  "runs": [
+    {
+      "evidence_id": "IN-FORENSIC-010-E003",
+      "filename": "video_metadata.json",
+      "relative_path": "evidence/video_metadata.json",
+      "module": "cybersleuth",
+      "ran_at": "2026-12-21T09:00:18.670749+00:00",
+      "status": "completed",
+      "module_result": {
+        "module": "cybersleuth",
+        "status": "completed",
+        "reason": null,
+        "summary": "video_metadata.json: structure=json, 0 timeline events, 2 regex entities, 0 NER examples.",
+        "confidence_score": null,
+        "filename": "video_metadata.json",
+        "sha256": "0d9c8e924b67cfb2ed803691d6cab74a2f68665fdca9608012b3f2be0328c3f1",
+        "mime": "application/json",
+        "dimensions": null,
+        "findings": [
+          {
+            "label": "Sha256 found",
+            "detail": "2 unique sha256 in the artefact: a23b04f40b06a803553f02df22a31179de2a71c3ea43e3187788af0dea26173e, ae6988a599b72bb7875294eb23029ab69b791396de11005d40d25654a5caee10",
+            "method": "measured",
+            "severity": "info",
+            "value": {
+              "count": 2,
+              "examples": [
+                "a23b04f40b06a803553f02df22a31179de2a71c3ea43e3187788af0dea26173e",
+                "ae6988a599b72bb7875294eb23029ab69b791396de11005d40d25654a5caee10"
+              ]
+            }
+          },
+          {
+            "label": "NER unavailable",
+            "detail": "Named-entity recognition did not run: No module named 'spacy'. Regex extraction is unaffected.",
+            "method": "measured",
+            "severity": "warning",
+            "value": {
+              "error": "No module named 'spacy'"
+            }
+          },
+          {
+            "label": "Artefact structure",
+            "detail": "Detected structure: json. 0 structured record(s), 0 timeline event(s), 0 distinct sender(s), 30 line(s).",
+            "method": "measured",
+            "severity": "info",
+            "value": {
+              "structure": "json",
+              "chat_records": 0,
+              "senders": [],
+              "timeline_events": 0,
+              "lines": 30
+            }
+          },
+          {
+            "label": "No timestamps detected",
+            "detail": "No ISO/EU/WhatsApp-style timestamps were found; the correlation engine will have nothing to anchor on for this artefact.",
+            "method": "measured",
+            "severity": "warning",
+            "value": {}
+          }
+        ],
+        "timeline": [],
+        "metadata": {
+          "truncated": false,
+          "bytes": 868,
+          "structure": "json",
+          "regex_entities": {
+            "emails": [],
+            "urls": [],
+            "ip_addresses": [],
+            "phone_numbers": [],
+            "sha256": [
+              "a23b04f40b06a803553f02df22a31179de2a71c3ea43e3187788af0dea26173e",
+              "ae6988a599b72bb7875294eb23029ab69b791396de11005d40d25654a5caee10"
+            ]
+          },
+          "regex_counts": {
+            "emails": 0,
+            "urls": 0,
+            "ip_addresses": 0,
+            "phone_numbers": 0,
+            "sha256": 2
+          },
+          "ner": {
+            "entities": {},
+            "error": "No module named 'spacy'",
+            "model": null
+          },
+          "records": {
+            "structure": "json",
+            "chat_records": 0,
+            "senders": [],
+            "timeline_events": 0,
+            "lines": 30
+          }
+        },
+        "derived_files": [
+          {
+            "name": "cybersleuth-summary.json",
+            "path": "C:\\Users\\Nona\\Desktop\\cybersleuth-ai-local\\backend\\datasets\\india_cases\\IN-FORENSIC-010\\analysis\\artifacts\\cybersleuth\\cybersleuth-summary.json",
+            "kind": "summary"
+          }
+        ]
+      },
+      "finding_count": 4
+    },
+    {
+      "evidence_id": "IN-FORENSIC-010-E004",
+      "filename": "timestamp_comparison.csv",
+      "relative_path": "evidence/timestamp_comparison.csv",
+      "module": "cybersleuth",
+      "ran_at": "2026-12-21T09:00:18.672552+00:00",
+      "status": "completed",
+      "module_result": {
+        "module": "cybersleuth",
+        "status": "completed",
+        "reason": null,
+        "summary": "timestamp_comparison.csv: structure=csv, 5 timeline events, 2 regex entities, 0 NER examples.",
+        "confidence_score": null,
+        "filename": "timestamp_comparison.csv",
+        "sha256": "762323e897ca3d228e46a2ae12ee4c53286f07bf37f95542ca2b111ec9c07367",
+        "mime": "text/csv",
+        "dimensions": null,
+        "findings": [
+          {
+            "label": "Phone numbers found",
+            "detail": "2 unique phone numbers in the artefact: 2024-05-19, 2024-05-19 07",
+            "method": "measured",
+            "severity": "info",
+            "value": {
+              "count": 2,
+              "examples": [
+                "2024-05-19",
+                "2024-05-19 07"
+              ]
+            }
+          },
+          {
+            "label": "NER unavailable",
+            "detail": "Named-entity recognition did not run: No module named 'spacy'. Regex extraction is unaffected.",
+            "method": "measured",
+            "severity": "warning",
+            "value": {
+              "error": "No module named 'spacy'"
+            }
+          },
+          {
+            "label": "Artefact structure",
+            "detail": "Detected structure: csv. 5 structured record(s), 5 timeline event(s), 0 distinct sender(s), 7 line(s).",
+            "method": "measured",
+            "severity": "info",
+            "value": {
+              "structure": "csv",
+              "chat_records": 5,
+              "senders": [],
+              "timeline_events": 5,
+              "lines": 7
+            }
+          }
+        ],
+        "timeline": [
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "timestamp_comparison.csv (csv)",
+            "details": "unknown sender: source=synthetic_cctv.mp4; timestamp_text=2024-05-19 07:10:00 SYNTHETIC; frame_index=0; expected_wall_clock=2024-05-19T07:10:00+05:30; delta_s=0",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "timestamp_comparison.csv (csv)",
+            "details": "unknown sender: source=synthetic_cctv.mp4; timestamp_text=2024-05-19 07:10:08 SYNTHETIC; frame_index=8; expected_wall_clock=2024-05-19T07:10:08+05:30; delta_s=0",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "timestamp_comparison.csv (csv)",
+            "details": "unknown sender: source=synthetic_cctv.mp4; timestamp_text=2024-05-19 07:10:16 SYNTHETIC; frame_index=16; expected_wall_clock=2024-05-19T07:10:16+05:30; delta_s=0",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "timestamp_comparison.csv (csv)",
+            "details": "unknown sender: source=synthetic_dashcam.mp4; timestamp_text=no burned-in clock; frame_index=-; expected_wall_clock=unknown; delta_s=N/A",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "timestamp_comparison.csv (csv)",
+            "details": "unknown sender: source=SYNTHETIC EDUCATIONAL EVIDENCE — NOT ORIGINAL CASE EXHIBIT",
+            "confidence": null
+          }
+        ],
+        "metadata": {
+          "truncated": false,
+          "bytes": 426,
+          "structure": "csv",
+          "regex_entities": {
+            "emails": [],
+            "urls": [],
+            "ip_addresses": [],
+            "phone_numbers": [
+              "2024-05-19",
+              "2024-05-19 07"
+            ],
+            "sha256": []
+          },
+          "regex_counts": {
+            "emails": 0,
+            "urls": 0,
+            "ip_addresses": 0,
+            "phone_numbers": 2,
+            "sha256": 0
+          },
+          "ner": {
+            "entities": {},
+            "error": "No module named 'spacy'",
+            "model": null
+          },
+          "records": {
+            "structure": "csv",
+            "chat_records": 5,
+            "senders": [],
+            "timeline_events": 5,
+            "lines": 7
+          }
+        },
+        "derived_files": [
+          {
+            "name": "cybersleuth-summary.json",
+            "path": "C:\\Users\\Nona\\Desktop\\cybersleuth-ai-local\\backend\\datasets\\india_cases\\IN-FORENSIC-010\\analysis\\artifacts\\cybersleuth\\cybersleuth-summary.json",
+            "kind": "summary"
+          }
+        ]
+      },
+      "finding_count": 3
+    },
+    {
+      "evidence_id": "IN-FORENSIC-010-E006",
+      "filename": "vehicle_evidence_inventory.csv",
+      "relative_path": "evidence/vehicle_evidence_inventory.csv",
+      "module": "cybersleuth",
+      "ran_at": "2026-12-21T09:00:18.675187+00:00",
+      "status": "completed",
+      "module_result": {
+        "module": "cybersleuth",
+        "status": "completed",
+        "reason": null,
+        "summary": "vehicle_evidence_inventory.csv: structure=csv, 5 timeline events, 0 regex entities, 0 NER examples.",
+        "confidence_score": null,
+        "filename": "vehicle_evidence_inventory.csv",
+        "sha256": "d332452e8ef5d836d7cc6f156adde838e4121b43fcf6249347c7554c805d0a35",
+        "mime": "text/csv",
+        "dimensions": null,
+        "findings": [
+          {
+            "label": "NER unavailable",
+            "detail": "Named-entity recognition did not run: No module named 'spacy'. Regex extraction is unaffected.",
+            "method": "measured",
+            "severity": "warning",
+            "value": {
+              "error": "No module named 'spacy'"
+            }
+          },
+          {
+            "label": "Artefact structure",
+            "detail": "Detected structure: csv. 5 structured record(s), 5 timeline event(s), 0 distinct sender(s), 7 line(s).",
+            "method": "measured",
+            "severity": "info",
+            "value": {
+              "structure": "csv",
+              "chat_records": 5,
+              "senders": [],
+              "timeline_events": 5,
+              "lines": 7
+            }
+          }
+        ],
+        "timeline": [
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "vehicle_evidence_inventory.csv (csv)",
+            "details": "unknown sender: item_id=VEH-01; item_desc=Synthetic vehicle record (no real registration); source=generated; status=placeholder",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "vehicle_evidence_inventory.csv (csv)",
+            "details": "unknown sender: item_id=VEH-02; item_desc=synthetic_cctv.mp4; source=generated; status=collected",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "vehicle_evidence_inventory.csv (csv)",
+            "details": "unknown sender: item_id=VEH-03; item_desc=synthetic_dashcam.mp4; source=generated; status=collected",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "vehicle_evidence_inventory.csv (csv)",
+            "details": "unknown sender: item_id=VEH-04; item_desc=extracted_frames (5 JPEGs); source=derived; status=derived-from-VEH-02",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "vehicle_evidence_inventory.csv (csv)",
+            "details": "unknown sender: item_id=SYNTHETIC EDUCATIONAL EVIDENCE — NOT ORIGINAL CASE EXHIBIT",
+            "confidence": null
+          }
+        ],
+        "metadata": {
+          "truncated": false,
+          "bytes": 336,
+          "structure": "csv",
+          "regex_entities": {
+            "emails": [],
+            "urls": [],
+            "ip_addresses": [],
+            "phone_numbers": [],
+            "sha256": []
+          },
+          "regex_counts": {
+            "emails": 0,
+            "urls": 0,
+            "ip_addresses": 0,
+            "phone_numbers": 0,
+            "sha256": 0
+          },
+          "ner": {
+            "entities": {},
+            "error": "No module named 'spacy'",
+            "model": null
+          },
+          "records": {
+            "structure": "csv",
+            "chat_records": 5,
+            "senders": [],
+            "timeline_events": 5,
+            "lines": 7
+          }
+        },
+        "derived_files": [
+          {
+            "name": "cybersleuth-summary.json",
+            "path": "C:\\Users\\Nona\\Desktop\\cybersleuth-ai-local\\backend\\datasets\\india_cases\\IN-FORENSIC-010\\analysis\\artifacts\\cybersleuth\\cybersleuth-summary.json",
+            "kind": "summary"
+          }
+        ]
+      },
+      "finding_count": 2
+    },
+    {
+      "evidence_id": "IN-FORENSIC-010-E007",
+      "filename": "video_chain_of_custody.json",
+      "relative_path": "evidence/video_chain_of_custody.json",
+      "module": "cybersleuth",
+      "ran_at": "2026-12-21T09:00:18.679036+00:00",
+      "status": "completed",
+      "module_result": {
+        "module": "cybersleuth",
+        "status": "completed",
+        "reason": null,
+        "summary": "video_chain_of_custody.json: structure=json, 5 timeline events, 3 regex entities, 0 NER examples.",
+        "confidence_score": null,
+        "filename": "video_chain_of_custody.json",
+        "sha256": "a02d8955f7452776bddf100471e52a59aad2e7ae3e088cd8a11a9f26043510f9",
+        "mime": "application/json",
+        "dimensions": null,
+        "findings": [
+          {
+            "label": "Phone numbers found",
+            "detail": "1 unique phone numbers in the artefact: 2026-01-15",
+            "method": "measured",
+            "severity": "info",
+            "value": {
+              "count": 1,
+              "examples": [
+                "2026-01-15"
+              ]
+            }
+          },
+          {
+            "label": "Sha256 found",
+            "detail": "2 unique sha256 in the artefact: a23b04f40b06a803553f02df22a31179de2a71c3ea43e3187788af0dea26173e, ae6988a599b72bb7875294eb23029ab69b791396de11005d40d25654a5caee10",
+            "method": "measured",
+            "severity": "info",
+            "value": {
+              "count": 2,
+              "examples": [
+                "a23b04f40b06a803553f02df22a31179de2a71c3ea43e3187788af0dea26173e",
+                "ae6988a599b72bb7875294eb23029ab69b791396de11005d40d25654a5caee10"
+              ]
+            }
+          },
+          {
+            "label": "NER unavailable",
+            "detail": "Named-entity recognition did not run: No module named 'spacy'. Regex extraction is unaffected.",
+            "method": "measured",
+            "severity": "warning",
+            "value": {
+              "error": "No module named 'spacy'"
+            }
+          },
+          {
+            "label": "Artefact structure",
+            "detail": "Detected structure: json. 0 structured record(s), 5 timeline event(s), 0 distinct sender(s), 46 line(s).",
+            "method": "measured",
+            "severity": "info",
+            "value": {
+              "structure": "json",
+              "chat_records": 0,
+              "senders": [],
+              "timeline_events": 5,
+              "lines": 46
+            }
+          }
+        ],
+        "timeline": [
+          {
+            "timestamp": "2026-01-15T09:00:00+00:00",
+            "label": "Timestamped record",
+            "source": "video_chain_of_custody.json",
+            "details": "\"ts\": \"2026-01-15T09:00:00+00:00\",",
+            "confidence": null
+          },
+          {
+            "timestamp": "2026-01-15T09:00:00+00:00",
+            "label": "Timestamped record",
+            "source": "video_chain_of_custody.json",
+            "details": "\"ts\": \"2026-01-15T09:00:00+00:00\",",
+            "confidence": null
+          },
+          {
+            "timestamp": "2026-01-15T09:00:00+00:00",
+            "label": "Timestamped record",
+            "source": "video_chain_of_custody.json",
+            "details": "\"ts\": \"2026-01-15T09:00:00+00:00\",",
+            "confidence": null
+          },
+          {
+            "timestamp": "2026-01-15T09:00:00+00:00",
+            "label": "Timestamped record",
+            "source": "video_chain_of_custody.json",
+            "details": "\"ts\": \"2026-01-15T09:00:00+00:00\",",
+            "confidence": null
+          },
+          {
+            "timestamp": "2026-01-15T09:00:00+00:00",
+            "label": "Timestamped record",
+            "source": "video_chain_of_custody.json",
+            "details": "\"ts\": \"2026-01-15T09:00:00+00:00\",",
+            "confidence": null
+          }
+        ],
+        "metadata": {
+          "truncated": false,
+          "bytes": 1311,
+          "structure": "json",
+          "regex_entities": {
+            "emails": [],
+            "urls": [],
+            "ip_addresses": [],
+            "phone_numbers": [
+              "2026-01-15"
+            ],
+            "sha256": [
+              "a23b04f40b06a803553f02df22a31179de2a71c3ea43e3187788af0dea26173e",
+              "ae6988a599b72bb7875294eb23029ab69b791396de11005d40d25654a5caee10"
+            ]
+          },
+          "regex_counts": {
+            "emails": 0,
+            "urls": 0,
+            "ip_addresses": 0,
+            "phone_numbers": 1,
+            "sha256": 2
+          },
+          "ner": {
+            "entities": {},
+            "error": "No module named 'spacy'",
+            "model": null
+          },
+          "records": {
+            "structure": "json",
+            "chat_records": 0,
+            "senders": [],
+            "timeline_events": 5,
+            "lines": 46
+          }
+        },
+        "derived_files": [
+          {
+            "name": "cybersleuth-summary.json",
+            "path": "C:\\Users\\Nona\\Desktop\\cybersleuth-ai-local\\backend\\datasets\\india_cases\\IN-FORENSIC-010\\analysis\\artifacts\\cybersleuth\\cybersleuth-summary.json",
+            "kind": "summary"
+          }
+        ]
+      },
+      "finding_count": 4
+    },
+    {
+      "evidence_id": "IN-FORENSIC-010-E008",
+      "filename": "investigator_notes.txt",
+      "relative_path": "evidence/investigator_notes.txt",
+      "module": "cybersleuth",
+      "ran_at": "2026-12-21T09:00:18.681898+00:00",
+      "status": "completed",
+      "module_result": {
+        "module": "cybersleuth",
+        "status": "completed",
+        "reason": null,
+        "summary": "investigator_notes.txt: structure=csv, 5 timeline events, 0 regex entities, 0 NER examples.",
+        "confidence_score": null,
+        "filename": "investigator_notes.txt",
+        "sha256": "b545d44d67d1874eec290755cc7c455bc56578bd28814acf23e81af6fa8c2d95",
+        "mime": "text/plain",
+        "dimensions": null,
+        "findings": [
+          {
+            "label": "NER unavailable",
+            "detail": "Named-entity recognition did not run: No module named 'spacy'. Regex extraction is unaffected.",
+            "method": "measured",
+            "severity": "warning",
+            "value": {
+              "error": "No module named 'spacy'"
+            }
+          },
+          {
+            "label": "Artefact structure",
+            "detail": "Detected structure: csv. 5 structured record(s), 5 timeline event(s), 0 distinct sender(s), 12 line(s).",
+            "method": "measured",
+            "severity": "info",
+            "value": {
+              "structure": "csv",
+              "chat_records": 5,
+              "senders": [],
+              "timeline_events": 5,
+              "lines": 12
+            }
+          }
+        ],
+        "timeline": [
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "investigator_notes.txt (csv)",
+            "details": "unknown sender: # SYNTHETIC EDUCATIONAL EVIDENCE — NOT ORIGINAL CASE EXHIBIT=INVESTIGATOR NOTES",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "investigator_notes.txt (csv)",
+            "details": "unknown sender: # SYNTHETIC EDUCATIONAL EVIDENCE — NOT ORIGINAL CASE EXHIBIT=Public record: the May 2024 Pune Porsche crash case is widely reported; legal proceedings and alleg…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "investigator_notes.txt (csv)",
+            "details": "unknown sender: # SYNTHETIC EDUCATIONAL EVIDENCE — NOT ORIGINAL CASE EXHIBIT=The videos in this pack are COMPUTER-GENERATED scenes created specifically for this educational sim…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "investigator_notes.txt (csv)",
+            "details": "unknown sender: # SYNTHETIC EDUCATIONAL EVIDENCE — NOT ORIGINAL CASE EXHIBIT=Limitation: the application has no dedicated video-forensics engine. Video exhibits are validated b…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "investigator_notes.txt (csv)",
+            "details": "unknown sender: # SYNTHETIC EDUCATIONAL EVIDENCE — NOT ORIGINAL CASE EXHIBIT=Analytical tasks: verify both MP4 containers decode and match video_metadata.json hashes; None=[' e…",
+            "confidence": null
+          }
+        ],
+        "metadata": {
+          "truncated": false,
+          "bytes": 948,
+          "structure": "csv",
+          "regex_entities": {
+            "emails": [],
+            "urls": [],
+            "ip_addresses": [],
+            "phone_numbers": [],
+            "sha256": []
+          },
+          "regex_counts": {
+            "emails": 0,
+            "urls": 0,
+            "ip_addresses": 0,
+            "phone_numbers": 0,
+            "sha256": 0
+          },
+          "ner": {
+            "entities": {},
+            "error": "No module named 'spacy'",
+            "model": null
+          },
+          "records": {
+            "structure": "csv",
+            "chat_records": 5,
+            "senders": [],
+            "timeline_events": 5,
+            "lines": 12
+          }
+        },
+        "derived_files": [
+          {
+            "name": "cybersleuth-summary.json",
+            "path": "C:\\Users\\Nona\\Desktop\\cybersleuth-ai-local\\backend\\datasets\\india_cases\\IN-FORENSIC-010\\analysis\\artifacts\\cybersleuth\\cybersleuth-summary.json",
+            "kind": "summary"
+          }
+        ]
+      },
+      "finding_count": 2
+    },
+    {
+      "evidence_id": "IN-FORENSIC-010-E009",
+      "filename": "frame_001.jpg",
+      "relative_path": "evidence/extracted_frames/frame_001.jpg",
+      "module": "deeptrace",
+      "ran_at": "2026-12-21T09:00:18.684309+00:00",
+      "status": "completed",
+      "module_result": {
+        "module": "deeptrace",
+        "status": "completed",
+        "reason": null,
+        "summary": "9 findings across 6 checks (3 warning, 0 critical); manipulation evidence score 0.38.",
+        "confidence_score": 0.3836,
+        "filename": "frame_001.jpg",
+        "sha256": "5d4ffb5a80786d8ca1f8828bad5dae68c1c481e18c295f536a70075a6ee0d46a",
+        "mime": "image/jpeg",
+        "dimensions": "320x240",
+        "findings": [
+          {
+            "label": "EXIF metadata absent",
+            "detail": "The file carries no EXIF block. Metadata is normally written by the capture device, so its absence is consistent with a re-save, a screenshot or a deliberate metadata strip. This is an observation, not proof of editing.",
+            "method": "measured",
+            "severity": "warning",
+            "value": {
+              "exif_present": false
+            }
+          },
+          {
+            "label": "Error Level Analysis",
+            "detail": "Recompressed at JPEG quality 95. Error map mean 0.416, standard deviation 0.536, peak 5. The hottest 32x32 region sits at x=16, y=161 with a mean error of 1.346 (3.24x the image average). A region that stands far above the average usually indicates content that was encoded separately from the rest of the frame.",
+            "method": "measured",
+            "severity": "warning",
+            "value": {
+              "quality": 95,
+              "mean_error": 0.4158,
+              "std_error": 0.5362,
+              "peak_region": {
+                "x": 16,
+                "y": 161,
+                "size": 32,
+                "mean_error": 1.346
+              },
+              "peak_contrast": 3.237
+            }
+          },
+          {
+            "label": "Noise residual profile",
+            "detail": "The high-pass residual standard deviation over the whole frame is 16.857. Only 0 pixels are flat enough to isolate a sensor noise floor (200 are required), so the flat region estimate was skipped.",
+            "method": "measured",
+            "severity": "info",
+            "value": {
+              "global_residual_std": 16.8575
+            }
+          },
+          {
+            "label": "Block-wise noise deviation",
+            "detail": "66 of 1200 8x8 blocks have a residual standard deviation outside the robust noise band [10.952, 16.766] around the median 13.859. Blocks that differ this much usually carry different encoding or synthesis history from their neighbours.",
+            "method": "measured",
+            "severity": "warning",
+            "value": {
+              "outlier_blocks": 66,
+              "total_blocks": 1200,
+              "noise_band": [
+                10.952,
+                16.7661
+              ]
+            }
+          },
+          {
+            "label": "JPEG block grid",
+            "detail": "Mean gradient across 8x8 block edges is 1.016x the gradient across other edges (columns 0.9882x, rows 1.043x). A ratio near 1.0 means no visible compression grid; a ratio clearly above 1.1 is the classic signature of a JPEG compressed or re-compressed image.",
+            "method": "measured",
+            "severity": "info",
+            "value": {
+              "column_ratio": 0.9882,
+              "row_ratio": 1.0434,
+              "block_ratio": 1.0158
+            }
+          },
+          {
+            "label": "Duplicated regions (copy-move)",
+            "detail": "68625 blocks were hashed over the 320x240 px working copy, 2124 candidate pairs were checked against the pixels and none of them matched; 1 hash buckets were skipped because they describe an ambiguous flat area.",
+            "method": "heuristic",
+            "severity": "info",
+            "value": {
+              "duplicates": [],
+              "count": 0
+            }
+          },
+          {
+            "label": "Image dimensions",
+            "detail": "The image is 320 x 240 px with an aspect ratio of 1.3333.",
+            "method": "measured",
+            "severity": "info",
+            "value": {
+              "width": 320,
+              "height": 240,
+              "aspect_ratio": 1.3333
+            }
+          },
+          {
+            "label": "Aspect ratio",
+            "detail": "The aspect ratio 1.3333 matches 4:3 (compact camera), so the frame has not obviously been re-framed.",
+            "method": "measured",
+            "severity": "info",
+            "value": "4:3 (compact camera)"
+          },
+          {
+            "label": "Resize check inconclusive",
+            "detail": "The EXIF block does not record the original pixel dimensions, so whether the image was resized after capture cannot be established from the file alone.",
+            "method": "measured",
+            "severity": "info",
+            "value": null
+          }
+        ],
+        "timeline": [],
+        "metadata": {
+          "ela": {
+            "quality": 95,
+            "mean_error": 0.4158,
+            "std_error": 0.5362,
+            "max_error": 4.6667,
+            "peak_region": {
+              "x": 16,
+              "y": 161,
+              "size": 32,
+              "mean_error": 1.346
+            },
+            "peak_contrast": 3.237
+          },
+          "noise": {
+            "global_residual_std": 16.8575,
+            "flat_residual_std": null,
+            "block_noise_outliers": 66,
+            "block_count": 1200,
+            "block_noise_median": 13.859
+          },
+          "block_grid": {
+            "column_ratio": 0.9882,
+            "row_ratio": 1.0434,
+            "block_ratio": 1.0158
+          },
+          "copy_move": {
+            "blocks_hashed": 68625,
+            "candidate_pairs": 2124,
+            "ambiguous_buckets": 1,
+            "confirmed_duplicates": 0
+          },
+          "format": "JPEG",
+          "mode": "RGB",
+          "exif_present": false,
+          "exif_tag_count": 0,
+          "make": null,
+          "model": null,
+          "software": null,
+          "orientation": null,
+          "gps": null,
+          "exif_tags": {},
+          "width": 320,
+          "height": 240,
+          "aspect_ratio": 1.3333,
+          "analysis_scale": 1.0
+        },
+        "derived_files": [
+          {
+            "name": "thumbnail.png",
+            "path": "C:\\Users\\Nona\\Desktop\\cybersleuth-ai-local\\backend\\datasets\\india_cases\\IN-FORENSIC-010\\analysis\\artifacts\\deeptrace\\thumbnail.png",
+            "kind": "thumbnail"
+          },
+          {
+            "name": "ela_heatmap.png",
+            "path": "C:\\Users\\Nona\\Desktop\\cybersleuth-ai-local\\backend\\datasets\\india_cases\\IN-FORENSIC-010\\analysis\\artifacts\\deeptrace\\ela_heatmap.png",
+            "kind": "ela"
+          },
+          {
+            "name": "noise_residual.png",
+            "path": "C:\\Users\\Nona\\Desktop\\cybersleuth-ai-local\\backend\\datasets\\india_cases\\IN-FORENSIC-010\\analysis\\artifacts\\deeptrace\\noise_residual.png",
+            "kind": "noise"
+          }
+        ]
+      },
+      "finding_count": 9
+    },
+    {
+      "evidence_id": "IN-FORENSIC-010-E010",
+      "filename": "frame_002.jpg",
+      "relative_path": "evidence/extracted_frames/frame_002.jpg",
+      "module": "deeptrace",
+      "ran_at": "2026-12-21T09:00:19.021708+00:00",
+      "status": "completed",
+      "module_result": {
+        "module": "deeptrace",
+        "status": "completed",
+        "reason": null,
+        "summary": "9 findings across 6 checks (3 warning, 0 critical); manipulation evidence score 0.40.",
+        "confidence_score": 0.3979,
+        "filename": "frame_002.jpg",
+        "sha256": "c5f486b3de8cebaf1d0ad599c790586db0b41b727d3d57a220d85d2be3c0e44a",
+        "mime": "image/jpeg",
+        "dimensions": "320x240",
+        "findings": [
+          {
+            "label": "EXIF metadata absent",
+            "detail": "The file carries no EXIF block. Metadata is normally written by the capture device, so its absence is consistent with a re-save, a screenshot or a deliberate metadata strip. This is an observation, not proof of editing.",
+            "method": "measured",
+            "severity": "warning",
+            "value": {
+              "exif_present": false
+            }
+          },
+          {
+            "label": "Error Level Analysis",
+            "detail": "Recompressed at JPEG quality 95. Error map mean 0.435, standard deviation 0.567, peak 7. The hottest 32x32 region sits at x=65, y=161 with a mean error of 1.508 (3.47x the image average). A region that stands far above the average usually indicates content that was encoded separately from the rest of the frame.",
+            "method": "measured",
+            "severity": "warning",
+            "value": {
+              "quality": 95,
+              "mean_error": 0.4352,
+              "std_error": 0.5672,
+              "peak_region": {
+                "x": 65,
+                "y": 161,
+                "size": 32,
+                "mean_error": 1.5085
+              },
+              "peak_contrast": 3.466
+            }
+          },
+          {
+            "label": "Noise residual profile",
+            "detail": "The high-pass residual standard deviation over the whole frame is 16.911. Only 0 pixels are flat enough to isolate a sensor noise floor (200 are required), so the flat region estimate was skipped.",
+            "method": "measured",
+            "severity": "info",
+            "value": {
+              "global_residual_std": 16.9111
+            }
+          },
+          {
+            "label": "Block-wise noise deviation",
+            "detail": "75 of 1200 8x8 blocks have a residual standard deviation outside the robust noise band [11.010, 16.837] around the median 13.923. Blocks that differ this much usually carry different encoding or synthesis history from their neighbours.",
+            "method": "measured",
+            "severity": "warning",
+            "value": {
+              "outlier_blocks": 75,
+              "total_blocks": 1200,
+              "noise_band": [
+                11.0097,
+                16.837
+              ]
+            }
+          },
+          {
+            "label": "JPEG block grid",
+            "detail": "Mean gradient across 8x8 block edges is 1.005x the gradient across other edges (columns 0.98x, rows 1.029x). A ratio near 1.0 means no visible compression grid; a ratio clearly above 1.1 is the classic signature of a JPEG compressed or re-compressed image.",
+            "method": "measured",
+            "severity": "info",
+            "value": {
+              "column_ratio": 0.98,
+              "row_ratio": 1.0294,
+              "block_ratio": 1.0047
+            }
+          },
+          {
+            "label": "Duplicated regions (copy-move)",
+            "detail": "68625 blocks were hashed over the 320x240 px working copy, 4840 candidate pairs were checked against the pixels and none of them matched; 1 hash buckets were skipped because they describe an ambiguous flat area.",
+            "method": "heuristic",
+            "severity": "info",
+            "value": {
+              "duplicates": [],
+              "count": 0
+            }
+          },
+          {
+            "label": "Image dimensions",
+            "detail": "The image is 320 x 240 px with an aspect ratio of 1.3333.",
+            "method": "measured",
+            "severity": "info",
+            "value": {
+              "width": 320,
+              "height": 240,
+              "aspect_ratio": 1.3333
+            }
+          },
+          {
+            "label": "Aspect ratio",
+            "detail": "The aspect ratio 1.3333 matches 4:3 (compact camera), so the frame has not obviously been re-framed.",
+            "method": "measured",
+            "severity": "info",
+            "value": "4:3 (compact camera)"
+          },
+          {
+            "label": "Resize check inconclusive",
+            "detail": "The EXIF block does not record the original pixel dimensions, so whether the image was resized after capture cannot be established from the file alone.",
+            "method": "measured",
+            "severity": "info",
+            "value": null
+          }
+        ],
+        "timeline": [],
+        "metadata": {
+          "ela": {
+            "quality": 95,
+            "mean_error": 0.4352,
+            "std_error": 0.5672,
+            "max_error": 6.6667,
+            "peak_region": {
+              "x": 65,
+              "y": 161,
+              "size": 32,
+              "mean_error": 1.5085
+            },
+            "peak_contrast": 3.466
+          },
+          "noise": {
+            "global_residual_std": 16.9111,
+            "flat_residual_std": null,
+            "block_noise_outliers": 75,
+            "block_count": 1200,
+            "block_noise_median": 13.9233
+          },
+          "block_grid": {
+            "column_ratio": 0.98,
+            "row_ratio": 1.0294,
+            "block_ratio": 1.0047
+          },
+          "copy_move": {
+            "blocks_hashed": 68625,
+            "candidate_pairs": 4840,
+            "ambiguous_buckets": 1,
+            "confirmed_duplicates": 0
+          },
+          "format": "JPEG",
+          "mode": "RGB",
+          "exif_present": false,
+          "exif_tag_count": 0,
+          "make": null,
+          "model": null,
+          "software": null,
+          "orientation": null,
+          "gps": null,
+          "exif_tags": {},
+          "width": 320,
+          "height": 240,
+          "aspect_ratio": 1.3333,
+          "analysis_scale": 1.0
+        },
+        "derived_files": [
+          {
+            "name": "thumbnail.png",
+            "path": "C:\\Users\\Nona\\Desktop\\cybersleuth-ai-local\\backend\\datasets\\india_cases\\IN-FORENSIC-010\\analysis\\artifacts\\deeptrace\\thumbnail.png",
+            "kind": "thumbnail"
+          },
+          {
+            "name": "ela_heatmap.png",
+            "path": "C:\\Users\\Nona\\Desktop\\cybersleuth-ai-local\\backend\\datasets\\india_cases\\IN-FORENSIC-010\\analysis\\artifacts\\deeptrace\\ela_heatmap.png",
+            "kind": "ela"
+          },
+          {
+            "name": "noise_residual.png",
+            "path": "C:\\Users\\Nona\\Desktop\\cybersleuth-ai-local\\backend\\datasets\\india_cases\\IN-FORENSIC-010\\analysis\\artifacts\\deeptrace\\noise_residual.png",
+            "kind": "noise"
+          }
+        ]
+      },
+      "finding_count": 9
+    },
+    {
+      "evidence_id": "IN-FORENSIC-010-E011",
+      "filename": "frame_003.jpg",
+      "relative_path": "evidence/extracted_frames/frame_003.jpg",
+      "module": "deeptrace",
+      "ran_at": "2026-12-21T09:00:19.379040+00:00",
+      "status": "completed",
+      "module_result": {
+        "module": "deeptrace",
+        "status": "completed",
+        "reason": null,
+        "summary": "9 findings across 6 checks (3 warning, 0 critical); manipulation evidence score 0.38.",
+        "confidence_score": 0.3849,
+        "filename": "frame_003.jpg",
+        "sha256": "b4ddfc7b06c56b725dc661ecc45ecfb9b53d168bffdd69595609eb67d02d28e4",
+        "mime": "image/jpeg",
+        "dimensions": "320x240",
+        "findings": [
+          {
+            "label": "EXIF metadata absent",
+            "detail": "The file carries no EXIF block. Metadata is normally written by the capture device, so its absence is consistent with a re-save, a screenshot or a deliberate metadata strip. This is an observation, not proof of editing.",
+            "method": "measured",
+            "severity": "warning",
+            "value": {
+              "exif_present": false
+            }
+          },
+          {
+            "label": "Error Level Analysis",
+            "detail": "Recompressed at JPEG quality 95. Error map mean 0.433, standard deviation 0.566, peak 5. The hottest 32x32 region sits at x=130, y=160 with a mean error of 1.411 (3.26x the image average). A region that stands far above the average usually indicates content that was encoded separately from the rest of the frame.",
+            "method": "measured",
+            "severity": "warning",
+            "value": {
+              "quality": 95,
+              "mean_error": 0.4331,
+              "std_error": 0.5655,
+              "peak_region": {
+                "x": 130,
+                "y": 160,
+                "size": 32,
+                "mean_error": 1.4111
+              },
+              "peak_contrast": 3.258
+            }
+          },
+          {
+            "label": "Noise residual profile",
+            "detail": "The high-pass residual standard deviation over the whole frame is 16.747. Only 0 pixels are flat enough to isolate a sensor noise floor (200 are required), so the flat region estimate was skipped.",
+            "method": "measured",
+            "severity": "info",
+            "value": {
+              "global_residual_std": 16.7474
+            }
+          },
+          {
+            "label": "Block-wise noise deviation",
+            "detail": "74 of 1200 8x8 blocks have a residual standard deviation outside the robust noise band [11.018, 16.665] around the median 13.841. Blocks that differ this much usually carry different encoding or synthesis history from their neighbours.",
+            "method": "measured",
+            "severity": "warning",
+            "value": {
+              "outlier_blocks": 74,
+              "total_blocks": 1200,
+              "noise_band": [
+                11.0182,
+                16.6647
+              ]
+            }
+          },
+          {
+            "label": "JPEG block grid",
+            "detail": "Mean gradient across 8x8 block edges is 1.019x the gradient across other edges (columns 0.9839x, rows 1.053x). A ratio near 1.0 means no visible compression grid; a ratio clearly above 1.1 is the classic signature of a JPEG compressed or re-compressed image.",
+            "method": "measured",
+            "severity": "info",
+            "value": {
+              "column_ratio": 0.9839,
+              "row_ratio": 1.0532,
+              "block_ratio": 1.0186
+            }
+          },
+          {
+            "label": "Duplicated regions (copy-move)",
+            "detail": "68625 blocks were hashed over the 320x240 px working copy, 5697 candidate pairs were checked against the pixels and none of them matched; 1 hash buckets were skipped because they describe an ambiguous flat area.",
+            "method": "heuristic",
+            "severity": "info",
+            "value": {
+              "duplicates": [],
+              "count": 0
+            }
+          },
+          {
+            "label": "Image dimensions",
+            "detail": "The image is 320 x 240 px with an aspect ratio of 1.3333.",
+            "method": "measured",
+            "severity": "info",
+            "value": {
+              "width": 320,
+              "height": 240,
+              "aspect_ratio": 1.3333
+            }
+          },
+          {
+            "label": "Aspect ratio",
+            "detail": "The aspect ratio 1.3333 matches 4:3 (compact camera), so the frame has not obviously been re-framed.",
+            "method": "measured",
+            "severity": "info",
+            "value": "4:3 (compact camera)"
+          },
+          {
+            "label": "Resize check inconclusive",
+            "detail": "The EXIF block does not record the original pixel dimensions, so whether the image was resized after capture cannot be established from the file alone.",
+            "method": "measured",
+            "severity": "info",
+            "value": null
+          }
+        ],
+        "timeline": [],
+        "metadata": {
+          "ela": {
+            "quality": 95,
+            "mean_error": 0.4331,
+            "std_error": 0.5655,
+            "max_error": 5.3333,
+            "peak_region": {
+              "x": 130,
+              "y": 160,
+              "size": 32,
+              "mean_error": 1.4111
+            },
+            "peak_contrast": 3.258
+          },
+          "noise": {
+            "global_residual_std": 16.7474,
+            "flat_residual_std": null,
+            "block_noise_outliers": 74,
+            "block_count": 1200,
+            "block_noise_median": 13.8414
+          },
+          "block_grid": {
+            "column_ratio": 0.9839,
+            "row_ratio": 1.0532,
+            "block_ratio": 1.0186
+          },
+          "copy_move": {
+            "blocks_hashed": 68625,
+            "candidate_pairs": 5697,
+            "ambiguous_buckets": 1,
+            "confirmed_duplicates": 0
+          },
+          "format": "JPEG",
+          "mode": "RGB",
+          "exif_present": false,
+          "exif_tag_count": 0,
+          "make": null,
+          "model": null,
+          "software": null,
+          "orientation": null,
+          "gps": null,
+          "exif_tags": {},
+          "width": 320,
+          "height": 240,
+          "aspect_ratio": 1.3333,
+          "analysis_scale": 1.0
+        },
+        "derived_files": [
+          {
+            "name": "thumbnail.png",
+            "path": "C:\\Users\\Nona\\Desktop\\cybersleuth-ai-local\\backend\\datasets\\india_cases\\IN-FORENSIC-010\\analysis\\artifacts\\deeptrace\\thumbnail.png",
+            "kind": "thumbnail"
+          },
+          {
+            "name": "ela_heatmap.png",
+            "path": "C:\\Users\\Nona\\Desktop\\cybersleuth-ai-local\\backend\\datasets\\india_cases\\IN-FORENSIC-010\\analysis\\artifacts\\deeptrace\\ela_heatmap.png",
+            "kind": "ela"
+          },
+          {
+            "name": "noise_residual.png",
+            "path": "C:\\Users\\Nona\\Desktop\\cybersleuth-ai-local\\backend\\datasets\\india_cases\\IN-FORENSIC-010\\analysis\\artifacts\\deeptrace\\noise_residual.png",
+            "kind": "noise"
+          }
+        ]
+      },
+      "finding_count": 9
+    },
+    {
+      "evidence_id": "IN-FORENSIC-010-E012",
+      "filename": "frame_004.jpg",
+      "relative_path": "evidence/extracted_frames/frame_004.jpg",
+      "module": "deeptrace",
+      "ran_at": "2026-12-21T09:00:19.742590+00:00",
+      "status": "completed",
+      "module_result": {
+        "module": "deeptrace",
+        "status": "completed",
+        "reason": null,
+        "summary": "9 findings across 6 checks (3 warning, 0 critical); manipulation evidence score 0.40.",
+        "confidence_score": 0.3993,
+        "filename": "frame_004.jpg",
+        "sha256": "dc8bb7fc6a4cb60910c35e61a84af74eabb2fa6445854832fb4f05679974e8f6",
+        "mime": "image/jpeg",
+        "dimensions": "320x240",
+        "findings": [
+          {
+            "label": "EXIF metadata absent",
+            "detail": "The file carries no EXIF block. Metadata is normally written by the capture device, so its absence is consistent with a re-save, a screenshot or a deliberate metadata strip. This is an observation, not proof of editing.",
+            "method": "measured",
+            "severity": "warning",
+            "value": {
+              "exif_present": false
+            }
+          },
+          {
+            "label": "Error Level Analysis",
+            "detail": "Recompressed at JPEG quality 95. Error map mean 0.433, standard deviation 0.566, peak 7. The hottest 32x32 region sits at x=209, y=161 with a mean error of 1.511 (3.49x the image average). A region that stands far above the average usually indicates content that was encoded separately from the rest of the frame.",
+            "method": "measured",
+            "severity": "warning",
+            "value": {
+              "quality": 95,
+              "mean_error": 0.4332,
+              "std_error": 0.5656,
+              "peak_region": {
+                "x": 209,
+                "y": 161,
+                "size": 32,
+                "mean_error": 1.5107
+              },
+              "peak_contrast": 3.488
+            }
+          },
+          {
+            "label": "Noise residual profile",
+            "detail": "The high-pass residual standard deviation over the whole frame is 16.817. Only 0 pixels are flat enough to isolate a sensor noise floor (200 are required), so the flat region estimate was skipped.",
+            "method": "measured",
+            "severity": "info",
+            "value": {
+              "global_residual_std": 16.8172
+            }
+          },
+          {
+            "label": "Block-wise noise deviation",
+            "detail": "94 of 1200 8x8 blocks have a residual standard deviation outside the robust noise band [11.274, 16.466] around the median 13.870. Blocks that differ this much usually carry different encoding or synthesis history from their neighbours.",
+            "method": "measured",
+            "severity": "warning",
+            "value": {
+              "outlier_blocks": 94,
+              "total_blocks": 1200,
+              "noise_band": [
+                11.2741,
+                16.4661
+              ]
+            }
+          },
+          {
+            "label": "JPEG block grid",
+            "detail": "Mean gradient across 8x8 block edges is 1.006x the gradient across other edges (columns 0.9663x, rows 1.047x). A ratio near 1.0 means no visible compression grid; a ratio clearly above 1.1 is the classic signature of a JPEG compressed or re-compressed image.",
+            "method": "measured",
+            "severity": "info",
+            "value": {
+              "column_ratio": 0.9663,
+              "row_ratio": 1.0466,
+              "block_ratio": 1.0064
+            }
+          },
+          {
+            "label": "Duplicated regions (copy-move)",
+            "detail": "68625 blocks were hashed over the 320x240 px working copy, 6067 candidate pairs were checked against the pixels and none of them matched; 1 hash buckets were skipped because they describe an ambiguous flat area.",
+            "method": "heuristic",
+            "severity": "info",
+            "value": {
+              "duplicates": [],
+              "count": 0
+            }
+          },
+          {
+            "label": "Image dimensions",
+            "detail": "The image is 320 x 240 px with an aspect ratio of 1.3333.",
+            "method": "measured",
+            "severity": "info",
+            "value": {
+              "width": 320,
+              "height": 240,
+              "aspect_ratio": 1.3333
+            }
+          },
+          {
+            "label": "Aspect ratio",
+            "detail": "The aspect ratio 1.3333 matches 4:3 (compact camera), so the frame has not obviously been re-framed.",
+            "method": "measured",
+            "severity": "info",
+            "value": "4:3 (compact camera)"
+          },
+          {
+            "label": "Resize check inconclusive",
+            "detail": "The EXIF block does not record the original pixel dimensions, so whether the image was resized after capture cannot be established from the file alone.",
+            "method": "measured",
+            "severity": "info",
+            "value": null
+          }
+        ],
+        "timeline": [],
+        "metadata": {
+          "ela": {
+            "quality": 95,
+            "mean_error": 0.4332,
+            "std_error": 0.5656,
+            "max_error": 6.6667,
+            "peak_region": {
+              "x": 209,
+              "y": 161,
+              "size": 32,
+              "mean_error": 1.5107
+            },
+            "peak_contrast": 3.488
+          },
+          "noise": {
+            "global_residual_std": 16.8172,
+            "flat_residual_std": null,
+            "block_noise_outliers": 94,
+            "block_count": 1200,
+            "block_noise_median": 13.8701
+          },
+          "block_grid": {
+            "column_ratio": 0.9663,
+            "row_ratio": 1.0466,
+            "block_ratio": 1.0064
+          },
+          "copy_move": {
+            "blocks_hashed": 68625,
+            "candidate_pairs": 6067,
+            "ambiguous_buckets": 1,
+            "confirmed_duplicates": 0
+          },
+          "format": "JPEG",
+          "mode": "RGB",
+          "exif_present": false,
+          "exif_tag_count": 0,
+          "make": null,
+          "model": null,
+          "software": null,
+          "orientation": null,
+          "gps": null,
+          "exif_tags": {},
+          "width": 320,
+          "height": 240,
+          "aspect_ratio": 1.3333,
+          "analysis_scale": 1.0
+        },
+        "derived_files": [
+          {
+            "name": "thumbnail.png",
+            "path": "C:\\Users\\Nona\\Desktop\\cybersleuth-ai-local\\backend\\datasets\\india_cases\\IN-FORENSIC-010\\analysis\\artifacts\\deeptrace\\thumbnail.png",
+            "kind": "thumbnail"
+          },
+          {
+            "name": "ela_heatmap.png",
+            "path": "C:\\Users\\Nona\\Desktop\\cybersleuth-ai-local\\backend\\datasets\\india_cases\\IN-FORENSIC-010\\analysis\\artifacts\\deeptrace\\ela_heatmap.png",
+            "kind": "ela"
+          },
+          {
+            "name": "noise_residual.png",
+            "path": "C:\\Users\\Nona\\Desktop\\cybersleuth-ai-local\\backend\\datasets\\india_cases\\IN-FORENSIC-010\\analysis\\artifacts\\deeptrace\\noise_residual.png",
+            "kind": "noise"
+          }
+        ]
+      },
+      "finding_count": 9
+    },
+    {
+      "evidence_id": "IN-FORENSIC-010-E013",
+      "filename": "frame_005.jpg",
+      "relative_path": "evidence/extracted_frames/frame_005.jpg",
+      "module": "deeptrace",
+      "ran_at": "2026-12-21T09:00:20.110604+00:00",
+      "status": "completed",
+      "module_result": {
+        "module": "deeptrace",
+        "status": "completed",
+        "reason": null,
+        "summary": "9 findings across 6 checks (3 warning, 0 critical); manipulation evidence score 0.42.",
+        "confidence_score": 0.4161,
+        "filename": "frame_005.jpg",
+        "sha256": "e65f624a112ec12697361acab888ce26e649f0811af830cdf9f82aeea76c0a03",
+        "mime": "image/jpeg",
+        "dimensions": "320x240",
+        "findings": [
+          {
+            "label": "EXIF metadata absent",
+            "detail": "The file carries no EXIF block. Metadata is normally written by the capture device, so its absence is consistent with a re-save, a screenshot or a deliberate metadata strip. This is an observation, not proof of editing.",
+            "method": "measured",
+            "severity": "warning",
+            "value": {
+              "exif_present": false
+            }
+          },
+          {
+            "label": "Error Level Analysis",
+            "detail": "Recompressed at JPEG quality 95. Error map mean 0.433, standard deviation 0.569, peak 6. The hottest 32x32 region sits at x=319, y=160 with a mean error of 1.626 (3.76x the image average). A region that stands far above the average usually indicates content that was encoded separately from the rest of the frame.",
+            "method": "measured",
+            "severity": "warning",
+            "value": {
+              "quality": 95,
+              "mean_error": 0.4327,
+              "std_error": 0.5689,
+              "peak_region": {
+                "x": 319,
+                "y": 160,
+                "size": 32,
+                "mean_error": 1.626
+              },
+              "peak_contrast": 3.758
+            }
+          },
+          {
+            "label": "Noise residual profile",
+            "detail": "The high-pass residual standard deviation over the whole frame is 16.844. Only 0 pixels are flat enough to isolate a sensor noise floor (200 are required), so the flat region estimate was skipped.",
+            "method": "measured",
+            "severity": "info",
+            "value": {
+              "global_residual_std": 16.844
+            }
+          },
+          {
+            "label": "Block-wise noise deviation",
+            "detail": "64 of 1200 8x8 blocks have a residual standard deviation outside the robust noise band [10.778, 16.950] around the median 13.864. Blocks that differ this much usually carry different encoding or synthesis history from their neighbours.",
+            "method": "measured",
+            "severity": "warning",
+            "value": {
+              "outlier_blocks": 64,
+              "total_blocks": 1200,
+              "noise_band": [
+                10.7782,
+                16.9498
+              ]
+            }
+          },
+          {
+            "label": "JPEG block grid",
+            "detail": "Mean gradient across 8x8 block edges is 1.012x the gradient across other edges (columns 0.972x, rows 1.052x). A ratio near 1.0 means no visible compression grid; a ratio clearly above 1.1 is the classic signature of a JPEG compressed or re-compressed image.",
+            "method": "measured",
+            "severity": "info",
+            "value": {
+              "column_ratio": 0.972,
+              "row_ratio": 1.0524,
+              "block_ratio": 1.0122
+            }
+          },
+          {
+            "label": "Duplicated regions (copy-move)",
+            "detail": "68625 blocks were hashed over the 320x240 px working copy, 5174 candidate pairs were checked against the pixels and none of them matched; 1 hash buckets were skipped because they describe an ambiguous flat area.",
+            "method": "heuristic",
+            "severity": "info",
+            "value": {
+              "duplicates": [],
+              "count": 0
+            }
+          },
+          {
+            "label": "Image dimensions",
+            "detail": "The image is 320 x 240 px with an aspect ratio of 1.3333.",
+            "method": "measured",
+            "severity": "info",
+            "value": {
+              "width": 320,
+              "height": 240,
+              "aspect_ratio": 1.3333
+            }
+          },
+          {
+            "label": "Aspect ratio",
+            "detail": "The aspect ratio 1.3333 matches 4:3 (compact camera), so the frame has not obviously been re-framed.",
+            "method": "measured",
+            "severity": "info",
+            "value": "4:3 (compact camera)"
+          },
+          {
+            "label": "Resize check inconclusive",
+            "detail": "The EXIF block does not record the original pixel dimensions, so whether the image was resized after capture cannot be established from the file alone.",
+            "method": "measured",
+            "severity": "info",
+            "value": null
+          }
+        ],
+        "timeline": [],
+        "metadata": {
+          "ela": {
+            "quality": 95,
+            "mean_error": 0.4327,
+            "std_error": 0.5689,
+            "max_error": 5.6667,
+            "peak_region": {
+              "x": 319,
+              "y": 160,
+              "size": 32,
+              "mean_error": 1.626
+            },
+            "peak_contrast": 3.758
+          },
+          "noise": {
+            "global_residual_std": 16.844,
+            "flat_residual_std": null,
+            "block_noise_outliers": 64,
+            "block_count": 1200,
+            "block_noise_median": 13.864
+          },
+          "block_grid": {
+            "column_ratio": 0.972,
+            "row_ratio": 1.0524,
+            "block_ratio": 1.0122
+          },
+          "copy_move": {
+            "blocks_hashed": 68625,
+            "candidate_pairs": 5174,
+            "ambiguous_buckets": 1,
+            "confirmed_duplicates": 0
+          },
+          "format": "JPEG",
+          "mode": "RGB",
+          "exif_present": false,
+          "exif_tag_count": 0,
+          "make": null,
+          "model": null,
+          "software": null,
+          "orientation": null,
+          "gps": null,
+          "exif_tags": {},
+          "width": 320,
+          "height": 240,
+          "aspect_ratio": 1.3333,
+          "analysis_scale": 1.0
+        },
+        "derived_files": [
+          {
+            "name": "thumbnail.png",
+            "path": "C:\\Users\\Nona\\Desktop\\cybersleuth-ai-local\\backend\\datasets\\india_cases\\IN-FORENSIC-010\\analysis\\artifacts\\deeptrace\\thumbnail.png",
+            "kind": "thumbnail"
+          },
+          {
+            "name": "ela_heatmap.png",
+            "path": "C:\\Users\\Nona\\Desktop\\cybersleuth-ai-local\\backend\\datasets\\india_cases\\IN-FORENSIC-010\\analysis\\artifacts\\deeptrace\\ela_heatmap.png",
+            "kind": "ela"
+          },
+          {
+            "name": "noise_residual.png",
+            "path": "C:\\Users\\Nona\\Desktop\\cybersleuth-ai-local\\backend\\datasets\\india_cases\\IN-FORENSIC-010\\analysis\\artifacts\\deeptrace\\noise_residual.png",
+            "kind": "noise"
+          }
+        ]
+      },
+      "finding_count": 9
+    }
+  ],
+  "run_count": 10,
+  "status_counts": {
+    "completed": 10
+  },
+  "correlation": {
+    "timeline": [
+      {
+        "timestamp": "2026-01-15T09:00:00+00:00",
+        "label": "Timestamped record",
+        "source": "video_chain_of_custody.json",
+        "module": "cybersleuth",
+        "details": "\"ts\": \"2026-01-15T09:00:00+00:00\",",
+        "evidence_id": "IN-FORENSIC-010-E007",
+        "entities": [
+          "sha256:a02d8955f7452776bddf100471e52a59aad2e7ae3e088cd8a11a9f26043510f9"
+        ]
+      },
+      {
+        "timestamp": "2026-01-15T09:00:00+00:00",
+        "label": "Timestamped record",
+        "source": "video_chain_of_custody.json",
+        "module": "cybersleuth",
+        "details": "\"ts\": \"2026-01-15T09:00:00+00:00\",",
+        "evidence_id": "IN-FORENSIC-010-E007",
+        "entities": [
+          "sha256:a02d8955f7452776bddf100471e52a59aad2e7ae3e088cd8a11a9f26043510f9"
+        ]
+      },
+      {
+        "timestamp": "2026-01-15T09:00:00+00:00",
+        "label": "Timestamped record",
+        "source": "video_chain_of_custody.json",
+        "module": "cybersleuth",
+        "details": "\"ts\": \"2026-01-15T09:00:00+00:00\",",
+        "evidence_id": "IN-FORENSIC-010-E007",
+        "entities": [
+          "sha256:a02d8955f7452776bddf100471e52a59aad2e7ae3e088cd8a11a9f26043510f9"
+        ]
+      },
+      {
+        "timestamp": "2026-01-15T09:00:00+00:00",
+        "label": "Timestamped record",
+        "source": "video_chain_of_custody.json",
+        "module": "cybersleuth",
+        "details": "\"ts\": \"2026-01-15T09:00:00+00:00\",",
+        "evidence_id": "IN-FORENSIC-010-E007",
+        "entities": [
+          "sha256:a02d8955f7452776bddf100471e52a59aad2e7ae3e088cd8a11a9f26043510f9"
+        ]
+      },
+      {
+        "timestamp": "2026-01-15T09:00:00+00:00",
+        "label": "Timestamped record",
+        "source": "video_chain_of_custody.json",
+        "module": "cybersleuth",
+        "details": "\"ts\": \"2026-01-15T09:00:00+00:00\",",
+        "evidence_id": "IN-FORENSIC-010-E007",
+        "entities": [
+          "sha256:a02d8955f7452776bddf100471e52a59aad2e7ae3e088cd8a11a9f26043510f9"
+        ]
+      }
+    ],
+    "undated_events": 75,
+    "connections": [
+      {
+        "source": "cybersleuth:Sha256 found",
+        "target": "cybersleuth:Sha256 found",
+        "type": "shared_entity",
+        "connection_type": "shared_entity",
+        "description": "Both observations reference the same sha256 'a23b04f40b06a803553f02df22a31179de2a71c3ea43e3187788af0dea26173e'.",
+        "confidence": 0.9,
+        "evidence_ids": [
+          "IN-FORENSIC-010-E003",
+          "IN-FORENSIC-010-E007"
+        ],
+        "timestamp": null
+      },
+      {
+        "source": "cybersleuth:Sha256 found",
+        "target": "cybersleuth:Sha256 found",
+        "type": "shared_entity",
+        "connection_type": "shared_entity",
+        "description": "Both observations reference the same sha256 'ae6988a599b72bb7875294eb23029ab69b791396de11005d40d25654a5caee10'.",
+        "confidence": 0.9,
+        "evidence_ids": [
+          "IN-FORENSIC-010-E003",
+          "IN-FORENSIC-010-E007"
+        ],
+        "timestamp": null
+      },
+      {
+        "source": "cybersleuth:Message from unknown sender",
+        "target": "cybersleuth:Message from unknown sender",
+        "type": "shared_entity",
+        "connection_type": "shared_entity",
+        "description": "Both observations reference the same filename 'synthetic_cctv.mp4'.",
+        "confidence": 0.9,
+        "evidence_ids": [
+          "IN-FORENSIC-010-E004",
+          "IN-FORENSIC-010-E006"
+        ],
+        "timestamp": null
+      },
+      {
+        "source": "cybersleuth:Message from unknown sender",
+        "target": "cybersleuth:Message from unknown sender",
+        "type": "shared_entity",
+        "connection_type": "shared_entity",
+        "description": "Both observations reference the same filename 'synthetic_dashcam.mp4'.",
+        "confidence": 0.9,
+        "evidence_ids": [
+          "IN-FORENSIC-010-E004",
+          "IN-FORENSIC-010-E006"
+        ],
+        "timestamp": null
+      }
+    ],
+    "graph": {
+      "nodes": [
+        {
+          "id": "IN-FORENSIC-010-E001",
+          "type": "evidence",
+          "label": "synthetic_cctv.mp4",
+          "count": 1,
+          "module": null
+        },
+        {
+          "id": "IN-FORENSIC-010-E002",
+          "type": "evidence",
+          "label": "synthetic_dashcam.mp4",
+          "count": 1,
+          "module": null
+        },
+        {
+          "id": "IN-FORENSIC-010-E003",
+          "type": "evidence",
+          "label": "video_metadata.json",
+          "count": 1,
+          "module": null
+        },
+        {
+          "id": "IN-FORENSIC-010-E004",
+          "type": "evidence",
+          "label": "timestamp_comparison.csv",
+          "count": 1,
+          "module": null
+        },
+        {
+          "id": "IN-FORENSIC-010-E005",
+          "type": "evidence",
+          "label": "toxicology_template.pdf",
+          "count": 1,
+          "module": null
+        },
+        {
+          "id": "IN-FORENSIC-010-E006",
+          "type": "evidence",
+          "label": "vehicle_evidence_inventory.csv",
+          "count": 1,
+          "module": null
+        },
+        {
+          "id": "IN-FORENSIC-010-E007",
+          "type": "evidence",
+          "label": "video_chain_of_custody.json",
+          "count": 1,
+          "module": null
+        },
+        {
+          "id": "IN-FORENSIC-010-E008",
+          "type": "evidence",
+          "label": "investigator_notes.txt",
+          "count": 1,
+          "module": null
+        },
+        {
+          "id": "IN-FORENSIC-010-E009",
+          "type": "evidence",
+          "label": "frame_001.jpg",
+          "count": 1,
+          "module": null
+        },
+        {
+          "id": "IN-FORENSIC-010-E010",
+          "type": "evidence",
+          "label": "frame_002.jpg",
+          "count": 1,
+          "module": null
+        },
+        {
+          "id": "IN-FORENSIC-010-E011",
+          "type": "evidence",
+          "label": "frame_003.jpg",
+          "count": 1,
+          "module": null
+        },
+        {
+          "id": "IN-FORENSIC-010-E012",
+          "type": "evidence",
+          "label": "frame_004.jpg",
+          "count": 1,
+          "module": null
+        },
+        {
+          "id": "IN-FORENSIC-010-E013",
+          "type": "evidence",
+          "label": "frame_005.jpg",
+          "count": 1,
+          "module": null
+        },
+        {
+          "id": "event:cybersleuth:Sha256 found",
+          "type": "event",
+          "label": "Sha256 found",
+          "count": 6,
+          "module": "cybersleuth"
+        },
+        {
+          "id": "event:cybersleuth:NER unavailable",
+          "type": "event",
+          "label": "NER unavailable",
+          "count": 5,
+          "module": "cybersleuth"
+        },
+        {
+          "id": "event:cybersleuth:Artefact structure",
+          "type": "event",
+          "label": "Artefact structure",
+          "count": 5,
+          "module": "cybersleuth"
+        },
+        {
+          "id": "event:cybersleuth:No timestamps detected",
+          "type": "event",
+          "label": "No timestamps detected",
+          "count": 1,
+          "module": "cybersleuth"
+        },
+        {
+          "id": "event:timestamp_comparison.csv (csv):Message from unknown sender",
+          "type": "event",
+          "label": "Message from unknown sender",
+          "count": 5,
+          "module": "cybersleuth"
+        },
+        {
+          "id": "event:cybersleuth:Phone numbers found",
+          "type": "event",
+          "label": "Phone numbers found",
+          "count": 2,
+          "module": "cybersleuth"
+        },
+        {
+          "id": "event:vehicle_evidence_inventory.csv (csv):Message from unknown sender",
+          "type": "event",
+          "label": "Message from unknown sender",
+          "count": 5,
+          "module": "cybersleuth"
+        },
+        {
+          "id": "event:video_chain_of_custody.json:Timestamped record",
+          "type": "event",
+          "label": "Timestamped record",
+          "count": 5,
+          "module": "cybersleuth"
+        },
+        {
+          "id": "event:investigator_notes.txt (csv):Message from unknown sender",
+          "type": "event",
+          "label": "Message from unknown sender",
+          "count": 5,
+          "module": "cybersleuth"
+        },
+        {
+          "id": "event:deeptrace:EXIF metadata absent",
+          "type": "event",
+          "label": "EXIF metadata absent",
+          "count": 5,
+          "module": "deeptrace"
+        },
+        {
+          "id": "event:deeptrace:Error Level Analysis",
+          "type": "event",
+          "label": "Error Level Analysis",
+          "count": 5,
+          "module": "deeptrace"
+        },
+        {
+          "id": "event:deeptrace:Noise residual profile",
+          "type": "event",
+          "label": "Noise residual profile",
+          "count": 5,
+          "module": "deeptrace"
+        },
+        {
+          "id": "event:deeptrace:Block-wise noise deviation",
+          "type": "event",
+          "label": "Block-wise noise deviation",
+          "count": 5,
+          "module": "deeptrace"
+        },
+        {
+          "id": "event:deeptrace:JPEG block grid",
+          "type": "event",
+          "label": "JPEG block grid",
+          "count": 5,
+          "module": "deeptrace"
+        },
+        {
+          "id": "event:deeptrace:Duplicated regions (copy-move)",
+          "type": "event",
+          "label": "Duplicated regions (copy-move)",
+          "count": 5,
+          "module": "deeptrace"
+        },
+        {
+          "id": "event:deeptrace:Image dimensions",
+          "type": "event",
+          "label": "Image dimensions",
+          "count": 5,
+          "module": "deeptrace"
+        },
+        {
+          "id": "event:deeptrace:Aspect ratio",
+          "type": "event",
+          "label": "Aspect ratio",
+          "count": 5,
+          "module": "deeptrace"
+        },
+        {
+          "id": "event:deeptrace:Resize check inconclusive",
+          "type": "event",
+          "label": "Resize check inconclusive",
+          "count": 5,
+          "module": "deeptrace"
+        },
+        {
+          "id": "event:cybersleuth:Message from unknown sender",
+          "type": "event",
+          "label": "Message from unknown sender",
+          "count": 4,
+          "module": "cybersleuth"
+        }
+      ],
+      "edges": [
+        {
+          "source": "IN-FORENSIC-010-E003",
+          "target": "event:cybersleuth:Sha256 found",
+          "type": "origin",
+          "weight": 1,
+          "label": "produced"
+        },
+        {
+          "source": "IN-FORENSIC-010-E007",
+          "target": "event:cybersleuth:Sha256 found",
+          "type": "origin",
+          "weight": 1,
+          "label": "produced"
+        },
+        {
+          "source": "event:cybersleuth:Sha256 found",
+          "target": "event:cybersleuth:Sha256 found",
+          "type": "shared_entity",
+          "weight": 0.9,
+          "label": "Both observations reference the same sha256 'a23b04f40b06a803553f02df22a31179de2a71c3ea43e3187788af0dea26173e'."
+        },
+        {
+          "source": "IN-FORENSIC-010-E004",
+          "target": "event:cybersleuth:Message from unknown sender",
+          "type": "origin",
+          "weight": 1,
+          "label": "produced"
+        },
+        {
+          "source": "IN-FORENSIC-010-E006",
+          "target": "event:cybersleuth:Message from unknown sender",
+          "type": "origin",
+          "weight": 1,
+          "label": "produced"
+        },
+        {
+          "source": "event:cybersleuth:Message from unknown sender",
+          "target": "event:cybersleuth:Message from unknown sender",
+          "type": "shared_entity",
+          "weight": 0.9,
+          "label": "Both observations reference the same filename 'synthetic_cctv.mp4'."
+        }
+      ]
+    },
+    "totalConnections": 4,
+    "total_events": 80,
+    "explanation": null
+  }
+}

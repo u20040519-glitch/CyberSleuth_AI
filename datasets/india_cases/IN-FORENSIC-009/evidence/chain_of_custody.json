@@ -1,0 +1,43 @@
+{
+  "synthetic_notice": "SYNTHETIC EDUCATIONAL EVIDENCE — NOT ORIGINAL CASE EXHIBIT",
+  "case_id": "IN-FORENSIC-009",
+  "chain_of_custody": [
+    {
+      "item": "SYNTH-SAMPLE-A",
+      "events": [
+        {
+          "ts": "2012-12-17T06:00:00+05:30",
+          "action": "collected",
+          "handler": "SYNTH-EXAMINER-09"
+        },
+        {
+          "ts": "2012-12-17T08:00:00+05:30",
+          "action": "sealed",
+          "handler": "SYNTH-EXAMINER-09",
+          "seal": "SEAL-9001"
+        },
+        {
+          "ts": "2012-12-18T10:00:00+05:30",
+          "action": "lab-receipt",
+          "handler": "SYNTH-LAB-09"
+        }
+      ]
+    },
+    {
+      "item": "SYNTH-SAMPLE-C",
+      "events": [
+        {
+          "ts": "2012-12-17T07:20:00+05:30",
+          "action": "collected",
+          "handler": "SYNTH-EXAMINER-10"
+        },
+        {
+          "ts": "2012-12-17T07:55:00+05:30",
+          "action": "insufficient-quantity-note",
+          "handler": "SYNTH-EXAMINER-10"
+        }
+      ]
+    }
+  ],
+  "notice": "SYNTHETIC EDUCATIONAL EVIDENCE — NOT ORIGINAL CASE EXHIBIT"
+}

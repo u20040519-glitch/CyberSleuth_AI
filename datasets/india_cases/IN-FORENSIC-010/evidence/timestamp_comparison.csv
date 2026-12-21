@@ -1,0 +1,6 @@
+source,timestamp_text,frame_index,expected_wall_clock,delta_s
+synthetic_cctv.mp4,2024-05-19 07:10:00 SYNTHETIC,0,2024-05-19T07:10:00+05:30,0
+synthetic_cctv.mp4,2024-05-19 07:10:08 SYNTHETIC,8,2024-05-19T07:10:08+05:30,0
+synthetic_cctv.mp4,2024-05-19 07:10:16 SYNTHETIC,16,2024-05-19T07:10:16+05:30,0
+synthetic_dashcam.mp4,no burned-in clock,-,unknown,N/A
+SYNTHETIC EDUCATIONAL EVIDENCE — NOT ORIGINAL CASE EXHIBIT,,,,

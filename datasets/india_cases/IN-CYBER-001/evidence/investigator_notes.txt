@@ -1,0 +1,11 @@
+# SYNTHETIC EDUCATIONAL EVIDENCE — NOT ORIGINAL CASE EXHIBIT
+
+INVESTIGATOR NOTES (SYNTHETIC EDUCATIONAL EXERCISE)
+
+Public record: in August 2018 a Pune-based cooperative bank reported a large-scale cyber heist in which attackers used stolen credentials to initiate outward remittances and ATM cash withdrawals; the incident is publicly documented and investigated by law enforcement.
+
+This exercise reconstructs the ANALYTICAL SHAPE of the incident using synthetic records only. No real customer, account, card or employee data is present.
+
+Analytical tasks: (1) group transactions by shared reference identifiers, (2) correlate SWIFT activity with firewall permits to the gateway host, (3) correlate ATM switch bursts with the remittance window, (4) build the incident timeline, (5) verify SHA-256 integrity of every exhibit.
+
+Limitations: these logs are generated patterns, not the bank's original system logs; conclusions apply only to this synthetic corpus.

@@ -1,0 +1,26 @@
+{
+  "synthetic_notice": "SYNTHETIC EDUCATIONAL EVIDENCE — NOT ORIGINAL CASE EXHIBIT",
+  "case_id": "IN-CYBER-002",
+  "extracted": {
+    "emails": [
+      "security@secure-hdfc-update.invalid"
+    ],
+    "urls": [
+      "http://secure-hdfc-update.invalid/kyc/verify?ref=SYNTH-4471",
+      "http://hdfc-kyc-verify.invalid/v"
+    ],
+    "phone_numbers": [
+      "+91-90000-00011",
+      "+91-90000-00022"
+    ],
+    "accounts": [
+      "SYNTH-PAYEE-9X",
+      "SYNTH-PAYEE-9Y"
+    ],
+    "domains": [
+      "secure-hdfc-update.invalid",
+      "hdfc-kyc-verify.invalid"
+    ]
+  },
+  "note": "Entities extracted from the synthetic exhibits in this pack; .invalid domains cannot resolve."
+}

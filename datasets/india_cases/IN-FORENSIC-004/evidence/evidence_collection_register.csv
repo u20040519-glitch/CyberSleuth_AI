@@ -1,0 +1,6 @@
+reg_no,item_no,description,seal_no,registered_at,registered_by
+REG-101,S-01,Blood stain swab (synthetic),SEAL-7781,2008-05-16T12:00:00+05:30,SYNTH-EXAMINER-01
+REG-102,S-02,Door handle print lift (synthetic),SEAL-7782,2008-05-16T12:05:00+05:30,SYNTH-EXAMINER-01
+REG-103,S-03,Alleged weapon item (synthetic),SEAL-7783,2008-05-16T16:00:00+05:30,SYNTH-EXAMINER-02
+REG-104,S-05,Unused entry (synthetic),SEAL-7784,2008-05-16T16:10:00+05:30,SYNTH-EXAMINER-02
+SYNTHETIC EDUCATIONAL EVIDENCE — NOT ORIGINAL CASE EXHIBIT,,,,,

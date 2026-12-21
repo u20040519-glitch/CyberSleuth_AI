@@ -1,0 +1,35 @@
+{
+  "synthetic_notice": "SYNTHETIC EDUCATIONAL EVIDENCE — NOT ORIGINAL CASE EXHIBIT",
+  "case_id": "IN-CYBER-002",
+  "conversation": [
+    {
+      "ts": "2024-02-12T09:06:00+05:30",
+      "from": "SYNTH-VICTIM",
+      "to": "SYNTH-SCAMMER-01",
+      "text": "Who is this? I got a message about my account."
+    },
+    {
+      "ts": "2024-02-12T09:07:00+05:30",
+      "from": "SYNTH-SCAMMER-01",
+      "to": "SYNTH-VICTIM",
+      "text": "Bank KYC team. Send the OTP you just received, otherwise account blocks."
+    },
+    {
+      "ts": "2024-02-12T09:09:00+05:30",
+      "from": "SYNTH-VICTIM",
+      "to": "SYNTH-SCAMMER-01",
+      "text": "I will visit the branch instead."
+    },
+    {
+      "ts": "2024-02-12T09:10:00+05:30",
+      "from": "SYNTH-SCAMMER-01",
+      "to": "SYNTH-VICTIM",
+      "text": "Branch closed today. OTP do, 2 minutes only."
+    }
+  ],
+  "actors": [
+    "SYNTH-VICTIM",
+    "SYNTH-SCAMMER-01"
+  ],
+  "note": "Fully synthetic conversation; not an authentic Jamtara police record."
+}

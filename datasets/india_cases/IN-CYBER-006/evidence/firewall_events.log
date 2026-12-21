@@ -1,0 +1,17 @@
+# SYNTHETIC EDUCATIONAL EVIDENCE — NOT ORIGINAL CASE EXHIBIT
+# Hospital firewall events (synthetic)
+
+2022-11-23T11:00:00Z fw action=ALLOW src=10.20.3.99 dst=10.20.9.10 dpt=445 proto=smb rule=internal
+2022-11-23T11:13:00Z fw action=ALLOW src=10.20.3.99 dst=10.20.9.10 dpt=445 proto=smb rule=internal
+2022-11-23T11:26:00Z fw action=ALLOW src=10.20.3.99 dst=10.20.9.10 dpt=445 proto=smb rule=internal
+2022-11-23T11:39:00Z fw action=ALLOW src=10.20.3.99 dst=10.20.9.10 dpt=445 proto=smb rule=internal
+2022-11-23T12:52:00Z fw action=ALLOW src=10.20.3.99 dst=10.20.9.10 dpt=445 proto=smb rule=internal
+2022-11-23T12:05:00Z fw action=ALLOW src=10.20.3.99 dst=10.20.9.10 dpt=445 proto=smb rule=internal
+2022-11-23T12:18:00Z fw action=ALLOW src=10.20.3.99 dst=10.20.9.10 dpt=445 proto=smb rule=internal
+2022-11-23T12:31:00Z fw action=ALLOW src=10.20.3.99 dst=10.20.9.10 dpt=445 proto=smb rule=internal
+2022-11-23T13:00:00Z fw action=ALLOW src=203.0.113.77 dst=10.20.9.10 dpt=443 proto=tls rule=egress-generic
+2022-11-23T13:07:00Z fw action=ALLOW src=203.0.113.77 dst=10.20.9.10 dpt=443 proto=tls rule=egress-generic
+2022-11-23T13:14:00Z fw action=ALLOW src=203.0.113.77 dst=10.20.9.10 dpt=443 proto=tls rule=egress-generic
+2022-11-23T13:21:00Z fw action=ALLOW src=203.0.113.77 dst=10.20.9.10 dpt=443 proto=tls rule=egress-generic
+2022-11-23T13:28:00Z fw action=ALLOW src=203.0.113.77 dst=10.20.9.10 dpt=443 proto=tls rule=egress-generic
+2022-11-23T13:35:00Z fw action=ALLOW src=203.0.113.77 dst=10.20.9.10 dpt=443 proto=tls rule=egress-generic

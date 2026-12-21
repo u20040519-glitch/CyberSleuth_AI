@@ -1,0 +1,27 @@
+{
+  "synthetic_notice": "SYNTHETIC EDUCATIONAL EVIDENCE — NOT ORIGINAL CASE EXHIBIT",
+  "case_id": "IN-CYBER-006",
+  "incident_timeline": [
+    {
+      "ts": "2022-11-23T10:00:00Z",
+      "event": "svc_backup logins from10.20.3.0/29 (synthetic)"
+    },
+    {
+      "ts": "2022-11-23T12:00:00Z",
+      "event": "file rename-to-.locked burst begins"
+    },
+    {
+      "ts": "2022-11-23T13:00:00Z",
+      "event": "SMB lateral movement allowed internally"
+    },
+    {
+      "ts": "2022-11-23T14:00:00Z",
+      "event": "egress TLS sessions to 203.0.113.77"
+    },
+    {
+      "ts": "2022-11-24T02:00:00Z",
+      "event": "restore begins from verified backups"
+    }
+  ],
+  "note": "SYNTHETIC EDUCATIONAL EVIDENCE — NOT ORIGINAL CASE EXHIBIT"
+}

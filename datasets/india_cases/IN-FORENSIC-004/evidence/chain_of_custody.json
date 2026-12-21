@@ -1,0 +1,50 @@
+{
+  "synthetic_notice": "SYNTHETIC EDUCATIONAL EVIDENCE — NOT ORIGINAL CASE EXHIBIT",
+  "case_id": "IN-FORENSIC-004",
+  "chain_of_custody": [
+    {
+      "item_no": "S-01",
+      "events": [
+        {
+          "ts": "2008-05-16T11:00:00+05:30",
+          "action": "collected",
+          "handler": "SYNTH-EXAMINER-01"
+        },
+        {
+          "ts": "2008-05-16T12:00:00+05:30",
+          "action": "registered",
+          "handler": "SYNTH-EXAMINER-01",
+          "seal": "SEAL-7781"
+        },
+        {
+          "ts": "2008-05-17T10:00:00+05:30",
+          "action": "lab-transfer",
+          "handler": "SYNTH-COURIER"
+        }
+      ]
+    },
+    {
+      "item_no": "S-03",
+      "events": [
+        {
+          "ts": "2008-05-16T14:10:00+05:30",
+          "action": "collected",
+          "handler": "SYNTH-EXAMINER-02"
+        },
+        {
+          "ts": "2008-05-16T16:00:00+05:30",
+          "action": "registered",
+          "handler": "SYNTH-EXAMINER-02",
+          "seal": "SEAL-7783"
+        },
+        {
+          "ts": "2008-05-16T16:40:00+05:30",
+          "action": "gap-in-record",
+          "handler": null,
+          "note": "deliberate gap for discrepancy-detection exercise"
+        }
+      ]
+    }
+  ],
+  "note": "Synthetic custody chain with one intentional gap; mirrors the kind of record-keeping issues publicly discussed in the case."
+}

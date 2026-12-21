@@ -1,0 +1,67 @@
+{
+  "synthetic_notice": "SYNTHETIC EDUCATIONAL EVIDENCE — NOT ORIGINAL CASE EXHIBIT",
+  "case_id": "IN-CYBER-006",
+  "encrypted_files": [
+    {
+      "path": "/srv/records/doc_000.pdf.locked",
+      "original_path": "/srv/records/doc_000.pdf",
+      "size_before": 2048,
+      "size_after": 0,
+      "renamed": true
+    },
+    {
+      "path": "/srv/records/doc_001.pdf.locked",
+      "original_path": "/srv/records/doc_001.pdf",
+      "size_before": 2085,
+      "size_after": 0,
+      "renamed": true
+    },
+    {
+      "path": "/srv/records/doc_002.pdf.locked",
+      "original_path": "/srv/records/doc_002.pdf",
+      "size_before": 2122,
+      "size_after": 0,
+      "renamed": true
+    },
+    {
+      "path": "/srv/records/doc_003.pdf.locked",
+      "original_path": "/srv/records/doc_003.pdf",
+      "size_before": 2159,
+      "size_after": 0,
+      "renamed": true
+    },
+    {
+      "path": "/srv/records/doc_004.pdf.locked",
+      "original_path": "/srv/records/doc_004.pdf",
+      "size_before": 2196,
+      "size_after": 0,
+      "renamed": true
+    },
+    {
+      "path": "/srv/records/doc_005.pdf.locked",
+      "original_path": "/srv/records/doc_005.pdf",
+      "size_before": 2233,
+      "size_after": 0,
+      "renamed": true
+    },
+    {
+      "path": "/srv/records/doc_006.pdf.locked",
+      "original_path": "/srv/records/doc_006.pdf",
+      "size_before": 2270,
+      "size_after": 0,
+      "renamed": true
+    },
+    {
+      "path": "/srv/records/doc_007.pdf.locked",
+      "original_path": "/srv/records/doc_007.pdf",
+      "size_before": 2307,
+      "size_after": 0,
+      "renamed": true
+    }
+  ],
+  "intact_files": [
+    "/srv/records/doc_008.pdf.locked",
+    "/srv/records/doc_009.pdf.locked"
+  ],
+  "note": "Simulated metadata only - no ransomware sample is present in this pack."
+}
