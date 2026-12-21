@@ -185,7 +185,8 @@ export function DeepTracePage() {
       let local: Awaited<ReturnType<typeof analyzeImageLocally>> | null = null
       try {
         const blob = file || (imageUrl ? await (await fetch(imageUrl)).blob() : null)
-        if (blob && String(blob.type || '').startsWith('image/')) {
+        const looksImage = blob && (String(blob.type || '').startsWith('image/') || /\.(png|jpe?g|webp|bmp|gif)$/i.test(name))
+        if (blob && looksImage) {
           setStatus('Running local forensic analysis (metadata, hashes, ELA)…')
           local = await analyzeImageLocally(new File([blob], name, { type: blob.type }))
         }

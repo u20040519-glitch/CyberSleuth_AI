@@ -20,6 +20,7 @@ export interface LocalFinding {
 export interface LocalScanResult {
   status: 'completed'
   engine: 'local-browser'
+  summary: string
   filename: string
   mime: string
   size: number
@@ -29,7 +30,7 @@ export interface LocalScanResult {
   dHash: string
   exif: Record<string, string>
   histogram: { mean: number; bins: number[] }
-  ela: { meanError: number; maxError: number; peakRegion: { x: number; y: number; mean: number } | null }
+  ela: { meanError: number; maxError: number; peakRegion: { x: number; y: number; mean: number } | null; regions?: { x: number; y: number; mean: number }[] }
   copyMove: { ratio: number; regions: CopyMoveRegion[] }
   compression: { estimatedQuality: number; blockiness: number }
   findings: LocalFinding[]
@@ -362,6 +363,7 @@ export async function elaOf(img: HTMLImageElement): Promise<{
   meanError: number
   maxError: number
   peakRegion: { x: number; y: number; mean: number } | null
+  regions: { x: number; y: number; mean: number }[]
 }> {
   const canvas = drawTo(img)
   const ctx = canvas.getContext('2d')!
@@ -390,10 +392,17 @@ export async function elaOf(img: HTMLImageElement): Promise<{
     }
   let best = -1
   for (let i = 0; i < grid.length; i++) if (counts[i] && grid[i] / counts[i] > (best < 0 ? 0 : grid[best] / counts[best])) best = i
+  const ranked = grid
+    .map((total, i) => ({ i, mean: counts[i] ? Math.round(total / counts[i]) : 0 }))
+    .filter((r) => r.mean > 0)
+    .sort((a, b) => b.mean - a.mean)
+    .slice(0, 3)
+    .map((r) => ({ x: (r.i % gw) * region, y: Math.floor(r.i / gw) * region, mean: r.mean }))
   return {
     meanError: Math.round((sum / (canvas.width * canvas.height)) * 10) / 10,
     maxError: max,
     peakRegion: best >= 0 ? { x: (best % gw) * region, y: Math.floor(best / gw) * region, mean: Math.round(grid[best] / counts[best]) } : null,
+    regions: ranked,
   }
 }
 
@@ -501,10 +510,37 @@ export async function analyzeImageLocally(file: File): Promise<LocalScanResult> 
   const dHash = dHashOf(img)
   const histogram = histogramOf(img)
   const ela = await elaOf(img)
-  const copyMove = detectCopyMove(toGray(img))
+  const gray = toGray(img)
+  const copyMove = detectCopyMove(gray)
   const compression = await compressionProfile(img)
 
+  // High-pass noise/texture proxy: mean |Laplacian| on the downscaled grey image.
+  let lapSum = 0
+  let lapCount = 0
+  for (let y = 1; y < gray.height - 1; y++) {
+    for (let x = 1; x < gray.width - 1; x++) {
+      const i = y * gray.width + x
+      const lap = 4 * gray.data[i] - gray.data[i - 1] - gray.data[i + 1] - gray.data[i - gray.width] - gray.data[i + gray.width]
+      lapSum += Math.abs(lap)
+      lapCount++
+    }
+  }
+  const noiseLevel = Math.round((lapSum / Math.max(1, lapCount)) * 10) / 10
+
+  const totalPixels = histogram.bins.reduce((a, b) => a + b, 0)
+  const lowClip = Math.round(((histogram.bins[0] || 0) / Math.max(1, totalPixels)) * 1000) / 10
+  const highClip = Math.round(((histogram.bins[15] || 0) / Math.max(1, totalPixels)) * 1000) / 10
+  const occupiedBins = histogram.bins.filter((b) => b > 0).length
+
   const findings: LocalFinding[] = []
+
+  findings.push({
+    label: 'File identity',
+    detail: `${dimensions} ${file.type || 'unknown type'}, ${(file.size / 1024).toFixed(1)} KiB. SHA-256 ${sha256.slice(0, 24)}…, MD5 ${md5Hex}.`,
+    method: 'measured',
+    severity: 'info',
+  })
+
   const exifKeys = Object.keys(exif)
   if (exifKeys.length === 0) {
     findings.push({
@@ -521,39 +557,62 @@ export async function analyzeImageLocally(file: File): Promise<LocalScanResult> 
       severity: 'info',
     })
   }
+
+  const elaPeakMean = ela.peakRegion?.mean ?? 0
+  const elaRatio = ela.meanError > 0 ? Math.round((elaPeakMean / ela.meanError) * 10) / 10 : 0
   findings.push({
     label: 'Error Level Analysis',
-    detail: `Mean recompression error ${ela.meanError}, max ${ela.maxError}${ela.peakRegion ? `, hottest 32x32 region at x=${ela.peakRegion.x}, y=${ela.peakRegion.y} (mean ${ela.peakRegion.mean})` : ''}. A hot region is an indicator for review only - high-quality recompression, resizing or noise can mimic edits.`,
+    detail:
+      `Mean recompression error ${ela.meanError}, max ${ela.maxError}. ` +
+      (ela.regions && ela.regions.length > 0
+        ? `Hot 32x32 regions: ${ela.regions.map((r) => `(${r.x},${r.y}) mean ${r.mean}`).join(', ')}; peak/mean ratio ${elaRatio}×. `
+        : '') +
+      'A hot region is an indicator for review only - high-quality recompression, resizing or noise can mimic edits.',
     method: 'heuristic',
-    severity: ela.peakRegion && ela.peakRegion.mean > Math.max(8, ela.meanError * 4) ? 'warning' : 'info',
+    severity: elaRatio >= 4 ? 'warning' : 'info',
   })
+
   findings.push({
     label: 'Copy-move detection (block matching)',
     detail:
       copyMove.matchedBlocks === 0
         ? 'No repeated block pairs found at the current thresholds.'
-        : `${copyMove.regions.length} repeated region(s), ${copyMove.ratio}% of blocks matched. A duplicated region is an indicator for review - legitimate repeated textures (bricks, text, tiles) also match.`,
+        : `${copyMove.regions.length} repeated region(s), ${copyMove.matchedBlocks} verified block pair(s), ${copyMove.ratio}% of blocks matched. Strongest: ${copyMove.regions
+            .slice(0, 3)
+            .map((r, i) => `#${i + 1} (${r.x1},${r.y1})-(${r.x2},${r.y2}) score ${r.score}`)
+            .join('; ')}. Legitimate repeated textures (bricks, text, tiles) also match.`,
     method: 'heuristic',
-    severity: copyMove.regions.length > 0 ? 'warning' : 'info',
+    severity: copyMove.matchedBlocks > 0 && copyMove.ratio >= 1 ? 'warning' : 'info',
   })
+
+  findings.push({
+    label: 'Noise / texture residual',
+    detail: `Mean |Laplacian| ${noiseLevel}/255 - ${noiseLevel < 3 ? 'very smooth (possible denoise or synthetic fill)' : noiseLevel < 12 ? 'normal photographic texture' : 'high local noise'}.${elaRatio >= 4 && noiseLevel < 4 ? ' Smooth residual combined with a hot ELA region warrants review.' : ''}`,
+    method: 'measured',
+    severity: elaRatio >= 4 && noiseLevel < 4 ? 'warning' : 'info',
+  })
+
   findings.push({
     label: 'Compression analysis',
-    detail: `Estimated last-save JPEG quality ≈ ${compression.estimatedQuality}, blockiness ${compression.blockiness}. A re-encode at a different quality than the original capture can indicate re-saving - it does not prove manipulation.`,
+    detail: `Estimated last-save JPEG quality ≈ ${compression.estimatedQuality}, blockiness ${compression.blockiness}. ${compression.blockiness > 0.3 ? 'Strong 8×8 grid - likely re-encoded.' : 'Weak block grid.'} A re-encode at a different quality than the original capture can indicate re-saving - it does not prove manipulation.`,
     method: 'heuristic',
-    severity: 'info',
+    severity: compression.blockiness > 0.3 ? 'warning' : 'info',
   })
+
+  findings.push({
+    label: 'Luminance histogram',
+    detail: `Mean luma ${histogram.mean}/255, ${occupiedBins}/16 bins occupied, clipping at black ${lowClip}% / white ${highClip}%. Distribution: ${histogram.bins.join(',')}.`,
+    method: 'measured',
+    severity: lowClip > 20 || highClip > 20 ? 'warning' : 'info',
+  })
+
   findings.push({
     label: 'Perceptual hash (dHash)',
     detail: `dHash ${dHash}. Use it to detect near-duplicates; it does not identify the source file.`,
     method: 'measured',
     severity: 'info',
   })
-  findings.push({
-    label: 'Luminance histogram',
-    detail: `Mean luma ${histogram.mean}/255. Distribution: ${histogram.bins.join(',')}.`,
-    method: 'measured',
-    severity: 'info',
-  })
+
   findings.push({
     label: 'OCR / object detection / face counting',
     detail: 'Not run: these need a configured model or the backend service. No output is shown rather than a fabricated one.',
@@ -561,9 +620,11 @@ export async function analyzeImageLocally(file: File): Promise<LocalScanResult> 
     severity: 'info',
   })
 
+  const reviewIndicators = findings.filter((f) => f.severity === 'warning').length
   return {
     status: 'completed',
     engine: 'local-browser',
+    summary: `Image analysis: ${dimensions} ${file.type || ''}, ELA peak/mean ${elaRatio}×, ${copyMove.regions.length} copy-move region(s), ${reviewIndicators} indicator(s) for review.`,
     filename: file.name,
     mime: file.type || 'application/octet-stream',
     size: file.size,

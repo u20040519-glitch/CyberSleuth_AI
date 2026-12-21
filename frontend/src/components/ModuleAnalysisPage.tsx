@@ -19,6 +19,7 @@ import { investigationsAPI, evidenceAPI, analysisAPI } from '@/services/api'
 import { analyzeTextLocally, isTextLike } from '@/utils/localTextForensics'
 import { analyzeAudioLocally } from '@/utils/localAudioForensics'
 import { analyzeImageLocally } from '@/utils/localImageForensics'
+import { analyzeApkLocally, isApkLike } from '@/utils/localApkForensics'
 import { truncateHash } from '@/utils/format'
 
 export type ModuleKey = 'deeptrace' | 'spytrace' | 'voiceproof' | 'cybersleuth'
@@ -130,10 +131,10 @@ export function ModuleAnalysisPage({
     [evidence, evidenceId],
   )
 
-  // Real local processing fallback: when the backend has no stored result for
-  // this evidence (demo snapshot) or is unreachable, run the deterministic
-  // browser engines on the actual file bytes instead of showing a fake result.
-  const runLocalFallback = async (note: string): Promise<any | null> => {
+  // Real local processing: the deterministic browser engines run on the
+  // ACTUAL file bytes for every analysis (not only when the backend has no
+  // stored result), so two different files can never show identical output.
+  const runLocalAnalysis = async (note: string): Promise<any | null> => {
     const ev = selectedEvidence
     if (!ev) return null
     try {
@@ -141,8 +142,11 @@ export function ModuleAnalysisPage({
       const mime = String(ev.mime_type || blob.type || '')
       const name = String(ev.original_filename || 'evidence')
       const file = new File([blob], name, { type: mime })
+      const bytes = new Uint8Array(await blob.arrayBuffer())
       let local: any = null
-      if (mime.startsWith('audio/') || name.toLowerCase().endsWith('.wav')) {
+      if (isApkLike(mime, name, bytes)) {
+        local = await analyzeApkLocally(file)
+      } else if (mime.startsWith('audio/') || /\.(wav|mp3|flac|m4a|ogg|aiff)$/i.test(name)) {
         local = await analyzeAudioLocally(file)
       } else if (isTextLike(mime, name)) {
         local = await analyzeTextLocally(file)
@@ -155,14 +159,29 @@ export function ModuleAnalysisPage({
         summary: `${local.summary ?? 'Local analysis complete.'} (local browser analysis - ${note})`,
         filename: name,
         mime,
+        sha256: local.sha256,
+        dimensions: local.dimensions,
         findings: local.findings,
         limitations: local.limitations,
         metadata: local.metadata,
+        timeline: local.timeline,
         local_scan: local,
       }
     } catch {
       return null
     }
+  }
+
+  const mergeFindings = (a: any[], b: any[]): any[] => {
+    const seen = new Set<string>()
+    const out: any[] = []
+    for (const item of [...a, ...b]) {
+      const key = `${item?.label || ''}|${item?.detail || ''}`
+      if (seen.has(key)) continue
+      seen.add(key)
+      out.push(item)
+    }
+    return out
   }
 
   const handleAnalyze = async () => {
@@ -176,8 +195,8 @@ export function ModuleAnalysisPage({
       const res = await analyze(evidenceId, {})
       const payload = res.data
       const next = payload?.result_data ? { ...payload.result_data, _record: payload } : payload
-      if (next?.status === 'unavailable') {
-        const local = await runLocalFallback('backend has no stored result for this evidence')
+      const local = await runLocalAnalysis('browser engine on the actual bytes')
+      if (!next || next?.status === 'unavailable') {
         if (local) {
           setResult(local)
           onResult?.(local)
@@ -185,12 +204,26 @@ export function ModuleAnalysisPage({
           setResult(next)
           onResult?.(next)
         }
+      } else if (local) {
+        const merged = {
+          ...next,
+          findings: mergeFindings(next.findings || [], local.findings || []),
+          metadata: { ...(next.metadata || {}), local: local.metadata },
+          limitations: [...new Set([...(next.limitations || []), ...(local.limitations || [])])],
+          timeline: [...(next.timeline || []), ...(local.timeline || [])],
+          sha256: next.sha256 || local.sha256,
+          dimensions: next.dimensions || local.dimensions,
+          mime: next.mime || local.mime,
+          local_scan: local.local_scan,
+        }
+        setResult(merged)
+        onResult?.(merged)
       } else {
         setResult(next)
         onResult?.(next)
       }
     } catch (err: any) {
-      const local = await runLocalFallback('backend unavailable')
+      const local = await runLocalAnalysis('backend unavailable')
       if (local) {
         setResult(local)
         onResult?.(local)
@@ -341,7 +374,7 @@ export function ModuleAnalysisPage({
               <CardHeader title="Analysis Running" />
               <div className="flex flex-col items-center justify-center py-12">
                 <LoadingSpinner size="lg" />
-                <p className="text-text-secondary mt-4">Running the {title} pipeline on the backend…</p>
+                <p className="text-text-secondary mt-4">Running the {title} pipeline: stored result + local browser engine…</p>
                 <p className="text-xs text-text-secondary/60 mt-1">Static analysis only; the evidence is never modified or executed.</p>
               </div>
             </Card>
@@ -424,6 +457,21 @@ export function ModuleAnalysisPage({
                         </div>
                       ))}
                     </div>
+                  </div>
+                )}
+
+                {/* Limitations */}
+                {Array.isArray(resultData?.limitations) && resultData.limitations.length > 0 && (
+                  <div>
+                    <h3 className="text-sm font-semibold text-text-main mb-2">Limitations</h3>
+                    <ul className="space-y-1.5">
+                      {resultData.limitations.map((item: string, i: number) => (
+                        <li key={i} className="flex items-start gap-2 text-xs text-text-secondary">
+                          <Info size={12} className="text-warning mt-0.5 shrink-0" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
                 )}
 

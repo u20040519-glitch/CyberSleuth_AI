@@ -2,15 +2,24 @@
 // CYBERSLEUTH AI - Local text forensics engine (browser + node-testable)
 // =============================================================================
 // Deterministic analysis of text-like evidence (TXT/CSV/JSON/logs): Shannon
-// entropy, IOC extraction, structural checks and indicator keywords. Every
-// finding is a measurement of the text itself - never a malware verdict.
+// entropy, IOC extraction, extracted timestamps -> timeline, log-level
+// census, script/exec indicators, base64 blobs, structural checks and
+// indicator keywords. Every finding is a measurement of the text itself -
+// never a malware verdict.
 // =============================================================================
+
+import { sha256Hex } from './localImageForensics'
 
 export interface TextFinding {
   label: string
   detail: string
   method: 'measured' | 'heuristic'
   severity: 'info' | 'warning' | 'danger'
+}
+
+export interface TextTimelineEvent {
+  timestamp: string
+  label: string
 }
 
 export interface TextScanResult {
@@ -20,6 +29,7 @@ export interface TextScanResult {
   findings: TextFinding[]
   limitations: string[]
   metadata: Record<string, string>
+  timeline?: TextTimelineEvent[]
 }
 
 const IOC_PATTERNS: { name: string; regex: RegExp }[] = [
@@ -35,6 +45,16 @@ const IOC_PATTERNS: { name: string; regex: RegExp }[] = [
 const INDICATOR_WORDS = [
   'phishing', 'malware', 'ransomware', 'suspicious', 'unauthorized', 'unauthorised',
   'fraud', 'exfil', 'credential', 'password', 'macro', 'anomaly', 'warning', 'error',
+]
+
+const SCRIPT_TOKENS = [
+  'eval(', 'exec(', 'powershell', 'cmd.exe', 'os.system', 'subprocess',
+  '/bin/sh', 'base64 -d', 'chmod +x', 'rm -rf', 'Invoke-WebRequest', 'certutil',
+]
+
+const TIMESTAMP_PATTERNS: RegExp[] = [
+  /\b(20\d{2}-\d{2}-\d{2}[T ]\d{2}:\d{2}(?::\d{2})?(?:\.\d+)?(?:Z|[+-]\d{2}:?\d{2})?)\b/g,
+  /\b(\d{1,2}[/-]\d{1,2}[/-]\d{4}(?:[ T]\d{1,2}:\d{2}(?::\d{2})?)?)\b/g,
 ]
 
 /** Shannon entropy in bits per character. */
@@ -59,6 +79,28 @@ export function extractIocs(text: string): Record<string, string[]> {
   return out
 }
 
+/** Pull timestamp-like strings with their line context (up to 50 events). */
+export function extractTimeline(text: string): TextTimelineEvent[] {
+  const events: TextTimelineEvent[] = []
+  const seen = new Set<string>()
+  const lines = text.split(/\r?\n/)
+  for (const line of lines) {
+    for (const pattern of TIMESTAMP_PATTERNS) {
+      pattern.lastIndex = 0
+      const match = pattern.exec(line)
+      if (!match) continue
+      const timestamp = match[1]
+      const key = `${timestamp}|${line.slice(0, 60)}`
+      if (seen.has(key)) continue
+      seen.add(key)
+      events.push({ timestamp, label: line.trim().slice(0, 100) })
+      if (events.length >= 50) return events
+      break // one timestamp per line is enough for the timeline
+    }
+  }
+  return events
+}
+
 export function analyzeText(text: string, filename = 'evidence.txt'): TextScanResult {
   const lines = text.split(/\r?\n/)
   const nonEmpty = lines.filter((l) => l.trim().length > 0)
@@ -66,11 +108,25 @@ export function analyzeText(text: string, filename = 'evidence.txt'): TextScanRe
   const iocs = extractIocs(text)
   const lower = text.toLowerCase()
   const wordHits = INDICATOR_WORDS.map((w) => ({ word: w, count: lower.split(w).length - 1 })).filter((h) => h.count > 0)
+  const timeline = extractTimeline(text)
+
+  const longestLine = lines.reduce((m, l) => Math.max(m, l.length), 0)
+  const controlChars = [...text].filter((ch) => ch.charCodeAt(0) < 9 || (ch.charCodeAt(0) > 13 && ch.charCodeAt(0) < 32)).length
+  const nonAscii = [...text].filter((ch) => ch.charCodeAt(0) > 127).length
+  const nonAsciiRatio = text.length ? Math.round((nonAscii / text.length) * 1000) / 10 : 0
+
+  const logLevels = ['FATAL', 'ERROR', 'WARN', 'INFO', 'DEBUG', 'TRACE'].map((level) => ({
+    level,
+    count: (text.match(new RegExp(`\\b${level}`, 'gi')) || []).length,
+  })).filter((l) => l.count > 0)
+
+  const scriptTokens = SCRIPT_TOKENS.map((token) => ({ token, count: lower.split(token.toLowerCase()).length - 1 })).filter((t) => t.count > 0)
+  const base64Runs = (text.match(/[A-Za-z0-9+/]{60,}={0,2}/g) || []).length
 
   const findings: TextFinding[] = [
     {
       label: 'Structure',
-      detail: `${nonEmpty.length} non-empty lines, ${text.length} characters, ${new Set(text.split(/\s+/)).size} distinct tokens.`,
+      detail: `${nonEmpty.length} non-empty lines, ${text.length} characters, ${new Set(text.split(/\s+/)).size} distinct tokens, longest line ${longestLine}, non-ASCII ${nonAsciiRatio}%${controlChars > 0 ? `, ${controlChars} control character(s)` : ''}.`,
       method: 'measured',
       severity: 'info',
     },
@@ -89,17 +145,60 @@ export function analyzeText(text: string, filename = 'evidence.txt'): TextScanRe
       ? 'No IP/URL/email/domain/hash patterns found.'
       : iocNames.map((n) => `${n}: ${iocs[n].length} unique (e.g. ${iocs[n][0].slice(0, 60)})`).join(' · '),
     method: 'measured',
-    severity: iocNames.length > 0 ? 'info' : 'info',
+    severity: 'info',
   })
+
+  findings.push({
+    label: 'Extracted timestamps',
+    detail: timeline.length === 0
+      ? 'No timestamp-like strings found - no timeline could be built.'
+      : `${timeline.length} timestamped line(s); first "${timeline[0].timestamp}", last "${timeline[timeline.length - 1].timestamp}".`,
+    method: 'measured',
+    severity: 'info',
+  })
+
+  if (logLevels.length > 0) {
+    findings.push({
+      label: 'Log-level census',
+      detail: logLevels.map((l) => `${l.level} ×${l.count}`).join(', ') + '. Counts are lexical matches, not severity judgements.',
+      method: 'measured',
+      severity: logLevels.some((l) => l.level === 'FATAL' || l.level === 'ERROR') ? 'warning' : 'info',
+    })
+  }
+
+  if (scriptTokens.length > 0) {
+    findings.push({
+      label: 'Script / command indicators',
+      detail: scriptTokens.map((t) => `${t.token} ×${t.count}`).join(', ') + '. These are code-looking strings in the text - not proof of execution.',
+      method: 'heuristic',
+      severity: 'warning',
+    })
+  }
+  if (base64Runs > 0) {
+    findings.push({
+      label: 'Long base64-like runs',
+      detail: `${base64Runs} run(s) of 60+ base64 characters - could be an embedded payload, key material or just a long ID.`,
+      method: 'measured',
+      severity: 'warning',
+    })
+  }
 
   const jsonValid = (() => {
     if (!/\.json$/i.test(filename) && !text.trim().startsWith('{') && !text.trim().startsWith('[')) return null
     try { JSON.parse(text); return true } catch { return false }
   })()
   if (jsonValid !== null) {
+    let jsonShape = ''
+    if (jsonValid) {
+      try {
+        const parsed = JSON.parse(text)
+        if (Array.isArray(parsed)) jsonShape = ` array with ${parsed.length} element(s)`
+        else if (parsed && typeof parsed === 'object') jsonShape = ` object with ${Object.keys(parsed).length} top-level key(s): ${Object.keys(parsed).slice(0, 8).join(', ')}`
+      } catch { /* unreachable */ }
+    }
     findings.push({
       label: 'JSON validity',
-      detail: jsonValid ? 'Parses as valid JSON.' : 'Declared/looks like JSON but does not parse - truncated or malformed.',
+      detail: jsonValid ? `Parses as valid JSON${jsonShape}.` : 'Declared/looks like JSON but does not parse - truncated or malformed.',
       method: 'measured',
       severity: jsonValid ? 'info' : 'warning',
     })
@@ -107,12 +206,13 @@ export function analyzeText(text: string, filename = 'evidence.txt'): TextScanRe
 
   if (/\.csv$/i.test(filename)) {
     const rows = nonEmpty.filter((l) => !l.startsWith('#'))
-    const cols = (rows[0] || '').split(',').length
+    const columnCounts = rows.slice(1).map((l) => l.split(',').length)
+    const inconsistent = columnCounts.filter((c) => c !== (columnCounts[0] ?? 0)).length
     findings.push({
       label: 'CSV shape',
-      detail: `${Math.max(0, rows.length - 1)} data rows, ${cols} columns per header row.`,
+      detail: `${Math.max(0, rows.length - 1)} data rows, ${(rows[0] || '').split(',').length} header columns${inconsistent > 0 ? `, ${inconsistent} row(s) with a different column count (ragged rows)` : ', consistent column count'}.`,
       method: 'measured',
-      severity: 'info',
+      severity: inconsistent > 0 ? 'warning' : 'info',
     })
   }
 
@@ -128,7 +228,7 @@ export function analyzeText(text: string, filename = 'evidence.txt'): TextScanRe
   return {
     status: 'completed',
     engine: 'local-text',
-    summary: `Text analysis: ${nonEmpty.length} lines, entropy ${entropy}, ${iocNames.length} IOC pattern type(s).`,
+    summary: `Text analysis: ${nonEmpty.length} lines, entropy ${entropy}, ${iocNames.length} IOC type(s), ${timeline.length} timestamped line(s).`,
     findings,
     limitations: [
       'IOC patterns and keywords are indicators for review, not proof of maliciousness.',
@@ -139,7 +239,16 @@ export function analyzeText(text: string, filename = 'evidence.txt'): TextScanRe
       entropy: String(entropy),
       ioc_types: String(iocNames.length),
       json_valid: jsonValid === null ? 'n/a' : String(jsonValid),
+      lines: String(nonEmpty.length),
+      chars: String(text.length),
+      longest_line: String(longestLine),
+      timestamps: String(timeline.length),
+      log_levels: logLevels.map((l) => `${l.level}:${l.count}`).join(' ') || 'none',
+      script_tokens: String(scriptTokens.length),
+      base64_runs: String(base64Runs),
+      non_ascii_pct: String(nonAsciiRatio),
     },
+    timeline,
   }
 }
 
@@ -149,11 +258,14 @@ export function isTextLike(mime: string, filename: string): boolean {
   return (
     m.startsWith('text/') ||
     m === 'application/json' ||
-    ['.txt', '.csv', '.json', '.log', '.md', '.xml', '.html', '.htm', '.tsv'].some((ext) => f.endsWith(ext))
+    ['.txt', '.csv', '.json', '.log', '.md', '.xml', '.html', '.htm', '.tsv', '.eml'].some((ext) => f.endsWith(ext))
   )
 }
 
 export async function analyzeTextLocally(file: File): Promise<TextScanResult> {
+  const bytes = new Uint8Array(await file.arrayBuffer())
   const text = await file.text()
-  return analyzeText(text, file.name)
+  const result = analyzeText(text, file.name)
+  result.metadata.sha256 = await sha256Hex(bytes)
+  return result
 }
