@@ -8,17 +8,17 @@
        Synora AI Premium Dark
        ====================== */
 
-    --background: #080B14;
-    --sidebar-bg: #100820;
-    --card-bg: #1B1030;
-    --card-hover: #251540;
+    --background: #0A0507;
+    --sidebar-bg: #0B0608;
+    --card-bg: #180D10;
+    --card-hover: #241418;
     --border-color: rgba(255,255,255,0.10);
     --muted-fg: #929CB2;
     --muted-bg: #0d1117;
 
-    --primary-blue: #A855F7;
-    --primary-cyan: #E14BFF;
-    --primary-purple: #FF5CA8;
+    --primary-blue: #E11D48;
+    --primary-cyan: #FF3D55;
+    --primary-purple: #FF7A8C;
     --accent-teal: #0284c7;
 
     --success: #22c55e;
@@ -44,16 +44,16 @@
     --transition-slow: all 0.3s ease;
 
     /* RGB triplets consumed by tailwind.config.js (rgb(var(--c-*) / alpha)). */
-    --c-background: 8 11 22;
-    --c-sidebar: 16 8 32;
-    --c-card: 27 16 48;
-    --c-card-hover: 37 21 64;
-    --c-secondary: 21 12 38;
+    --c-background: 9 6 9;
+    --c-sidebar: 11 6 8;
+    --c-card: 24 13 16;
+    --c-card-hover: 36 20 24;
+    --c-secondary: 16 9 11;
     --c-border: 255 255 255;
     --c-border-a: 0.1;
-    --c-primary-blue: 168 85 247;
-    --c-primary-cyan: 225 75 255;
-    --c-primary-purple: 255 92 168;
+    --c-primary-blue: 225 29 72;
+    --c-primary-cyan: 255 61 85;
+    --c-primary-purple: 255 122 140;
     --c-text-main: 247 248 252;
     --c-text-secondary: 146 156 178;
     --c-text-muted: 100 116 139;
@@ -65,17 +65,17 @@
   }
 
   .dark {
-    --background: #080B14;
-    --sidebar-bg: #100820;
-    --card-bg: #1B1030;
-    --card-hover: #251540;
+    --background: #0A0507;
+    --sidebar-bg: #0B0608;
+    --card-bg: #180D10;
+    --card-hover: #241418;
     --border-color: rgba(255,255,255,0.10);
     --muted-fg: #929CB2;
     --muted-bg: #0d1117;
 
-    --primary-blue: #A855F7;
-    --primary-cyan: #E14BFF;
-    --primary-purple: #FF5CA8;
+    --primary-blue: #E11D48;
+    --primary-cyan: #FF3D55;
+    --primary-purple: #FF7A8C;
     --accent-teal: #0284c7;
 
     --success: #22c55e;
@@ -93,29 +93,29 @@
      Light theme (html.light)
      ====================== */
   .light {
-    --background: #f5f3fc;
-    --sidebar-bg: #ede9f9;
+    --background: #faf2f4;
+    --sidebar-bg: #fceef0;
     --card-bg: #ffffff;
-    --card-hover: #f3efff;
-    --border-color: rgba(43, 26, 74, 0.14);
+    --card-hover: #fdf3f5;
+    --border-color: rgba(120, 20, 40, 0.14);
     --muted-fg: #6b6584;
-    --muted-bg: #ece8f8;
+    --muted-bg: #fae9ec;
 
     --text-main: #1a1526;
     --text-secondary: #55506b;
     --text-muted: #8a84a0;
     --text-caption: #3a3450;
 
-    --c-background: 245 243 252;
-    --c-sidebar: 237 233 249;
+    --c-background: 250 242 244;
+    --c-sidebar: 252 238 240;
     --c-card: 255 255 255;
-    --c-card-hover: 243 239 255;
-    --c-secondary: 236 232 248;
-    --c-border: 51 38 84;
+    --c-card-hover: 253 235 238;
+    --c-secondary: 250 236 238;
+    --c-border: 90 20 35;
     --c-border-a: 0.14;
-    --c-primary-blue: 124 58 237;
-    --c-primary-cyan: 200 30 232;
-    --c-primary-purple: 224 48 133;
+    --c-primary-blue: 190 18 60;
+    --c-primary-cyan: 209 39 63;
+    --c-primary-purple: 244 63 94;
     --c-text-main: 26 21 38;
     --c-text-secondary: 85 80 107;
     --c-text-muted: 138 132 160;
@@ -125,10 +125,10 @@
     --c-error: 220 38 38;
     --c-info: 71 85 105;
 
-    --shadow-sm: 0 2px 8px rgba(60, 40, 100, 0.10);
-    --shadow: 0 4px 20px rgba(60, 40, 100, 0.14);
-    --shadow-lg: 0 12px 40px rgba(60, 40, 100, 0.18);
-    --shadow-inset: inset 0 1px 2px rgba(60, 40, 100, 0.10);
+    --shadow-sm: 0 2px 8px rgba(120, 30, 50, 0.10);
+    --shadow: 0 4px 20px rgba(120, 30, 50, 0.14);
+    --shadow-lg: 0 12px 40px rgba(120, 30, 50, 0.18);
+    --shadow-inset: inset 0 1px 2px rgba(120, 30, 50, 0.10);
   }
 
   body {
@@ -232,7 +232,7 @@
 
   .checkbox {
     @apply w-5 h-5 rounded bg-secondary border border-border text-primary-cyan focus:ring-primary-cyan cursor-pointer flex items-center justify-center;
-    accent-color: #E14BFF;
+    accent-color: #FF3D55;
   }
 
   .checkbox-input:checked + .checkbox .accent-primary-cyan {
@@ -265,9 +265,9 @@
 
   .panel {
     @apply rounded-xl;
-    background: linear-gradient(160deg, rgba(168, 85, 247, 0.12), rgba(20, 10, 34, 0.88) 45%, rgba(255, 92, 168, 0.07));
-    border: 1px solid rgba(225, 75, 255, 0.20);
-    box-shadow: 0 0 24px rgba(168, 85, 247, 0.12), inset 0 0 30px rgba(255, 92, 168, 0.04);
+    background: linear-gradient(160deg, rgba(255, 61, 85, 0.10), rgba(18, 8, 10, 0.90) 45%, rgba(255, 122, 140, 0.06));
+    border: 1px solid rgba(255, 61, 85, 0.22);
+    box-shadow: 0 0 24px rgba(255, 61, 85, 0.12), inset 0 0 30px rgba(255, 122, 140, 0.04);
     backdrop-filter: blur(10px);
   }
 
@@ -588,7 +588,7 @@ textarea:-webkit-autofill:focus {
    ========================================================================== */
 
 .text-gradient {
-  background: linear-gradient(100deg, #A855F7 0%, #E14BFF 55%, #FF5CA8 100%);
+  background: linear-gradient(100deg, #E11D48 0%, #FF3D55 55%, #FF7A8C 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -649,13 +649,13 @@ textarea:-webkit-autofill:focus {
 }
 /* App theme: neon cyber wash behind every screen */
 body {
-  background-color: #080B14;
+  background-color: #0A0507;
   background-image:
-    radial-gradient(ellipse 60% 40% at 12% 0%, rgba(168, 85, 247, 0.22), transparent 60%),
-    radial-gradient(ellipse 50% 35% at 88% 4%, rgba(255, 61, 113, 0.16), transparent 60%),
-    radial-gradient(ellipse 55% 40% at 50% 100%, rgba(225, 75, 255, 0.12), transparent 65%),
-    radial-gradient(rgba(225, 75, 255, 0.14) 1px, transparent 1.6px),
-    radial-gradient(rgba(255, 61, 113, 0.10) 1px, transparent 1.6px);
+    radial-gradient(ellipse 60% 40% at 12% 0%, rgba(255, 61, 85, 0.18), transparent 60%),
+    radial-gradient(ellipse 50% 35% at 88% 4%, rgba(225, 29, 72, 0.16), transparent 60%),
+    radial-gradient(ellipse 55% 40% at 50% 100%, rgba(255, 122, 140, 0.10), transparent 65%),
+    radial-gradient(rgba(255, 61, 85, 0.13) 1px, transparent 1.6px),
+    radial-gradient(rgba(255, 122, 140, 0.09) 1px, transparent 1.6px);
   background-size: auto, auto, auto, 26px 26px, 38px 38px;
   background-attachment: fixed;
 }
@@ -665,21 +665,21 @@ body {
    ========================================================================== */
 
 html.light body {
-  background-color: #f5f3fc;
+  background-color: #faf2f4;
   background-image:
-    radial-gradient(ellipse 60% 40% at 12% 0%, rgba(168, 85, 247, 0.14), transparent 60%),
-    radial-gradient(ellipse 50% 35% at 88% 4%, rgba(255, 61, 113, 0.10), transparent 60%),
-    radial-gradient(ellipse 55% 40% at 50% 100%, rgba(225, 75, 255, 0.08), transparent 65%),
-    radial-gradient(rgba(168, 85, 247, 0.10) 1px, transparent 1.6px),
-    radial-gradient(rgba(255, 61, 113, 0.07) 1px, transparent 1.6px);
+    radial-gradient(ellipse 60% 40% at 12% 0%, rgba(255, 61, 85, 0.12), transparent 60%),
+    radial-gradient(ellipse 50% 35% at 88% 4%, rgba(225, 29, 72, 0.09), transparent 60%),
+    radial-gradient(ellipse 55% 40% at 50% 100%, rgba(255, 122, 140, 0.07), transparent 65%),
+    radial-gradient(rgba(255, 61, 85, 0.09) 1px, transparent 1.6px),
+    radial-gradient(rgba(255, 122, 140, 0.06) 1px, transparent 1.6px);
   background-size: auto, auto, auto, 26px 26px, 38px 38px;
   background-attachment: fixed;
 }
 
 html.light .panel {
-  background: linear-gradient(160deg, rgba(168, 85, 247, 0.10), rgba(255, 255, 255, 0.94) 45%, rgba(255, 92, 168, 0.08));
-  border-color: rgba(168, 85, 247, 0.30);
-  box-shadow: 0 8px 28px rgba(80, 40, 140, 0.12), inset 0 0 30px rgba(255, 92, 168, 0.05);
+  background: linear-gradient(160deg, rgba(255, 61, 85, 0.08), rgba(255, 255, 255, 0.95) 45%, rgba(255, 122, 140, 0.07));
+  border-color: rgba(225, 29, 72, 0.28);
+  box-shadow: 0 8px 28px rgba(150, 20, 45, 0.12), inset 0 0 30px rgba(255, 122, 140, 0.05);
 }
 
 html.light .glass {

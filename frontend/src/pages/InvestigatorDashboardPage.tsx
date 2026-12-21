@@ -29,7 +29,7 @@ import {
 import { useAuth } from '@/context/AuthContext'
 import { dashboardAPI, investigationsAPI, evidenceAPI, DEMO_MODE } from '@/services/api'
 
-const BAR_COLORS = ['#EF4444', '#F59E0B', '#EAB308', '#8957FF', '#38D9FF', '#477BFF']
+const BAR_COLORS = ['#EF4444', '#F59E0B', '#EAB308', '#8957FF', '#38D9FF', '#E11D48']
 const STATUS_COLORS = ['#22C55E', '#F59E0B', '#6B7280']
 const DAY_MS = 24 * 60 * 60 * 1000
 
@@ -200,6 +200,17 @@ export function InvestigatorDashboardPage() {
     { label: 'Avg Resolution', value: `${avgResponse}h` },
   ]
 
+  // Risk level from real case data: weighted priorities + review load.
+  const riskScore = Math.min(
+    100,
+    investigations.filter((c) => c.priority === 'critical').length * 40 +
+      investigations.filter((c) => c.priority === 'high').length * 20 +
+      investigations.filter((c) => c.priority === 'medium').length * 10 +
+      reviewCases * 10,
+  )
+  const riskBand = riskScore >= 70 ? 'HIGH RISK' : riskScore >= 40 ? 'MEDIUM RISK' : 'LOW RISK'
+  const riskColor = riskScore >= 70 ? '#EF4444' : riskScore >= 40 ? '#F59E0B' : '#22C55E'
+
   return (
     <div className="space-y-4">
       {/* Header with user info and role switch */}
@@ -247,7 +258,13 @@ export function InvestigatorDashboardPage() {
               {priorityRows.map((row) => (
                 <div
                   key={row.label}
-                  className="flex items-center justify-between gap-2 border-b border-border/20 rounded-xl bg-secondary/80 p-3 last:border-0 last:bg-card/50"
+                  className={`flex items-center justify-between gap-2 rounded-xl border p-3 ${
+                    row.label === 'Critical' || row.label === 'High'
+                      ? 'border-error/40 bg-gradient-to-r from-error/25 via-[#3A0A14]/80 to-transparent shadow-[0_0_18px_rgba(239,68,68,0.25)]'
+                      : row.label === 'Medium'
+                      ? 'border-warning/40 bg-gradient-to-r from-warning/20 via-[#2A1E05]/80 to-transparent shadow-[0_0_18px_rgba(245,158,11,0.20)]'
+                      : 'border-primary-cyan/40 bg-gradient-to-r from-primary-cyan/20 via-[#1A0709]/80 to-transparent shadow-[0_0_18px_rgba(255,61,85,0.18)]'
+                  }`}
                 >
                   <span className="flex items-center gap-2 text-xs font-medium text-text-main">
                     <span className="h-2 w-2 shrink-0 rounded-full" style={{ background: row.color }} />
@@ -596,6 +613,58 @@ export function InvestigatorDashboardPage() {
             </div>
           </section>
 
+          {/* Risk Level gauge - computed from real case priorities */}
+          <section className="panel transition hover:border-primary-purple/40">
+            <div className="panel-head">
+              <span className="panel-title">Risk Level</span>
+              <ShieldAlert size={14} style={{ color: riskColor }} />
+            </div>
+            <div className="panel-body">
+              <div className="relative mx-auto h-32 w-56">
+                <svg viewBox="0 0 200 110" className="h-full w-full overflow-visible">
+                  <defs>
+                    <linearGradient id="risk-grad" x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0%" stopColor="#22C55E" />
+                      <stop offset="55%" stopColor="#F59E0B" />
+                      <stop offset="100%" stopColor="#EF4444" />
+                    </linearGradient>
+                  </defs>
+                  <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="#241540" strokeWidth="14" strokeLinecap="round" />
+                  <path
+                    d="M 20 100 A 80 80 0 0 1 180 100"
+                    fill="none"
+                    stroke="url(#risk-grad)"
+                    strokeWidth="14"
+                    strokeLinecap="round"
+                    strokeDasharray={`${(riskScore / 100) * 251} 251`}
+                  />
+                </svg>
+                <div className="absolute inset-x-0 bottom-1 text-center">
+                  <span className="text-3xl font-bold text-text-main">{riskScore}</span>
+                  <span className="ml-1 text-xs text-text-secondary">/100</span>
+                  <p className="mt-0.5 text-[10px] font-bold uppercase tracking-widest" style={{ color: riskColor }}>
+                    {riskBand}
+                  </p>
+                </div>
+              </div>
+              <div className="mt-2 space-y-1.5 text-[10px]">
+                <div className="flex items-center justify-between">
+                  <span className="flex items-center gap-1.5 text-text-secondary"><span className="h-1.5 w-1.5 rounded-full bg-error" /> Critical + High</span>
+                  <span className="font-semibold text-text-main">{criticalCases}</span>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="flex items-center gap-1.5 text-text-secondary"><span className="h-1.5 w-1.5 rounded-full bg-warning" /> In review</span>
+                  <span className="font-semibold text-text-main">{reviewCases}</span>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="flex items-center gap-1.5 text-text-secondary"><span className="h-1.5 w-1.5 rounded-full bg-success" /> Evidence integrity</span>
+                  <span className="font-semibold text-text-main">{integrity}%</span>
+                </div>
+              </div>
+              <p className="mt-2 text-[9px] text-text-secondary/50">Score = weighted priorities + review load (max 100).</p>
+            </div>
+          </section>
+
           {/* Module Activity - real run counts with share badge */}
           <section className="panel transition hover:border-primary-purple/40">
             <div className="panel-head">
@@ -685,7 +754,7 @@ export function InvestigatorDashboardPage() {
         {statPills.map((pill) => (
           <div
             key={pill.label}
-            className="flex min-w-[110px] flex-1 flex-col rounded-lg border border-border/40 bg-secondary/40 px-4 py-2"
+            className="flex min-w-[110px] flex-1 flex-col rounded-lg border border-primary-purple/30 bg-gradient-to-br from-secondary/60 to-[#150A0C]/80 px-4 py-2 shadow-[0_0_16px_rgba(255,61,85,0.10)]"
           >
             <span className="text-2xl font-bold leading-none text-text-main">{pill.value}</span>
             <span className="mt-1.5 text-[9px] uppercase tracking-wider text-text-secondary/70">{pill.label}</span>
@@ -693,7 +762,7 @@ export function InvestigatorDashboardPage() {
         ))}
         <Link
           to="/investigations/create"
-          className="ml-auto inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-primary-purple to-[#6C4BE8] px-5 py-2.5 text-xs font-semibold text-white shadow-lg shadow-primary-purple/30 transition hover:opacity-90"
+          className="ml-auto inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-primary-purple to-[#FF3D55] px-5 py-2.5 text-xs font-semibold text-white shadow-lg shadow-primary-purple/30 transition hover:opacity-90"
         >
           <Plus size={14} /> New Investigation
         </Link>

@@ -35,7 +35,7 @@ const CHART_TEXT = '#8aa4ac'
 const CHART_AMBER = '#f59e0b'
 const CHART_GREEN = '#22c55e'
 
-const BAR_COLORS = ['#EF4444', '#F59E0B', '#EAB308', '#38D9FF', '#8957FF', '#477BFF']
+const BAR_COLORS = ['#EF4444', '#F59E0B', '#EAB308', '#38D9FF', '#8957FF', '#E11D48']
 const STATUS_COLORS = ['#22C55E', '#F59E0B', '#6B7280']
 const DAY_MS = 24 * 60 * 60 * 1000
 
@@ -823,7 +823,7 @@ export function SupervisorDashboardPage() {
         ))}
         <Link
           to="/investigations/create"
-          className="ml-auto inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-primary-purple to-[#6C4BE8] px-5 py-2.5 text-xs font-semibold text-white shadow-lg shadow-primary-purple/30 transition hover:opacity-90"
+          className="ml-auto inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-primary-purple to-[#FF3D55] px-5 py-2.5 text-xs font-semibold text-white shadow-lg shadow-primary-purple/30 transition hover:opacity-90"
         >
           <Plus size={14} /> New Investigation
         </Link>

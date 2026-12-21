@@ -18,12 +18,12 @@ export const THREAT_STATE_META: Record<
 > = {
   collected: {
     label: 'Collected',
-    border: 'border-primary-cyan/70',
-    glow: 'shadow-[0_0_32px_rgba(225,75,255,0.40),0_0_64px_rgba(225,75,255,0.18),inset_0_0_24px_rgba(225,75,255,0.06)] hover:shadow-[0_0_48px_rgba(225,75,255,0.55),0_0_96px_rgba(225,75,255,0.28),inset_0_0_28px_rgba(225,75,255,0.10)]',
-    tint: 'bg-gradient-to-br from-background/95 via-background/75 to-primary-cyan/25',
-    chip: 'border-primary-cyan/60 bg-primary-cyan/15 text-primary-cyan shadow-[0_0_14px_rgba(225,75,255,0.35)]',
-    dot: 'bg-primary-cyan',
-    line: 'via-primary-cyan/80',
+    border: 'border-[#38D9FF]/70',
+    glow: 'shadow-[0_0_32px_rgba(56,217,255,0.40),0_0_64px_rgba(56,217,255,0.18),inset_0_0_24px_rgba(56,217,255,0.06)] hover:shadow-[0_0_48px_rgba(56,217,255,0.55),0_0_96px_rgba(56,217,255,0.28),inset_0_0_28px_rgba(56,217,255,0.10)]',
+    tint: 'bg-gradient-to-br from-background/95 via-background/75 to-[#38D9FF]/25',
+    chip: 'border-[#38D9FF]/60 bg-[#38D9FF]/15 text-[#38D9FF] shadow-[0_0_14px_rgba(56,217,255,0.35)]',
+    dot: 'bg-[#38D9FF]',
+    line: 'via-[#38D9FF]/80',
   },
   suspicious: {
     label: 'Review needed',
@@ -45,12 +45,12 @@ export const THREAT_STATE_META: Record<
   },
   analysing: {
     label: 'Analysing',
-    border: 'border-primary-purple/80',
-    glow: 'shadow-[0_0_32px_rgba(255,92,168,0.42),0_0_64px_rgba(255,92,168,0.20),inset_0_0_24px_rgba(255,92,168,0.07)] hover:shadow-[0_0_48px_rgba(255,92,168,0.58),0_0_96px_rgba(255,92,168,0.30),inset_0_0_28px_rgba(255,92,168,0.11)]',
-    tint: 'bg-gradient-to-br from-background/95 via-background/75 to-primary-purple/25',
-    chip: 'border-primary-purple/60 bg-primary-purple/15 text-primary-purple shadow-[0_0_14px_rgba(255,92,168,0.35)]',
-    dot: 'bg-primary-purple',
-    line: 'via-primary-purple/80',
+    border: 'border-[#8957FF]/80',
+    glow: 'shadow-[0_0_32px_rgba(255,61,85,0.42),0_0_64px_rgba(255,61,85,0.20),inset_0_0_24px_rgba(255,61,85,0.07)] hover:shadow-[0_0_48px_rgba(255,61,85,0.58),0_0_96px_rgba(255,61,85,0.30),inset_0_0_28px_rgba(255,61,85,0.11)]',
+    tint: 'bg-gradient-to-br from-background/95 via-background/75 to-[#8957FF]/25',
+    chip: 'border-[#8957FF]/60 bg-[#8957FF]/15 text-[#8957FF] shadow-[0_0_14px_rgba(255,61,85,0.35)]',
+    dot: 'bg-[#8957FF]',
+    line: 'via-[#8957FF]/80',
   },
   verified: {
     label: 'Hash verified',
@@ -129,7 +129,7 @@ export function ThreatFileCard({
       {/* scanning line for in-progress analysis */}
       {state === 'analysing' && (
         <span aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-full">
-          <span className="absolute inset-x-0 h-10 animate-scan-sweep bg-gradient-to-b from-transparent via-primary-purple/25 to-transparent" />
+          <span className="absolute inset-x-0 h-10 animate-scan-sweep bg-gradient-to-b from-transparent via-[#8957FF]/25 to-transparent" />
         </span>
       )}
       {/* subtle pulse for confirmed threats */}
@@ -145,7 +145,7 @@ export function ThreatFileCard({
       >
         <div className="flex items-start justify-between gap-3">
           <span
-            className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border ${meta.border} bg-gradient-to-br from-white/10 via-white/[0.03] to-transparent shadow-[inset_0_0_14px_rgba(255,255,255,0.05)] ${state === 'threat' ? 'text-error' : state === 'suspicious' ? 'text-warning' : state === 'analysing' ? 'text-primary-purple' : state === 'verified' ? 'text-success' : 'text-primary-blue'}`}
+            className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border ${meta.border} bg-gradient-to-br from-white/10 via-white/[0.03] to-transparent shadow-[inset_0_0_14px_rgba(255,255,255,0.05)] ${state === 'threat' ? 'text-error' : state === 'suspicious' ? 'text-warning' : state === 'analysing' ? 'text-[#8957FF]' : state === 'verified' ? 'text-success' : 'text-[#38D9FF]'}`}
           >
             {state === 'analysing' ? (
               <span className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
@@ -189,7 +189,7 @@ export function ThreatFileCard({
             {uploadedAt && <span className="ml-2 text-text-secondary/40">· {uploadedAt}</span>}
           </span>
           <span
-            className={state === 'threat' ? 'shrink-0 text-error' : state === 'suspicious' ? 'shrink-0 text-warning' : state === 'analysing' ? 'shrink-0 text-primary-purple' : state === 'verified' ? 'shrink-0 text-success' : 'shrink-0 text-primary-cyan'}
+            className={state === 'threat' ? 'shrink-0 text-error' : state === 'suspicious' ? 'shrink-0 text-warning' : state === 'analysing' ? 'shrink-0 text-[#8957FF]' : state === 'verified' ? 'shrink-0 text-success' : 'shrink-0 text-[#38D9FF]'}
             title="Hash verification checks file integrity, not malware safety"
           >
             {state === 'suspicious' ? <AlertTriangle size={13} /> : state === 'threat' ? <ShieldAlert size={13} /> : <ShieldCheck size={13} />}

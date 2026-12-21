@@ -50,7 +50,7 @@ export function HeroVisual({ className = '' }: { className?: string }) {
           src="/brain-hero.jpg"
           alt=""
           className="h-full w-full object-cover"
-          style={{ filter: 'drop-shadow(0 24px 60px rgba(137,87,255,0.35)) saturate(1.08)' }}
+          style={{ filter: 'drop-shadow(0 24px 60px rgba(255,61,85,0.35)) saturate(1.08)' }}
           decoding="async"
         />
         {/* page-coloured vignette over the image edges */}
@@ -155,7 +155,7 @@ const HEADLINE_STYLE = {
   WebkitBackgroundClip: 'text' as const,
   backgroundClip: 'text' as const,
   color: 'transparent' as const,
-  filter: 'drop-shadow(0 12px 40px rgba(137,87,255,0.25))',
+  filter: 'drop-shadow(0 12px 40px rgba(255,61,85,0.25))',
 }
 
 // Primary hero visual lives in @/components/Brain3D (real Three.js WebGL brain).
@@ -200,10 +200,10 @@ export function LandingPage() {
             <img
               src="/synora-logo.png"
               alt="Synora AI logo"
-              className="h-9 w-9 rounded-xl object-cover shadow-[0_0_18px_rgba(137,87,255,0.5)]"
+              className="h-9 w-9 rounded-xl object-cover shadow-[0_0_18px_rgba(255,61,85,0.5)]"
             />
             <span className="text-[15px] font-bold tracking-tight">
-              Synora<span className="text-[#B79CFF]"> AI</span>
+              Synora<span className="text-[#FF7A8C]"> AI</span>
               <span className="ml-2 hidden text-[9px] font-semibold uppercase tracking-[0.18em] text-white/45 xl:inline">
                 The Cyber Sigil
               </span>
@@ -231,7 +231,7 @@ export function LandingPage() {
             </Link>
             <Link
               to={primaryCta}
-              className="group flex items-center gap-2 rounded-full bg-gradient-to-r from-primary-purple to-[#6C4BE8] py-1.5 pl-4 pr-1.5 text-[13px] font-semibold text-white shadow-[0_0_24px_rgba(137,87,255,0.45)] transition-all hover:shadow-[0_0_36px_rgba(137,87,255,0.75)]"
+              className="group flex items-center gap-2 rounded-full bg-gradient-to-r from-primary-purple to-[#FF3D55] py-1.5 pl-4 pr-1.5 text-[13px] font-semibold text-white shadow-[0_0_24px_rgba(255,61,85,0.45)] transition-all hover:shadow-[0_0_36px_rgba(255,61,85,0.75)]"
             >
               Start Investigation
               <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white/25 transition-transform duration-300 group-hover:rotate-45">
@@ -331,7 +331,7 @@ export function LandingPage() {
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
             <Link
               to={primaryCta}
-              className="group flex items-center gap-2.5 rounded-full bg-gradient-to-r from-primary-purple to-[#6C4BE8] px-7 py-3.5 text-sm font-semibold text-white shadow-[0_0_30px_rgba(137,87,255,0.5)] transition-all hover:shadow-[0_0_44px_rgba(137,87,255,0.8)]"
+              className="group flex items-center gap-2.5 rounded-full bg-gradient-to-r from-primary-purple to-[#FF3D55] px-7 py-3.5 text-sm font-semibold text-white shadow-[0_0_30px_rgba(255,61,85,0.5)] transition-all hover:shadow-[0_0_44px_rgba(255,61,85,0.8)]"
             >
               Start Investigation
               <ScanLine size={16} />
@@ -587,10 +587,10 @@ export function LandingPage() {
             <img
               src="/synora-logo.png"
               alt="Synora AI logo"
-              className="h-8 w-8 rounded-lg object-cover shadow-[0_0_16px_rgba(137,87,255,0.45)]"
+              className="h-8 w-8 rounded-lg object-cover shadow-[0_0_16px_rgba(255,61,85,0.45)]"
             />
             <span className="text-sm font-bold">
-              Synora<span className="text-[#B79CFF]"> AI</span>
+              Synora<span className="text-[#FF7A8C]"> AI</span>
               <span className="ml-2 text-[9px] font-semibold uppercase tracking-[0.18em] text-white/40">
                 The Cyber Sigil
               </span>

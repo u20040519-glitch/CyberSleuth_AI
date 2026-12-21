@@ -98,7 +98,7 @@ export function ReportsPage() {
   ) : null
 
   const barMetrics = [
-    {label:'EVIDENCE FILES', value: investigations.length, bg: 'linear-gradient(135deg,#477BFF,#38BFFF)'},
+    {label:'EVIDENCE FILES', value: investigations.length, bg: 'linear-gradient(135deg,#E11D48,#38BFFF)'},
     {label:'SHA-256 VERIFIED', value: investigations.filter((inv: any)=>inv.evidence?.some((e: any)=>e.sha256_hash)).length, bg: 'linear-gradient(135deg,#F59E0B,#FBBF24)'},
     {label:'REPORTS GENERATED', value: reports.length, bg: 'linear-gradient(135deg,#8957FF,#A78BFA)'},
     {label:'MODULE FINDINGS', value: 0, bg: 'linear-gradient(135deg,#EC4899,#F472B6)'},

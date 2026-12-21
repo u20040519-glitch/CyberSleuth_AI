@@ -52,7 +52,7 @@ const NODE_STYLE: Record<NodeKind, { fill: string; label: string }> = {
   case: { fill: '#3b82f6', label: 'Investigation' },
   person: { fill: '#22d3ee', label: 'Person' },
   evidence: { fill: '#eab308', label: 'Evidence' },
-  analysis: { fill: '#a855f7', label: 'Analysis' },
+  analysis: { fill: '#e11d48', label: 'Analysis' },
 }
 
 function applyLayout(nodes: GraphNode[], layout: string): GraphNode[] {

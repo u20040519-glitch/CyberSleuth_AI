@@ -50,7 +50,7 @@ const FILTER_TONES: Record<string, { active: string; idle: string }> = {
     idle: 'hover:border-error/40 hover:text-error',
   },
   analysing: {
-    active: 'border-primary-purple/60 bg-primary-purple/15 text-primary-purple shadow-[0_0_16px_rgba(137,87,255,0.40)]',
+    active: 'border-primary-purple/60 bg-primary-purple/15 text-primary-purple shadow-[0_0_16px_rgba(255,61,85,0.40)]',
     idle: 'hover:border-primary-purple/40 hover:text-primary-purple',
   },
   verified: {

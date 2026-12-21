@@ -89,7 +89,7 @@ export function RegisterPage() {
             <div className="relative">
               <h1
                 className="relative z-10 font-display text-[clamp(1.75rem,2.6vw,2.75rem)] font-extrabold uppercase leading-[0.95] tracking-tight"
-                style={{ ...HERO_GRADIENT, filter: 'drop-shadow(0 10px 34px rgba(137,87,255,0.3))' }}
+                style={{ ...HERO_GRADIENT, filter: 'drop-shadow(0 10px 34px rgba(255,61,85,0.3))' }}
               >
                 Investigate deeper.
                 <br />
@@ -109,7 +109,7 @@ export function RegisterPage() {
                 className="pointer-events-none absolute inset-0 z-30 font-display text-[clamp(1.75rem,2.6vw,2.75rem)] font-extrabold uppercase leading-[0.95] tracking-tight"
                 style={{
                   ...HERO_GRADIENT,
-                  filter: 'drop-shadow(0 10px 34px rgba(137,87,255,0.3))',
+                  filter: 'drop-shadow(0 10px 34px rgba(255,61,85,0.3))',
                   clipPath: 'inset(58% 0 0 0)',
                   WebkitClipPath: 'inset(58% 0 0 0)',
                 }}
@@ -136,11 +136,11 @@ export function RegisterPage() {
             <img
               src="/synora-logo.png"
               alt="Synora AI logo"
-              className="h-11 w-11 rounded-xl object-cover shadow-[0_0_22px_rgba(137,87,255,0.55)]"
+              className="h-11 w-11 rounded-xl object-cover shadow-[0_0_22px_rgba(255,61,85,0.55)]"
             />
             <div>
               <h2 className="text-lg font-bold text-text-main">
-                Synora<span className="text-[#B79CFF]"> AI</span>
+                Synora<span className="text-[#FF7A8C]"> AI</span>
               </h2>
               <p className="text-xs uppercase tracking-[0.16em] text-text-secondary">The Cyber Sigil</p>
             </div>
@@ -210,7 +210,7 @@ export function RegisterPage() {
 
               <Button
                 type="submit"
-                className="w-full !rounded-full bg-gradient-to-r from-primary-purple to-[#6C4BE8] py-3 text-white shadow-[0_0_24px_rgba(137,87,255,0.45)] hover:shadow-[0_0_36px_rgba(137,87,255,0.7)]"
+                className="w-full !rounded-full bg-gradient-to-r from-primary-purple to-[#FF3D55] py-3 text-white shadow-[0_0_24px_rgba(255,61,85,0.45)] hover:shadow-[0_0_36px_rgba(255,61,85,0.7)]"
                 disabled={isLoading}
               >
                 {isLoading ? (
@@ -228,7 +228,7 @@ export function RegisterPage() {
             <div className="mt-6 text-center">
               <p className="text-sm text-text-secondary/70">
                 Already have an account?{' '}
-                <Link to="/login" className="font-medium text-[#B79CFF] hover:text-white">
+                <Link to="/login" className="font-medium text-[#FF7A8C] hover:text-white">
                   Sign in
                 </Link>
               </p>

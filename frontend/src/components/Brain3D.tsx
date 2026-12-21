@@ -265,7 +265,7 @@ function makeGlowTexture(): THREE.CanvasTexture {
   const ctx = c.getContext('2d')!
   const g = ctx.createRadialGradient(128, 128, 0, 128, 128, 128)
   g.addColorStop(0, 'rgba(150,110,255,0.55)')
-  g.addColorStop(0.35, 'rgba(71,123,255,0.22)')
+  g.addColorStop(0.35, 'rgba(225,29,72,0.22)')
   g.addColorStop(0.7, 'rgba(56,217,255,0.07)')
   g.addColorStop(1, 'rgba(0,0,0,0)')
   ctx.fillStyle = g
@@ -595,7 +595,7 @@ export function Brain3D({ className = '', scale = 1 }: Brain3DProps) {
               'radial-gradient(ellipse 68% 66% at 50% 50%, #000 46%, rgba(0,0,0,0.55) 68%, transparent 84%)',
             maskImage:
               'radial-gradient(ellipse 68% 66% at 50% 50%, #000 46%, rgba(0,0,0,0.55) 68%, transparent 84%)',
-            filter: 'drop-shadow(0 24px 60px rgba(137,87,255,0.35))',
+            filter: 'drop-shadow(0 24px 60px rgba(255,61,85,0.35))',
           }}
           decoding="async"
         />
