@@ -1,0 +1,26 @@
+{
+  "synthetic_notice": "SYNTHETIC EDUCATIONAL EVIDENCE — NOT ORIGINAL CASE EXHIBIT",
+  "case_ref": "SYNTH-DEMO-ENT",
+  "entities": {
+    "emails": [
+      "ops@synthetic-mail.invalid",
+      "alert@soc-synth.invalid",
+      "vendor@archive.invalid"
+    ],
+    "urls": [
+      "http://login-synth.invalid/verify",
+      "https://files.invalid/dl/notes"
+    ],
+    "ips": [
+      "198.51.100.14",
+      "198.51.100.15",
+      "203.0.113.90"
+    ],
+    "phones": [
+      "+91-90000-01001",
+      "+91-90000-01002"
+    ]
+  },
+  "first_seen": "2025-11-08T02:10:00Z",
+  "last_seen": "2025-11-09T23:59:00Z"
+}

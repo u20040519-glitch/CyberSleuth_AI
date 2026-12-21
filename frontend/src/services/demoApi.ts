@@ -15,6 +15,7 @@
 import { DEMO } from './demo/data'
 import { extendDemoSnapshot } from './demo/dataset'
 import { extendWithCaseLibrary } from './demo/caseLibrary'
+import { GENERATED_MEDIA } from './demo/generatedMedia.generated'
 
 const ACCESS_KEY = 'cybersleuth_access_token'
 const REFRESH_KEY = 'cybersleuth_refresh_token'
@@ -125,6 +126,42 @@ extendDemoSnapshot(snapshot)
 // synthetic-training evidence, module results, timeline and a report. All
 // records stay namespaced per case so no data leaks between investigations.
 extendWithCaseLibrary(snapshot)
+
+// Richer per-module demo media (scripts/generate_demo_media.py): real WAV,
+// PNG/JPEG, log/JSON/CSV/TXT and APK files attached to the first
+// investigation, so every module page has several DIFFERENT artefacts to
+// analyse instead of one repeated sample.
+if (!snapshot.__generatedMediaExtended) {
+  snapshot.__generatedMediaExtended = true
+  const primaryInvId = Object.keys(snapshot.investigations || {})[0]
+  if (primaryInvId) {
+    snapshot.evidence = snapshot.evidence || {}
+    snapshot.evidence[primaryInvId] = snapshot.evidence[primaryInvId] || []
+    snapshot.files = snapshot.files || {}
+    for (const media of GENERATED_MEDIA) {
+      if (snapshot.evidence[primaryInvId].some((row: any) => row.id === media.id)) continue
+      snapshot.evidence[primaryInvId].push({
+        id: media.id,
+        investigation_id: primaryInvId,
+        original_filename: media.filename,
+        file_size: media.size,
+        mime_type: media.mime,
+        sha256_hash: media.sha256,
+        storage_path: media.path,
+        status: 'collected',
+        uploaded_by: INVESTIGATOR_ID,
+        uploaded_at: '2026-01-10T09:00:00+00:00',
+        processed_at: null,
+        thumbnail_path: null,
+        metadata: { demo: true, classification: 'SYNTHETIC-GENERATED', module: media.module },
+        uploaded_by_name: 'Lead Investigator',
+      })
+      snapshot.files[media.id] = media.path
+    }
+    const inv = snapshot.investigations[primaryInvId]
+    if (inv) inv.evidence_count = snapshot.evidence[primaryInvId].length
+  }
+}
 
 const investigationIds: string[] = Object.keys(snapshot.investigations)
 
