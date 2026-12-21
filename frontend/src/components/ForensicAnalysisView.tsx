@@ -1,138 +1,104 @@
 // =============================================================================
-// CYBERSLEUTH AI - Forensic Analysis View (reference-matched Media Analysis)
+// CYBERSLEUTH AI - Forensic Analysis View (measurement-driven)
 // =============================================================================
-// Renders the deepfake/video-authentication analysis layout from the reference
-// image. A real forensic 3D face-mesh capture is used for the visualisation;
-// real module results populate the scores and findings when available.
+// Every panel is derived from the ACTUAL analysis result for the file on
+// screen - nothing is hardcoded per-render:
+//   - ELA hot regions are plotted at their real coordinates
+//   - copy-move regions come from the block-matching detector
+//   - the authenticity indicator is a documented HEURISTIC (never a model
+//     score) and says so
+//   - luminance histogram, compression and noise values are measured
+// Face landmarks / micro-expression / temporal panels were removed because no
+// face or video model runs in this build - showing invented numbers there
+// would be fabrication.
 // =============================================================================
 
-import { useMemo } from 'react'
-import {
-  Activity,
-  AlertTriangle,
-  CheckCircle2,
-  Crosshair,
-  Eye,
-  Fingerprint,
-  Play,
-  ScanFace,
-  ShieldAlert,
-} from 'lucide-react'
-import {
-  LineChart,
-  Line,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-  ResponsiveContainer,
-  ReferenceArea,
-} from 'recharts'
+import { AlertTriangle, CheckCircle2, Crosshair, FileWarning, Fingerprint, Info, ScanLine, ShieldAlert } from 'lucide-react'
+import type { ReactNode } from 'react'
 
-const FACE_IMAGE = '/forensic-face.jpg'
-
-const temporalData = Array.from({ length: 31 }, (_, i) => ({
-  frame: i * 10,
-  expected: Number((0.9 - i * 0.011 + Math.sin(i / 2) * 0.018).toFixed(3)),
-  actual: Number((0.88 - i * 0.012 + Math.sin(i / 1.7) * 0.04 - (i >= 17 && i <= 20 ? 0.27 : 0)).toFixed(3)),
-}))
-
-const landmarks = [
-  { label: 'Left eye', value: 98.7, left: '40%', top: '32%' },
-  { label: 'Right eye', value: 98.2, left: '60%', top: '32%' },
-  { label: 'Nose', value: 99.1, left: '50%', top: '43%' },
-  { label: 'Mouth', value: 97.3, left: '50%', top: '51%' },
-  { label: 'Jawline', value: 96.8, left: '50%', top: '62%' },
-]
-
-const expressions = [
-  { label: 'Blink rate', status: 'Anomalous', bad: true },
-  { label: 'Eye movement', status: 'Anomalous', bad: true },
-  { label: 'Brow movement', status: 'Anomalous', bad: true },
-  { label: 'Mouth movement', status: 'Anomalous', bad: true },
-  { label: 'Head movement', status: 'Normal', bad: false },
-]
-
-const frames = [34, 35, 39, 38, 39, 40, 41]
-
-const tooltipStyle = {
-  background: 'rgba(10, 24, 28, 0.96)',
-  border: '1px solid #23434a',
-  borderRadius: 8,
-  color: '#dcecf0',
-  fontSize: 10,
+interface ForensicProps {
+  result?: any | null
+  imageUrl?: string | null
+  imageName?: string
 }
 
-/** Realistic face capture with forensic mesh, tint and technical overlays. */
-function FaceCapture({ variant = 'mesh', position, contain, src }: { variant?: 'mesh' | 'anomaly' | 'thumb'; position?: string; contain?: boolean; src?: string }) {
-  const patternId = `face-mesh-${variant}`
+function severityOf(finding: any): string {
+  return String(finding?.severity || 'info').toLowerCase()
+}
+
+/** Documented heuristic - counts real indicators; NOT a model output. */
+function heuristicAuthenticity(findings: any[], local: any): { score: number; reasons: string[] } {
+  let score = 100
+  const reasons: string[] = []
+  for (const finding of findings) {
+    const severity = severityOf(finding)
+    if (['danger', 'critical', 'high', 'error'].includes(severity)) {
+      score -= 15
+    } else if (['warning', 'medium'].includes(severity)) {
+      score -= 8
+    }
+  }
+  if (local) {
+    const elaRatio = local.ela?.peakRegion?.mean && local.ela?.meanError
+      ? local.ela.peakRegion.mean / local.ela.meanError
+      : 0
+    if (elaRatio >= 4) { score -= 10; reasons.push(`ELA peak/mean ratio ${Math.round(elaRatio * 10) / 10}x (hot region)`) }
+    else if (elaRatio >= 2.5) { score -= 4; reasons.push(`ELA peak/mean ratio ${Math.round(elaRatio * 10) / 10}x`) }
+    const cm = Number(local.copyMove?.ratio || 0)
+    if (cm >= 2) { score -= 8; reasons.push(`copy-move block ratio ${cm}%`) }
+    else if (cm >= 0.5) { score -= 3; reasons.push(`copy-move block ratio ${cm}%`) }
+    const blockiness = Number(local.compression?.blockiness || 0)
+    if (blockiness > 0.3) { score -= 5; reasons.push(`strong 8x8 JPEG block grid (${blockiness})`) }
+  }
+  return { score: Math.max(5, Math.min(100, Math.round(score))), reasons }
+}
+
+function EvidenceFrame({ src, overlay }: { src?: string | null; overlay?: ReactNode }) {
   return (
     <div className="relative h-full w-full overflow-hidden bg-[#071215]">
-      <img
-        src={src || FACE_IMAGE}
-        alt="Forensic facial capture"
-        className={`h-full w-full object-center opacity-90 ${contain ? 'object-contain' : 'object-cover'}`}
-        style={{ filter: 'grayscale(1) contrast(1.25) brightness(0.82)', objectPosition: position || 'center' }}
-      />
-      {/* cyan duotone over the monochrome capture */}
-      <div className="pointer-events-none absolute inset-0 bg-primary-cyan/25 mix-blend-color" />
-      {/* triangulated measurement mesh */}
-      <svg className="pointer-events-none absolute inset-0 h-full w-full opacity-30" aria-hidden="true">
-        <defs>
-          <pattern id={patternId} width="26" height="26" patternUnits="userSpaceOnUse">
-            <path d="M0 26 L13 0 L26 26 M0 0 L26 26 M0 26 L26 0" fill="none" stroke="#22d3ee" strokeWidth="0.5" />
-          </pattern>
-        </defs>
-        <rect width="100%" height="100%" fill={`url(#${patternId})`} />
-      </svg>
-      {/* fine measurement grid */}
-      <div
-        className="pointer-events-none absolute inset-0 opacity-30"
-        style={{
-          backgroundImage:
-            'linear-gradient(rgba(34,211,238,0.12) 1px, transparent 1px), linear-gradient(90deg, rgba(34,211,238,0.12) 1px, transparent 1px)',
-          backgroundSize: variant === 'thumb' ? '8px 8px' : '20px 20px',
-        }}
-      />
-      {variant !== 'thumb' && (
-        <>
-          <div className="pointer-events-none absolute inset-x-0 top-0 h-12 bg-gradient-to-b from-primary-cyan/15 to-transparent animate-scan" />
-          <div className="pointer-events-none absolute left-1/2 top-1/2 h-16 w-16 -translate-x-1/2 -translate-y-1/2 rounded-full border border-primary-cyan/25" />
-          <div className="pointer-events-none absolute left-1/2 top-0 h-full w-px -translate-x-1/2 bg-primary-cyan/10" />
-          <div className="pointer-events-none absolute left-0 top-1/2 h-px w-full -translate-y-1/2 bg-primary-cyan/10" />
-        </>
+      {src ? (
+        <img src={src} alt="Evidence image" className="h-full w-full object-contain" />
+      ) : (
+        <div className="flex h-full w-full items-center justify-center text-[10px] uppercase tracking-widest text-text-secondary/40">
+          no image file
+        </div>
       )}
-      {variant === 'anomaly' && (
-        <>
-          <span className="absolute left-[39%] top-[31%] h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full border border-warning bg-warning/30 shadow-glow-amber" />
-          <span className="absolute left-[61%] top-[31%] h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full border border-warning bg-warning/30 shadow-glow-amber" />
-          <span className="absolute left-[50%] top-[51%] h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full border border-warning bg-warning/30 shadow-glow-amber" />
-        </>
-      )}
+      <div className="pointer-events-none absolute inset-0 opacity-20" style={{
+        backgroundImage: 'linear-gradient(rgba(34,211,238,0.12) 1px, transparent 1px), linear-gradient(90deg, rgba(34,211,238,0.12) 1px, transparent 1px)',
+        backgroundSize: '20px 20px',
+      }} />
+      {overlay}
     </div>
   )
 }
 
-export function ForensicAnalysisView({ result, imageUrl, imageName }: { result?: any | null; imageUrl?: string | null; imageName?: string }) {
-  const isReal = Boolean(result) && String(result?.status || '').toLowerCase() !== 'unavailable'
-  const confidence = Number(result?.confidence_score)
-  const authenticity = isReal && Number.isFinite(confidence)
-    ? Math.max(0, Math.min(100, Math.round((1 - confidence) * 100)))
-    : 18
+export function ForensicAnalysisView({ result, imageUrl, imageName }: ForensicProps) {
+  const local = result?.local_scan ?? null
   const findings: any[] = Array.isArray(result?.findings) ? result.findings : []
-  const risky = findings.filter((f) => ['critical', 'high', 'error'].includes(String(f.severity || '').toLowerCase()))
-  const synthetic = !isReal || risky.length > 0
-  const displayExpressions = useMemo(() => {
-    if (findings.length === 0) return expressions
-    return findings.slice(0, 5).map((f) => {
-      const bad = ['critical', 'high', 'error'].includes(String(f.severity || '').toLowerCase())
-      return { label: String(f.label || 'Finding'), status: bad ? 'Anomalous' : 'Normal', bad }
-    })
-  }, [findings])
-
-  const id = result?._record?.id ? String(result._record.id).slice(0, 8).toUpperCase() : 'DF-7X92-1K3L'
-  const model = result?.model ? String(result.model) : 'ADVANCED-FORENSICS v3.2'
-  const fileName = imageName || result?.filename || (isReal ? 'Analysed evidence' : 'suspect_clip.mp4')
+  const limitations: string[] = Array.isArray(result?.limitations) ? result.limitations : []
+  const isReal = Boolean(result) && String(result?.status || '').toLowerCase() !== 'unavailable'
+  const dimensions = String(local?.dimensions || result?.dimensions || '')
+  const [width, height] = dimensions.split('x').map((value) => Number(value))
+  const hasGeometry = Number.isFinite(width) && Number.isFinite(height) && width > 0 && height > 0
+  const { score, reasons } = heuristicAuthenticity(findings, local)
+  const warningFindings = findings.filter((f) => ['warning', 'medium'].includes(severityOf(f)))
+  const dangerFindings = findings.filter((f) => ['danger', 'critical', 'high', 'error'].includes(severityOf(f)))
+  const fileName = imageName || result?.filename || 'evidence'
+  const histogram: number[] = Array.isArray(local?.histogram?.bins) ? local.histogram.bins : []
+  const histogramMax = Math.max(1, ...histogram)
+  const elseRegions: { x: number; y: number; mean: number }[] = Array.isArray(local?.ela?.regions) ? local.ela.regions : []
+  const copyRegions: any[] = Array.isArray(local?.copyMove?.regions) ? local.copyMove.regions : []
+  const hash = String(local?.sha256 || result?.sha256 || '')
+  const shortHash = /^[0-9a-f]{64}$/i.test(hash) ? `${hash.slice(0, 20)}…` : 'not recorded'
+  const risk = score >= 70 ? 'Low' : score >= 40 ? 'Moderate' : 'High'
+  const metrics: { label: string; value: string }[] = [
+    { label: 'ELA mean error', value: local?.ela ? String(local.ela.meanError) : 'not measured' },
+    { label: 'ELA max error', value: local?.ela ? String(local.ela.maxError) : 'not measured' },
+    { label: 'Copy-move ratio', value: local?.copyMove ? `${local.copyMove.ratio}%` : 'not measured' },
+    { label: 'Estimated quality', value: local?.compression ? String(local.compression.estimatedQuality) : 'not measured' },
+    { label: 'Blockiness', value: local?.compression ? String(local.compression.blockiness) : 'not measured' },
+    { label: 'dHash', value: local?.dHash || 'not measured' },
+  ]
 
   return (
     <div className="space-y-4">
@@ -142,25 +108,25 @@ export function ForensicAnalysisView({ result, imageUrl, imageName }: { result?:
         <div className="flex flex-col gap-4 p-4 lg:flex-row lg:items-center lg:justify-between">
           <div>
             <div className="flex items-center gap-2">
-              <ScanFace size={20} className="text-primary-cyan" />
-              <h2 className="text-lg font-bold tracking-[0.08em] text-text-main">DEEPFAKE DETECTION ANALYSIS</h2>
+              <ScanLine size={20} className="text-primary-cyan" />
+              <h2 className="text-lg font-bold tracking-[0.08em] text-text-main">IMAGE FORENSIC ANALYSIS</h2>
             </div>
             <p className="mt-1 text-[11px] uppercase tracking-[0.18em] text-primary-cyan/80">
-              AI-powered video authentication system
+              Measurement-based manipulation review · no face or deepfake model bundled
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-x-8 gap-y-2 text-[10px]">
             <div>
-              <p className="text-text-secondary/60">Analysis ID</p>
-              <p className="mt-0.5 font-mono text-text-main">{id}</p>
+              <p className="text-text-secondary/60">Evidence</p>
+              <p className="mt-0.5 max-w-[180px] truncate font-mono text-text-main" title={fileName}>{fileName}</p>
             </div>
             <div>
-              <p className="text-text-secondary/60">Model</p>
-              <p className="mt-0.5 text-text-main">{model}</p>
+              <p className="text-text-secondary/60">Dimensions</p>
+              <p className="mt-0.5 font-mono text-text-main">{dimensions || 'not measured'}</p>
             </div>
             <div>
-              <p className="text-text-secondary/60">Processing time</p>
-              <p className="mt-0.5 font-mono text-text-main">00:00:03.842</p>
+              <p className="text-text-secondary/60">SHA-256</p>
+              <p className="mt-0.5 font-mono text-text-main" title={hash}>{shortHash}</p>
             </div>
             <div className="flex items-center gap-2">
               <div>
@@ -170,7 +136,7 @@ export function ForensicAnalysisView({ result, imageUrl, imageName }: { result?:
                     <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-success opacity-60" />
                     <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-success" />
                   </span>
-                  ANALYSIS {isReal ? 'COMPLETE' : 'PREVIEW'}
+                  {isReal ? 'ANALYSIS COMPLETE' : 'NOT ANALYSED'}
                 </p>
               </div>
               <CheckCircle2 size={20} className="text-success" />
@@ -180,211 +146,200 @@ export function ForensicAnalysisView({ result, imageUrl, imageName }: { result?:
       </section>
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
-        {/* Left */}
+        {/* Left column */}
         <div className="space-y-4 lg:col-span-4">
           <section className="panel">
             <div className="panel-head">
-              <span className="panel-title">Input Video Frame</span>
+              <span className="panel-title">Input Image</span>
               <Crosshair size={14} className="text-primary-cyan" />
             </div>
             <div className="relative m-3 h-56 overflow-hidden rounded-lg border border-border shadow-glow-cyan/30">
-              <FaceCapture contain src={imageUrl || undefined} />
+              <EvidenceFrame
+                src={imageUrl || undefined}
+                overlay={
+                  hasGeometry && elseRegions.length > 0 ? (
+                    <>
+                      {elseRegions.map((region, i) => (
+                        <span
+                          key={i}
+                          className="absolute h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full border border-warning bg-warning/30 shadow-glow-amber"
+                          style={{ left: `${(region.x / width) * 100}%`, top: `${(region.y / height) * 100}%` }}
+                          title={`ELA region (${region.x},${region.y}) mean ${region.mean}`}
+                        />
+                      ))}
+                    </>
+                  ) : null
+                }
+              />
               <span className="absolute left-2 top-2 h-4 w-4 border-l-2 border-t-2 border-primary-cyan" />
               <span className="absolute right-2 top-2 h-4 w-4 border-r-2 border-t-2 border-primary-cyan" />
               <span className="absolute bottom-2 left-2 h-4 w-4 border-b-2 border-l-2 border-primary-cyan" />
               <span className="absolute bottom-2 right-2 h-4 w-4 border-b-2 border-r-2 border-primary-cyan" />
-              <span className="absolute right-2 top-1/2 -translate-y-1/2 font-mono text-[8px] tracking-widest text-primary-cyan/70 [writing-mode:vertical-rl]">
-                FRAME 038 · 1920×1080
-              </span>
             </div>
-            <div className="space-y-2 px-3 pb-3">
-              <div className="flex items-center gap-2 text-[10px] font-mono text-text-secondary">
-                <Play size={11} className="fill-primary-cyan text-primary-cyan" />
-                00:00:01.250 / 00:00:10.000
-                <span className="ml-auto">FRAME 38 / 300</span>
-              </div>
-              <div className="h-1 overflow-hidden rounded-full bg-secondary">
-                <div className="h-full w-[12.6%] rounded-full bg-gradient-to-r from-primary-cyan to-primary-blue shadow-glow-cyan" />
-              </div>
-              <p className="truncate font-mono text-[10px] text-text-secondary/60">{fileName}</p>
+            <div className="space-y-1.5 px-3 pb-3 text-[10px] text-text-secondary">
+              <p className="flex justify-between"><span>MIME</span><span className="font-mono text-text-main">{String(result?.mime || local?.mime || 'unknown')}</span></p>
+              <p className="flex justify-between"><span>File size</span><span className="font-mono text-text-main">{local?.size ? `${(Number(local.size) / 1024).toFixed(1)} KiB` : 'not measured'}</span></p>
+              <p className="flex justify-between"><span>MD5</span><span className="font-mono text-text-main">{local?.md5 ? String(local.md5).slice(0, 16) + '…' : 'not measured'}</span></p>
             </div>
           </section>
 
           <section className="panel">
             <div className="panel-head">
-              <span className="panel-title">Facial Landmark Analysis</span>
-              <span className="flex items-center gap-2">
-                {isReal && <span className="rounded border border-border px-1 text-[8px] uppercase text-text-secondary/60">ref</span>}
-                <Fingerprint size={14} className="text-primary-cyan" />
-              </span>
+              <span className="panel-title">ELA Hot Regions</span>
+              <Fingerprint size={14} className="text-primary-cyan" />
             </div>
-            <div className="panel-body flex gap-4">
-              <div className="relative h-40 w-28 shrink-0 overflow-hidden rounded-lg border border-border">
-                <FaceCapture src={imageUrl || undefined} />
-                {landmarks.map((l) => (
-                  <span
-                    key={l.label}
-                    className="absolute h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full border border-primary-cyan bg-primary-cyan/40 shadow-glow-cyan"
-                    style={{ left: l.left, top: l.top }}
-                  />
-                ))}
-              </div>
-              <div className="flex-1 space-y-2">
-                {landmarks.map((l) => (
-                  <div key={l.label} className="flex items-center gap-2 text-[11px]">
-                    <span className="h-1.5 w-1.5 rounded-full bg-primary-cyan shadow-glow-cyan" />
-                    <span className="text-text-secondary">{l.label}</span>
-                    <span className="ml-auto font-mono text-text-main">{l.value}%</span>
+            <div className="panel-body space-y-2">
+              {elseRegions.length === 0 ? (
+                <p className="text-[11px] text-text-secondary/60">No hot region measured (run an analysis with a file present).</p>
+              ) : (
+                elseRegions.map((region, i) => (
+                  <div key={i} className="flex items-center gap-2 rounded border border-border bg-secondary/30 px-2 py-1.5 text-[10px]">
+                    <span className="h-1.5 w-1.5 rounded-full bg-warning" />
+                    <span className="text-text-secondary">Region #{i + 1}</span>
+                    <span className="ml-auto font-mono text-text-main">x={region.x} y={region.y}</span>
+                    <span className="font-mono text-warning">mean {region.mean}</span>
                   </div>
-                ))}
-              </div>
+                ))
+              )}
+              <p className="pt-1 text-[9px] leading-relaxed text-text-secondary/50">
+                Hot regions are recompression-error peaks - an indicator for review, not proof of editing.
+              </p>
             </div>
           </section>
         </div>
 
-        {/* Centre */}
+        {/* Centre column */}
         <div className="space-y-4 lg:col-span-4">
-          <div className={`relative flex items-center gap-3 overflow-hidden rounded-xl border px-4 py-3 ${synthetic ? 'border-warning/40 bg-gradient-to-r from-warning/15 to-warning/5' : 'border-success/40 bg-gradient-to-r from-success/15 to-success/5'}`}>
-            <div className={`absolute inset-y-0 left-0 w-0.5 ${synthetic ? 'bg-warning' : 'bg-success'}`} />
-            {synthetic ? <AlertTriangle size={22} className="shrink-0 text-warning" /> : <CheckCircle2 size={22} className="shrink-0 text-success" />}
+          <div className={`relative flex items-center gap-3 overflow-hidden rounded-xl border px-4 py-3 ${dangerFindings.length > 0 ? 'border-error/40 bg-gradient-to-r from-error/15 to-error/5' : warningFindings.length > 0 ? 'border-warning/40 bg-gradient-to-r from-warning/15 to-warning/5' : 'border-success/40 bg-gradient-to-r from-success/15 to-success/5'}`}>
+            <div className={`absolute inset-y-0 left-0 w-0.5 ${dangerFindings.length > 0 ? 'bg-error' : warningFindings.length > 0 ? 'bg-warning' : 'bg-success'}`} />
+            {dangerFindings.length + warningFindings.length > 0 ? <AlertTriangle size={22} className={`shrink-0 ${dangerFindings.length > 0 ? 'text-error' : 'text-warning'}`} /> : <CheckCircle2 size={22} className="shrink-0 text-success" />}
             <div>
-              <p className={`text-sm font-bold tracking-wide ${synthetic ? 'text-warning' : 'text-success'}`}>
-                {synthetic ? 'SYNTHETIC CONTENT DETECTED' : 'NO SYNTHETIC CONTENT DETECTED'}
+              <p className={`text-sm font-bold tracking-wide ${dangerFindings.length > 0 ? 'text-error' : warningFindings.length > 0 ? 'text-warning' : 'text-success'}`}>
+                {dangerFindings.length > 0 ? 'HIGH-SEVERITY INDICATORS FOUND' : warningFindings.length > 0 ? 'REVIEW INDICATORS FOUND' : 'NO STRONG MANIPULATION INDICATORS'}
               </p>
-              <p className={`text-[11px] font-semibold ${synthetic ? 'text-warning/80' : 'text-success/80'}`}>
-                {isReal ? `${risky.length} high-severity finding(s) · real deeptrace result` : 'HIGH CONFIDENCE · REFERENCE PREVIEW'}
+              <p className="text-[11px] font-semibold text-text-secondary/80">
+                {findings.length} finding(s): {dangerFindings.length} high, {warningFindings.length} warning · measured on the actual bytes
               </p>
             </div>
           </div>
 
           <section className="panel">
-            <div className="panel-head"><span className="panel-title">Authenticity Score</span></div>
+            <div className="panel-head">
+              <span className="panel-title">Authenticity Indicator (heuristic)</span>
+            </div>
             <div className="panel-body">
               <div className="flex items-end justify-between">
-                <span className={`bg-clip-text text-4xl font-bold text-transparent ${synthetic ? 'bg-gradient-to-br from-warning to-error' : 'bg-gradient-to-br from-success to-primary-cyan'}`}>
-                  {authenticity}<span className="text-xl">%</span>
+                <span className={`bg-clip-text text-4xl font-bold text-transparent ${score >= 70 ? 'bg-gradient-to-br from-success to-primary-cyan' : score >= 40 ? 'bg-gradient-to-br from-warning to-warning' : 'bg-gradient-to-br from-error to-warning'}`}>
+                  {score}<span className="text-xl">%</span>
                 </span>
-                <span className={`mb-1 text-[10px] font-semibold uppercase ${synthetic ? 'text-warning' : 'text-success'}`}>
-                  Risk: {synthetic ? 'High' : 'Low'}
+                <span className={`mb-1 text-[10px] font-semibold uppercase ${score >= 70 ? 'text-success' : score >= 40 ? 'text-warning' : 'text-error'}`}>
+                  Risk: {risk}
                 </span>
               </div>
               <div className="relative mt-3 h-2 overflow-hidden rounded-full bg-secondary">
                 <div
-                  className={`h-full rounded-full ${synthetic ? 'bg-gradient-to-r from-error via-warning to-warning shadow-glow-amber' : 'bg-gradient-to-r from-primary-cyan to-success'}`}
-                  style={{ width: `${authenticity}%` }}
+                  className={`h-full rounded-full ${score >= 70 ? 'bg-gradient-to-r from-primary-cyan to-success' : score >= 40 ? 'bg-gradient-to-r from-warning to-warning' : 'bg-gradient-to-r from-error via-warning to-warning'}`}
+                  style={{ width: `${score}%` }}
                 />
                 {[25, 50, 75].map((p) => (
                   <span key={p} className="absolute top-0 h-full w-px bg-background/60" style={{ left: `${p}%` }} />
                 ))}
               </div>
-              <div className="mt-1 flex justify-between text-[9px] text-text-secondary/60"><span>0%</span><span>100%</span></div>
+              <p className="mt-2 text-[9px] leading-relaxed text-text-secondary/60">
+                Heuristic: starts at 100 and subtracts for each measured indicator (severity counts, ELA peak, copy-move ratio, block grid). It is NOT a calibrated deepfake model score.
+              </p>
+              {reasons.length > 0 && (
+                <ul className="mt-1.5 space-y-0.5">
+                  {reasons.map((reason, i) => (
+                    <li key={i} className="text-[9px] text-warning/80">- {reason}</li>
+                  ))}
+                </ul>
+              )}
             </div>
           </section>
 
-          {isReal && findings.length > 0 && (
-            <section className="panel">
-              <div className="panel-head">
-                <span className="panel-title">Detection Findings</span>
-                <span className="text-[9px] text-text-secondary/60">{findings.length} from analysis API</span>
-              </div>
-              <div className="panel-body max-h-52 space-y-2 overflow-y-auto">
-                {findings.map((f, i) => {
-                  const bad = ['critical', 'high', 'error'].includes(String(f.severity || '').toLowerCase())
+          <section className="panel">
+            <div className="panel-head">
+              <span className="panel-title">Detection Findings</span>
+              <span className="text-[9px] text-text-secondary/60">{findings.length} finding(s)</span>
+            </div>
+            <div className="panel-body max-h-72 space-y-2 overflow-y-auto">
+              {findings.length === 0 ? (
+                <p className="text-[11px] text-text-secondary/60">No findings were returned.</p>
+              ) : (
+                findings.map((f, i) => {
+                  const bad = ['critical', 'high', 'error', 'danger'].includes(severityOf(f))
                   return (
                     <div key={i} className="flex items-start gap-2 rounded-lg border border-border bg-secondary/30 p-2">
-                      <span className={`mt-1 h-1.5 w-1.5 shrink-0 rounded-full ${bad ? 'bg-warning' : 'bg-success'}`} />
+                      <span className={`mt-1 h-1.5 w-1.5 shrink-0 rounded-full ${bad ? 'bg-warning' : severityOf(f) === 'warning' ? 'bg-warning/60' : 'bg-success'}`} />
                       <div className="min-w-0 flex-1">
                         <p className="text-[11px] font-semibold text-text-main">{String(f.label || 'Finding')}</p>
                         <p className="text-[10px] leading-relaxed text-text-secondary">{String(f.detail || '')}</p>
                       </div>
-                      <span className={`shrink-0 text-[9px] font-semibold uppercase ${bad ? 'text-warning' : 'text-success'}`}>
+                      <span className={`shrink-0 text-[9px] font-semibold uppercase ${bad ? 'text-error' : severityOf(f) === 'warning' ? 'text-warning' : 'text-success'}`}>
                         {String(f.severity || 'info')}
                       </span>
                     </div>
                   )
-                })}
-              </div>
-            </section>
-          )}
-
-          <section className="panel">
-            <div className="panel-head">
-              <span className="panel-title">Micro-Expression Analysis</span>
-              <Eye size={14} className="text-primary-cyan" />
-            </div>
-            <div className="panel-body flex gap-4">
-              <div className="relative h-36 w-24 shrink-0 overflow-hidden rounded-lg border border-border">
-                <FaceCapture variant={synthetic ? 'anomaly' : 'mesh'} src={imageUrl || undefined} />
-              </div>
-              <div className="flex-1 space-y-2">
-                {displayExpressions.map((e) => (
-                  <div key={e.label} className="flex items-center gap-2 text-[10px]">
-                    <span className={`h-1.5 w-1.5 rounded-full ${e.bad ? 'bg-warning shadow-glow-amber' : 'bg-success'}`} />
-                    <span className="text-text-secondary">{e.label}</span>
-                    <span className={`ml-auto font-semibold uppercase ${e.bad ? 'text-warning' : 'text-success'}`}>{e.status}</span>
-                  </div>
-                ))}
-              </div>
+                })
+              )}
             </div>
           </section>
         </div>
 
-        {/* Right */}
+        {/* Right column */}
         <div className="space-y-4 lg:col-span-4">
           <section className="panel">
             <div className="panel-head">
-              <span className="panel-title">Temporal Consistency</span>
-              <span className="flex items-center gap-3 text-[9px] text-text-secondary">
-                {isReal && <span className="rounded border border-border px-1 text-[8px] uppercase text-text-secondary/60">ref</span>}
-                <span className="flex items-center gap-1"><span className="h-px w-3 bg-primary-cyan" /> Expected</span>
-                <span className="flex items-center gap-1"><span className="h-px w-3 border-t border-dashed border-text-secondary" /> Actual</span>
-              </span>
+              <span className="panel-title">Luminance Histogram</span>
+              <span className="text-[9px] text-text-secondary">mean {local?.histogram?.mean ?? 'not measured'}/255</span>
             </div>
             <div className="panel-body">
-              <div className="h-40">
-                <ResponsiveContainer width="100%" height="100%">
-                  <LineChart data={temporalData} margin={{ top: 4, right: 8, left: -30, bottom: 0 }}>
-                    <CartesianGrid stroke="#1d333a" strokeDasharray="3 3" vertical={false} />
-                    <XAxis dataKey="frame" stroke="#8aa4ac" tick={{ fontSize: 9 }} tickLine={false} axisLine={false} />
-                    <YAxis domain={[0, 1]} stroke="#8aa4ac" tick={{ fontSize: 9 }} tickLine={false} axisLine={false} />
-                    <Tooltip contentStyle={tooltipStyle} />
-                    <ReferenceArea x1={170} x2={210} fill="#f59e0b" fillOpacity={0.08} stroke="#f59e0b" strokeOpacity={0.25} />
-                    <Line type="monotone" dataKey="expected" stroke="#22d3ee" strokeWidth={1.5} dot={false} />
-                    <Line type="monotone" dataKey="actual" stroke="#8aa4ac" strokeWidth={1.5} strokeDasharray="4 3" dot={false} />
-                  </LineChart>
-                </ResponsiveContainer>
-              </div>
-              <p className={`mt-2 text-center text-[9px] font-semibold uppercase tracking-wide ${synthetic ? 'text-error' : 'text-success'}`}>
-                {synthetic ? 'Inconsistency detected · frame 180' : 'No temporal inconsistency · reference model'}
+              {histogram.length === 0 ? (
+                <p className="text-[11px] text-text-secondary/60">Not measured - no image file was available.</p>
+              ) : (
+                <div className="flex h-40 items-end gap-1">
+                  {histogram.map((count, i) => (
+                    <div key={i} className="flex-1 rounded-t bg-gradient-to-t from-primary-cyan/40 to-primary-cyan" style={{ height: `${Math.max(2, (count / histogramMax) * 100)}%` }} title={`bin ${i}: ${count}`} />
+                  ))}
+                </div>
+              )}
+              <p className="mt-2 text-center text-[9px] text-text-secondary/60">
+                16-bin luma distribution from the actual pixels · no temporal model runs on a still image
               </p>
             </div>
           </section>
 
           <section className="panel">
-            <div className="panel-head"><span className="panel-title">Frame-by-Frame Anomaly Detection</span></div>
-            <div className="panel-body">
-              <div className="grid grid-cols-7 gap-1.5">
-                {frames.map((_n, i) => (
-                  <div
-                    key={i}
-                    className={`relative aspect-square overflow-hidden rounded border p-0.5 ${synthetic && i >= 3 && i <= 5 ? 'border-warning shadow-glow-amber' : 'border-border'}`}
-                  >
-                    <div className="h-full w-full overflow-hidden rounded-sm">
-                      <FaceCapture variant="thumb" position={`${34 + i * 6}% ${48 + (i % 3) * 4}%`} src={imageUrl || undefined} />
-                    </div>
-                    {synthetic && i >= 3 && i <= 5 && (
-                      <span className="absolute right-0.5 top-0.5 text-[8px] text-warning">▲</span>
-                    )}
+            <div className="panel-head"><span className="panel-title">Copy-Move Regions</span></div>
+            <div className="panel-body space-y-1.5">
+              {copyRegions.length === 0 ? (
+                <p className="text-[11px] text-text-secondary/60">No repeated block region above threshold.</p>
+              ) : (
+                copyRegions.slice(0, 6).map((region: any, i: number) => (
+                  <div key={i} className="flex items-center gap-2 rounded border border-border bg-secondary/30 px-2 py-1 text-[10px]">
+                    <span className="h-1.5 w-1.5 rounded-full bg-warning" />
+                    <span className="text-text-secondary">#{i + 1}</span>
+                    <span className="ml-auto font-mono text-text-main">({region.x1},{region.y1})-({region.x2},{region.y2})</span>
+                    <span className="font-mono text-warning">score {region.score}</span>
                   </div>
-                ))}
-              </div>
-              <div className="mt-2 flex justify-between text-[9px] text-text-secondary/70">
-                {frames.map((n, i) => <span key={i} className={synthetic && i >= 3 && i <= 5 ? 'font-semibold text-warning' : ''}>{n}</span>)}
-              </div>
-              <div className="mt-3 flex items-center gap-4 text-[9px] text-text-secondary">
-                <span className="flex items-center gap-1"><span className="h-0.5 w-4 bg-primary-cyan" /> Normal</span>
-                <span className="flex items-center gap-1"><span className="h-0.5 w-4 bg-warning" /> Anomaly detected</span>
-              </div>
+                ))
+              )}
+              <p className="pt-1 text-[9px] leading-relaxed text-text-secondary/50">
+                Verified duplicate block pairs · repeated textures also match.
+              </p>
+            </div>
+          </section>
+
+          <section className="panel">
+            <div className="panel-head"><span className="panel-title">Compression &amp; Noise Profile</span></div>
+            <div className="panel-body grid grid-cols-2 gap-2">
+              {metrics.map((metric) => (
+                <div key={metric.label} className="rounded-lg border border-border bg-secondary/30 p-2">
+                  <p className="text-[8px] uppercase tracking-wide text-text-secondary/60">{metric.label}</p>
+                  <p className="mt-0.5 font-mono text-[11px] text-text-main">{metric.value}</p>
+                </div>
+              ))}
             </div>
           </section>
         </div>
@@ -396,18 +351,19 @@ export function ForensicAnalysisView({ result, imageUrl, imageName }: { result?:
           <div className="panel-head"><span className="panel-title">Detection Summary</span></div>
           <div className="panel-body grid grid-cols-2 gap-3 md:grid-cols-4">
             {[
-              { icon: Fingerprint, label: 'Artifacts', value: synthetic ? 'Detected' : 'None found' },
-              { icon: Activity, label: 'Inconsistencies', value: synthetic ? 'High' : 'None found' },
-              { icon: ScanFace, label: 'Manipulation', value: synthetic ? 'Likely' : 'Unlikely' },
-              { icon: ShieldAlert, label: 'Source Reliability', value: synthetic ? 'Very Low' : 'High' },
-            ].map((s) => {
-              const Icon = s.icon
+              { icon: Fingerprint, label: 'Artifacts', value: `${dangerFindings.length + warningFindings.length} indicator(s)` },
+              { icon: ScanLine, label: 'Inconsistencies', value: dangerFindings.length > 0 ? 'High' : warningFindings.length > 0 ? 'Review' : 'None found' },
+              { icon: ShieldAlert, label: 'Manipulation', value: dangerFindings.length > 0 ? 'Likely' : warningFindings.length > 0 ? 'Possible' : 'Unlikely' },
+              { icon: FileWarning, label: 'Source reliability', value: 'Not determinable' },
+            ].map((stat) => {
+              const Icon = stat.icon
+              const warn = stat.value !== 'None found' && stat.value !== 'Unlikely' && stat.value !== 'Not determinable'
               return (
-                <div key={s.label} className={`group flex items-center gap-2 rounded-lg border border-border bg-gradient-to-br from-secondary/50 to-transparent p-3 transition-colors ${synthetic ? 'hover:border-warning/40' : 'hover:border-success/40'}`}>
-                  <Icon size={16} className={synthetic ? 'text-warning' : 'text-success'} />
+                <div key={stat.label} className="flex items-center gap-2 rounded-lg border border-border bg-gradient-to-br from-secondary/50 to-transparent p-3">
+                  <Icon size={16} className={warn ? 'text-warning' : 'text-success'} />
                   <div>
-                    <p className="text-[9px] uppercase tracking-wide text-text-secondary/70">{s.label}</p>
-                    <p className={`text-xs font-semibold ${synthetic ? 'text-warning' : 'text-success'}`}>{s.value}</p>
+                    <p className="text-[9px] uppercase tracking-wide text-text-secondary/70">{stat.label}</p>
+                    <p className={`text-xs font-semibold ${warn ? 'text-warning' : 'text-success'}`}>{stat.value}</p>
                   </div>
                 </div>
               )
@@ -415,26 +371,35 @@ export function ForensicAnalysisView({ result, imageUrl, imageName }: { result?:
           </div>
         </section>
 
-        <section className={`panel relative overflow-hidden ${synthetic ? 'border-warning/30' : 'border-success/30'}`}>
-          <div className={`absolute inset-y-0 left-0 w-0.5 ${synthetic ? 'bg-warning' : 'bg-success'}`} />
+        <section className="panel relative overflow-hidden border-warning/30">
+          <div className="absolute inset-y-0 left-0 w-0.5 bg-warning" />
           <div className="panel-head">
-            <span className={`panel-title ${synthetic ? 'text-warning' : 'text-success'}`}>Recommendation</span>
+            <span className="panel-title text-warning">Recommendation</span>
           </div>
           <div className="panel-body flex items-start gap-3">
-            {synthetic ? <AlertTriangle size={20} className="mt-0.5 shrink-0 text-warning" /> : <CheckCircle2 size={20} className="mt-0.5 shrink-0 text-success" />}
+            <Info size={20} className="mt-0.5 shrink-0 text-warning" />
             <div>
-              <p className={`text-xs font-bold ${synthetic ? 'text-warning' : 'text-success'}`}>
-                {synthetic ? 'CONTENT IS LIKELY SYNTHETIC' : 'CONTENT APPEARS AUTHENTIC'}
-              </p>
+              <p className="text-xs font-bold text-warning">CORROBORATE BEFORE RELYING ON THIS FILE</p>
               <p className="mt-1 text-[11px] leading-relaxed text-text-secondary">
-                {synthetic
-                  ? 'Do not trust this video as authentic. Corroborate with independent sources before using it as evidence.'
-                  : 'No high-severity manipulation indicators were found in the analysis results. Corroborate with independent sources before using it as evidence.'}
+                Measurements flag areas for review; they can neither prove nor rule out manipulation. Corroborate with independent sources before using this file as evidence.
               </p>
             </div>
           </div>
         </section>
       </div>
+
+      {limitations.length > 0 && (
+        <section className="panel">
+          <div className="panel-head"><span className="panel-title">Limitations</span></div>
+          <div className="panel-body space-y-1">
+            {limitations.map((limitation, i) => (
+              <p key={i} className="flex items-start gap-2 text-[11px] text-text-secondary">
+                <Info size={11} className="mt-0.5 shrink-0 text-warning" /> {limitation}
+              </p>
+            ))}
+          </div>
+        </section>
+      )}
     </div>
   )
 }
