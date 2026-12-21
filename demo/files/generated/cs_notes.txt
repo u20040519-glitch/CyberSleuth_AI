@@ -1,0 +1,11 @@
+# SYNTHETIC EDUCATIONAL EVIDENCE — NOT ORIGINAL CASE EXHIBIT
+
+Synthetic analyst notes for text-engine exercises.
+
+Contact: analyst@synthetic-mail.invalid, backup +91-90000-01003.
+
+Test card used to exercise the Luhn check: 4111 1111 1111 1111 (well-known test number, not a real card).
+
+Timeline anchors: 2025-11-08T02:10:00Z first alert, 2025-11-09T23:59:00Z last event.
+
+Indicator phrase in context: credential harvesting page hosted at http://login-synth.invalid/verify.
