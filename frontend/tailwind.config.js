@@ -8,32 +8,34 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Premium palette (master prompt): deep midnight backgrounds,
-        // electric blue / cyan / violet accents, soft off-white text and
-        // translucent white borders. Values mirror src/index.css variables.
-        background: '#080B14',
-        sidebar: '#100820',
-        'sidebar-bg': '#100820',
-        card: '#1B1030',
-        'card-hover': '#251540',
-        secondary: '#150C26',
-        border: 'rgba(255,255,255,0.10)',
+        // Premium palette backed by CSS variables (src/index.css) so the
+        // dark/light theme switch (html.light) re-tints every utility at
+        // runtime. Dark values live in :root/.dark, light values in .light.
+        // Opacity modifiers (bg-card/60) keep working via <alpha-value>.
+        background: 'rgb(var(--c-background) / <alpha-value>)',
+        sidebar: 'rgb(var(--c-sidebar) / <alpha-value>)',
+        'sidebar-bg': 'rgb(var(--c-sidebar) / <alpha-value>)',
+        card: 'rgb(var(--c-card) / <alpha-value>)',
+        'card-hover': 'rgb(var(--c-card-hover) / <alpha-value>)',
+        secondary: 'rgb(var(--c-secondary) / <alpha-value>)',
+        // Default border alpha (0.10 dark / 0.14 light) scales with the modifier.
+        border: 'rgb(var(--c-border) / calc(<alpha-value> * var(--c-border-a, 0.1)))',
         primary: {
-          blue: '#A855F7',
-          cyan: '#E14BFF',
-          purple: '#FF5CA8',
+          blue: 'rgb(var(--c-primary-blue) / <alpha-value>)',
+          cyan: 'rgb(var(--c-primary-cyan) / <alpha-value>)',
+          purple: 'rgb(var(--c-primary-purple) / <alpha-value>)',
         },
         text: {
-          main: '#F7F8FC',
-          secondary: '#929CB2',
-          muted: '#64748B',
+          main: 'rgb(var(--c-text-main) / <alpha-value>)',
+          secondary: 'rgb(var(--c-text-secondary) / <alpha-value>)',
+          muted: 'rgb(var(--c-text-muted) / <alpha-value>)',
         },
-        'muted-fg': '#929CB2',
-        success: '#22C55E',
-        warning: '#F59E0B',
-        error: '#EF4444',
-        danger: '#EF4444',
-        info: '#64748B',
+        'muted-fg': 'rgb(var(--c-muted-fg) / <alpha-value>)',
+        success: 'rgb(var(--c-success) / <alpha-value>)',
+        warning: 'rgb(var(--c-warning) / <alpha-value>)',
+        error: 'rgb(var(--c-error) / <alpha-value>)',
+        danger: 'rgb(var(--c-error) / <alpha-value>)',
+        info: 'rgb(var(--c-info) / <alpha-value>)',
       },
       fontFamily: {
         sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],

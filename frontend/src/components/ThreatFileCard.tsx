@@ -19,9 +19,9 @@ export const THREAT_STATE_META: Record<
   collected: {
     label: 'Collected',
     border: 'border-primary-cyan/60',
-    glow: 'shadow-[0_0_30px_rgba(56,217,255,0.22)] hover:shadow-[0_0_46px_rgba(56,217,255,0.40)]',
-    tint: 'bg-gradient-to-br from-[#0A1424] via-[#0B1220] to-[#081A22]',
-    chip: 'border-primary-cyan/50 bg-primary-cyan/15 text-primary-cyan shadow-[0_0_12px_rgba(56,217,255,0.25)]',
+    glow: 'shadow-[0_0_30px_rgba(225,75,255,0.22)] hover:shadow-[0_0_46px_rgba(225,75,255,0.40)]',
+    tint: 'bg-gradient-to-br from-card via-card to-primary-cyan/15',
+    chip: 'border-primary-cyan/50 bg-primary-cyan/15 text-primary-cyan shadow-[0_0_12px_rgba(225,75,255,0.25)]',
     dot: 'bg-primary-cyan',
     line: 'via-primary-cyan/70',
   },
@@ -29,7 +29,7 @@ export const THREAT_STATE_META: Record<
     label: 'Review needed',
     border: 'border-warning/70',
     glow: 'shadow-[0_0_30px_rgba(245,158,11,0.25)] hover:shadow-[0_0_46px_rgba(245,158,11,0.42)]',
-    tint: 'bg-gradient-to-br from-[#1E1505] via-[#1A1408] to-[#120D04]',
+    tint: 'bg-gradient-to-br from-card via-card to-warning/20',
     chip: 'border-warning/50 bg-warning/15 text-warning shadow-[0_0_12px_rgba(245,158,11,0.30)]',
     dot: 'bg-warning',
     line: 'via-warning/70',
@@ -38,7 +38,7 @@ export const THREAT_STATE_META: Record<
     label: 'Confirmed threat',
     border: 'border-error/80',
     glow: 'shadow-[0_0_34px_rgba(239,68,68,0.35)] hover:shadow-[0_0_52px_rgba(239,68,68,0.50)]',
-    tint: 'bg-gradient-to-br from-[#200808] via-[#1A0808] to-[#0F0404]',
+    tint: 'bg-gradient-to-br from-card via-card to-error/25',
     chip: 'border-error/60 bg-error/20 text-error shadow-[0_0_14px_rgba(239,68,68,0.40)]',
     dot: 'bg-error',
     line: 'via-error/70',
@@ -46,9 +46,9 @@ export const THREAT_STATE_META: Record<
   analysing: {
     label: 'Analysing',
     border: 'border-primary-purple/70',
-    glow: 'shadow-[0_0_30px_rgba(137,87,255,0.28)] hover:shadow-[0_0_46px_rgba(137,87,255,0.45)]',
-    tint: 'bg-gradient-to-br from-[#150C26] via-[#120B20] to-[#0C0718]',
-    chip: 'border-primary-purple/50 bg-primary-purple/15 text-primary-purple shadow-[0_0_12px_rgba(137,87,255,0.35)]',
+    glow: 'shadow-[0_0_30px_rgba(255,92,168,0.28)] hover:shadow-[0_0_46px_rgba(255,92,168,0.45)]',
+    tint: 'bg-gradient-to-br from-card via-card to-primary-purple/20',
+    chip: 'border-primary-purple/50 bg-primary-purple/15 text-primary-purple shadow-[0_0_12px_rgba(255,92,168,0.35)]',
     dot: 'bg-primary-purple',
     line: 'via-primary-purple/70',
   },
@@ -56,7 +56,7 @@ export const THREAT_STATE_META: Record<
     label: 'Hash verified',
     border: 'border-success/60',
     glow: 'shadow-[0_0_30px_rgba(34,197,94,0.20)] hover:shadow-[0_0_44px_rgba(34,197,94,0.35)]',
-    tint: 'bg-gradient-to-br from-[#07180F] via-[#08140F] to-[#06110C]',
+    tint: 'bg-gradient-to-br from-card via-card to-success/15',
     chip: 'border-success/50 bg-success/15 text-success shadow-[0_0_12px_rgba(34,197,94,0.25)]',
     dot: 'bg-success',
     line: 'via-success/70',
@@ -125,7 +125,7 @@ export function ThreatFileCard({
       className={`group relative overflow-hidden rounded-2xl border ${meta.border} ${meta.tint} ${meta.glow} backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_10px_40px_rgba(0,0,0,0.45)]`}
     >
       {/* top neon accent line */}
-      <span aria-hidden className={`pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent ${meta.line} to-transparent`} />
+      <span aria-hidden className={`pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-transparent ${meta.line} to-transparent`} />
       {/* scanning line for in-progress analysis */}
       {state === 'analysing' && (
         <span aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-full">

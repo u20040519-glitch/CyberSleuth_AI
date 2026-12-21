@@ -17,6 +17,18 @@
     />
     <title>Synora AI — The Cyber Sigil · Digital Forensics Platform</title>
     <!--
+      Apply the saved theme before first paint so toggling the light theme
+      survives reloads without a dark flash.
+    -->
+    <script>
+      try {
+        if (localStorage.getItem('synora-theme') === 'light') {
+          document.documentElement.classList.add('light');
+          document.documentElement.classList.remove('dark');
+        }
+      } catch (e) { /* private mode - keep default dark */ }
+    </script>
+    <!--
       Runtime configuration. This file is NOT bundled: it is served as-is, so
       the API location can be changed without rebuilding the app (a tunnel URL
       changes every time the backend is restarted).

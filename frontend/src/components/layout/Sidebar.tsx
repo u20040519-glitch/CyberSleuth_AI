@@ -105,6 +105,11 @@ export function Sidebar({ collapsed }: { collapsed: boolean }) {
     document.documentElement.classList.toggle('light', next)
     document.documentElement.classList.toggle('dark', !next)
     setIsLight(next)
+    try {
+      localStorage.setItem('synora-theme', next ? 'light' : 'dark')
+    } catch {
+      /* private mode - theme still applies for this session */
+    }
   }
 
   const handleLogout = async () => {

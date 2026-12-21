@@ -42,6 +42,26 @@
     --transition-fast: all 0.15s ease;
     --transition-normal: all 0.2s ease;
     --transition-slow: all 0.3s ease;
+
+    /* RGB triplets consumed by tailwind.config.js (rgb(var(--c-*) / alpha)). */
+    --c-background: 8 11 22;
+    --c-sidebar: 16 8 32;
+    --c-card: 27 16 48;
+    --c-card-hover: 37 21 64;
+    --c-secondary: 21 12 38;
+    --c-border: 255 255 255;
+    --c-border-a: 0.1;
+    --c-primary-blue: 168 85 247;
+    --c-primary-cyan: 225 75 255;
+    --c-primary-purple: 255 92 168;
+    --c-text-main: 247 248 252;
+    --c-text-secondary: 146 156 178;
+    --c-text-muted: 100 116 139;
+    --c-muted-fg: 146 156 178;
+    --c-success: 34 197 94;
+    --c-warning: 245 158 11;
+    --c-error: 239 68 68;
+    --c-info: 100 116 139;
   }
 
   .dark {
@@ -67,6 +87,48 @@
     --text-secondary: #929CB2;
     --text-muted: #64748b;
     --text-caption: #d0d5dd;
+  }
+
+  /* ======================
+     Light theme (html.light)
+     ====================== */
+  .light {
+    --background: #f5f3fc;
+    --sidebar-bg: #ede9f9;
+    --card-bg: #ffffff;
+    --card-hover: #f3efff;
+    --border-color: rgba(43, 26, 74, 0.14);
+    --muted-fg: #6b6584;
+    --muted-bg: #ece8f8;
+
+    --text-main: #1a1526;
+    --text-secondary: #55506b;
+    --text-muted: #8a84a0;
+    --text-caption: #3a3450;
+
+    --c-background: 245 243 252;
+    --c-sidebar: 237 233 249;
+    --c-card: 255 255 255;
+    --c-card-hover: 243 239 255;
+    --c-secondary: 236 232 248;
+    --c-border: 51 38 84;
+    --c-border-a: 0.14;
+    --c-primary-blue: 124 58 237;
+    --c-primary-cyan: 200 30 232;
+    --c-primary-purple: 224 48 133;
+    --c-text-main: 26 21 38;
+    --c-text-secondary: 85 80 107;
+    --c-text-muted: 138 132 160;
+    --c-muted-fg: 107 101 132;
+    --c-success: 22 163 74;
+    --c-warning: 180 83 9;
+    --c-error: 220 38 38;
+    --c-info: 71 85 105;
+
+    --shadow-sm: 0 2px 8px rgba(60, 40, 100, 0.10);
+    --shadow: 0 4px 20px rgba(60, 40, 100, 0.14);
+    --shadow-lg: 0 12px 40px rgba(60, 40, 100, 0.18);
+    --shadow-inset: inset 0 1px 2px rgba(60, 40, 100, 0.10);
   }
 
   body {
@@ -121,7 +183,7 @@
   }
 
   .btn-secondary {
-    @apply btn bg-[#2a3045] text-text-main border border-[#3867FF]/30 hover:bg-primary-cyan/10 hover:text-primary-blue active:scale-[0.96];
+    @apply btn bg-secondary text-text-main border border-primary-blue/30 hover:bg-primary-cyan/10 hover:text-primary-blue active:scale-[0.96];
   }
 
   .btn-danger {
@@ -149,7 +211,7 @@
      ====================== */
 
   .input {
-    @apply w-full px-3 py-2.5 bg-[#100820] text-text-main border border-border rounded-lg text-sm focus:border-primary-cyan focus:ring-1 focus:ring-primary-cyan/20 transition-all placeholder:text-secondary/50;
+    @apply w-full px-3 py-2.5 bg-sidebar text-text-main border border-border rounded-lg text-sm focus:border-primary-cyan focus:ring-1 focus:ring-primary-cyan/20 transition-all placeholder:text-secondary/50;
   }
 
   .input-error {
@@ -157,7 +219,7 @@
   }
 
   .select {
-    @apply appearance-none px-3 py-2.5 bg-[#100820] text-text-main border border-border rounded-lg text-sm focus:outline-none focus:border-primary-cyan cursor-pointer;
+    @apply appearance-none px-3 py-2.5 bg-sidebar text-text-main border border-border rounded-lg text-sm focus:outline-none focus:border-primary-cyan cursor-pointer;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none'%3E%3Cpath stroke='%2394a3b8' stroke-width='2' d='M2 8l6 6 6-6'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-position: right 0.5rem center;
@@ -165,7 +227,7 @@
   }
 
   .textarea {
-    @apply w-full px-3 py-4 bg-[#100820] text-text-main border border-border rounded-lg text-sm resize-y focus:border-primary-cyan focus:ring-1 focus:ring-primary-cyan/20 min-h-[120px] transition-all;
+    @apply w-full px-3 py-4 bg-sidebar text-text-main border border-border rounded-lg text-sm resize-y focus:border-primary-cyan focus:ring-1 focus:ring-primary-cyan/20 min-h-[120px] transition-all;
   }
 
   .checkbox {
@@ -182,7 +244,7 @@
      ====================== */
 
   .card {
-    @apply bg-[#1B1030] border border-border rounded-xl shadow-sm overflow-hidden transition-all hover:shadow-lg hover:shadow-[0_8px_25px_rgba(0,0,0,0.3)];
+    @apply bg-card border border-border rounded-xl shadow-sm overflow-hidden transition-all hover:shadow-lg hover:shadow-[0_8px_25px_rgba(0,0,0,0.3)];
   }
 
   .card-header {
@@ -242,7 +304,7 @@
   }
 
   .sidebar-item {
-    @apply flex items-center gap-3 px-3 py-2 rounded-lg transition-all cursor-pointer hover:bg-[#2a3045] dark:hover:bg-[#252a35];
+    @apply flex items-center gap-3 px-3 py-2 rounded-lg transition-all cursor-pointer hover:bg-card-hover;
   }
 
   .sidebar-item-active {
@@ -290,7 +352,7 @@
   }
 
   .data-table th {
-    @apply text-[10px] font-semibold uppercase tracking-wider text-[#64748b] px-3 py-3 border-b border-border/40 bg-[#100820];
+    @apply text-[10px] font-semibold uppercase tracking-wider text-text-muted px-3 py-3 border-b border-border/40 bg-sidebar;
   }
 
   .data-table td {
@@ -298,11 +360,11 @@
   }
 
   .data-table tbody tr {
-    @apply transition-colors hover:bg-[#2a3045];
+    @apply transition-colors hover:bg-card-hover;
   }
 
   .data-table tbody tr:hover {
-    @apply bg-[#2a3045];
+    @apply bg-card-hover;
   }
 
   /* ======================
@@ -378,7 +440,7 @@
   }
 
   .modal-content {
-    @apply bg-[#1B1030] border border-border rounded-xl max-w-5xl w-full max-h-[90vh] shadow-xl transform scale-95 transition-transform;
+    @apply bg-card border border-border rounded-xl max-w-5xl w-full max-h-[90vh] shadow-xl transform scale-95 transition-transform;
   }
 
   .modal-header {
@@ -568,4 +630,42 @@ body {
     radial-gradient(rgba(255, 61, 113, 0.10) 1px, transparent 1.6px);
   background-size: auto, auto, auto, 26px 26px, 38px 38px;
   background-attachment: fixed;
+}
+
+/* =============================================================================
+   Light theme overrides (html.light) - unlayered so they win over components
+   ========================================================================== */
+
+html.light body {
+  background-color: #f5f3fc;
+  background-image:
+    radial-gradient(ellipse 60% 40% at 12% 0%, rgba(168, 85, 247, 0.14), transparent 60%),
+    radial-gradient(ellipse 50% 35% at 88% 4%, rgba(255, 61, 113, 0.10), transparent 60%),
+    radial-gradient(ellipse 55% 40% at 50% 100%, rgba(225, 75, 255, 0.08), transparent 65%),
+    radial-gradient(rgba(168, 85, 247, 0.10) 1px, transparent 1.6px),
+    radial-gradient(rgba(255, 61, 113, 0.07) 1px, transparent 1.6px);
+  background-size: auto, auto, auto, 26px 26px, 38px 38px;
+  background-attachment: fixed;
+}
+
+html.light .panel {
+  background: linear-gradient(160deg, rgba(168, 85, 247, 0.10), rgba(255, 255, 255, 0.94) 45%, rgba(255, 92, 168, 0.08));
+  border-color: rgba(168, 85, 247, 0.30);
+  box-shadow: 0 8px 28px rgba(80, 40, 140, 0.12), inset 0 0 30px rgba(255, 92, 168, 0.05);
+}
+
+html.light .glass {
+  background: rgba(255, 255, 255, 0.65);
+  border-color: rgba(43, 26, 74, 0.10);
+}
+
+html.light .input:-webkit-autofill,
+html.light .input:-webkit-autofill:hover,
+html.light .input:-webkit-autofill:focus,
+html.light textarea:-webkit-autofill,
+html.light textarea:-webkit-autofill:hover,
+html.light textarea:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px #ffffff inset;
+  -webkit-text-fill-color: #1a1526;
+  caret-color: #1a1526;
 }
