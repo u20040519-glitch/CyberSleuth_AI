@@ -35,6 +35,7 @@ export interface LocalScanResult {
   compression: { estimatedQuality: number; blockiness: number }
   findings: LocalFinding[]
   limitations: string[]
+  metadata?: Record<string, string>
 }
 
 // ---------------------------------------------------------------------------
@@ -493,6 +494,112 @@ export function enhanceImage(
 // ---------------------------------------------------------------------------
 // Orchestrator
 // ---------------------------------------------------------------------------
+// ---------------------------------------------------------------------------
+// Structural parsing (bytes only - no canvas needed)
+// ---------------------------------------------------------------------------
+/** Magic-byte file signature (independent of the declared extension). */
+export function fileSignature(bytes: Uint8Array): string {
+  const b = bytes
+  const ascii = (o: number, n: number) => String.fromCharCode(...b.subarray(o, o + n))
+  if (b.length >= 8 && b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4e && b[3] === 0x47) return 'PNG'
+  if (b.length >= 3 && b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff) return 'JPEG'
+  if (b.length >= 6 && ascii(0, 3) === 'GIF') return 'GIF'
+  if (b.length >= 12 && ascii(0, 4) === 'RIFF' && ascii(8, 4) === 'WEBP') return 'WEBP'
+  if (b.length >= 2 && b[0] === 0x42 && b[1] === 0x4d) return 'BMP'
+  if (b.length >= 4 && ((b[0] === 0x49 && b[1] === 0x49) || (b[0] === 0x4d && b[1] === 0x4d))) return 'TIFF'
+  return 'unknown'
+}
+
+/** PNG chunk inventory (type + payload length, stops at IEND). */
+export function pngChunks(bytes: Uint8Array): { type: string; length: number }[] {
+  const dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength)
+  const out: { type: string; length: number }[] = []
+  let offset = 8
+  while (offset + 12 <= bytes.length && out.length < 200) {
+    const length = dv.getUint32(offset)
+    const type = String.fromCharCode(bytes[offset + 4], bytes[offset + 5], bytes[offset + 6], bytes[offset + 7])
+    out.push({ type, length })
+    if (type === 'IEND') break
+    offset += 12 + length
+  }
+  return out
+}
+
+/** JPEG quantization tables from the DQT segments (before SOS). */
+export function jpegQuantTables(bytes: Uint8Array): { id: number; precision: number; first: number; values: number[] }[] {
+  const tables: { id: number; precision: number; first: number; values: number[] }[] = []
+  let offset = 2
+  while (offset + 4 <= bytes.length) {
+    if (bytes[offset] !== 0xff) { offset++; continue }
+    const marker = bytes[offset + 1]
+    if (marker === 0xd8 || marker === 0x01 || (marker >= 0xd0 && marker <= 0xd7)) { offset += 2; continue }
+    if (marker === 0xda) break // start of scan
+    const len = (bytes[offset + 2] << 8) | bytes[offset + 3]
+    if (marker === 0xdb) {
+      let p = offset + 4
+      const end = offset + 2 + len
+      while (p < end && p < bytes.length) {
+        const pq = bytes[p] >> 4
+        const id = bytes[p] & 15
+        p++
+        const values: number[] = []
+        for (let i = 0; i < 64 && p < bytes.length; i++) {
+          if (pq === 0) { values.push(bytes[p]); p++ }
+          else { values.push((bytes[p] << 8) | bytes[p + 1]); p += 2 }
+        }
+        tables.push({ id, precision: pq ? 16 : 8, first: values[0] ?? 0, values })
+      }
+      if (tables.length > 4) break
+    }
+    offset += 2 + len
+  }
+  return tables
+}
+
+/** Variance of the Laplacian - standard blur/sharpness proxy. */
+export function sharpnessOf(gray: GrayImage): number {
+  let sum = 0
+  let sumSq = 0
+  let n = 0
+  for (let y = 1; y < gray.height - 1; y++) {
+    for (let x = 1; x < gray.width - 1; x++) {
+      const i = y * gray.width + x
+      const lap = 4 * gray.data[i] - gray.data[i - 1] - gray.data[i + 1] - gray.data[i - gray.width] - gray.data[i + gray.width]
+      sum += lap
+      sumSq += lap * lap
+      n++
+    }
+  }
+  const mean = sum / Math.max(1, n)
+  return Math.round((sumSq / Math.max(1, n) - mean * mean) * 10) / 10
+}
+
+/** Mean RGB channels and mean HSV saturation (0-100). */
+export function channelStats(img: HTMLImageElement): { r: number; g: number; b: number; saturation: number } {
+  const canvas = drawTo(img, Math.min(160, img.naturalWidth), Math.min(160, img.naturalHeight))
+  const data = canvas.getContext('2d')!.getImageData(0, 0, canvas.width, canvas.height).data
+  let r = 0
+  let g = 0
+  let b = 0
+  let sat = 0
+  let n = 0
+  for (let i = 0; i < data.length; i += 4) {
+    r += data[i]
+    g += data[i + 1]
+    b += data[i + 2]
+    const mx = Math.max(data[i], data[i + 1], data[i + 2])
+    const mn = Math.min(data[i], data[i + 1], data[i + 2])
+    sat += mx === 0 ? 0 : (mx - mn) / mx
+    n++
+  }
+  return {
+    r: Math.round(r / Math.max(1, n)),
+    g: Math.round(g / Math.max(1, n)),
+    b: Math.round(b / Math.max(1, n)),
+    saturation: Math.round((sat / Math.max(1, n)) * 1000) / 10,
+  }
+}
+
 export async function analyzeImageLocally(file: File): Promise<LocalScanResult> {
   const supported =
     /^image\/(png|jpe?g|webp|bmp|gif)$/i.test(file.type) ||
@@ -513,6 +620,11 @@ export async function analyzeImageLocally(file: File): Promise<LocalScanResult> 
   const gray = toGray(img)
   const copyMove = detectCopyMove(gray)
   const compression = await compressionProfile(img)
+  const magic = fileSignature(bytes)
+  const chunks = magic === 'PNG' ? pngChunks(bytes) : []
+  const quantTables = magic === 'JPEG' ? jpegQuantTables(bytes) : []
+  const sharpness = sharpnessOf(gray)
+  const channels = channelStats(img)
 
   // High-pass noise/texture proxy: mean |Laplacian| on the downscaled grey image.
   let lapSum = 0
@@ -557,6 +669,33 @@ export async function analyzeImageLocally(file: File): Promise<LocalScanResult> 
       severity: 'info',
     })
   }
+
+  findings.push({
+    label: 'File signature & structure',
+    detail:
+      `${magic} signature detected; declared type ${file.type || 'unknown'}. ` +
+      (magic === 'PNG'
+        ? `PNG chunks: ${chunks.length} (${[...new Set(chunks.map((c) => c.type))].join(', ')})${chunks.some((c) => ['tEXt', 'iTXt', 'zTXt'].includes(c.type)) ? '; embedded text metadata present.' : '; no text metadata chunk.'}`
+        : magic === 'JPEG' && quantTables.length > 0
+          ? `JPEG quantization tables: ${quantTables.length}; luminance DC step ${quantTables[0].first} (lower = higher quality).`
+          : 'No chunk-level structure is parsed for this format.'),
+    method: 'measured',
+    severity: magic !== 'unknown' && file.type && !file.type.toUpperCase().includes(magic === 'JPEG' ? 'JPEG' : magic) && !(magic === 'JPEG' && /jpg/i.test(file.type)) ? 'warning' : 'info',
+  })
+
+  findings.push({
+    label: 'Sharpness / focus',
+    detail: `Laplacian variance ${sharpness} - ${sharpness < 50 ? 'very low: heavy blur, upscaling or smoothing' : sharpness < 300 ? 'moderate focus' : 'sharp edges'}.`,
+    method: 'measured',
+    severity: sharpness < 50 ? 'warning' : 'info',
+  })
+
+  findings.push({
+    label: 'Colour statistics',
+    detail: `Mean channels R ${channels.r} G ${channels.g} B ${channels.b}, saturation ${channels.saturation}%.`,
+    method: 'measured',
+    severity: 'info',
+  })
 
   const elaPeakMean = ela.peakRegion?.mean ?? 0
   const elaRatio = ela.meanError > 0 ? Math.round((elaPeakMean / ela.meanError) * 10) / 10 : 0
@@ -643,5 +782,22 @@ export async function analyzeImageLocally(file: File): Promise<LocalScanResult> 
       'Hashes prove file identity/integrity, not safety or authenticity of the content.',
       'Browser analysis cannot run the backend forensic models (OCR, object detection, face regions).',
     ],
+    metadata: {
+      engine: 'local-browser',
+      sha256,
+      md5: md5Hex,
+      dimensions,
+      signature: magic,
+      png_chunks: String(chunks.length),
+      jpeg_quant_tables: String(quantTables.length),
+      sharpness: String(sharpness),
+      saturation_pct: String(channels.saturation),
+      ela_mean: String(ela.meanError),
+      ela_peak: String(elaPeakMean),
+      copy_move_ratio: String(copyMove.ratio),
+      noise_residual: String(noiseLevel),
+      estimated_quality: String(compression.estimatedQuality),
+      dhash: dHash,
+    },
   }
 }

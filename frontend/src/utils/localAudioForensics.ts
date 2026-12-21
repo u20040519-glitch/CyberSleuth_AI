@@ -50,6 +50,12 @@ export interface WavInfo {
   energyWindows: number[]
   maxJumpDb: number
   jumpCount: number
+  chunks: { id: string; size: number }[]
+  infoTags: Record<string, string>
+  trailingBytes: number
+  bitrateKbps: number
+  crestFactorDb: number
+  stereoCorrelation: number | null
 }
 
 export function isWav(bytes: Uint8Array, filename = ''): boolean {
@@ -67,9 +73,14 @@ export function analyzeWavBytes(bytes: Uint8Array): WavInfo {
   let fmt: { audioFormat: number; channels: number; sampleRate: number; bitsPerSample: number } | null = null
   let dataOffset = -1
   let dataBytes = 0
+  let dataChunkEnd = -1
+  const chunks: { id: string; size: number }[] = []
+  const infoTags: Record<string, string> = {}
+  const tagNames: Record<string, string> = { INAM: 'title', IART: 'artist', ISFT: 'software', ICMT: 'comment', ICRD: 'created', ISBJ: 'subject', IENG: 'engineer', IGNR: 'genre', ITCH: 'technician' }
   while (offset + 8 <= bytes.length) {
     const id = tag(offset)
     const size = dv.getUint32(offset + 4, true)
+    chunks.push({ id: id.trim(), size })
     if (id === 'fmt ') {
       fmt = {
         audioFormat: dv.getUint16(offset + 8, true),
@@ -80,6 +91,19 @@ export function analyzeWavBytes(bytes: Uint8Array): WavInfo {
     } else if (id === 'data') {
       dataOffset = offset + 8
       dataBytes = Math.min(size, bytes.length - dataOffset)
+      dataChunkEnd = dataOffset + dataBytes
+    } else if (id === 'LIST' && offset + 12 <= bytes.length && tag(offset + 8) === 'INFO') {
+      let p = offset + 12
+      const end = Math.min(offset + 8 + size, bytes.length)
+      while (p + 8 <= end) {
+        const subId = tag(p)
+        const subSize = dv.getUint32(p + 4, true)
+        const raw = bytes.subarray(p + 8, Math.min(p + 8 + subSize, end))
+        let text = ''
+        for (const byte of raw) if (byte >= 32 && byte < 127) text += String.fromCharCode(byte)
+        if (text.trim()) infoTags[tagNames[subId] || subId] = text.trim().slice(0, 120)
+        p += 8 + subSize + (subSize % 2)
+      }
     }
     offset += 8 + size + (size % 2)
   }
@@ -105,6 +129,9 @@ export function analyzeWavBytes(bytes: Uint8Array): WavInfo {
   let silent = 0
   let crossings = 0
   let previous = 0
+  let crossLR = 0
+  let sumL2 = 0
+  let sumR2 = 0
   const mono: number[] = []
   const monoCount = Math.floor(frames)
   for (let f = 0; f < monoCount; f++) {
@@ -120,8 +147,19 @@ export function analyzeWavBytes(bytes: Uint8Array): WavInfo {
     if (a < 0.003) silent++
     if ((value >= 0 && previous < 0) || (value < 0 && previous >= 0)) crossings++
     previous = value
+    if (fmt.channels === 2) {
+      const l = readSample(f * 2)
+      const r = readSample(f * 2 + 1)
+      crossLR += l * r
+      sumL2 += l * l
+      sumR2 += r * r
+    }
   }
   const rms = Math.sqrt(sumSq / Math.max(1, monoCount))
+  const stereoCorrelation =
+    fmt.channels === 2 && sumL2 > 0 && sumR2 > 0
+      ? Math.round((crossLR / Math.sqrt(sumL2 * sumR2)) * 1000) / 1000
+      : null
 
   // Silence-gap map (runs of near-silence >= 100 ms).
   const minSilenceFrames = Math.round(fmt.sampleRate * 0.1)
@@ -181,6 +219,12 @@ export function analyzeWavBytes(bytes: Uint8Array): WavInfo {
     energyWindows: energyWindows.slice(0, 60),
     maxJumpDb: Math.round(maxJumpDb * 10) / 10,
     jumpCount,
+    chunks,
+    infoTags,
+    trailingBytes: dataChunkEnd >= 0 ? Math.max(0, bytes.length - dataChunkEnd) : 0,
+    bitrateKbps: Math.round((fmt.sampleRate * fmt.channels * fmt.bitsPerSample) / 1000),
+    crestFactorDb: rms > 0 && peak > 0 ? Math.round(20 * Math.log10(peak / rms) * 10) / 10 : 0,
+    stereoCorrelation,
   }
 }
 
@@ -266,6 +310,30 @@ export async function analyzeAudioBytes(bytes: Uint8Array, filename: string): Pr
       severity: 'info',
     },
     {
+      label: 'Container chunks & embedded tags',
+      detail: `Chunks: ${info.chunks.map((c) => c.id).join(', ')}. ` +
+        (Object.keys(info.infoTags).length > 0
+          ? `INFO tags: ${Object.entries(info.infoTags).map(([k, v]) => `${k}="${v}"`).join(', ')}.`
+          : 'No LIST/INFO text tags.') +
+        (info.trailingBytes > 0 ? ` ${info.trailingBytes} trailing byte(s) after the data chunk - possible appended payload.` : ''),
+      method: 'measured',
+      severity: info.trailingBytes > 0 ? 'warning' : 'info',
+    },
+    {
+      label: 'Dynamics & bitrate',
+      detail: `Crest factor ${info.crestFactorDb} dB (peak/RMS), nominal bitrate ${info.bitrateKbps} kbps.`,
+      method: 'measured',
+      severity: 'info',
+    },
+    ...(info.stereoCorrelation !== null
+      ? [{
+          label: 'Stereo field',
+          detail: `L/R correlation ${info.stereoCorrelation} (${info.stereoCorrelation > 0.95 ? 'near-mono - one channel may be duplicated' : info.stereoCorrelation < -0.2 ? 'wide or out-of-phase' : 'normal stereo spread'}).`,
+          method: 'measured' as const,
+          severity: (info.stereoCorrelation > 0.99 ? 'warning' : 'info') as 'warning' | 'info',
+        }]
+      : []),
+    {
       label: 'Splice / voice-clone detection',
       detail: 'Not run: needs a configured model or the backend service. No output is shown rather than a fabricated one.',
       method: 'measured',
@@ -295,6 +363,12 @@ export async function analyzeAudioBytes(bytes: Uint8Array, filename: string): Pr
       level_jumps: String(info.jumpCount),
       zcr: String(info.zeroCrossingRate),
       dc_offset: String(info.dcOffset),
+      chunks: info.chunks.map((c) => c.id).join(','),
+      info_tags: Object.entries(info.infoTags).map(([k, v]) => `${k}=${v}`).join('; ') || 'none',
+      trailing_bytes: String(info.trailingBytes),
+      bitrate_kbps: String(info.bitrateKbps),
+      crest_db: String(info.crestFactorDb),
+      stereo_correlation: info.stereoCorrelation === null ? 'n/a' : String(info.stereoCorrelation),
       decoded: 'yes',
     },
   }

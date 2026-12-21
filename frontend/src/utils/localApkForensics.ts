@@ -39,6 +39,7 @@ export interface ApkScanResult {
 interface ZipEntry {
   name: string
   method: number
+  flags: number
   compressedSize: number
   uncompressedSize: number
   localOffset: number
@@ -76,6 +77,7 @@ export function listZipEntries(bytes: Uint8Array): ZipEntry[] {
     entries.push({
       name,
       method: u16(offset + 10),
+      flags: u16(offset + 8),
       compressedSize: u32(offset + 20),
       uncompressedSize: u32(offset + 24),
       localOffset: u32(offset + 42),
@@ -211,6 +213,40 @@ const DYNAMIC_CODE_TOKENS = [
 ]
 
 // ---------------------------------------------------------------------------
+// DEX header + APK signing block
+// ---------------------------------------------------------------------------
+function dexHeader(dex: Uint8Array): {
+  version: string
+  strings: number
+  types: number
+  methods: number
+  classes: number
+} | null {
+  if (dex.length < 112) return null
+  const magic = String.fromCharCode(dex[0], dex[1], dex[2], dex[3])
+  if (magic !== 'dex\n') return null
+  const dv = new DataView(dex.buffer, dex.byteOffset, dex.byteLength)
+  return {
+    version: String.fromCharCode(dex[4], dex[5], dex[6]),
+    strings: dv.getUint32(56, true),
+    types: dv.getUint32(64, true),
+    methods: dv.getUint32(88, true),
+    classes: dv.getUint32(96, true),
+  }
+}
+
+function indexOfAscii(bytes: Uint8Array, needle: string): number {
+  const target = needle.split('').map((c) => c.charCodeAt(0))
+  outer: for (let i = 0; i <= bytes.length - target.length; i++) {
+    for (let j = 0; j < target.length; j++) {
+      if (bytes[i + j] !== target[j]) continue outer
+    }
+    return i
+  }
+  return -1
+}
+
+// ---------------------------------------------------------------------------
 // Main analysis
 // ---------------------------------------------------------------------------
 export async function analyzeApkBytes(bytes: Uint8Array, filename: string): Promise<ApkScanResult> {
@@ -224,6 +260,13 @@ export async function analyzeApkBytes(bytes: Uint8Array, filename: string): Prom
   const dexEntries = entries.filter((e) => /^classes\d*\.dex$/.test(e.name))
   const certEntries = entries.filter((e) => /^META-INF\/.*\.(RSA|DSA|EC)$/i.test(e.name))
   const totalUncompressed = entries.reduce((sum, e) => sum + e.uncompressedSize, 0)
+  const resEntries = entries.filter((e) => e.name.startsWith('res/'))
+  const assetEntries = entries.filter((e) => e.name.startsWith('assets/'))
+  const nativeAbis = [...new Set(entries.map((e) => /^lib\/([^/]+)\//.exec(e.name)?.[1]).filter((x): x is string => !!x))]
+  const encryptedEntries = entries.filter((e) => (e.flags & 1) !== 0)
+  const hasResourcesArsc = names.includes('resources.arsc')
+  const signingBlock = indexOfAscii(bytes, 'APK Sig Block 42') >= 0
+  const topEntries = [...entries].sort((a, b) => b.uncompressedSize - a.uncompressedSize).slice(0, 5)
 
   const manifestEntry = entries.find((e) => e.name === 'AndroidManifest.xml')!
   const manifest = manifestStrings(await readEntry(bytes, manifestEntry))
@@ -265,6 +308,7 @@ export async function analyzeApkBytes(bytes: Uint8Array, filename: string): Prom
   const network = { url: new Set<string>(), ipv4: new Set<string>(), email: new Set<string>(), domain: new Set<string>() }
   const sensitiveApis = new Set<string>()
   const dynamicCode = new Set<string>()
+  const dexStats = { strings: 0, types: 0, methods: 0, classes: 0, versions: new Set<string>() }
   let dexStrings = 0
   for (const entry of dexEntries) {
     let dex: Uint8Array
@@ -272,6 +316,14 @@ export async function analyzeApkBytes(bytes: Uint8Array, filename: string): Prom
       dex = await readEntry(bytes, entry)
     } catch {
       continue
+    }
+    const header = dexHeader(dex)
+    if (header) {
+      dexStats.strings += header.strings
+      dexStats.types += header.types
+      dexStats.methods += header.methods
+      dexStats.classes += header.classes
+      dexStats.versions.add(header.version)
     }
     for (const run of printableRuns(dex)) {
       dexStrings++
@@ -297,9 +349,54 @@ export async function analyzeApkBytes(bytes: Uint8Array, filename: string): Prom
 
   findings.push({
     label: 'Archive structure',
-    detail: `${entries.length} ZIP entries, ${dexEntries.length} dex file(s) (${dexEntries.map((e) => e.name).join(', ') || 'none'}), ${(totalUncompressed / 1024).toFixed(1)} KiB uncompressed.`,
+    detail: `${entries.length} ZIP entries, ${dexEntries.length} dex file(s) (${dexEntries.map((e) => e.name).join(', ') || 'none'}), ${(totalUncompressed / 1024).toFixed(1)} KiB uncompressed, ${resEntries.length} resource / ${assetEntries.length} asset entries${nativeAbis.length > 0 ? `, native ABIs: ${nativeAbis.join(', ')}` : ', no native libraries'}, resources.arsc ${hasResourcesArsc ? 'present' : 'absent'}.`,
     method: 'measured',
     severity: dexEntries.length === 0 ? 'warning' : 'info',
+  })
+
+  findings.push({
+    label: 'DEX code statistics (real headers)',
+    detail: dexStats.classes === 0 && dexStats.methods === 0
+      ? 'No parsable DEX header was found in the dex entries.'
+      : `${dexStats.classes} class definition(s), ${dexStats.methods} method(s), ${dexStats.types} type(s), ${dexStats.strings} string id(s) across ${dexEntries.length} dex file(s); dex version(s) ${[...dexStats.versions].join(', ') || 'unknown'}.`,
+    method: 'measured',
+    severity: 'info',
+  })
+
+  findings.push({
+    label: 'Signing scheme',
+    detail: `${signingBlock ? 'APK Signing Block (v2/v3) present' : 'No APK Signing Block found (v1/JAR signing only, or unsigned)'}; ${certEntries.length} META-INF certificate file(s). Signature validity is NOT verified in the browser.`,
+    method: 'measured',
+    severity: signingBlock || certEntries.length > 0 ? 'info' : 'warning',
+  })
+
+  if (encryptedEntries.length > 0) {
+    findings.push({
+      label: 'Encrypted ZIP entries',
+      detail: `${encryptedEntries.length} entry(ies) have the encryption flag set: ${encryptedEntries.slice(0, 5).map((e) => e.name).join(', ')} - contents cannot be inspected statically without the password.`,
+      method: 'measured',
+      severity: 'warning',
+    })
+  }
+
+  findings.push({
+    label: 'Largest entries',
+    detail: topEntries.map((e) => `${e.name} (${(e.uncompressedSize / 1024).toFixed(1)} KiB)`).join(', '),
+    method: 'measured',
+    severity: 'info',
+  })
+
+  const componentLike = {
+    activities: componentNames.filter((n) => /Activity$/.test(n)),
+    services: componentNames.filter((n) => /Service$/.test(n)),
+    receivers: componentNames.filter((n) => /Receiver$/.test(n)),
+    providers: componentNames.filter((n) => /Provider$/.test(n)),
+  }
+  findings.push({
+    label: 'Component-like manifest names',
+    detail: `${componentLike.activities.length} *Activity, ${componentLike.services.length} *Service, ${componentLike.receivers.length} *Receiver, ${componentLike.providers.length} *Provider string(s) found${componentLike.services.length > 0 ? ` (services: ${componentLike.services.slice(0, 4).join(', ')})` : ''}. Names come from the string pool; exported flags are not decoded.`,
+    method: 'heuristic',
+    severity: componentLike.services.length + componentLike.receivers.length >= 5 ? 'warning' : 'info',
   })
 
   const dangerous = permissions.filter((p) =>
@@ -413,6 +510,16 @@ export async function analyzeApkBytes(bytes: Uint8Array, filename: string): Prom
       sha256,
       zip_entries: String(entries.length),
       dex_files: String(dexEntries.length),
+      dex_classes: String(dexStats.classes),
+      dex_methods: String(dexStats.methods),
+      dex_strings: String(dexStats.strings),
+      dex_versions: [...dexStats.versions].join(',') || 'unknown',
+      signing_block: signingBlock ? 'v2/v3' : 'none',
+      res_entries: String(resEntries.length),
+      asset_entries: String(assetEntries.length),
+      native_abis: nativeAbis.join(',') || 'none',
+      resources_arsc: hasResourcesArsc ? 'yes' : 'no',
+      encrypted_entries: String(encryptedEntries.length),
       uncompressed_kib: (totalUncompressed / 1024).toFixed(1),
       package_candidate: packageName ?? 'unknown',
       permissions: String(permissions.length),

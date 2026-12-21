@@ -101,6 +101,48 @@ export function extractTimeline(text: string): TextTimelineEvent[] {
   return events
 }
 
+/** Luhn checksum - true for well-formed payment-card numbers. */
+export function luhnValid(digits: string): boolean {
+  let sum = 0
+  let alt = false
+  for (let i = digits.length - 1; i >= 0; i--) {
+    let n = Number(digits[i])
+    if (alt) {
+      n *= 2
+      if (n > 9) n -= 9
+    }
+    sum += n
+    alt = !alt
+  }
+  return sum % 10 === 0
+}
+
+/** Card-number-like sequences, each validated with Luhn. */
+export function findCardNumbers(text: string): { candidate: string; valid: boolean }[] {
+  const matches = text.match(/\b(?:\d[ -]?){12,18}\d\b/g) || []
+  return [...new Set(matches)].map((raw) => {
+    const digits = raw.replace(/\D/g, '')
+    return { candidate: raw.trim(), valid: digits.length >= 13 && digits.length <= 19 && luhnValid(digits) }
+  })
+}
+
+const SECRET_PATTERNS: { name: string; regex: RegExp }[] = [
+  { name: 'PEM private key', regex: /-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----/g },
+  { name: 'JWT', regex: /\beyJ[\w-]{10,}\.[\w-]{10,}\.[\w-]{6,}\b/g },
+  { name: 'AWS access key id', regex: /\bAKIA[0-9A-Z]{16}\b/g },
+  { name: 'Google API key', regex: /\bAIza[0-9A-Za-z_-]{35}\b/g },
+  { name: 'UPI id', regex: /\b[\w.-]{2,}@(?:okhdfcbank|oksbi|okaxis|okicici|ybl|paytm|upi)\b/gi },
+]
+
+function jsonDepth(value: unknown, depth = 1): number {
+  if (Array.isArray(value)) return value.length === 0 ? depth : Math.max(...value.map((v) => jsonDepth(v, depth + 1)))
+  if (value && typeof value === 'object') {
+    const values = Object.values(value as Record<string, unknown>)
+    return values.length === 0 ? depth : Math.max(...values.map((v) => jsonDepth(v, depth + 1)))
+  }
+  return depth
+}
+
 export function analyzeText(text: string, filename = 'evidence.txt'): TextScanResult {
   const lines = text.split(/\r?\n/)
   const nonEmpty = lines.filter((l) => l.trim().length > 0)
@@ -122,6 +164,26 @@ export function analyzeText(text: string, filename = 'evidence.txt'): TextScanRe
 
   const scriptTokens = SCRIPT_TOKENS.map((token) => ({ token, count: lower.split(token.toLowerCase()).length - 1 })).filter((t) => t.count > 0)
   const base64Runs = (text.match(/[A-Za-z0-9+/]{60,}={0,2}/g) || []).length
+
+  // Encoding profile
+  const hasBom = text.charCodeAt(0) === 0xfeff
+  const crlfCount = (text.match(/\r\n/g) || []).length
+  const lfCount = (text.match(/\n/g) || []).length
+  const crlfRatio = lfCount === 0 ? 0 : Math.round((crlfCount / lfCount) * 100)
+  const nulBytes = (text.match(/\x00/g) || []).length
+
+  // Secret-material and card-like patterns (indicators only).
+  const secretHits = SECRET_PATTERNS.map((p) => ({ name: p.name, count: (text.match(p.regex) || []).length })).filter((p) => p.count > 0)
+  const cardCandidates = findCardNumbers(text)
+  const validCards = cardCandidates.filter((c) => c.valid)
+
+  // Repeated lines
+  const lineCounts = new Map<string, number>()
+  for (const line of nonEmpty) {
+    const trimmed = line.trim().slice(0, 160)
+    lineCounts.set(trimmed, (lineCounts.get(trimmed) || 0) + 1)
+  }
+  const repeated = [...lineCounts.entries()].filter(([, n]) => n > 1).sort((a, b) => b[1] - a[1]).slice(0, 3)
 
   const findings: TextFinding[] = [
     {
@@ -183,6 +245,31 @@ export function analyzeText(text: string, filename = 'evidence.txt'): TextScanRe
     })
   }
 
+  findings.push({
+    label: 'Encoding profile',
+    detail: `${hasBom ? 'UTF-8 BOM present' : 'No BOM'}, ${crlfRatio}% CRLF line endings, ${nulBytes} NUL byte(s)${nulBytes > 0 ? ' - embedded binary content?' : ''}.${repeated.length > 0 ? ` Most repeated line ×${repeated[0][1]}: "${repeated[0][0].slice(0, 60)}".` : ''}`,
+    method: 'measured',
+    severity: nulBytes > 0 ? 'warning' : 'info',
+  })
+
+  findings.push({
+    label: 'Secret-material patterns',
+    detail: secretHits.length === 0
+      ? 'No private-key/JWT/AWS/API-key/UPI patterns found.'
+      : secretHits.map((s) => `${s.name} ×${s.count}`).join(', ') + '. Pattern presence is an indicator - verify before handling.',
+    method: 'measured',
+    severity: secretHits.length > 0 ? 'danger' : 'info',
+  })
+
+  findings.push({
+    label: 'Card-number-like sequences (Luhn)',
+    detail: cardCandidates.length === 0
+      ? 'No 13-19 digit sequences found.'
+      : `${cardCandidates.length} candidate(s), ${validCards.length} pass the Luhn checksum${validCards.length > 0 ? ` (e.g. ${validCards[0].candidate.slice(0, 8)}…)` : ''}. Luhn-valid numbers may be real payment-card data.`,
+    method: 'heuristic',
+    severity: validCards.length > 0 ? 'danger' : 'info',
+  })
+
   const jsonValid = (() => {
     if (!/\.json$/i.test(filename) && !text.trim().startsWith('{') && !text.trim().startsWith('[')) return null
     try { JSON.parse(text); return true } catch { return false }
@@ -192,8 +279,8 @@ export function analyzeText(text: string, filename = 'evidence.txt'): TextScanRe
     if (jsonValid) {
       try {
         const parsed = JSON.parse(text)
-        if (Array.isArray(parsed)) jsonShape = ` array with ${parsed.length} element(s)`
-        else if (parsed && typeof parsed === 'object') jsonShape = ` object with ${Object.keys(parsed).length} top-level key(s): ${Object.keys(parsed).slice(0, 8).join(', ')}`
+        if (Array.isArray(parsed)) jsonShape = ` array with ${parsed.length} element(s), depth ${jsonDepth(parsed)}`
+        else if (parsed && typeof parsed === 'object') jsonShape = ` object with ${Object.keys(parsed).length} top-level key(s): ${Object.keys(parsed).slice(0, 8).join(', ')}; depth ${jsonDepth(parsed)}`
       } catch { /* unreachable */ }
     }
     findings.push({
@@ -208,9 +295,16 @@ export function analyzeText(text: string, filename = 'evidence.txt'): TextScanRe
     const rows = nonEmpty.filter((l) => !l.startsWith('#'))
     const columnCounts = rows.slice(1).map((l) => l.split(',').length)
     const inconsistent = columnCounts.filter((c) => c !== (columnCounts[0] ?? 0)).length
+    const headers = (rows[0] || '').split(',').map((h) => h.trim())
+    const body = rows.slice(1, 51).map((l) => l.split(','))
+    const profile = headers.slice(0, 8).map((h, i) => {
+      const values = body.map((r) => (r[i] || '').trim()).filter(Boolean)
+      const numeric = values.filter((v) => /^-?\d+(?:\.\d+)?$/.test(v)).length
+      return `${h || `col${i}`}: ${new Set(values).size} distinct${values.length > 0 ? `, ${Math.round((numeric / values.length) * 100)}% numeric` : ''}`
+    })
     findings.push({
       label: 'CSV shape',
-      detail: `${Math.max(0, rows.length - 1)} data rows, ${(rows[0] || '').split(',').length} header columns${inconsistent > 0 ? `, ${inconsistent} row(s) with a different column count (ragged rows)` : ', consistent column count'}.`,
+      detail: `${Math.max(0, rows.length - 1)} data rows, ${headers.length} header columns${inconsistent > 0 ? `, ${inconsistent} row(s) with a different column count (ragged rows)` : ', consistent column count'}. Column profile: ${profile.join(' · ')}.`,
       method: 'measured',
       severity: inconsistent > 0 ? 'warning' : 'info',
     })
@@ -247,6 +341,13 @@ export function analyzeText(text: string, filename = 'evidence.txt'): TextScanRe
       script_tokens: String(scriptTokens.length),
       base64_runs: String(base64Runs),
       non_ascii_pct: String(nonAsciiRatio),
+      bom: hasBom ? 'yes' : 'no',
+      crlf_pct: String(crlfRatio),
+      nul_bytes: String(nulBytes),
+      secret_patterns: secretHits.map((s) => `${s.name}:${s.count}`).join(' ') || 'none',
+      card_candidates: `${cardCandidates.length} (${validCards.length} luhn-valid)`,
+      ioc_detail: iocNames.map((n) => `${n}=${iocs[n].slice(0, 3).join('|')}`).join('; ') || 'none',
+      repeated_lines: repeated.map(([l, n]) => `x${n}:${l.slice(0, 40)}`).join(' ; ') || 'none',
     },
     timeline,
   }
