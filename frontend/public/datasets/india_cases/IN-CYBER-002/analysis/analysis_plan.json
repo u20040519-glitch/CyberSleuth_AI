@@ -1,0 +1,114 @@
+{
+  "case_id": "IN-CYBER-002",
+  "plans": [
+    {
+      "evidence_id": "IN-CYBER-002-E001",
+      "filename": "phishing_email.eml",
+      "modules": [
+        "cybersleuth"
+      ],
+      "expected_indicators": [
+        "lookalike domain in From header",
+        "urgency keywords",
+        "URL extraction from body",
+        "missing SPF/DKIM results"
+      ],
+      "note": "Run the existing engines; record actual output. Never mark success if an engine fails."
+    },
+    {
+      "evidence_id": "IN-CYBER-002-E002",
+      "filename": "suspicious_sms.txt",
+      "modules": [
+        "cybersleuth"
+      ],
+      "expected_indicators": [
+        "short-link extraction",
+        "urgency/OTP keywords",
+        "sender-ID spoof pattern"
+      ],
+      "note": "Run the existing engines; record actual output. Never mark success if an engine fails."
+    },
+    {
+      "evidence_id": "IN-CYBER-002-E003",
+      "filename": "simulated_chat.json",
+      "modules": [
+        "cybersleuth"
+      ],
+      "expected_indicators": [
+        "entity extraction",
+        "social-engineering pressure language"
+      ],
+      "note": "Run the existing engines; record actual output. Never mark success if an engine fails."
+    },
+    {
+      "evidence_id": "IN-CYBER-002-E004",
+      "filename": "call_records.csv",
+      "modules": [
+        "cybersleuth"
+      ],
+      "expected_indicators": [
+        "incoming burst before transaction",
+        "callback attempt after second call"
+      ],
+      "note": "Run the existing engines; record actual output. Never mark success if an engine fails."
+    },
+    {
+      "evidence_id": "IN-CYBER-002-E005",
+      "filename": "synthetic_call_sample.wav",
+      "modules": [
+        "voiceproof"
+      ],
+      "expected_indicators": [
+        "duration/sample-rate extraction",
+        "silence-gap detection"
+      ],
+      "note": "Run the existing engines; record actual output. Never mark success if an engine fails."
+    },
+    {
+      "evidence_id": "IN-CYBER-002-E006",
+      "filename": "transaction_records.csv",
+      "modules": [
+        "cybersleuth"
+      ],
+      "expected_indicators": [
+        "two identical rapid UPI transfers",
+        "transaction right after final call"
+      ],
+      "note": "Run the existing engines; record actual output. Never mark success if an engine fails."
+    },
+    {
+      "evidence_id": "IN-CYBER-002-E007",
+      "filename": "screenshot_message.png",
+      "modules": [
+        "deeptrace"
+      ],
+      "expected_indicators": [
+        "PNG metadata/comment extraction",
+        "image dimensions"
+      ],
+      "note": "Run the existing engines; record actual output. Never mark success if an engine fails."
+    },
+    {
+      "evidence_id": "IN-CYBER-002-E008",
+      "filename": "extracted_entities.json",
+      "modules": [
+        "cybersleuth"
+      ],
+      "expected_indicators": [
+        "entity consolidation across exhibits"
+      ],
+      "note": "Run the existing engines; record actual output. Never mark success if an engine fails."
+    },
+    {
+      "evidence_id": "IN-CYBER-002-E009",
+      "filename": "investigator_notes.txt",
+      "modules": [
+        "cybersleuth"
+      ],
+      "expected_indicators": [
+        "task framing"
+      ],
+      "note": "Run the existing engines; record actual output. Never mark success if an engine fails."
+    }
+  ]
+}

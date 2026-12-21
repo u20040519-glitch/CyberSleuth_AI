@@ -545,8 +545,11 @@
     @apply overflow-hidden;
   }
 
+  /* Raw declarations (not @apply break-words): the custom class shares its
+     name with the Tailwind utility, so @apply would be self-referential. */
   .break-words {
-    @apply break-words overflow-hidden;
+    overflow-wrap: break-word;
+    overflow: hidden;
   }
 
   .prose {

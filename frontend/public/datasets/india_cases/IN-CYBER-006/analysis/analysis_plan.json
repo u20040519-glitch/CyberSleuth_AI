@@ -1,0 +1,108 @@
+{
+  "case_id": "IN-CYBER-006",
+  "plans": [
+    {
+      "evidence_id": "IN-CYBER-006-E001",
+      "filename": "server_logs.log",
+      "modules": [
+        "cybersleuth"
+      ],
+      "expected_indicators": [
+        "rename-to-.locked burst (12 events)",
+        "egress TLS to 203.0.113.77"
+      ],
+      "note": "Run the existing engines; record actual output. Never mark success if an engine fails."
+    },
+    {
+      "evidence_id": "IN-CYBER-006-E002",
+      "filename": "firewall_events.log",
+      "modules": [
+        "cybersleuth"
+      ],
+      "expected_indicators": [
+        "SMB allows during burst window",
+        "egress allows to documentation IP"
+      ],
+      "note": "Run the existing engines; record actual output. Never mark success if an engine fails."
+    },
+    {
+      "evidence_id": "IN-CYBER-006-E003",
+      "filename": "synthetic_ransom_note.txt",
+      "modules": [
+        "cybersleuth"
+      ],
+      "expected_indicators": [
+        "short-note classification texture",
+        "explicitly non-actionable content"
+      ],
+      "note": "Run the existing engines; record actual output. Never mark success if an engine fails."
+    },
+    {
+      "evidence_id": "IN-CYBER-006-E004",
+      "filename": "file_integrity_before.csv",
+      "modules": [
+        "cybersleuth"
+      ],
+      "expected_indicators": [
+        "baseline SHA-256 for 10 files"
+      ],
+      "note": "Run the existing engines; record actual output. Never mark success if an engine fails."
+    },
+    {
+      "evidence_id": "IN-CYBER-006-E005",
+      "filename": "file_integrity_after.csv",
+      "modules": [
+        "cybersleuth"
+      ],
+      "expected_indicators": [
+        "exactly 8 mismatches vs baseline"
+      ],
+      "note": "Run the existing engines; record actual output. Never mark success if an engine fails."
+    },
+    {
+      "evidence_id": "IN-CYBER-006-E006",
+      "filename": "encrypted_file_metadata.json",
+      "modules": [
+        "cybersleuth"
+      ],
+      "expected_indicators": [
+        "8 renamed entries",
+        "2 intact entries"
+      ],
+      "note": "Run the existing engines; record actual output. Never mark success if an engine fails."
+    },
+    {
+      "evidence_id": "IN-CYBER-006-E007",
+      "filename": "backup_verification.json",
+      "modules": [
+        "cybersleuth"
+      ],
+      "expected_indicators": [
+        "4 verified / 2 flagged unverified"
+      ],
+      "note": "Run the existing engines; record actual output. Never mark success if an engine fails."
+    },
+    {
+      "evidence_id": "IN-CYBER-006-E008",
+      "filename": "incident_timeline.json",
+      "modules": [
+        "cybersleuth"
+      ],
+      "expected_indicators": [
+        "ordered reconstruction"
+      ],
+      "note": "Run the existing engines; record actual output. Never mark success if an engine fails."
+    },
+    {
+      "evidence_id": "IN-CYBER-006-E009",
+      "filename": "investigator_notes.txt",
+      "modules": [
+        "cybersleuth"
+      ],
+      "expected_indicators": [
+        "public-fact framing + no-attacker/no-amount disclaimer"
+      ],
+      "note": "Run the existing engines; record actual output. Never mark success if an engine fails."
+    }
+  ]
+}

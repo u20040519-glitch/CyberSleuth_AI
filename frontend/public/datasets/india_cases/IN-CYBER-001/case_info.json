@@ -1,0 +1,25 @@
+{
+  "case_id": "IN-CYBER-001",
+  "archive_slug": "cosmos-bank",
+  "name": "Cosmos Bank Cyber Heist",
+  "category": "Banking Cybercrime / Financial Forensics",
+  "location": "Pune, Maharashtra",
+  "year": 2018,
+  "banner": "EDUCATIONAL CASE SIMULATION - PUBLIC FACTS + SYNTHETIC TRAINING EVIDENCE",
+  "synthetic_notice": "SYNTHETIC EDUCATIONAL EVIDENCE — NOT ORIGINAL CASE EXHIBIT",
+  "procedural_status": "Publicly reported and under investigation by law enforcement; see public records for current status.",
+  "public_facts": [
+    "In August 2018 a Pune cooperative bank reported unauthorised outward remittances and ATM withdrawals.",
+    "The incident is among the most publicly documented Indian banking cyber-heists of 2018.",
+    "Attackers reportedly used stolen banking credentials and executed transactions over several hours."
+  ],
+  "background": "Educational reconstruction of the incident's transaction and network-log analysis workflow using synthetic records.",
+  "objectives": [
+    "Detect suspicious transaction patterns and repeated reference identifiers",
+    "Correlate SWIFT, firewall and ATM-switch timestamps into one timeline",
+    "Map account relationships (mule vs beneficiary vs withdrawal accounts)",
+    "Verify exhibit integrity with SHA-256"
+  ],
+  "generated_at": "2026-01-15T09:00:00+00:00",
+  "evidence_count": 7
+}

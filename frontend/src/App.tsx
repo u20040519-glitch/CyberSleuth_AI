@@ -27,6 +27,7 @@ import { VoiceProofPage } from '@/pages/VoiceProofPage'
 import { CyberSleuthPage } from '@/pages/CyberSleuthPage'
 import { CorrelationEnginePage } from '@/pages/CorrelationEnginePage'
 import { ReportsPage } from '@/pages/ReportsPage'
+import { CaseArchivePage } from '@/pages/CaseArchivePage'
 import { AuditLogsPage } from '@/pages/AuditLogsPage'
 import { SettingsPage } from '@/pages/SettingsPage'
 
@@ -62,6 +63,7 @@ export default function App() {
             <Route path="cybersleuth" element={<CyberSleuthPage />} />
             <Route path="correlation" element={<CorrelationEnginePage />} />
             <Route path="reports" element={<ReportsPage />} />
+            <Route path="archive" element={<CaseArchivePage />} />
             <Route path="audit-logs" element={<AuditLogsPage />} />
             <Route path="settings" element={<SettingsPage />} />
           </Route>

@@ -1,0 +1,85 @@
+{
+  "case_id": "IN-CYBER-003",
+  "plans": [
+    {
+      "evidence_id": "IN-CYBER-003-E001",
+      "filename": "device_inventory.json",
+      "modules": [
+        "cybersleuth"
+      ],
+      "expected_indicators": [
+        "two devices, one with screen damage",
+        "synthetic IMEI range"
+      ],
+      "note": "Run the existing engines; record actual output. Never mark success if an engine fails."
+    },
+    {
+      "evidence_id": "IN-CYBER-003-E002",
+      "filename": "mobile_extraction_sample.json",
+      "modules": [
+        "cybersleuth"
+      ],
+      "expected_indicators": [
+        "calllog/sms/artifact extraction",
+        "timestamp normalisation"
+      ],
+      "note": "Run the existing engines; record actual output. Never mark success if an engine fails."
+    },
+    {
+      "evidence_id": "IN-CYBER-003-E003",
+      "filename": "call_records.csv",
+      "modules": [
+        "cybersleuth"
+      ],
+      "expected_indicators": [
+        "cross-device call correlation"
+      ],
+      "note": "Run the existing engines; record actual output. Never mark success if an engine fails."
+    },
+    {
+      "evidence_id": "IN-CYBER-003-E004",
+      "filename": "gps_metadata_sanitized.json",
+      "modules": [
+        "cybersleuth"
+      ],
+      "expected_indicators": [
+        "cell-site granularity",
+        "sanitisation disclaimer present"
+      ],
+      "note": "Run the existing engines; record actual output. Never mark success if an engine fails."
+    },
+    {
+      "evidence_id": "IN-CYBER-003-E005",
+      "filename": "device_integrity.csv",
+      "modules": [
+        "cybersleuth"
+      ],
+      "expected_indicators": [
+        "exactly one hash mismatch (SYNTH-DEV-01 note file)"
+      ],
+      "note": "Run the existing engines; record actual output. Never mark success if an engine fails."
+    },
+    {
+      "evidence_id": "IN-CYBER-003-E006",
+      "filename": "communication_timeline.json",
+      "modules": [
+        "cybersleuth"
+      ],
+      "expected_indicators": [
+        "ordered artefact reconstruction"
+      ],
+      "note": "Run the existing engines; record actual output. Never mark success if an engine fails."
+    },
+    {
+      "evidence_id": "IN-CYBER-003-E007",
+      "filename": "investigator_notes.txt",
+      "modules": [
+        "cybersleuth"
+      ],
+      "expected_indicators": [
+        "exclusions disclosure"
+      ],
+      "note": "Run the existing engines; record actual output. Never mark success if an engine fails."
+    }
+  ]
+}

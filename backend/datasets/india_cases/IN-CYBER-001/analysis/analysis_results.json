@@ -1,0 +1,2682 @@
+{
+  "case_id": "IN-CYBER-001",
+  "generated_at": "2026-12-21T09:00:14.279908+00:00",
+  "generator": "scripts/run_case_engines.py",
+  "disclaimer": "ACTUAL ENGINE OUTPUT from the existing CyberSleuth/Synora forensic modules. SYNTHETIC_TRAINING_EVIDENCE inputs; results describe only the synthetic corpus.",
+  "runs": [
+    {
+      "evidence_id": "IN-CYBER-001-E001",
+      "filename": "bank_transactions.csv",
+      "relative_path": "evidence/bank_transactions.csv",
+      "module": "cybersleuth",
+      "ran_at": "2026-12-21T09:00:14.240700+00:00",
+      "status": "completed",
+      "module_result": {
+        "module": "cybersleuth",
+        "status": "completed",
+        "reason": null,
+        "summary": "bank_transactions.csv: structure=csv, 29 timeline events, 6 regex entities, 0 NER examples.",
+        "confidence_score": null,
+        "filename": "bank_transactions.csv",
+        "sha256": "52c2c25212774ea95a969368d628b21ceff1e7d00d9179bf3b1d3f4b8c6f8f43",
+        "mime": "text/csv",
+        "dimensions": null,
+        "findings": [
+          {
+            "label": "Phone numbers found",
+            "detail": "6 unique phone numbers in the artefact: 000111222, 2018-08-11, 2018-0811, 20180811-0, 20180811-1, 20180811-2",
+            "method": "measured",
+            "severity": "info",
+            "value": {
+              "count": 6,
+              "examples": [
+                "000111222",
+                "2018-08-11",
+                "2018-0811",
+                "20180811-0",
+                "20180811-1",
+                "20180811-2"
+              ]
+            }
+          },
+          {
+            "label": "NER unavailable",
+            "detail": "Named-entity recognition did not run: No module named 'spacy'. Regex extraction is unaffected.",
+            "method": "measured",
+            "severity": "warning",
+            "value": {
+              "error": "No module named 'spacy'"
+            }
+          },
+          {
+            "label": "Artefact structure",
+            "detail": "Detected structure: csv. 29 structured record(s), 29 timeline event(s), 0 distinct sender(s), 31 line(s).",
+            "method": "measured",
+            "severity": "info",
+            "value": {
+              "structure": "csv",
+              "chat_records": 29,
+              "senders": [],
+              "timeline_events": 29,
+              "lines": 31
+            }
+          }
+        ],
+        "timeline": [
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "bank_transactions.csv (csv)",
+            "details": "unknown sender: transaction_id=TXN0001; timestamp_utc=2018-08-11T02:10:00Z; from_account=CBA-000111222; to_account=OSA-9000; amount_inr=4800000; currency=INR; channel=SWIFT-MT1…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "bank_transactions.csv (csv)",
+            "details": "unknown sender: transaction_id=TXN0002; timestamp_utc=2018-08-11T02:17:00Z; from_account=CBA-000111222; to_account=OSA-9001; amount_inr=4911000; currency=INR; channel=SWIFT-MT1…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "bank_transactions.csv (csv)",
+            "details": "unknown sender: transaction_id=TXN0003; timestamp_utc=2018-08-11T02:24:00Z; from_account=CBA-000111222; to_account=OSA-9002; amount_inr=5022000; currency=INR; channel=SWIFT-MT1…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "bank_transactions.csv (csv)",
+            "details": "unknown sender: transaction_id=TXN0004; timestamp_utc=2018-08-11T02:31:00Z; from_account=CBA-000111222; to_account=OSA-9003; amount_inr=5133000; currency=INR; channel=SWIFT-MT1…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "bank_transactions.csv (csv)",
+            "details": "unknown sender: transaction_id=TXN0005; timestamp_utc=2018-08-11T02:38:00Z; from_account=CBA-000111222; to_account=OSA-9000; amount_inr=5244000; currency=INR; channel=SWIFT-MT1…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "bank_transactions.csv (csv)",
+            "details": "unknown sender: transaction_id=TXN0006; timestamp_utc=2018-08-11T02:45:00Z; from_account=CBA-000111222; to_account=OSA-9001; amount_inr=5355000; currency=INR; channel=SWIFT-MT1…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "bank_transactions.csv (csv)",
+            "details": "unknown sender: transaction_id=TXN0007; timestamp_utc=2018-08-11T03:52:00Z; from_account=CBA-000111222; to_account=OSA-9002; amount_inr=5466000; currency=INR; channel=SWIFT-MT1…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "bank_transactions.csv (csv)",
+            "details": "unknown sender: transaction_id=TXN0008; timestamp_utc=2018-08-11T03:59:00Z; from_account=CBA-000111222; to_account=OSA-9003; amount_inr=5577000; currency=INR; channel=SWIFT-MT1…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "bank_transactions.csv (csv)",
+            "details": "unknown sender: transaction_id=TXN0009; timestamp_utc=2018-08-11T03:16:00Z; from_account=CBA-000111222; to_account=OSA-9000; amount_inr=5688000; currency=INR; channel=SWIFT-MT1…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "bank_transactions.csv (csv)",
+            "details": "unknown sender: transaction_id=TXN0010; timestamp_utc=2018-08-11T03:23:00Z; from_account=CBA-000111222; to_account=OSA-9001; amount_inr=5799000; currency=INR; channel=SWIFT-MT1…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "bank_transactions.csv (csv)",
+            "details": "unknown sender: transaction_id=TXN0011; timestamp_utc=2018-08-11T03:30:00Z; from_account=CBA-000111222; to_account=OSA-9002; amount_inr=5910000; currency=INR; channel=SWIFT-MT1…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "bank_transactions.csv (csv)",
+            "details": "unknown sender: transaction_id=TXN0012; timestamp_utc=2018-08-11T03:37:00Z; from_account=CBA-000111222; to_account=OSA-9003; amount_inr=6021000; currency=INR; channel=SWIFT-MT1…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "bank_transactions.csv (csv)",
+            "details": "unknown sender: transaction_id=TXN0013; timestamp_utc=2018-08-11T04:44:00Z; from_account=CBA-000111222; to_account=OSA-9000; amount_inr=6132000; currency=INR; channel=SWIFT-MT1…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "bank_transactions.csv (csv)",
+            "details": "unknown sender: transaction_id=TXN0014; timestamp_utc=2018-08-11T04:51:00Z; from_account=CBA-000111222; to_account=OSA-9001; amount_inr=6243000; currency=INR; channel=SWIFT-MT1…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "bank_transactions.csv (csv)",
+            "details": "unknown sender: transaction_id=TXN0015; timestamp_utc=2018-08-11T04:58:00Z; from_account=CBA-000111222; to_account=OSA-9002; amount_inr=6354000; currency=INR; channel=SWIFT-MT1…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "bank_transactions.csv (csv)",
+            "details": "unknown sender: transaction_id=TXN0016; timestamp_utc=2018-08-11T04:15:00Z; from_account=CBA-000111222; to_account=OSA-9003; amount_inr=6465000; currency=INR; channel=SWIFT-MT1…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "bank_transactions.csv (csv)",
+            "details": "unknown sender: transaction_id=TXN0017; timestamp_utc=2018-08-11T04:22:00Z; from_account=CBA-000111222; to_account=OSA-9000; amount_inr=6576000; currency=INR; channel=SWIFT-MT1…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "bank_transactions.csv (csv)",
+            "details": "unknown sender: transaction_id=TXN0018; timestamp_utc=2018-08-11T04:29:00Z; from_account=CBA-000111222; to_account=OSA-9001; amount_inr=6687000; currency=INR; channel=SWIFT-MT1…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "bank_transactions.csv (csv)",
+            "details": "unknown sender: transaction_id=TXN0100; timestamp_utc=2018-08-11T03:05:00Z; from_account=ATM-ACT-7000; to_account=CBA-000111222; amount_inr=100000; currency=INR; channel=ATM-CA…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "bank_transactions.csv (csv)",
+            "details": "unknown sender: transaction_id=TXN0101; timestamp_utc=2018-08-11T03:16:00Z; from_account=ATM-ACT-7001; to_account=CBA-000111222; amount_inr=100000; currency=INR; channel=ATM-CA…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "bank_transactions.csv (csv)",
+            "details": "unknown sender: transaction_id=TXN0102; timestamp_utc=2018-08-11T03:27:00Z; from_account=ATM-ACT-7002; to_account=CBA-000111222; amount_inr=100000; currency=INR; channel=ATM-CA…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "bank_transactions.csv (csv)",
+            "details": "unknown sender: transaction_id=TXN0103; timestamp_utc=2018-08-11T03:38:00Z; from_account=ATM-ACT-7000; to_account=CBA-000111222; amount_inr=100000; currency=INR; channel=ATM-CA…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "bank_transactions.csv (csv)",
+            "details": "unknown sender: transaction_id=TXN0104; timestamp_utc=2018-08-11T03:49:00Z; from_account=ATM-ACT-7001; to_account=CBA-000111222; amount_inr=100000; currency=INR; channel=ATM-CA…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "bank_transactions.csv (csv)",
+            "details": "unknown sender: transaction_id=TXN0105; timestamp_utc=2018-08-11T04:05:00Z; from_account=ATM-ACT-7002; to_account=CBA-000111222; amount_inr=100000; currency=INR; channel=ATM-CA…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "bank_transactions.csv (csv)",
+            "details": "unknown sender: transaction_id=TXN0106; timestamp_utc=2018-08-11T04:16:00Z; from_account=ATM-ACT-7000; to_account=CBA-000111222; amount_inr=100000; currency=INR; channel=ATM-CA…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "bank_transactions.csv (csv)",
+            "details": "unknown sender: transaction_id=TXN0107; timestamp_utc=2018-08-11T04:27:00Z; from_account=ATM-ACT-7001; to_account=CBA-000111222; amount_inr=100000; currency=INR; channel=ATM-CA…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "bank_transactions.csv (csv)",
+            "details": "unknown sender: transaction_id=TXN0108; timestamp_utc=2018-08-11T04:38:00Z; from_account=ATM-ACT-7002; to_account=CBA-000111222; amount_inr=100000; currency=INR; channel=ATM-CA…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "bank_transactions.csv (csv)",
+            "details": "unknown sender: transaction_id=TXN0109; timestamp_utc=2018-08-11T04:49:00Z; from_account=ATM-ACT-7000; to_account=CBA-000111222; amount_inr=100000; currency=INR; channel=ATM-CA…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "bank_transactions.csv (csv)",
+            "details": "unknown sender: transaction_id=SYNTHETIC EDUCATIONAL EVIDENCE — NOT ORIGINAL CASE EXHIBIT",
+            "confidence": null
+          }
+        ],
+        "metadata": {
+          "truncated": false,
+          "bytes": 2947,
+          "structure": "csv",
+          "regex_entities": {
+            "emails": [],
+            "urls": [],
+            "ip_addresses": [],
+            "phone_numbers": [
+              "000111222",
+              "2018-08-11",
+              "2018-0811",
+              "20180811-0",
+              "20180811-1",
+              "20180811-2"
+            ],
+            "sha256": []
+          },
+          "regex_counts": {
+            "emails": 0,
+            "urls": 0,
+            "ip_addresses": 0,
+            "phone_numbers": 6,
+            "sha256": 0
+          },
+          "ner": {
+            "entities": {},
+            "error": "No module named 'spacy'",
+            "model": null
+          },
+          "records": {
+            "structure": "csv",
+            "chat_records": 29,
+            "senders": [],
+            "timeline_events": 29,
+            "lines": 31
+          }
+        },
+        "derived_files": [
+          {
+            "name": "cybersleuth-summary.json",
+            "path": "C:\\Users\\Nona\\Desktop\\cybersleuth-ai-local\\backend\\datasets\\india_cases\\IN-CYBER-001\\analysis\\artifacts\\cybersleuth\\cybersleuth-summary.json",
+            "kind": "summary"
+          }
+        ]
+      },
+      "finding_count": 3
+    },
+    {
+      "evidence_id": "IN-CYBER-001-E002",
+      "filename": "atm_switch_logs.log",
+      "relative_path": "evidence/atm_switch_logs.log",
+      "module": "cybersleuth",
+      "ran_at": "2026-12-21T09:00:14.246695+00:00",
+      "status": "completed",
+      "module_result": {
+        "module": "cybersleuth",
+        "status": "completed",
+        "reason": null,
+        "summary": "atm_switch_logs.log: structure=text, 34 timeline events, 1 regex entities, 0 NER examples.",
+        "confidence_score": null,
+        "filename": "atm_switch_logs.log",
+        "sha256": "39c4f1012dd5e1cb1d6cdb3c089dd381657eef3fd4a6b7095c00167516c8d225",
+        "mime": "text/plain",
+        "dimensions": null,
+        "findings": [
+          {
+            "label": "Phone numbers found",
+            "detail": "1 unique phone numbers in the artefact: 2018-08-11",
+            "method": "measured",
+            "severity": "info",
+            "value": {
+              "count": 1,
+              "examples": [
+                "2018-08-11"
+              ]
+            }
+          },
+          {
+            "label": "NER unavailable",
+            "detail": "Named-entity recognition did not run: No module named 'spacy'. Regex extraction is unaffected.",
+            "method": "measured",
+            "severity": "warning",
+            "value": {
+              "error": "No module named 'spacy'"
+            }
+          },
+          {
+            "label": "Artefact structure",
+            "detail": "Detected structure: text. 0 structured record(s), 34 timeline event(s), 0 distinct sender(s), 38 line(s).",
+            "method": "measured",
+            "severity": "info",
+            "value": {
+              "structure": "text",
+              "chat_records": 0,
+              "senders": [],
+              "timeline_events": 34,
+              "lines": 38
+            }
+          }
+        ],
+        "timeline": [
+          {
+            "timestamp": "2018-08-11T03:00:11+00:00",
+            "label": "Timestamped record",
+            "source": "atm_switch_logs.log",
+            "details": "2018-08-11T03:00:11Z SWITCH txn=ATM-SW-0000 pan=4xxx-xxxx-xxxx-7000 acct=ATM-ACT-7000 amt=100000 inr resp=00 loc=PUNE-01 host=AUTH-OK",
+            "confidence": null
+          },
+          {
+            "timestamp": "2018-08-11T03:09:11+00:00",
+            "label": "Timestamped record",
+            "source": "atm_switch_logs.log",
+            "details": "2018-08-11T03:09:11Z SWITCH txn=ATM-SW-0001 pan=4xxx-xxxx-xxxx-7001 acct=ATM-ACT-7001 amt=100000 inr resp=00 loc=PUNE-02 host=AUTH-OK",
+            "confidence": null
+          },
+          {
+            "timestamp": "2018-08-11T03:18:11+00:00",
+            "label": "Timestamped record",
+            "source": "atm_switch_logs.log",
+            "details": "2018-08-11T03:18:11Z SWITCH txn=ATM-SW-0002 pan=4xxx-xxxx-xxxx-7002 acct=ATM-ACT-7002 amt=100000 inr resp=00 loc=PUNE-03 host=AUTH-OK",
+            "confidence": null
+          },
+          {
+            "timestamp": "2018-08-11T03:27:11+00:00",
+            "label": "Timestamped record",
+            "source": "atm_switch_logs.log",
+            "details": "2018-08-11T03:27:11Z SWITCH txn=ATM-SW-0003 pan=4xxx-xxxx-xxxx-7000 acct=ATM-ACT-7000 amt=100000 inr resp=00 loc=PUNE-04 host=AUTH-OK",
+            "confidence": null
+          },
+          {
+            "timestamp": "2018-08-11T03:36:11+00:00",
+            "label": "Timestamped record",
+            "source": "atm_switch_logs.log",
+            "details": "2018-08-11T03:36:11Z SWITCH txn=ATM-SW-0004 pan=4xxx-xxxx-xxxx-7001 acct=ATM-ACT-7001 amt=100000 inr resp=00 loc=PUNE-01 host=AUTH-OK",
+            "confidence": null
+          },
+          {
+            "timestamp": "2018-08-11T03:45:11+00:00",
+            "label": "Timestamped record",
+            "source": "atm_switch_logs.log",
+            "details": "2018-08-11T03:45:11Z SWITCH txn=ATM-SW-0005 pan=4xxx-xxxx-xxxx-7002 acct=ATM-ACT-7002 amt=100000 inr resp=00 loc=PUNE-02 host=AUTH-OK",
+            "confidence": null
+          },
+          {
+            "timestamp": "2018-08-11T04:54:11+00:00",
+            "label": "Timestamped record",
+            "source": "atm_switch_logs.log",
+            "details": "2018-08-11T04:54:11Z SWITCH txn=ATM-SW-0006 pan=4xxx-xxxx-xxxx-7000 acct=ATM-ACT-7000 amt=100000 inr resp=00 loc=PUNE-03 host=AUTH-OK",
+            "confidence": null
+          },
+          {
+            "timestamp": "2018-08-11T04:03:11+00:00",
+            "label": "Timestamped record",
+            "source": "atm_switch_logs.log",
+            "details": "2018-08-11T04:03:11Z SWITCH txn=ATM-SW-0007 pan=4xxx-xxxx-xxxx-7001 acct=ATM-ACT-7001 amt=100000 inr resp=00 loc=PUNE-04 host=AUTH-OK",
+            "confidence": null
+          },
+          {
+            "timestamp": "2018-08-11T04:12:11+00:00",
+            "label": "Timestamped record",
+            "source": "atm_switch_logs.log",
+            "details": "2018-08-11T04:12:11Z SWITCH txn=ATM-SW-0008 pan=4xxx-xxxx-xxxx-7002 acct=ATM-ACT-7002 amt=100000 inr resp=00 loc=PUNE-01 host=AUTH-OK",
+            "confidence": null
+          },
+          {
+            "timestamp": "2018-08-11T04:21:11+00:00",
+            "label": "Timestamped record",
+            "source": "atm_switch_logs.log",
+            "details": "2018-08-11T04:21:11Z SWITCH txn=ATM-SW-0009 pan=4xxx-xxxx-xxxx-7000 acct=ATM-ACT-7000 amt=100000 inr resp=00 loc=PUNE-02 host=AUTH-OK",
+            "confidence": null
+          },
+          {
+            "timestamp": "2018-08-11T04:30:11+00:00",
+            "label": "Timestamped record",
+            "source": "atm_switch_logs.log",
+            "details": "2018-08-11T04:30:11Z SWITCH txn=ATM-SW-0010 pan=4xxx-xxxx-xxxx-7001 acct=ATM-ACT-7001 amt=100000 inr resp=00 loc=PUNE-03 host=AUTH-OK",
+            "confidence": null
+          },
+          {
+            "timestamp": "2018-08-11T04:39:11+00:00",
+            "label": "Timestamped record",
+            "source": "atm_switch_logs.log",
+            "details": "2018-08-11T04:39:11Z SWITCH txn=ATM-SW-0011 pan=4xxx-xxxx-xxxx-7002 acct=ATM-ACT-7002 amt=100000 inr resp=00 loc=PUNE-04 host=AUTH-OK",
+            "confidence": null
+          },
+          {
+            "timestamp": "2018-08-11T05:48:11+00:00",
+            "label": "Timestamped record",
+            "source": "atm_switch_logs.log",
+            "details": "2018-08-11T05:48:11Z SWITCH txn=ATM-SW-0012 pan=4xxx-xxxx-xxxx-7000 acct=ATM-ACT-7000 amt=100000 inr resp=00 loc=PUNE-01 host=AUTH-OK",
+            "confidence": null
+          },
+          {
+            "timestamp": "2018-08-11T05:57:11+00:00",
+            "label": "Timestamped record",
+            "source": "atm_switch_logs.log",
+            "details": "2018-08-11T05:57:11Z SWITCH txn=ATM-SW-0013 pan=4xxx-xxxx-xxxx-7001 acct=ATM-ACT-7001 amt=100000 inr resp=00 loc=PUNE-02 host=AUTH-OK",
+            "confidence": null
+          },
+          {
+            "timestamp": "2018-08-11T05:06:11+00:00",
+            "label": "Timestamped record",
+            "source": "atm_switch_logs.log",
+            "details": "2018-08-11T05:06:11Z SWITCH txn=ATM-SW-0014 pan=4xxx-xxxx-xxxx-7002 acct=ATM-ACT-7002 amt=100000 inr resp=00 loc=PUNE-03 host=AUTH-OK",
+            "confidence": null
+          },
+          {
+            "timestamp": "2018-08-11T05:15:11+00:00",
+            "label": "Timestamped record",
+            "source": "atm_switch_logs.log",
+            "details": "2018-08-11T05:15:11Z SWITCH txn=ATM-SW-0015 pan=4xxx-xxxx-xxxx-7000 acct=ATM-ACT-7000 amt=100000 inr resp=00 loc=PUNE-04 host=AUTH-OK",
+            "confidence": null
+          },
+          {
+            "timestamp": "2018-08-11T05:24:11+00:00",
+            "label": "Timestamped record",
+            "source": "atm_switch_logs.log",
+            "details": "2018-08-11T05:24:11Z SWITCH txn=ATM-SW-0016 pan=4xxx-xxxx-xxxx-7001 acct=ATM-ACT-7001 amt=100000 inr resp=00 loc=PUNE-01 host=AUTH-OK",
+            "confidence": null
+          },
+          {
+            "timestamp": "2018-08-11T05:33:11+00:00",
+            "label": "Timestamped record",
+            "source": "atm_switch_logs.log",
+            "details": "2018-08-11T05:33:11Z SWITCH txn=ATM-SW-0017 pan=4xxx-xxxx-xxxx-7002 acct=ATM-ACT-7002 amt=100000 inr resp=00 loc=PUNE-02 host=AUTH-OK",
+            "confidence": null
+          },
+          {
+            "timestamp": "2018-08-11T06:42:11+00:00",
+            "label": "Timestamped record",
+            "source": "atm_switch_logs.log",
+            "details": "2018-08-11T06:42:11Z SWITCH txn=ATM-SW-0018 pan=4xxx-xxxx-xxxx-7000 acct=ATM-ACT-7000 amt=100000 inr resp=00 loc=PUNE-03 host=AUTH-OK",
+            "confidence": null
+          },
+          {
+            "timestamp": "2018-08-11T06:51:11+00:00",
+            "label": "Timestamped record",
+            "source": "atm_switch_logs.log",
+            "details": "2018-08-11T06:51:11Z SWITCH txn=ATM-SW-0019 pan=4xxx-xxxx-xxxx-7001 acct=ATM-ACT-7001 amt=100000 inr resp=00 loc=PUNE-04 host=AUTH-OK",
+            "confidence": null
+          },
+          {
+            "timestamp": "2018-08-11T06:00:11+00:00",
+            "label": "Timestamped record",
+            "source": "atm_switch_logs.log",
+            "details": "2018-08-11T06:00:11Z SWITCH txn=ATM-SW-0020 pan=4xxx-xxxx-xxxx-7002 acct=ATM-ACT-7002 amt=100000 inr resp=00 loc=PUNE-01 host=AUTH-OK",
+            "confidence": null
+          },
+          {
+            "timestamp": "2018-08-11T06:09:11+00:00",
+            "label": "Timestamped record",
+            "source": "atm_switch_logs.log",
+            "details": "2018-08-11T06:09:11Z SWITCH txn=ATM-SW-0021 pan=4xxx-xxxx-xxxx-7000 acct=ATM-ACT-7000 amt=100000 inr resp=00 loc=PUNE-02 host=AUTH-OK",
+            "confidence": null
+          },
+          {
+            "timestamp": "2018-08-11T06:18:11+00:00",
+            "label": "Timestamped record",
+            "source": "atm_switch_logs.log",
+            "details": "2018-08-11T06:18:11Z SWITCH txn=ATM-SW-0022 pan=4xxx-xxxx-xxxx-7001 acct=ATM-ACT-7001 amt=100000 inr resp=00 loc=PUNE-03 host=AUTH-OK",
+            "confidence": null
+          },
+          {
+            "timestamp": "2018-08-11T06:27:11+00:00",
+            "label": "Timestamped record",
+            "source": "atm_switch_logs.log",
+            "details": "2018-08-11T06:27:11Z SWITCH txn=ATM-SW-0023 pan=4xxx-xxxx-xxxx-7002 acct=ATM-ACT-7002 amt=100000 inr resp=00 loc=PUNE-04 host=AUTH-OK",
+            "confidence": null
+          },
+          {
+            "timestamp": "2018-08-11T04:00:44+00:00",
+            "label": "Timestamped record",
+            "source": "atm_switch_logs.log",
+            "details": "2018-08-11T04:00:44Z SWITCH txn=ATM-SW-9000 pan=4xxx-xxxx-xxxx-9001 acct=ATM-ACT-7002 amt=100000 inr resp=51 loc=PUNE-02 host=AUTH-DECLINE-LIMIT",
+            "confidence": null
+          },
+          {
+            "timestamp": "2018-08-11T04:04:44+00:00",
+            "label": "Timestamped record",
+            "source": "atm_switch_logs.log",
+            "details": "2018-08-11T04:04:44Z SWITCH txn=ATM-SW-9004 pan=4xxx-xxxx-xxxx-9001 acct=ATM-ACT-7002 amt=100000 inr resp=51 loc=PUNE-02 host=AUTH-DECLINE-LIMIT",
+            "confidence": null
+          },
+          {
+            "timestamp": "2018-08-11T04:08:44+00:00",
+            "label": "Timestamped record",
+            "source": "atm_switch_logs.log",
+            "details": "2018-08-11T04:08:44Z SWITCH txn=ATM-SW-9008 pan=4xxx-xxxx-xxxx-9001 acct=ATM-ACT-7002 amt=100000 inr resp=51 loc=PUNE-02 host=AUTH-DECLINE-LIMIT",
+            "confidence": null
+          },
+          {
+            "timestamp": "2018-08-11T04:12:44+00:00",
+            "label": "Timestamped record",
+            "source": "atm_switch_logs.log",
+            "details": "2018-08-11T04:12:44Z SWITCH txn=ATM-SW-9012 pan=4xxx-xxxx-xxxx-9001 acct=ATM-ACT-7002 amt=100000 inr resp=51 loc=PUNE-02 host=AUTH-DECLINE-LIMIT",
+            "confidence": null
+          },
+          {
+            "timestamp": "2018-08-11T04:16:44+00:00",
+            "label": "Timestamped record",
+            "source": "atm_switch_logs.log",
+            "details": "2018-08-11T04:16:44Z SWITCH txn=ATM-SW-9016 pan=4xxx-xxxx-xxxx-9001 acct=ATM-ACT-7002 amt=100000 inr resp=51 loc=PUNE-02 host=AUTH-DECLINE-LIMIT",
+            "confidence": null
+          },
+          {
+            "timestamp": "2018-08-11T04:20:44+00:00",
+            "label": "Timestamped record",
+            "source": "atm_switch_logs.log",
+            "details": "2018-08-11T04:20:44Z SWITCH txn=ATM-SW-9020 pan=4xxx-xxxx-xxxx-9001 acct=ATM-ACT-7002 amt=100000 inr resp=51 loc=PUNE-02 host=AUTH-DECLINE-LIMIT",
+            "confidence": null
+          },
+          {
+            "timestamp": "2018-08-11T04:24:44+00:00",
+            "label": "Timestamped record",
+            "source": "atm_switch_logs.log",
+            "details": "2018-08-11T04:24:44Z SWITCH txn=ATM-SW-9024 pan=4xxx-xxxx-xxxx-9001 acct=ATM-ACT-7002 amt=100000 inr resp=51 loc=PUNE-02 host=AUTH-DECLINE-LIMIT",
+            "confidence": null
+          },
+          {
+            "timestamp": "2018-08-11T04:28:44+00:00",
+            "label": "Timestamped record",
+            "source": "atm_switch_logs.log",
+            "details": "2018-08-11T04:28:44Z SWITCH txn=ATM-SW-9028 pan=4xxx-xxxx-xxxx-9001 acct=ATM-ACT-7002 amt=100000 inr resp=51 loc=PUNE-02 host=AUTH-DECLINE-LIMIT",
+            "confidence": null
+          },
+          {
+            "timestamp": "2018-08-11T04:32:44+00:00",
+            "label": "Timestamped record",
+            "source": "atm_switch_logs.log",
+            "details": "2018-08-11T04:32:44Z SWITCH txn=ATM-SW-9032 pan=4xxx-xxxx-xxxx-9001 acct=ATM-ACT-7002 amt=100000 inr resp=51 loc=PUNE-02 host=AUTH-DECLINE-LIMIT",
+            "confidence": null
+          },
+          {
+            "timestamp": "2018-08-11T04:36:44+00:00",
+            "label": "Timestamped record",
+            "source": "atm_switch_logs.log",
+            "details": "2018-08-11T04:36:44Z SWITCH txn=ATM-SW-9036 pan=4xxx-xxxx-xxxx-9001 acct=ATM-ACT-7002 amt=100000 inr resp=51 loc=PUNE-02 host=AUTH-DECLINE-LIMIT",
+            "confidence": null
+          }
+        ],
+        "metadata": {
+          "truncated": false,
+          "bytes": 4772,
+          "structure": "text",
+          "regex_entities": {
+            "emails": [],
+            "urls": [],
+            "ip_addresses": [],
+            "phone_numbers": [
+              "2018-08-11"
+            ],
+            "sha256": []
+          },
+          "regex_counts": {
+            "emails": 0,
+            "urls": 0,
+            "ip_addresses": 0,
+            "phone_numbers": 1,
+            "sha256": 0
+          },
+          "ner": {
+            "entities": {},
+            "error": "No module named 'spacy'",
+            "model": null
+          },
+          "records": {
+            "structure": "text",
+            "chat_records": 0,
+            "senders": [],
+            "timeline_events": 34,
+            "lines": 38
+          }
+        },
+        "derived_files": [
+          {
+            "name": "cybersleuth-summary.json",
+            "path": "C:\\Users\\Nona\\Desktop\\cybersleuth-ai-local\\backend\\datasets\\india_cases\\IN-CYBER-001\\analysis\\artifacts\\cybersleuth\\cybersleuth-summary.json",
+            "kind": "summary"
+          }
+        ]
+      },
+      "finding_count": 3
+    },
+    {
+      "evidence_id": "IN-CYBER-001-E003",
+      "filename": "firewall_logs.log",
+      "relative_path": "evidence/firewall_logs.log",
+      "module": "cybersleuth",
+      "ran_at": "2026-12-21T09:00:14.250029+00:00",
+      "status": "completed",
+      "module_result": {
+        "module": "cybersleuth",
+        "status": "completed",
+        "reason": null,
+        "summary": "firewall_logs.log: structure=text, 28 timeline events, 39 regex entities, 0 NER examples.",
+        "confidence_score": null,
+        "filename": "firewall_logs.log",
+        "sha256": "e303cf6b33340e0b0faef8995403d98b3530551bc1b60d55fe3ca6f7fa657ff9",
+        "mime": "text/plain",
+        "dimensions": null,
+        "findings": [
+          {
+            "label": "Ip addresses found",
+            "detail": "19 unique ip addresses in the artefact: 10.12.4.10, 10.12.4.11, 10.12.4.12, 10.12.4.13, 10.12.4.14, 10.12.4.15",
+            "method": "measured",
+            "severity": "info",
+            "value": {
+              "count": 19,
+              "examples": [
+                "10.12.4.10",
+                "10.12.4.11",
+                "10.12.4.12",
+                "10.12.4.13",
+                "10.12.4.14",
+                "10.12.4.15",
+                "10.12.4.16",
+                "10.12.4.17",
+                "10.12.4.18",
+                "10.12.4.20"
+              ]
+            }
+          },
+          {
+            "label": "Phone numbers found",
+            "detail": "20 unique phone numbers in the artefact: 10.12.4.10, 10.12.4.11, 10.12.4.12, 10.12.4.13, 10.12.4.14, 10.12.4.15",
+            "method": "measured",
+            "severity": "info",
+            "value": {
+              "count": 20,
+              "examples": [
+                "10.12.4.10",
+                "10.12.4.11",
+                "10.12.4.12",
+                "10.12.4.13",
+                "10.12.4.14",
+                "10.12.4.15",
+                "10.12.4.16",
+                "10.12.4.17",
+                "10.12.4.18",
+                "10.12.4.20"
+              ]
+            }
+          },
+          {
+            "label": "NER unavailable",
+            "detail": "Named-entity recognition did not run: No module named 'spacy'. Regex extraction is unaffected.",
+            "method": "measured",
+            "severity": "warning",
+            "value": {
+              "error": "No module named 'spacy'"
+            }
+          },
+          {
+            "label": "Artefact structure",
+            "detail": "Detected structure: text. 0 structured record(s), 28 timeline event(s), 0 distinct sender(s), 32 line(s).",
+            "method": "measured",
+            "severity": "info",
+            "value": {
+              "structure": "text",
+              "chat_records": 0,
+              "senders": [],
+              "timeline_events": 28,
+              "lines": 32
+            }
+          }
+        ],
+        "timeline": [
+          {
+            "timestamp": "2018-08-11T02:00:00+00:00",
+            "label": "Timestamped record",
+            "source": "firewall_logs.log",
+            "details": "2018-08-11T02:00:00Z firewall action=ACCEPT src=198.51.100.20 dst=10.12.4.10 dpt=102 proto=tcp rule=SWIFT-GW-allow",
+            "confidence": null
+          },
+          {
+            "timestamp": "2018-08-11T02:13:01+00:00",
+            "label": "Timestamped record",
+            "source": "firewall_logs.log",
+            "details": "2018-08-11T02:13:01Z firewall action=ACCEPT src=198.51.100.21 dst=10.12.4.11 dpt=102 proto=tcp rule=SWIFT-GW-allow",
+            "confidence": null
+          },
+          {
+            "timestamp": "2018-08-11T02:26:02+00:00",
+            "label": "Timestamped record",
+            "source": "firewall_logs.log",
+            "details": "2018-08-11T02:26:02Z firewall action=ACCEPT src=198.51.100.22 dst=10.12.4.12 dpt=102 proto=tcp rule=SWIFT-GW-allow",
+            "confidence": null
+          },
+          {
+            "timestamp": "2018-08-11T02:39:03+00:00",
+            "label": "Timestamped record",
+            "source": "firewall_logs.log",
+            "details": "2018-08-11T02:39:03Z firewall action=ACCEPT src=198.51.100.23 dst=10.12.4.13 dpt=102 proto=tcp rule=SWIFT-GW-allow",
+            "confidence": null
+          },
+          {
+            "timestamp": "2018-08-11T02:52:04+00:00",
+            "label": "Timestamped record",
+            "source": "firewall_logs.log",
+            "details": "2018-08-11T02:52:04Z firewall action=ACCEPT src=198.51.100.24 dst=10.12.4.14 dpt=102 proto=tcp rule=SWIFT-GW-allow",
+            "confidence": null
+          },
+          {
+            "timestamp": "2018-08-11T02:05:05+00:00",
+            "label": "Timestamped record",
+            "source": "firewall_logs.log",
+            "details": "2018-08-11T02:05:05Z firewall action=ACCEPT src=198.51.100.20 dst=10.12.4.15 dpt=102 proto=tcp rule=SWIFT-GW-allow",
+            "confidence": null
+          },
+          {
+            "timestamp": "2018-08-11T02:18:06+00:00",
+            "label": "Timestamped record",
+            "source": "firewall_logs.log",
+            "details": "2018-08-11T02:18:06Z firewall action=ACCEPT src=198.51.100.21 dst=10.12.4.16 dpt=102 proto=tcp rule=SWIFT-GW-allow",
+            "confidence": null
+          },
+          {
+            "timestamp": "2018-08-11T02:31:07+00:00",
+            "label": "Timestamped record",
+            "source": "firewall_logs.log",
+            "details": "2018-08-11T02:31:07Z firewall action=ACCEPT src=198.51.100.22 dst=10.12.4.17 dpt=102 proto=tcp rule=SWIFT-GW-allow",
+            "confidence": null
+          },
+          {
+            "timestamp": "2018-08-11T03:44:08+00:00",
+            "label": "Timestamped record",
+            "source": "firewall_logs.log",
+            "details": "2018-08-11T03:44:08Z firewall action=ACCEPT src=198.51.100.23 dst=10.12.4.18 dpt=102 proto=tcp rule=SWIFT-GW-allow",
+            "confidence": null
+          },
+          {
+            "timestamp": "2018-08-11T03:57:09+00:00",
+            "label": "Timestamped record",
+            "source": "firewall_logs.log",
+            "details": "2018-08-11T03:57:09Z firewall action=ACCEPT src=198.51.100.24 dst=10.12.4.10 dpt=102 proto=tcp rule=SWIFT-GW-allow",
+            "confidence": null
+          },
+          {
+            "timestamp": "2018-08-11T03:10:00+00:00",
+            "label": "Timestamped record",
+            "source": "firewall_logs.log",
+            "details": "2018-08-11T03:10:00Z firewall action=ACCEPT src=198.51.100.20 dst=10.12.4.11 dpt=102 proto=tcp rule=SWIFT-GW-allow",
+            "confidence": null
+          },
+          {
+            "timestamp": "2018-08-11T03:23:01+00:00",
+            "label": "Timestamped record",
+            "source": "firewall_logs.log",
+            "details": "2018-08-11T03:23:01Z firewall action=ACCEPT src=198.51.100.21 dst=10.12.4.12 dpt=102 proto=tcp rule=SWIFT-GW-allow",
+            "confidence": null
+          },
+          {
+            "timestamp": "2018-08-11T03:36:02+00:00",
+            "label": "Timestamped record",
+            "source": "firewall_logs.log",
+            "details": "2018-08-11T03:36:02Z firewall action=ACCEPT src=198.51.100.22 dst=10.12.4.13 dpt=102 proto=tcp rule=SWIFT-GW-allow",
+            "confidence": null
+          },
+          {
+            "timestamp": "2018-08-11T03:49:03+00:00",
+            "label": "Timestamped record",
+            "source": "firewall_logs.log",
+            "details": "2018-08-11T03:49:03Z firewall action=ACCEPT src=198.51.100.23 dst=10.12.4.14 dpt=102 proto=tcp rule=SWIFT-GW-allow",
+            "confidence": null
+          },
+          {
+            "timestamp": "2018-08-11T03:02:04+00:00",
+            "label": "Timestamped record",
+            "source": "firewall_logs.log",
+            "details": "2018-08-11T03:02:04Z firewall action=ACCEPT src=198.51.100.24 dst=10.12.4.15 dpt=102 proto=tcp rule=SWIFT-GW-allow",
+            "confidence": null
+          },
+          {
+            "timestamp": "2018-08-11T03:15:05+00:00",
+            "label": "Timestamped record",
+            "source": "firewall_logs.log",
+            "details": "2018-08-11T03:15:05Z firewall action=ACCEPT src=198.51.100.20 dst=10.12.4.16 dpt=102 proto=tcp rule=SWIFT-GW-allow",
+            "confidence": null
+          },
+          {
+            "timestamp": "2018-08-11T03:00:00+00:00",
+            "label": "Timestamped record",
+            "source": "firewall_logs.log",
+            "details": "2018-08-11T03:00:00Z firewall action=ACCEPT src=203.0.113.40 dst=10.12.4.20 dpt=443 proto=tcp rule=MGMT-VPN",
+            "confidence": null
+          },
+          {
+            "timestamp": "2018-08-11T03:17:01+00:00",
+            "label": "Timestamped record",
+            "source": "firewall_logs.log",
+            "details": "2018-08-11T03:17:01Z firewall action=ACCEPT src=203.0.113.41 dst=10.12.4.20 dpt=443 proto=tcp rule=MGMT-VPN",
+            "confidence": null
+          },
+          {
+            "timestamp": "2018-08-11T03:34:02+00:00",
+            "label": "Timestamped record",
+            "source": "firewall_logs.log",
+            "details": "2018-08-11T03:34:02Z firewall action=ACCEPT src=203.0.113.42 dst=10.12.4.20 dpt=443 proto=tcp rule=MGMT-VPN",
+            "confidence": null
+          },
+          {
+            "timestamp": "2018-08-11T03:51:03+00:00",
+            "label": "Timestamped record",
+            "source": "firewall_logs.log",
+            "details": "2018-08-11T03:51:03Z firewall action=ACCEPT src=203.0.113.43 dst=10.12.4.20 dpt=443 proto=tcp rule=MGMT-VPN",
+            "confidence": null
+          },
+          {
+            "timestamp": "2018-08-11T03:08:04+00:00",
+            "label": "Timestamped record",
+            "source": "firewall_logs.log",
+            "details": "2018-08-11T03:08:04Z firewall action=ACCEPT src=203.0.113.40 dst=10.12.4.20 dpt=443 proto=tcp rule=MGMT-VPN",
+            "confidence": null
+          },
+          {
+            "timestamp": "2018-08-11T03:25:05+00:00",
+            "label": "Timestamped record",
+            "source": "firewall_logs.log",
+            "details": "2018-08-11T03:25:05Z firewall action=ACCEPT src=203.0.113.41 dst=10.12.4.20 dpt=443 proto=tcp rule=MGMT-VPN",
+            "confidence": null
+          },
+          {
+            "timestamp": "2018-08-11T03:42:06+00:00",
+            "label": "Timestamped record",
+            "source": "firewall_logs.log",
+            "details": "2018-08-11T03:42:06Z firewall action=ACCEPT src=203.0.113.42 dst=10.12.4.20 dpt=443 proto=tcp rule=MGMT-VPN",
+            "confidence": null
+          },
+          {
+            "timestamp": "2018-08-11T03:59:07+00:00",
+            "label": "Timestamped record",
+            "source": "firewall_logs.log",
+            "details": "2018-08-11T03:59:07Z firewall action=ACCEPT src=203.0.113.43 dst=10.12.4.20 dpt=443 proto=tcp rule=MGMT-VPN",
+            "confidence": null
+          },
+          {
+            "timestamp": "2018-08-11T04:16:08+00:00",
+            "label": "Timestamped record",
+            "source": "firewall_logs.log",
+            "details": "2018-08-11T04:16:08Z firewall action=ACCEPT src=203.0.113.40 dst=10.12.4.20 dpt=443 proto=tcp rule=MGMT-VPN",
+            "confidence": null
+          },
+          {
+            "timestamp": "2018-08-11T04:33:09+00:00",
+            "label": "Timestamped record",
+            "source": "firewall_logs.log",
+            "details": "2018-08-11T04:33:09Z firewall action=ACCEPT src=203.0.113.41 dst=10.12.4.20 dpt=443 proto=tcp rule=MGMT-VPN",
+            "confidence": null
+          },
+          {
+            "timestamp": "2018-08-11T04:50:00+00:00",
+            "label": "Timestamped record",
+            "source": "firewall_logs.log",
+            "details": "2018-08-11T04:50:00Z firewall action=ACCEPT src=203.0.113.42 dst=10.12.4.20 dpt=443 proto=tcp rule=MGMT-VPN",
+            "confidence": null
+          },
+          {
+            "timestamp": "2018-08-11T04:07:01+00:00",
+            "label": "Timestamped record",
+            "source": "firewall_logs.log",
+            "details": "2018-08-11T04:07:01Z firewall action=ACCEPT src=203.0.113.43 dst=10.12.4.20 dpt=443 proto=tcp rule=MGMT-VPN",
+            "confidence": null
+          }
+        ],
+        "metadata": {
+          "truncated": false,
+          "bytes": 3237,
+          "structure": "text",
+          "regex_entities": {
+            "emails": [],
+            "urls": [],
+            "ip_addresses": [
+              "10.12.4.10",
+              "10.12.4.11",
+              "10.12.4.12",
+              "10.12.4.13",
+              "10.12.4.14",
+              "10.12.4.15",
+              "10.12.4.16",
+              "10.12.4.17",
+              "10.12.4.18",
+              "10.12.4.20"
+            ],
+            "phone_numbers": [
+              "10.12.4.10",
+              "10.12.4.11",
+              "10.12.4.12",
+              "10.12.4.13",
+              "10.12.4.14",
+              "10.12.4.15",
+              "10.12.4.16",
+              "10.12.4.17",
+              "10.12.4.18",
+              "10.12.4.20"
+            ],
+            "sha256": []
+          },
+          "regex_counts": {
+            "emails": 0,
+            "urls": 0,
+            "ip_addresses": 19,
+            "phone_numbers": 20,
+            "sha256": 0
+          },
+          "ner": {
+            "entities": {},
+            "error": "No module named 'spacy'",
+            "model": null
+          },
+          "records": {
+            "structure": "text",
+            "chat_records": 0,
+            "senders": [],
+            "timeline_events": 28,
+            "lines": 32
+          }
+        },
+        "derived_files": [
+          {
+            "name": "cybersleuth-summary.json",
+            "path": "C:\\Users\\Nona\\Desktop\\cybersleuth-ai-local\\backend\\datasets\\india_cases\\IN-CYBER-001\\analysis\\artifacts\\cybersleuth\\cybersleuth-summary.json",
+            "kind": "summary"
+          }
+        ]
+      },
+      "finding_count": 4
+    },
+    {
+      "evidence_id": "IN-CYBER-001-E004",
+      "filename": "suspicious_accounts.csv",
+      "relative_path": "evidence/suspicious_accounts.csv",
+      "module": "cybersleuth",
+      "ran_at": "2026-12-21T09:00:14.252502+00:00",
+      "status": "completed",
+      "module_result": {
+        "module": "cybersleuth",
+        "status": "completed",
+        "reason": null,
+        "summary": "suspicious_accounts.csv: structure=csv, 9 timeline events, 10 regex entities, 0 NER examples.",
+        "confidence_score": null,
+        "filename": "suspicious_accounts.csv",
+        "sha256": "155c297284b1f3446d5da967a7716b593d3f1f3c874fc7761ac0ca12a1971b1d",
+        "mime": "text/csv",
+        "dimensions": null,
+        "findings": [
+          {
+            "label": "Phone numbers found",
+            "detail": "10 unique phone numbers in the artefact: 000111222, 2015-09-12, 2016-04-01, 2017-02-28, 2017-11-19, 2018-01-07",
+            "method": "measured",
+            "severity": "info",
+            "value": {
+              "count": 10,
+              "examples": [
+                "000111222",
+                "2015-09-12",
+                "2016-04-01",
+                "2017-02-28",
+                "2017-11-19",
+                "2018-01-07",
+                "2018-02-23",
+                "2018-03-14",
+                "2018-06-02",
+                "2018-08-11"
+              ]
+            }
+          },
+          {
+            "label": "NER unavailable",
+            "detail": "Named-entity recognition did not run: No module named 'spacy'. Regex extraction is unaffected.",
+            "method": "measured",
+            "severity": "warning",
+            "value": {
+              "error": "No module named 'spacy'"
+            }
+          },
+          {
+            "label": "Artefact structure",
+            "detail": "Detected structure: csv. 9 structured record(s), 9 timeline event(s), 0 distinct sender(s), 11 line(s).",
+            "method": "measured",
+            "severity": "info",
+            "value": {
+              "structure": "csv",
+              "chat_records": 9,
+              "senders": [],
+              "timeline_events": 9,
+              "lines": 11
+            }
+          }
+        ],
+        "timeline": [
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "suspicious_accounts.csv (csv)",
+            "details": "unknown sender: account_id=CBA-000111222; synthetic_holder=SYNTH-HOLDER-01; kyc_status=limited; opened_date=2018-06-02; first_flag_date=2018-08-11; total_outward_inr=87470000; …",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "suspicious_accounts.csv (csv)",
+            "details": "unknown sender: account_id=OSA-9000; synthetic_holder=SYNTH-HOLDER-02; kyc_status=dormant-recent; opened_date=2017-11-19; first_flag_date=2018-08-11; total_outward_inr=19100000…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "suspicious_accounts.csv (csv)",
+            "details": "unknown sender: account_id=OSA-9001; synthetic_holder=SYNTH-HOLDER-03; kyc_status=dormant-recent; opened_date=2018-01-07; first_flag_date=2018-08-11; total_outward_inr=19100000…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "suspicious_accounts.csv (csv)",
+            "details": "unknown sender: account_id=OSA-9002; synthetic_holder=SYNTH-HOLDER-04; kyc_status=dormant-recent; opened_date=2018-02-23; first_flag_date=2018-08-11; total_outward_inr=19100000…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "suspicious_accounts.csv (csv)",
+            "details": "unknown sender: account_id=OSA-9003; synthetic_holder=SYNTH-HOLDER-05; kyc_status=dormant-recent; opened_date=2018-03-14; first_flag_date=2018-08-11; total_outward_inr=19100000…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "suspicious_accounts.csv (csv)",
+            "details": "unknown sender: account_id=ATM-ACT-7000; synthetic_holder=SYNTH-HOLDER-06; kyc_status=regular; opened_date=2016-04-01; first_flag_date=2018-08-11; total_outward_inr=2400000; no…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "suspicious_accounts.csv (csv)",
+            "details": "unknown sender: account_id=ATM-ACT-7001; synthetic_holder=SYNTH-HOLDER-07; kyc_status=regular; opened_date=2015-09-12; first_flag_date=2018-08-11; total_outward_inr=2400000; no…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "suspicious_accounts.csv (csv)",
+            "details": "unknown sender: account_id=ATM-ACT-7002; synthetic_holder=SYNTH-HOLDER-08; kyc_status=regular; opened_date=2017-02-28; first_flag_date=2018-08-11; total_outward_inr=2400000; no…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "suspicious_accounts.csv (csv)",
+            "details": "unknown sender: account_id=SYNTHETIC EDUCATIONAL EVIDENCE — NOT ORIGINAL CASE EXHIBIT",
+            "confidence": null
+          }
+        ],
+        "metadata": {
+          "truncated": false,
+          "bytes": 958,
+          "structure": "csv",
+          "regex_entities": {
+            "emails": [],
+            "urls": [],
+            "ip_addresses": [],
+            "phone_numbers": [
+              "000111222",
+              "2015-09-12",
+              "2016-04-01",
+              "2017-02-28",
+              "2017-11-19",
+              "2018-01-07",
+              "2018-02-23",
+              "2018-03-14",
+              "2018-06-02",
+              "2018-08-11"
+            ],
+            "sha256": []
+          },
+          "regex_counts": {
+            "emails": 0,
+            "urls": 0,
+            "ip_addresses": 0,
+            "phone_numbers": 10,
+            "sha256": 0
+          },
+          "ner": {
+            "entities": {},
+            "error": "No module named 'spacy'",
+            "model": null
+          },
+          "records": {
+            "structure": "csv",
+            "chat_records": 9,
+            "senders": [],
+            "timeline_events": 9,
+            "lines": 11
+          }
+        },
+        "derived_files": [
+          {
+            "name": "cybersleuth-summary.json",
+            "path": "C:\\Users\\Nona\\Desktop\\cybersleuth-ai-local\\backend\\datasets\\india_cases\\IN-CYBER-001\\analysis\\artifacts\\cybersleuth\\cybersleuth-summary.json",
+            "kind": "summary"
+          }
+        ]
+      },
+      "finding_count": 3
+    },
+    {
+      "evidence_id": "IN-CYBER-001-E005",
+      "filename": "transaction_timeline.json",
+      "relative_path": "evidence/transaction_timeline.json",
+      "module": "cybersleuth",
+      "ran_at": "2026-12-21T09:00:14.255351+00:00",
+      "status": "completed",
+      "module_result": {
+        "module": "cybersleuth",
+        "status": "completed",
+        "reason": null,
+        "summary": "transaction_timeline.json: structure=json, 4 timeline events, 6 regex entities, 0 NER examples.",
+        "confidence_score": null,
+        "filename": "transaction_timeline.json",
+        "sha256": "804759196c24299dbd19e24ac00eada5f65bec9774c7ecb4da49dd320775a894",
+        "mime": "application/json",
+        "dimensions": null,
+        "findings": [
+          {
+            "label": "Ip addresses found",
+            "detail": "1 unique ip addresses in the artefact: 198.51.100.0",
+            "method": "measured",
+            "severity": "info",
+            "value": {
+              "count": 1,
+              "examples": [
+                "198.51.100.0"
+              ]
+            }
+          },
+          {
+            "label": "Phone numbers found",
+            "detail": "5 unique phone numbers in the artefact: 198.51.100.0, 2018-08-11, 2018-0811, 20180811-0, 20180811-1",
+            "method": "measured",
+            "severity": "info",
+            "value": {
+              "count": 5,
+              "examples": [
+                "198.51.100.0",
+                "2018-08-11",
+                "2018-0811",
+                "20180811-0",
+                "20180811-1"
+              ]
+            }
+          },
+          {
+            "label": "NER unavailable",
+            "detail": "Named-entity recognition did not run: No module named 'spacy'. Regex extraction is unaffected.",
+            "method": "measured",
+            "severity": "warning",
+            "value": {
+              "error": "No module named 'spacy'"
+            }
+          },
+          {
+            "label": "Artefact structure",
+            "detail": "Detected structure: json. 0 structured record(s), 4 timeline event(s), 0 distinct sender(s), 28 line(s).",
+            "method": "measured",
+            "severity": "info",
+            "value": {
+              "structure": "json",
+              "chat_records": 0,
+              "senders": [],
+              "timeline_events": 4,
+              "lines": 28
+            }
+          }
+        ],
+        "timeline": [
+          {
+            "timestamp": "2018-08-11T02:10:00+00:00",
+            "label": "Timestamped record",
+            "source": "transaction_timeline.json",
+            "details": "\"timestamp\": \"2018-08-11T02:10:00Z\",",
+            "confidence": null
+          },
+          {
+            "timestamp": "2018-08-11T03:05:00+00:00",
+            "label": "Timestamped record",
+            "source": "transaction_timeline.json",
+            "details": "\"timestamp\": \"2018-08-11T03:05:00Z\",",
+            "confidence": null
+          },
+          {
+            "timestamp": "2018-08-11T03:22:00+00:00",
+            "label": "Timestamped record",
+            "source": "transaction_timeline.json",
+            "details": "\"timestamp\": \"2018-08-11T03:22:00Z\",",
+            "confidence": null
+          },
+          {
+            "timestamp": "2018-08-11T04:40:00+00:00",
+            "label": "Timestamped record",
+            "source": "transaction_timeline.json",
+            "details": "\"timestamp\": \"2018-08-11T04:40:00Z\",",
+            "confidence": null
+          }
+        ],
+        "metadata": {
+          "truncated": false,
+          "bytes": 955,
+          "structure": "json",
+          "regex_entities": {
+            "emails": [],
+            "urls": [],
+            "ip_addresses": [
+              "198.51.100.0"
+            ],
+            "phone_numbers": [
+              "198.51.100.0",
+              "2018-08-11",
+              "2018-0811",
+              "20180811-0",
+              "20180811-1"
+            ],
+            "sha256": []
+          },
+          "regex_counts": {
+            "emails": 0,
+            "urls": 0,
+            "ip_addresses": 1,
+            "phone_numbers": 5,
+            "sha256": 0
+          },
+          "ner": {
+            "entities": {},
+            "error": "No module named 'spacy'",
+            "model": null
+          },
+          "records": {
+            "structure": "json",
+            "chat_records": 0,
+            "senders": [],
+            "timeline_events": 4,
+            "lines": 28
+          }
+        },
+        "derived_files": [
+          {
+            "name": "cybersleuth-summary.json",
+            "path": "C:\\Users\\Nona\\Desktop\\cybersleuth-ai-local\\backend\\datasets\\india_cases\\IN-CYBER-001\\analysis\\artifacts\\cybersleuth\\cybersleuth-summary.json",
+            "kind": "summary"
+          }
+        ]
+      },
+      "finding_count": 4
+    },
+    {
+      "evidence_id": "IN-CYBER-001-E006",
+      "filename": "network_indicators.json",
+      "relative_path": "evidence/network_indicators.json",
+      "module": "cybersleuth",
+      "ran_at": "2026-12-21T09:00:14.257169+00:00",
+      "status": "completed",
+      "module_result": {
+        "module": "cybersleuth",
+        "status": "completed",
+        "reason": null,
+        "summary": "network_indicators.json: structure=json, 0 timeline events, 18 regex entities, 0 NER examples.",
+        "confidence_score": null,
+        "filename": "network_indicators.json",
+        "sha256": "7205e1c2fa924b29175a8f555f643162ed0a4b5e6a6627100d984819cc866eae",
+        "mime": "application/json",
+        "dimensions": null,
+        "findings": [
+          {
+            "label": "Ip addresses found",
+            "detail": "9 unique ip addresses in the artefact: 198.51.100.20, 198.51.100.21, 198.51.100.22, 198.51.100.23, 198.51.100.24, 203.0.113.40",
+            "method": "measured",
+            "severity": "info",
+            "value": {
+              "count": 9,
+              "examples": [
+                "198.51.100.20",
+                "198.51.100.21",
+                "198.51.100.22",
+                "198.51.100.23",
+                "198.51.100.24",
+                "203.0.113.40",
+                "203.0.113.41",
+                "203.0.113.42",
+                "203.0.113.43"
+              ]
+            }
+          },
+          {
+            "label": "Phone numbers found",
+            "detail": "9 unique phone numbers in the artefact: 198.51.100.20, 198.51.100.21, 198.51.100.22, 198.51.100.23, 198.51.100.24, 203.0.113.40",
+            "method": "measured",
+            "severity": "info",
+            "value": {
+              "count": 9,
+              "examples": [
+                "198.51.100.20",
+                "198.51.100.21",
+                "198.51.100.22",
+                "198.51.100.23",
+                "198.51.100.24",
+                "203.0.113.40",
+                "203.0.113.41",
+                "203.0.113.42",
+                "203.0.113.43"
+              ]
+            }
+          },
+          {
+            "label": "NER unavailable",
+            "detail": "Named-entity recognition did not run: No module named 'spacy'. Regex extraction is unaffected.",
+            "method": "measured",
+            "severity": "warning",
+            "value": {
+              "error": "No module named 'spacy'"
+            }
+          },
+          {
+            "label": "Artefact structure",
+            "detail": "Detected structure: json. 0 structured record(s), 0 timeline event(s), 0 distinct sender(s), 27 line(s).",
+            "method": "measured",
+            "severity": "info",
+            "value": {
+              "structure": "json",
+              "chat_records": 0,
+              "senders": [],
+              "timeline_events": 0,
+              "lines": 27
+            }
+          },
+          {
+            "label": "No timestamps detected",
+            "detail": "No ISO/EU/WhatsApp-style timestamps were found; the correlation engine will have nothing to anchor on for this artefact.",
+            "method": "measured",
+            "severity": "warning",
+            "value": {}
+          }
+        ],
+        "timeline": [],
+        "metadata": {
+          "truncated": false,
+          "bytes": 627,
+          "structure": "json",
+          "regex_entities": {
+            "emails": [],
+            "urls": [],
+            "ip_addresses": [
+              "198.51.100.20",
+              "198.51.100.21",
+              "198.51.100.22",
+              "198.51.100.23",
+              "198.51.100.24",
+              "203.0.113.40",
+              "203.0.113.41",
+              "203.0.113.42",
+              "203.0.113.43"
+            ],
+            "phone_numbers": [
+              "198.51.100.20",
+              "198.51.100.21",
+              "198.51.100.22",
+              "198.51.100.23",
+              "198.51.100.24",
+              "203.0.113.40",
+              "203.0.113.41",
+              "203.0.113.42",
+              "203.0.113.43"
+            ],
+            "sha256": []
+          },
+          "regex_counts": {
+            "emails": 0,
+            "urls": 0,
+            "ip_addresses": 9,
+            "phone_numbers": 9,
+            "sha256": 0
+          },
+          "ner": {
+            "entities": {},
+            "error": "No module named 'spacy'",
+            "model": null
+          },
+          "records": {
+            "structure": "json",
+            "chat_records": 0,
+            "senders": [],
+            "timeline_events": 0,
+            "lines": 27
+          }
+        },
+        "derived_files": [
+          {
+            "name": "cybersleuth-summary.json",
+            "path": "C:\\Users\\Nona\\Desktop\\cybersleuth-ai-local\\backend\\datasets\\india_cases\\IN-CYBER-001\\analysis\\artifacts\\cybersleuth\\cybersleuth-summary.json",
+            "kind": "summary"
+          }
+        ]
+      },
+      "finding_count": 5
+    },
+    {
+      "evidence_id": "IN-CYBER-001-E007",
+      "filename": "investigator_notes.txt",
+      "relative_path": "evidence/investigator_notes.txt",
+      "module": "cybersleuth",
+      "ran_at": "2026-12-21T09:00:14.258987+00:00",
+      "status": "completed",
+      "module_result": {
+        "module": "cybersleuth",
+        "status": "completed",
+        "reason": null,
+        "summary": "investigator_notes.txt: structure=csv, 5 timeline events, 0 regex entities, 0 NER examples.",
+        "confidence_score": null,
+        "filename": "investigator_notes.txt",
+        "sha256": "0a64bd7c1bcf97792493826a1394afda1b336760327e146a244ad95a6f9b76fb",
+        "mime": "text/plain",
+        "dimensions": null,
+        "findings": [
+          {
+            "label": "NER unavailable",
+            "detail": "Named-entity recognition did not run: No module named 'spacy'. Regex extraction is unaffected.",
+            "method": "measured",
+            "severity": "warning",
+            "value": {
+              "error": "No module named 'spacy'"
+            }
+          },
+          {
+            "label": "Artefact structure",
+            "detail": "Detected structure: csv. 5 structured record(s), 5 timeline event(s), 0 distinct sender(s), 12 line(s).",
+            "method": "measured",
+            "severity": "info",
+            "value": {
+              "structure": "csv",
+              "chat_records": 5,
+              "senders": [],
+              "timeline_events": 5,
+              "lines": 12
+            }
+          }
+        ],
+        "timeline": [
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "investigator_notes.txt (csv)",
+            "details": "unknown sender: # SYNTHETIC EDUCATIONAL EVIDENCE — NOT ORIGINAL CASE EXHIBIT=INVESTIGATOR NOTES (SYNTHETIC EDUCATIONAL EXERCISE)",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "investigator_notes.txt (csv)",
+            "details": "unknown sender: # SYNTHETIC EDUCATIONAL EVIDENCE — NOT ORIGINAL CASE EXHIBIT=Public record: in August 2018 a Pune-based cooperative bank reported a large-scale cyber heist in w…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "investigator_notes.txt (csv)",
+            "details": "unknown sender: # SYNTHETIC EDUCATIONAL EVIDENCE — NOT ORIGINAL CASE EXHIBIT=This exercise reconstructs the ANALYTICAL SHAPE of the incident using synthetic records only. No re…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "investigator_notes.txt (csv)",
+            "details": "unknown sender: # SYNTHETIC EDUCATIONAL EVIDENCE — NOT ORIGINAL CASE EXHIBIT=Analytical tasks: (1) group transactions by shared reference identifiers; None=[' (2) correlate SWI…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "investigator_notes.txt (csv)",
+            "details": "unknown sender: # SYNTHETIC EDUCATIONAL EVIDENCE — NOT ORIGINAL CASE EXHIBIT=Limitations: these logs are generated patterns; None=[\" not the bank's original system logs; conclu…",
+            "confidence": null
+          }
+        ],
+        "metadata": {
+          "truncated": false,
+          "bytes": 964,
+          "structure": "csv",
+          "regex_entities": {
+            "emails": [],
+            "urls": [],
+            "ip_addresses": [],
+            "phone_numbers": [],
+            "sha256": []
+          },
+          "regex_counts": {
+            "emails": 0,
+            "urls": 0,
+            "ip_addresses": 0,
+            "phone_numbers": 0,
+            "sha256": 0
+          },
+          "ner": {
+            "entities": {},
+            "error": "No module named 'spacy'",
+            "model": null
+          },
+          "records": {
+            "structure": "csv",
+            "chat_records": 5,
+            "senders": [],
+            "timeline_events": 5,
+            "lines": 12
+          }
+        },
+        "derived_files": [
+          {
+            "name": "cybersleuth-summary.json",
+            "path": "C:\\Users\\Nona\\Desktop\\cybersleuth-ai-local\\backend\\datasets\\india_cases\\IN-CYBER-001\\analysis\\artifacts\\cybersleuth\\cybersleuth-summary.json",
+            "kind": "summary"
+          }
+        ]
+      },
+      "finding_count": 2
+    }
+  ],
+  "run_count": 7,
+  "status_counts": {
+    "completed": 7
+  },
+  "correlation": {
+    "timeline": [
+      {
+        "timestamp": "2018-08-11T02:00:00+00:00",
+        "label": "Timestamped record",
+        "source": "firewall_logs.log",
+        "module": "cybersleuth",
+        "details": "2018-08-11T02:00:00Z firewall action=ACCEPT src=198.51.100.20 dst=10.12.4.10 dpt=102 proto=tcp rule=SWIFT-GW-allow",
+        "evidence_id": "IN-CYBER-001-E003",
+        "entities": [
+          "ip:10.12.4.10",
+          "ip:198.51.100.20",
+          "sha256:e303cf6b33340e0b0faef8995403d98b3530551bc1b60d55fe3ca6f7fa657ff9"
+        ]
+      },
+      {
+        "timestamp": "2018-08-11T02:05:05+00:00",
+        "label": "Timestamped record",
+        "source": "firewall_logs.log",
+        "module": "cybersleuth",
+        "details": "2018-08-11T02:05:05Z firewall action=ACCEPT src=198.51.100.20 dst=10.12.4.15 dpt=102 proto=tcp rule=SWIFT-GW-allow",
+        "evidence_id": "IN-CYBER-001-E003",
+        "entities": [
+          "ip:10.12.4.15",
+          "ip:198.51.100.20",
+          "sha256:e303cf6b33340e0b0faef8995403d98b3530551bc1b60d55fe3ca6f7fa657ff9"
+        ]
+      },
+      {
+        "timestamp": "2018-08-11T02:10:00+00:00",
+        "label": "Timestamped record",
+        "source": "transaction_timeline.json",
+        "module": "cybersleuth",
+        "details": "\"timestamp\": \"2018-08-11T02:10:00Z\",",
+        "evidence_id": "IN-CYBER-001-E005",
+        "entities": [
+          "sha256:804759196c24299dbd19e24ac00eada5f65bec9774c7ecb4da49dd320775a894"
+        ]
+      },
+      {
+        "timestamp": "2018-08-11T02:13:01+00:00",
+        "label": "Timestamped record",
+        "source": "firewall_logs.log",
+        "module": "cybersleuth",
+        "details": "2018-08-11T02:13:01Z firewall action=ACCEPT src=198.51.100.21 dst=10.12.4.11 dpt=102 proto=tcp rule=SWIFT-GW-allow",
+        "evidence_id": "IN-CYBER-001-E003",
+        "entities": [
+          "ip:10.12.4.11",
+          "ip:198.51.100.21",
+          "sha256:e303cf6b33340e0b0faef8995403d98b3530551bc1b60d55fe3ca6f7fa657ff9"
+        ]
+      },
+      {
+        "timestamp": "2018-08-11T02:18:06+00:00",
+        "label": "Timestamped record",
+        "source": "firewall_logs.log",
+        "module": "cybersleuth",
+        "details": "2018-08-11T02:18:06Z firewall action=ACCEPT src=198.51.100.21 dst=10.12.4.16 dpt=102 proto=tcp rule=SWIFT-GW-allow",
+        "evidence_id": "IN-CYBER-001-E003",
+        "entities": [
+          "ip:10.12.4.16",
+          "ip:198.51.100.21",
+          "sha256:e303cf6b33340e0b0faef8995403d98b3530551bc1b60d55fe3ca6f7fa657ff9"
+        ]
+      },
+      {
+        "timestamp": "2018-08-11T02:26:02+00:00",
+        "label": "Timestamped record",
+        "source": "firewall_logs.log",
+        "module": "cybersleuth",
+        "details": "2018-08-11T02:26:02Z firewall action=ACCEPT src=198.51.100.22 dst=10.12.4.12 dpt=102 proto=tcp rule=SWIFT-GW-allow",
+        "evidence_id": "IN-CYBER-001-E003",
+        "entities": [
+          "ip:10.12.4.12",
+          "ip:198.51.100.22",
+          "sha256:e303cf6b33340e0b0faef8995403d98b3530551bc1b60d55fe3ca6f7fa657ff9"
+        ]
+      },
+      {
+        "timestamp": "2018-08-11T02:31:07+00:00",
+        "label": "Timestamped record",
+        "source": "firewall_logs.log",
+        "module": "cybersleuth",
+        "details": "2018-08-11T02:31:07Z firewall action=ACCEPT src=198.51.100.22 dst=10.12.4.17 dpt=102 proto=tcp rule=SWIFT-GW-allow",
+        "evidence_id": "IN-CYBER-001-E003",
+        "entities": [
+          "ip:10.12.4.17",
+          "ip:198.51.100.22",
+          "sha256:e303cf6b33340e0b0faef8995403d98b3530551bc1b60d55fe3ca6f7fa657ff9"
+        ]
+      },
+      {
+        "timestamp": "2018-08-11T02:39:03+00:00",
+        "label": "Timestamped record",
+        "source": "firewall_logs.log",
+        "module": "cybersleuth",
+        "details": "2018-08-11T02:39:03Z firewall action=ACCEPT src=198.51.100.23 dst=10.12.4.13 dpt=102 proto=tcp rule=SWIFT-GW-allow",
+        "evidence_id": "IN-CYBER-001-E003",
+        "entities": [
+          "ip:10.12.4.13",
+          "ip:198.51.100.23",
+          "sha256:e303cf6b33340e0b0faef8995403d98b3530551bc1b60d55fe3ca6f7fa657ff9"
+        ]
+      },
+      {
+        "timestamp": "2018-08-11T02:52:04+00:00",
+        "label": "Timestamped record",
+        "source": "firewall_logs.log",
+        "module": "cybersleuth",
+        "details": "2018-08-11T02:52:04Z firewall action=ACCEPT src=198.51.100.24 dst=10.12.4.14 dpt=102 proto=tcp rule=SWIFT-GW-allow",
+        "evidence_id": "IN-CYBER-001-E003",
+        "entities": [
+          "ip:10.12.4.14",
+          "ip:198.51.100.24",
+          "sha256:e303cf6b33340e0b0faef8995403d98b3530551bc1b60d55fe3ca6f7fa657ff9"
+        ]
+      },
+      {
+        "timestamp": "2018-08-11T03:00:00+00:00",
+        "label": "Timestamped record",
+        "source": "firewall_logs.log",
+        "module": "cybersleuth",
+        "details": "2018-08-11T03:00:00Z firewall action=ACCEPT src=203.0.113.40 dst=10.12.4.20 dpt=443 proto=tcp rule=MGMT-VPN",
+        "evidence_id": "IN-CYBER-001-E003",
+        "entities": [
+          "ip:10.12.4.20",
+          "ip:203.0.113.40",
+          "sha256:e303cf6b33340e0b0faef8995403d98b3530551bc1b60d55fe3ca6f7fa657ff9"
+        ]
+      },
+      {
+        "timestamp": "2018-08-11T03:00:11+00:00",
+        "label": "Timestamped record",
+        "source": "atm_switch_logs.log",
+        "module": "cybersleuth",
+        "details": "2018-08-11T03:00:11Z SWITCH txn=ATM-SW-0000 pan=4xxx-xxxx-xxxx-7000 acct=ATM-ACT-7000 amt=100000 inr resp=00 loc=PUNE-01 host=AUTH-OK",
+        "evidence_id": "IN-CYBER-001-E002",
+        "entities": [
+          "sha256:39c4f1012dd5e1cb1d6cdb3c089dd381657eef3fd4a6b7095c00167516c8d225"
+        ]
+      },
+      {
+        "timestamp": "2018-08-11T03:02:04+00:00",
+        "label": "Timestamped record",
+        "source": "firewall_logs.log",
+        "module": "cybersleuth",
+        "details": "2018-08-11T03:02:04Z firewall action=ACCEPT src=198.51.100.24 dst=10.12.4.15 dpt=102 proto=tcp rule=SWIFT-GW-allow",
+        "evidence_id": "IN-CYBER-001-E003",
+        "entities": [
+          "ip:10.12.4.15",
+          "ip:198.51.100.24",
+          "sha256:e303cf6b33340e0b0faef8995403d98b3530551bc1b60d55fe3ca6f7fa657ff9"
+        ]
+      },
+      {
+        "timestamp": "2018-08-11T03:05:00+00:00",
+        "label": "Timestamped record",
+        "source": "transaction_timeline.json",
+        "module": "cybersleuth",
+        "details": "\"timestamp\": \"2018-08-11T03:05:00Z\",",
+        "evidence_id": "IN-CYBER-001-E005",
+        "entities": [
+          "sha256:804759196c24299dbd19e24ac00eada5f65bec9774c7ecb4da49dd320775a894"
+        ]
+      },
+      {
+        "timestamp": "2018-08-11T03:08:04+00:00",
+        "label": "Timestamped record",
+        "source": "firewall_logs.log",
+        "module": "cybersleuth",
+        "details": "2018-08-11T03:08:04Z firewall action=ACCEPT src=203.0.113.40 dst=10.12.4.20 dpt=443 proto=tcp rule=MGMT-VPN",
+        "evidence_id": "IN-CYBER-001-E003",
+        "entities": [
+          "ip:10.12.4.20",
+          "ip:203.0.113.40",
+          "sha256:e303cf6b33340e0b0faef8995403d98b3530551bc1b60d55fe3ca6f7fa657ff9"
+        ]
+      },
+      {
+        "timestamp": "2018-08-11T03:09:11+00:00",
+        "label": "Timestamped record",
+        "source": "atm_switch_logs.log",
+        "module": "cybersleuth",
+        "details": "2018-08-11T03:09:11Z SWITCH txn=ATM-SW-0001 pan=4xxx-xxxx-xxxx-7001 acct=ATM-ACT-7001 amt=100000 inr resp=00 loc=PUNE-02 host=AUTH-OK",
+        "evidence_id": "IN-CYBER-001-E002",
+        "entities": [
+          "sha256:39c4f1012dd5e1cb1d6cdb3c089dd381657eef3fd4a6b7095c00167516c8d225"
+        ]
+      },
+      {
+        "timestamp": "2018-08-11T03:10:00+00:00",
+        "label": "Timestamped record",
+        "source": "firewall_logs.log",
+        "module": "cybersleuth",
+        "details": "2018-08-11T03:10:00Z firewall action=ACCEPT src=198.51.100.20 dst=10.12.4.11 dpt=102 proto=tcp rule=SWIFT-GW-allow",
+        "evidence_id": "IN-CYBER-001-E003",
+        "entities": [
+          "ip:10.12.4.11",
+          "ip:198.51.100.20",
+          "sha256:e303cf6b33340e0b0faef8995403d98b3530551bc1b60d55fe3ca6f7fa657ff9"
+        ]
+      },
+      {
+        "timestamp": "2018-08-11T03:15:05+00:00",
+        "label": "Timestamped record",
+        "source": "firewall_logs.log",
+        "module": "cybersleuth",
+        "details": "2018-08-11T03:15:05Z firewall action=ACCEPT src=198.51.100.20 dst=10.12.4.16 dpt=102 proto=tcp rule=SWIFT-GW-allow",
+        "evidence_id": "IN-CYBER-001-E003",
+        "entities": [
+          "ip:10.12.4.16",
+          "ip:198.51.100.20",
+          "sha256:e303cf6b33340e0b0faef8995403d98b3530551bc1b60d55fe3ca6f7fa657ff9"
+        ]
+      },
+      {
+        "timestamp": "2018-08-11T03:17:01+00:00",
+        "label": "Timestamped record",
+        "source": "firewall_logs.log",
+        "module": "cybersleuth",
+        "details": "2018-08-11T03:17:01Z firewall action=ACCEPT src=203.0.113.41 dst=10.12.4.20 dpt=443 proto=tcp rule=MGMT-VPN",
+        "evidence_id": "IN-CYBER-001-E003",
+        "entities": [
+          "ip:10.12.4.20",
+          "ip:203.0.113.41",
+          "sha256:e303cf6b33340e0b0faef8995403d98b3530551bc1b60d55fe3ca6f7fa657ff9"
+        ]
+      },
+      {
+        "timestamp": "2018-08-11T03:18:11+00:00",
+        "label": "Timestamped record",
+        "source": "atm_switch_logs.log",
+        "module": "cybersleuth",
+        "details": "2018-08-11T03:18:11Z SWITCH txn=ATM-SW-0002 pan=4xxx-xxxx-xxxx-7002 acct=ATM-ACT-7002 amt=100000 inr resp=00 loc=PUNE-03 host=AUTH-OK",
+        "evidence_id": "IN-CYBER-001-E002",
+        "entities": [
+          "sha256:39c4f1012dd5e1cb1d6cdb3c089dd381657eef3fd4a6b7095c00167516c8d225"
+        ]
+      },
+      {
+        "timestamp": "2018-08-11T03:22:00+00:00",
+        "label": "Timestamped record",
+        "source": "transaction_timeline.json",
+        "module": "cybersleuth",
+        "details": "\"timestamp\": \"2018-08-11T03:22:00Z\",",
+        "evidence_id": "IN-CYBER-001-E005",
+        "entities": [
+          "sha256:804759196c24299dbd19e24ac00eada5f65bec9774c7ecb4da49dd320775a894"
+        ]
+      },
+      {
+        "timestamp": "2018-08-11T03:23:01+00:00",
+        "label": "Timestamped record",
+        "source": "firewall_logs.log",
+        "module": "cybersleuth",
+        "details": "2018-08-11T03:23:01Z firewall action=ACCEPT src=198.51.100.21 dst=10.12.4.12 dpt=102 proto=tcp rule=SWIFT-GW-allow",
+        "evidence_id": "IN-CYBER-001-E003",
+        "entities": [
+          "ip:10.12.4.12",
+          "ip:198.51.100.21",
+          "sha256:e303cf6b33340e0b0faef8995403d98b3530551bc1b60d55fe3ca6f7fa657ff9"
+        ]
+      },
+      {
+        "timestamp": "2018-08-11T03:25:05+00:00",
+        "label": "Timestamped record",
+        "source": "firewall_logs.log",
+        "module": "cybersleuth",
+        "details": "2018-08-11T03:25:05Z firewall action=ACCEPT src=203.0.113.41 dst=10.12.4.20 dpt=443 proto=tcp rule=MGMT-VPN",
+        "evidence_id": "IN-CYBER-001-E003",
+        "entities": [
+          "ip:10.12.4.20",
+          "ip:203.0.113.41",
+          "sha256:e303cf6b33340e0b0faef8995403d98b3530551bc1b60d55fe3ca6f7fa657ff9"
+        ]
+      },
+      {
+        "timestamp": "2018-08-11T03:27:11+00:00",
+        "label": "Timestamped record",
+        "source": "atm_switch_logs.log",
+        "module": "cybersleuth",
+        "details": "2018-08-11T03:27:11Z SWITCH txn=ATM-SW-0003 pan=4xxx-xxxx-xxxx-7000 acct=ATM-ACT-7000 amt=100000 inr resp=00 loc=PUNE-04 host=AUTH-OK",
+        "evidence_id": "IN-CYBER-001-E002",
+        "entities": [
+          "sha256:39c4f1012dd5e1cb1d6cdb3c089dd381657eef3fd4a6b7095c00167516c8d225"
+        ]
+      },
+      {
+        "timestamp": "2018-08-11T03:34:02+00:00",
+        "label": "Timestamped record",
+        "source": "firewall_logs.log",
+        "module": "cybersleuth",
+        "details": "2018-08-11T03:34:02Z firewall action=ACCEPT src=203.0.113.42 dst=10.12.4.20 dpt=443 proto=tcp rule=MGMT-VPN",
+        "evidence_id": "IN-CYBER-001-E003",
+        "entities": [
+          "ip:10.12.4.20",
+          "ip:203.0.113.42",
+          "sha256:e303cf6b33340e0b0faef8995403d98b3530551bc1b60d55fe3ca6f7fa657ff9"
+        ]
+      },
+      {
+        "timestamp": "2018-08-11T03:36:02+00:00",
+        "label": "Timestamped record",
+        "source": "firewall_logs.log",
+        "module": "cybersleuth",
+        "details": "2018-08-11T03:36:02Z firewall action=ACCEPT src=198.51.100.22 dst=10.12.4.13 dpt=102 proto=tcp rule=SWIFT-GW-allow",
+        "evidence_id": "IN-CYBER-001-E003",
+        "entities": [
+          "ip:10.12.4.13",
+          "ip:198.51.100.22",
+          "sha256:e303cf6b33340e0b0faef8995403d98b3530551bc1b60d55fe3ca6f7fa657ff9"
+        ]
+      },
+      {
+        "timestamp": "2018-08-11T03:36:11+00:00",
+        "label": "Timestamped record",
+        "source": "atm_switch_logs.log",
+        "module": "cybersleuth",
+        "details": "2018-08-11T03:36:11Z SWITCH txn=ATM-SW-0004 pan=4xxx-xxxx-xxxx-7001 acct=ATM-ACT-7001 amt=100000 inr resp=00 loc=PUNE-01 host=AUTH-OK",
+        "evidence_id": "IN-CYBER-001-E002",
+        "entities": [
+          "sha256:39c4f1012dd5e1cb1d6cdb3c089dd381657eef3fd4a6b7095c00167516c8d225"
+        ]
+      },
+      {
+        "timestamp": "2018-08-11T03:42:06+00:00",
+        "label": "Timestamped record",
+        "source": "firewall_logs.log",
+        "module": "cybersleuth",
+        "details": "2018-08-11T03:42:06Z firewall action=ACCEPT src=203.0.113.42 dst=10.12.4.20 dpt=443 proto=tcp rule=MGMT-VPN",
+        "evidence_id": "IN-CYBER-001-E003",
+        "entities": [
+          "ip:10.12.4.20",
+          "ip:203.0.113.42",
+          "sha256:e303cf6b33340e0b0faef8995403d98b3530551bc1b60d55fe3ca6f7fa657ff9"
+        ]
+      },
+      {
+        "timestamp": "2018-08-11T03:44:08+00:00",
+        "label": "Timestamped record",
+        "source": "firewall_logs.log",
+        "module": "cybersleuth",
+        "details": "2018-08-11T03:44:08Z firewall action=ACCEPT src=198.51.100.23 dst=10.12.4.18 dpt=102 proto=tcp rule=SWIFT-GW-allow",
+        "evidence_id": "IN-CYBER-001-E003",
+        "entities": [
+          "ip:10.12.4.18",
+          "ip:198.51.100.23",
+          "sha256:e303cf6b33340e0b0faef8995403d98b3530551bc1b60d55fe3ca6f7fa657ff9"
+        ]
+      },
+      {
+        "timestamp": "2018-08-11T03:45:11+00:00",
+        "label": "Timestamped record",
+        "source": "atm_switch_logs.log",
+        "module": "cybersleuth",
+        "details": "2018-08-11T03:45:11Z SWITCH txn=ATM-SW-0005 pan=4xxx-xxxx-xxxx-7002 acct=ATM-ACT-7002 amt=100000 inr resp=00 loc=PUNE-02 host=AUTH-OK",
+        "evidence_id": "IN-CYBER-001-E002",
+        "entities": [
+          "sha256:39c4f1012dd5e1cb1d6cdb3c089dd381657eef3fd4a6b7095c00167516c8d225"
+        ]
+      },
+      {
+        "timestamp": "2018-08-11T03:49:03+00:00",
+        "label": "Timestamped record",
+        "source": "firewall_logs.log",
+        "module": "cybersleuth",
+        "details": "2018-08-11T03:49:03Z firewall action=ACCEPT src=198.51.100.23 dst=10.12.4.14 dpt=102 proto=tcp rule=SWIFT-GW-allow",
+        "evidence_id": "IN-CYBER-001-E003",
+        "entities": [
+          "ip:10.12.4.14",
+          "ip:198.51.100.23",
+          "sha256:e303cf6b33340e0b0faef8995403d98b3530551bc1b60d55fe3ca6f7fa657ff9"
+        ]
+      },
+      {
+        "timestamp": "2018-08-11T03:51:03+00:00",
+        "label": "Timestamped record",
+        "source": "firewall_logs.log",
+        "module": "cybersleuth",
+        "details": "2018-08-11T03:51:03Z firewall action=ACCEPT src=203.0.113.43 dst=10.12.4.20 dpt=443 proto=tcp rule=MGMT-VPN",
+        "evidence_id": "IN-CYBER-001-E003",
+        "entities": [
+          "ip:10.12.4.20",
+          "ip:203.0.113.43",
+          "sha256:e303cf6b33340e0b0faef8995403d98b3530551bc1b60d55fe3ca6f7fa657ff9"
+        ]
+      },
+      {
+        "timestamp": "2018-08-11T03:57:09+00:00",
+        "label": "Timestamped record",
+        "source": "firewall_logs.log",
+        "module": "cybersleuth",
+        "details": "2018-08-11T03:57:09Z firewall action=ACCEPT src=198.51.100.24 dst=10.12.4.10 dpt=102 proto=tcp rule=SWIFT-GW-allow",
+        "evidence_id": "IN-CYBER-001-E003",
+        "entities": [
+          "ip:10.12.4.10",
+          "ip:198.51.100.24",
+          "sha256:e303cf6b33340e0b0faef8995403d98b3530551bc1b60d55fe3ca6f7fa657ff9"
+        ]
+      },
+      {
+        "timestamp": "2018-08-11T03:59:07+00:00",
+        "label": "Timestamped record",
+        "source": "firewall_logs.log",
+        "module": "cybersleuth",
+        "details": "2018-08-11T03:59:07Z firewall action=ACCEPT src=203.0.113.43 dst=10.12.4.20 dpt=443 proto=tcp rule=MGMT-VPN",
+        "evidence_id": "IN-CYBER-001-E003",
+        "entities": [
+          "ip:10.12.4.20",
+          "ip:203.0.113.43",
+          "sha256:e303cf6b33340e0b0faef8995403d98b3530551bc1b60d55fe3ca6f7fa657ff9"
+        ]
+      },
+      {
+        "timestamp": "2018-08-11T04:00:44+00:00",
+        "label": "Timestamped record",
+        "source": "atm_switch_logs.log",
+        "module": "cybersleuth",
+        "details": "2018-08-11T04:00:44Z SWITCH txn=ATM-SW-9000 pan=4xxx-xxxx-xxxx-9001 acct=ATM-ACT-7002 amt=100000 inr resp=51 loc=PUNE-02 host=AUTH-DECLINE-LIMIT",
+        "evidence_id": "IN-CYBER-001-E002",
+        "entities": [
+          "sha256:39c4f1012dd5e1cb1d6cdb3c089dd381657eef3fd4a6b7095c00167516c8d225"
+        ]
+      },
+      {
+        "timestamp": "2018-08-11T04:03:11+00:00",
+        "label": "Timestamped record",
+        "source": "atm_switch_logs.log",
+        "module": "cybersleuth",
+        "details": "2018-08-11T04:03:11Z SWITCH txn=ATM-SW-0007 pan=4xxx-xxxx-xxxx-7001 acct=ATM-ACT-7001 amt=100000 inr resp=00 loc=PUNE-04 host=AUTH-OK",
+        "evidence_id": "IN-CYBER-001-E002",
+        "entities": [
+          "sha256:39c4f1012dd5e1cb1d6cdb3c089dd381657eef3fd4a6b7095c00167516c8d225"
+        ]
+      },
+      {
+        "timestamp": "2018-08-11T04:04:44+00:00",
+        "label": "Timestamped record",
+        "source": "atm_switch_logs.log",
+        "module": "cybersleuth",
+        "details": "2018-08-11T04:04:44Z SWITCH txn=ATM-SW-9004 pan=4xxx-xxxx-xxxx-9001 acct=ATM-ACT-7002 amt=100000 inr resp=51 loc=PUNE-02 host=AUTH-DECLINE-LIMIT",
+        "evidence_id": "IN-CYBER-001-E002",
+        "entities": [
+          "sha256:39c4f1012dd5e1cb1d6cdb3c089dd381657eef3fd4a6b7095c00167516c8d225"
+        ]
+      },
+      {
+        "timestamp": "2018-08-11T04:07:01+00:00",
+        "label": "Timestamped record",
+        "source": "firewall_logs.log",
+        "module": "cybersleuth",
+        "details": "2018-08-11T04:07:01Z firewall action=ACCEPT src=203.0.113.43 dst=10.12.4.20 dpt=443 proto=tcp rule=MGMT-VPN",
+        "evidence_id": "IN-CYBER-001-E003",
+        "entities": [
+          "ip:10.12.4.20",
+          "ip:203.0.113.43",
+          "sha256:e303cf6b33340e0b0faef8995403d98b3530551bc1b60d55fe3ca6f7fa657ff9"
+        ]
+      },
+      {
+        "timestamp": "2018-08-11T04:08:44+00:00",
+        "label": "Timestamped record",
+        "source": "atm_switch_logs.log",
+        "module": "cybersleuth",
+        "details": "2018-08-11T04:08:44Z SWITCH txn=ATM-SW-9008 pan=4xxx-xxxx-xxxx-9001 acct=ATM-ACT-7002 amt=100000 inr resp=51 loc=PUNE-02 host=AUTH-DECLINE-LIMIT",
+        "evidence_id": "IN-CYBER-001-E002",
+        "entities": [
+          "sha256:39c4f1012dd5e1cb1d6cdb3c089dd381657eef3fd4a6b7095c00167516c8d225"
+        ]
+      },
+      {
+        "timestamp": "2018-08-11T04:12:11+00:00",
+        "label": "Timestamped record",
+        "source": "atm_switch_logs.log",
+        "module": "cybersleuth",
+        "details": "2018-08-11T04:12:11Z SWITCH txn=ATM-SW-0008 pan=4xxx-xxxx-xxxx-7002 acct=ATM-ACT-7002 amt=100000 inr resp=00 loc=PUNE-01 host=AUTH-OK",
+        "evidence_id": "IN-CYBER-001-E002",
+        "entities": [
+          "sha256:39c4f1012dd5e1cb1d6cdb3c089dd381657eef3fd4a6b7095c00167516c8d225"
+        ]
+      },
+      {
+        "timestamp": "2018-08-11T04:12:44+00:00",
+        "label": "Timestamped record",
+        "source": "atm_switch_logs.log",
+        "module": "cybersleuth",
+        "details": "2018-08-11T04:12:44Z SWITCH txn=ATM-SW-9012 pan=4xxx-xxxx-xxxx-9001 acct=ATM-ACT-7002 amt=100000 inr resp=51 loc=PUNE-02 host=AUTH-DECLINE-LIMIT",
+        "evidence_id": "IN-CYBER-001-E002",
+        "entities": [
+          "sha256:39c4f1012dd5e1cb1d6cdb3c089dd381657eef3fd4a6b7095c00167516c8d225"
+        ]
+      },
+      {
+        "timestamp": "2018-08-11T04:16:08+00:00",
+        "label": "Timestamped record",
+        "source": "firewall_logs.log",
+        "module": "cybersleuth",
+        "details": "2018-08-11T04:16:08Z firewall action=ACCEPT src=203.0.113.40 dst=10.12.4.20 dpt=443 proto=tcp rule=MGMT-VPN",
+        "evidence_id": "IN-CYBER-001-E003",
+        "entities": [
+          "ip:10.12.4.20",
+          "ip:203.0.113.40",
+          "sha256:e303cf6b33340e0b0faef8995403d98b3530551bc1b60d55fe3ca6f7fa657ff9"
+        ]
+      },
+      {
+        "timestamp": "2018-08-11T04:16:44+00:00",
+        "label": "Timestamped record",
+        "source": "atm_switch_logs.log",
+        "module": "cybersleuth",
+        "details": "2018-08-11T04:16:44Z SWITCH txn=ATM-SW-9016 pan=4xxx-xxxx-xxxx-9001 acct=ATM-ACT-7002 amt=100000 inr resp=51 loc=PUNE-02 host=AUTH-DECLINE-LIMIT",
+        "evidence_id": "IN-CYBER-001-E002",
+        "entities": [
+          "sha256:39c4f1012dd5e1cb1d6cdb3c089dd381657eef3fd4a6b7095c00167516c8d225"
+        ]
+      },
+      {
+        "timestamp": "2018-08-11T04:20:44+00:00",
+        "label": "Timestamped record",
+        "source": "atm_switch_logs.log",
+        "module": "cybersleuth",
+        "details": "2018-08-11T04:20:44Z SWITCH txn=ATM-SW-9020 pan=4xxx-xxxx-xxxx-9001 acct=ATM-ACT-7002 amt=100000 inr resp=51 loc=PUNE-02 host=AUTH-DECLINE-LIMIT",
+        "evidence_id": "IN-CYBER-001-E002",
+        "entities": [
+          "sha256:39c4f1012dd5e1cb1d6cdb3c089dd381657eef3fd4a6b7095c00167516c8d225"
+        ]
+      },
+      {
+        "timestamp": "2018-08-11T04:21:11+00:00",
+        "label": "Timestamped record",
+        "source": "atm_switch_logs.log",
+        "module": "cybersleuth",
+        "details": "2018-08-11T04:21:11Z SWITCH txn=ATM-SW-0009 pan=4xxx-xxxx-xxxx-7000 acct=ATM-ACT-7000 amt=100000 inr resp=00 loc=PUNE-02 host=AUTH-OK",
+        "evidence_id": "IN-CYBER-001-E002",
+        "entities": [
+          "sha256:39c4f1012dd5e1cb1d6cdb3c089dd381657eef3fd4a6b7095c00167516c8d225"
+        ]
+      },
+      {
+        "timestamp": "2018-08-11T04:24:44+00:00",
+        "label": "Timestamped record",
+        "source": "atm_switch_logs.log",
+        "module": "cybersleuth",
+        "details": "2018-08-11T04:24:44Z SWITCH txn=ATM-SW-9024 pan=4xxx-xxxx-xxxx-9001 acct=ATM-ACT-7002 amt=100000 inr resp=51 loc=PUNE-02 host=AUTH-DECLINE-LIMIT",
+        "evidence_id": "IN-CYBER-001-E002",
+        "entities": [
+          "sha256:39c4f1012dd5e1cb1d6cdb3c089dd381657eef3fd4a6b7095c00167516c8d225"
+        ]
+      },
+      {
+        "timestamp": "2018-08-11T04:28:44+00:00",
+        "label": "Timestamped record",
+        "source": "atm_switch_logs.log",
+        "module": "cybersleuth",
+        "details": "2018-08-11T04:28:44Z SWITCH txn=ATM-SW-9028 pan=4xxx-xxxx-xxxx-9001 acct=ATM-ACT-7002 amt=100000 inr resp=51 loc=PUNE-02 host=AUTH-DECLINE-LIMIT",
+        "evidence_id": "IN-CYBER-001-E002",
+        "entities": [
+          "sha256:39c4f1012dd5e1cb1d6cdb3c089dd381657eef3fd4a6b7095c00167516c8d225"
+        ]
+      },
+      {
+        "timestamp": "2018-08-11T04:30:11+00:00",
+        "label": "Timestamped record",
+        "source": "atm_switch_logs.log",
+        "module": "cybersleuth",
+        "details": "2018-08-11T04:30:11Z SWITCH txn=ATM-SW-0010 pan=4xxx-xxxx-xxxx-7001 acct=ATM-ACT-7001 amt=100000 inr resp=00 loc=PUNE-03 host=AUTH-OK",
+        "evidence_id": "IN-CYBER-001-E002",
+        "entities": [
+          "sha256:39c4f1012dd5e1cb1d6cdb3c089dd381657eef3fd4a6b7095c00167516c8d225"
+        ]
+      },
+      {
+        "timestamp": "2018-08-11T04:32:44+00:00",
+        "label": "Timestamped record",
+        "source": "atm_switch_logs.log",
+        "module": "cybersleuth",
+        "details": "2018-08-11T04:32:44Z SWITCH txn=ATM-SW-9032 pan=4xxx-xxxx-xxxx-9001 acct=ATM-ACT-7002 amt=100000 inr resp=51 loc=PUNE-02 host=AUTH-DECLINE-LIMIT",
+        "evidence_id": "IN-CYBER-001-E002",
+        "entities": [
+          "sha256:39c4f1012dd5e1cb1d6cdb3c089dd381657eef3fd4a6b7095c00167516c8d225"
+        ]
+      },
+      {
+        "timestamp": "2018-08-11T04:33:09+00:00",
+        "label": "Timestamped record",
+        "source": "firewall_logs.log",
+        "module": "cybersleuth",
+        "details": "2018-08-11T04:33:09Z firewall action=ACCEPT src=203.0.113.41 dst=10.12.4.20 dpt=443 proto=tcp rule=MGMT-VPN",
+        "evidence_id": "IN-CYBER-001-E003",
+        "entities": [
+          "ip:10.12.4.20",
+          "ip:203.0.113.41",
+          "sha256:e303cf6b33340e0b0faef8995403d98b3530551bc1b60d55fe3ca6f7fa657ff9"
+        ]
+      },
+      {
+        "timestamp": "2018-08-11T04:36:44+00:00",
+        "label": "Timestamped record",
+        "source": "atm_switch_logs.log",
+        "module": "cybersleuth",
+        "details": "2018-08-11T04:36:44Z SWITCH txn=ATM-SW-9036 pan=4xxx-xxxx-xxxx-9001 acct=ATM-ACT-7002 amt=100000 inr resp=51 loc=PUNE-02 host=AUTH-DECLINE-LIMIT",
+        "evidence_id": "IN-CYBER-001-E002",
+        "entities": [
+          "sha256:39c4f1012dd5e1cb1d6cdb3c089dd381657eef3fd4a6b7095c00167516c8d225"
+        ]
+      },
+      {
+        "timestamp": "2018-08-11T04:39:11+00:00",
+        "label": "Timestamped record",
+        "source": "atm_switch_logs.log",
+        "module": "cybersleuth",
+        "details": "2018-08-11T04:39:11Z SWITCH txn=ATM-SW-0011 pan=4xxx-xxxx-xxxx-7002 acct=ATM-ACT-7002 amt=100000 inr resp=00 loc=PUNE-04 host=AUTH-OK",
+        "evidence_id": "IN-CYBER-001-E002",
+        "entities": [
+          "sha256:39c4f1012dd5e1cb1d6cdb3c089dd381657eef3fd4a6b7095c00167516c8d225"
+        ]
+      },
+      {
+        "timestamp": "2018-08-11T04:40:00+00:00",
+        "label": "Timestamped record",
+        "source": "transaction_timeline.json",
+        "module": "cybersleuth",
+        "details": "\"timestamp\": \"2018-08-11T04:40:00Z\",",
+        "evidence_id": "IN-CYBER-001-E005",
+        "entities": [
+          "sha256:804759196c24299dbd19e24ac00eada5f65bec9774c7ecb4da49dd320775a894"
+        ]
+      },
+      {
+        "timestamp": "2018-08-11T04:50:00+00:00",
+        "label": "Timestamped record",
+        "source": "firewall_logs.log",
+        "module": "cybersleuth",
+        "details": "2018-08-11T04:50:00Z firewall action=ACCEPT src=203.0.113.42 dst=10.12.4.20 dpt=443 proto=tcp rule=MGMT-VPN",
+        "evidence_id": "IN-CYBER-001-E003",
+        "entities": [
+          "ip:10.12.4.20",
+          "ip:203.0.113.42",
+          "sha256:e303cf6b33340e0b0faef8995403d98b3530551bc1b60d55fe3ca6f7fa657ff9"
+        ]
+      },
+      {
+        "timestamp": "2018-08-11T04:54:11+00:00",
+        "label": "Timestamped record",
+        "source": "atm_switch_logs.log",
+        "module": "cybersleuth",
+        "details": "2018-08-11T04:54:11Z SWITCH txn=ATM-SW-0006 pan=4xxx-xxxx-xxxx-7000 acct=ATM-ACT-7000 amt=100000 inr resp=00 loc=PUNE-03 host=AUTH-OK",
+        "evidence_id": "IN-CYBER-001-E002",
+        "entities": [
+          "sha256:39c4f1012dd5e1cb1d6cdb3c089dd381657eef3fd4a6b7095c00167516c8d225"
+        ]
+      },
+      {
+        "timestamp": "2018-08-11T05:06:11+00:00",
+        "label": "Timestamped record",
+        "source": "atm_switch_logs.log",
+        "module": "cybersleuth",
+        "details": "2018-08-11T05:06:11Z SWITCH txn=ATM-SW-0014 pan=4xxx-xxxx-xxxx-7002 acct=ATM-ACT-7002 amt=100000 inr resp=00 loc=PUNE-03 host=AUTH-OK",
+        "evidence_id": "IN-CYBER-001-E002",
+        "entities": [
+          "sha256:39c4f1012dd5e1cb1d6cdb3c089dd381657eef3fd4a6b7095c00167516c8d225"
+        ]
+      },
+      {
+        "timestamp": "2018-08-11T05:15:11+00:00",
+        "label": "Timestamped record",
+        "source": "atm_switch_logs.log",
+        "module": "cybersleuth",
+        "details": "2018-08-11T05:15:11Z SWITCH txn=ATM-SW-0015 pan=4xxx-xxxx-xxxx-7000 acct=ATM-ACT-7000 amt=100000 inr resp=00 loc=PUNE-04 host=AUTH-OK",
+        "evidence_id": "IN-CYBER-001-E002",
+        "entities": [
+          "sha256:39c4f1012dd5e1cb1d6cdb3c089dd381657eef3fd4a6b7095c00167516c8d225"
+        ]
+      },
+      {
+        "timestamp": "2018-08-11T05:24:11+00:00",
+        "label": "Timestamped record",
+        "source": "atm_switch_logs.log",
+        "module": "cybersleuth",
+        "details": "2018-08-11T05:24:11Z SWITCH txn=ATM-SW-0016 pan=4xxx-xxxx-xxxx-7001 acct=ATM-ACT-7001 amt=100000 inr resp=00 loc=PUNE-01 host=AUTH-OK",
+        "evidence_id": "IN-CYBER-001-E002",
+        "entities": [
+          "sha256:39c4f1012dd5e1cb1d6cdb3c089dd381657eef3fd4a6b7095c00167516c8d225"
+        ]
+      },
+      {
+        "timestamp": "2018-08-11T05:33:11+00:00",
+        "label": "Timestamped record",
+        "source": "atm_switch_logs.log",
+        "module": "cybersleuth",
+        "details": "2018-08-11T05:33:11Z SWITCH txn=ATM-SW-0017 pan=4xxx-xxxx-xxxx-7002 acct=ATM-ACT-7002 amt=100000 inr resp=00 loc=PUNE-02 host=AUTH-OK",
+        "evidence_id": "IN-CYBER-001-E002",
+        "entities": [
+          "sha256:39c4f1012dd5e1cb1d6cdb3c089dd381657eef3fd4a6b7095c00167516c8d225"
+        ]
+      },
+      {
+        "timestamp": "2018-08-11T05:48:11+00:00",
+        "label": "Timestamped record",
+        "source": "atm_switch_logs.log",
+        "module": "cybersleuth",
+        "details": "2018-08-11T05:48:11Z SWITCH txn=ATM-SW-0012 pan=4xxx-xxxx-xxxx-7000 acct=ATM-ACT-7000 amt=100000 inr resp=00 loc=PUNE-01 host=AUTH-OK",
+        "evidence_id": "IN-CYBER-001-E002",
+        "entities": [
+          "sha256:39c4f1012dd5e1cb1d6cdb3c089dd381657eef3fd4a6b7095c00167516c8d225"
+        ]
+      },
+      {
+        "timestamp": "2018-08-11T05:57:11+00:00",
+        "label": "Timestamped record",
+        "source": "atm_switch_logs.log",
+        "module": "cybersleuth",
+        "details": "2018-08-11T05:57:11Z SWITCH txn=ATM-SW-0013 pan=4xxx-xxxx-xxxx-7001 acct=ATM-ACT-7001 amt=100000 inr resp=00 loc=PUNE-02 host=AUTH-OK",
+        "evidence_id": "IN-CYBER-001-E002",
+        "entities": [
+          "sha256:39c4f1012dd5e1cb1d6cdb3c089dd381657eef3fd4a6b7095c00167516c8d225"
+        ]
+      },
+      {
+        "timestamp": "2018-08-11T06:00:11+00:00",
+        "label": "Timestamped record",
+        "source": "atm_switch_logs.log",
+        "module": "cybersleuth",
+        "details": "2018-08-11T06:00:11Z SWITCH txn=ATM-SW-0020 pan=4xxx-xxxx-xxxx-7002 acct=ATM-ACT-7002 amt=100000 inr resp=00 loc=PUNE-01 host=AUTH-OK",
+        "evidence_id": "IN-CYBER-001-E002",
+        "entities": [
+          "sha256:39c4f1012dd5e1cb1d6cdb3c089dd381657eef3fd4a6b7095c00167516c8d225"
+        ]
+      },
+      {
+        "timestamp": "2018-08-11T06:09:11+00:00",
+        "label": "Timestamped record",
+        "source": "atm_switch_logs.log",
+        "module": "cybersleuth",
+        "details": "2018-08-11T06:09:11Z SWITCH txn=ATM-SW-0021 pan=4xxx-xxxx-xxxx-7000 acct=ATM-ACT-7000 amt=100000 inr resp=00 loc=PUNE-02 host=AUTH-OK",
+        "evidence_id": "IN-CYBER-001-E002",
+        "entities": [
+          "sha256:39c4f1012dd5e1cb1d6cdb3c089dd381657eef3fd4a6b7095c00167516c8d225"
+        ]
+      },
+      {
+        "timestamp": "2018-08-11T06:18:11+00:00",
+        "label": "Timestamped record",
+        "source": "atm_switch_logs.log",
+        "module": "cybersleuth",
+        "details": "2018-08-11T06:18:11Z SWITCH txn=ATM-SW-0022 pan=4xxx-xxxx-xxxx-7001 acct=ATM-ACT-7001 amt=100000 inr resp=00 loc=PUNE-03 host=AUTH-OK",
+        "evidence_id": "IN-CYBER-001-E002",
+        "entities": [
+          "sha256:39c4f1012dd5e1cb1d6cdb3c089dd381657eef3fd4a6b7095c00167516c8d225"
+        ]
+      },
+      {
+        "timestamp": "2018-08-11T06:27:11+00:00",
+        "label": "Timestamped record",
+        "source": "atm_switch_logs.log",
+        "module": "cybersleuth",
+        "details": "2018-08-11T06:27:11Z SWITCH txn=ATM-SW-0023 pan=4xxx-xxxx-xxxx-7002 acct=ATM-ACT-7002 amt=100000 inr resp=00 loc=PUNE-04 host=AUTH-OK",
+        "evidence_id": "IN-CYBER-001-E002",
+        "entities": [
+          "sha256:39c4f1012dd5e1cb1d6cdb3c089dd381657eef3fd4a6b7095c00167516c8d225"
+        ]
+      },
+      {
+        "timestamp": "2018-08-11T06:42:11+00:00",
+        "label": "Timestamped record",
+        "source": "atm_switch_logs.log",
+        "module": "cybersleuth",
+        "details": "2018-08-11T06:42:11Z SWITCH txn=ATM-SW-0018 pan=4xxx-xxxx-xxxx-7000 acct=ATM-ACT-7000 amt=100000 inr resp=00 loc=PUNE-03 host=AUTH-OK",
+        "evidence_id": "IN-CYBER-001-E002",
+        "entities": [
+          "sha256:39c4f1012dd5e1cb1d6cdb3c089dd381657eef3fd4a6b7095c00167516c8d225"
+        ]
+      },
+      {
+        "timestamp": "2018-08-11T06:51:11+00:00",
+        "label": "Timestamped record",
+        "source": "atm_switch_logs.log",
+        "module": "cybersleuth",
+        "details": "2018-08-11T06:51:11Z SWITCH txn=ATM-SW-0019 pan=4xxx-xxxx-xxxx-7001 acct=ATM-ACT-7001 amt=100000 inr resp=00 loc=PUNE-04 host=AUTH-OK",
+        "evidence_id": "IN-CYBER-001-E002",
+        "entities": [
+          "sha256:39c4f1012dd5e1cb1d6cdb3c089dd381657eef3fd4a6b7095c00167516c8d225"
+        ]
+      }
+    ],
+    "undated_events": 67,
+    "connections": [
+      {
+        "source": "cybersleuth:Timestamped record",
+        "target": "cybersleuth:Ip addresses found",
+        "type": "shared_entity",
+        "connection_type": "shared_entity",
+        "description": "Both observations reference the same ip '198.51.100.20'.",
+        "confidence": 0.9,
+        "evidence_ids": [
+          "IN-CYBER-001-E003",
+          "IN-CYBER-001-E006"
+        ],
+        "timestamp": "2018-08-11T02:00:00+00:00"
+      },
+      {
+        "source": "cybersleuth:Timestamped record",
+        "target": "cybersleuth:Ip addresses found",
+        "type": "shared_entity",
+        "connection_type": "shared_entity",
+        "description": "Both observations reference the same ip '198.51.100.21'.",
+        "confidence": 0.9,
+        "evidence_ids": [
+          "IN-CYBER-001-E003",
+          "IN-CYBER-001-E006"
+        ],
+        "timestamp": "2018-08-11T02:13:01+00:00"
+      },
+      {
+        "source": "cybersleuth:Timestamped record",
+        "target": "cybersleuth:Ip addresses found",
+        "type": "shared_entity",
+        "connection_type": "shared_entity",
+        "description": "Both observations reference the same ip '198.51.100.22'.",
+        "confidence": 0.9,
+        "evidence_ids": [
+          "IN-CYBER-001-E003",
+          "IN-CYBER-001-E006"
+        ],
+        "timestamp": "2018-08-11T02:26:02+00:00"
+      },
+      {
+        "source": "cybersleuth:Timestamped record",
+        "target": "cybersleuth:Ip addresses found",
+        "type": "shared_entity",
+        "connection_type": "shared_entity",
+        "description": "Both observations reference the same ip '198.51.100.23'.",
+        "confidence": 0.9,
+        "evidence_ids": [
+          "IN-CYBER-001-E003",
+          "IN-CYBER-001-E006"
+        ],
+        "timestamp": "2018-08-11T02:39:03+00:00"
+      },
+      {
+        "source": "cybersleuth:Timestamped record",
+        "target": "cybersleuth:Ip addresses found",
+        "type": "shared_entity",
+        "connection_type": "shared_entity",
+        "description": "Both observations reference the same ip '198.51.100.24'.",
+        "confidence": 0.9,
+        "evidence_ids": [
+          "IN-CYBER-001-E003",
+          "IN-CYBER-001-E006"
+        ],
+        "timestamp": "2018-08-11T02:52:04+00:00"
+      },
+      {
+        "source": "cybersleuth:Timestamped record",
+        "target": "cybersleuth:Ip addresses found",
+        "type": "shared_entity",
+        "connection_type": "shared_entity",
+        "description": "Both observations reference the same ip '203.0.113.40'.",
+        "confidence": 0.9,
+        "evidence_ids": [
+          "IN-CYBER-001-E003",
+          "IN-CYBER-001-E006"
+        ],
+        "timestamp": "2018-08-11T03:00:00+00:00"
+      },
+      {
+        "source": "cybersleuth:Timestamped record",
+        "target": "cybersleuth:Ip addresses found",
+        "type": "shared_entity",
+        "connection_type": "shared_entity",
+        "description": "Both observations reference the same ip '203.0.113.41'.",
+        "confidence": 0.9,
+        "evidence_ids": [
+          "IN-CYBER-001-E003",
+          "IN-CYBER-001-E006"
+        ],
+        "timestamp": "2018-08-11T03:17:01+00:00"
+      },
+      {
+        "source": "cybersleuth:Timestamped record",
+        "target": "cybersleuth:Ip addresses found",
+        "type": "shared_entity",
+        "connection_type": "shared_entity",
+        "description": "Both observations reference the same ip '203.0.113.42'.",
+        "confidence": 0.9,
+        "evidence_ids": [
+          "IN-CYBER-001-E003",
+          "IN-CYBER-001-E006"
+        ],
+        "timestamp": "2018-08-11T03:34:02+00:00"
+      },
+      {
+        "source": "cybersleuth:Timestamped record",
+        "target": "cybersleuth:Ip addresses found",
+        "type": "shared_entity",
+        "connection_type": "shared_entity",
+        "description": "Both observations reference the same ip '203.0.113.43'.",
+        "confidence": 0.9,
+        "evidence_ids": [
+          "IN-CYBER-001-E003",
+          "IN-CYBER-001-E006"
+        ],
+        "timestamp": "2018-08-11T03:51:03+00:00"
+      }
+    ],
+    "graph": {
+      "nodes": [
+        {
+          "id": "IN-CYBER-001-E001",
+          "type": "evidence",
+          "label": "bank_transactions.csv",
+          "count": 1,
+          "module": null
+        },
+        {
+          "id": "IN-CYBER-001-E002",
+          "type": "evidence",
+          "label": "atm_switch_logs.log",
+          "count": 1,
+          "module": null
+        },
+        {
+          "id": "IN-CYBER-001-E003",
+          "type": "evidence",
+          "label": "firewall_logs.log",
+          "count": 1,
+          "module": null
+        },
+        {
+          "id": "IN-CYBER-001-E004",
+          "type": "evidence",
+          "label": "suspicious_accounts.csv",
+          "count": 1,
+          "module": null
+        },
+        {
+          "id": "IN-CYBER-001-E005",
+          "type": "evidence",
+          "label": "transaction_timeline.json",
+          "count": 1,
+          "module": null
+        },
+        {
+          "id": "IN-CYBER-001-E006",
+          "type": "evidence",
+          "label": "network_indicators.json",
+          "count": 1,
+          "module": null
+        },
+        {
+          "id": "IN-CYBER-001-E007",
+          "type": "evidence",
+          "label": "investigator_notes.txt",
+          "count": 1,
+          "module": null
+        },
+        {
+          "id": "event:bank_transactions.csv (csv):Message from unknown sender",
+          "type": "event",
+          "label": "Message from unknown sender",
+          "count": 29,
+          "module": "cybersleuth"
+        },
+        {
+          "id": "event:cybersleuth:Phone numbers found",
+          "type": "event",
+          "label": "Phone numbers found",
+          "count": 6,
+          "module": "cybersleuth"
+        },
+        {
+          "id": "event:cybersleuth:NER unavailable",
+          "type": "event",
+          "label": "NER unavailable",
+          "count": 7,
+          "module": "cybersleuth"
+        },
+        {
+          "id": "event:cybersleuth:Artefact structure",
+          "type": "event",
+          "label": "Artefact structure",
+          "count": 7,
+          "module": "cybersleuth"
+        },
+        {
+          "id": "event:atm_switch_logs.log:Timestamped record",
+          "type": "event",
+          "label": "Timestamped record",
+          "count": 34,
+          "module": "cybersleuth"
+        },
+        {
+          "id": "event:firewall_logs.log:Timestamped record",
+          "type": "event",
+          "label": "Timestamped record",
+          "count": 28,
+          "module": "cybersleuth"
+        },
+        {
+          "id": "event:cybersleuth:Ip addresses found",
+          "type": "event",
+          "label": "Ip addresses found",
+          "count": 12,
+          "module": "cybersleuth"
+        },
+        {
+          "id": "event:suspicious_accounts.csv (csv):Message from unknown sender",
+          "type": "event",
+          "label": "Message from unknown sender",
+          "count": 9,
+          "module": "cybersleuth"
+        },
+        {
+          "id": "event:transaction_timeline.json:Timestamped record",
+          "type": "event",
+          "label": "Timestamped record",
+          "count": 4,
+          "module": "cybersleuth"
+        },
+        {
+          "id": "event:cybersleuth:No timestamps detected",
+          "type": "event",
+          "label": "No timestamps detected",
+          "count": 1,
+          "module": "cybersleuth"
+        },
+        {
+          "id": "event:investigator_notes.txt (csv):Message from unknown sender",
+          "type": "event",
+          "label": "Message from unknown sender",
+          "count": 5,
+          "module": "cybersleuth"
+        },
+        {
+          "id": "event:cybersleuth:Timestamped record",
+          "type": "event",
+          "label": "Timestamped record",
+          "count": 9,
+          "module": "cybersleuth"
+        }
+      ],
+      "edges": [
+        {
+          "source": "IN-CYBER-001-E003",
+          "target": "event:cybersleuth:Timestamped record",
+          "type": "origin",
+          "weight": 1,
+          "label": "produced"
+        },
+        {
+          "source": "IN-CYBER-001-E003",
+          "target": "event:cybersleuth:Ip addresses found",
+          "type": "origin",
+          "weight": 1,
+          "label": "produced"
+        },
+        {
+          "source": "IN-CYBER-001-E006",
+          "target": "event:cybersleuth:Timestamped record",
+          "type": "origin",
+          "weight": 1,
+          "label": "produced"
+        },
+        {
+          "source": "IN-CYBER-001-E006",
+          "target": "event:cybersleuth:Ip addresses found",
+          "type": "origin",
+          "weight": 1,
+          "label": "produced"
+        },
+        {
+          "source": "event:cybersleuth:Timestamped record",
+          "target": "event:cybersleuth:Ip addresses found",
+          "type": "shared_entity",
+          "weight": 0.9,
+          "label": "Both observations reference the same ip '198.51.100.20'."
+        }
+      ]
+    },
+    "totalConnections": 9,
+    "total_events": 133,
+    "explanation": null
+  }
+}

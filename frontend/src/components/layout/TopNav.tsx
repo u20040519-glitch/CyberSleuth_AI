@@ -23,6 +23,7 @@ import {
   Settings,
   LogOut,
   X,
+  BookOpen,
 } from 'lucide-react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '@/context/AuthContext'
@@ -41,6 +42,7 @@ const pageTitles: Record<string, string> = {
   '/cybersleuth': 'CyberSleuth — Media Analysis',
   '/correlation': 'Investigation Engine',
   '/reports': 'Forensic Reports',
+  '/archive': 'Indian Case Archive',
   '/audit-logs': 'Audit Logs',
   '/settings': 'Settings',
   '/login': 'Sign In',
@@ -63,6 +65,7 @@ const pages = [
   { label: 'CyberSleuth', path: '/cybersleuth', icon: Code },
   { label: 'Correlation', path: '/correlation', icon: Share2 },
   { label: 'Reports', path: '/reports', icon: FileBarChart },
+  { label: 'Case Archive', path: '/archive', icon: BookOpen },
   { label: 'Settings', path: '/settings', icon: Settings },
 ]
 

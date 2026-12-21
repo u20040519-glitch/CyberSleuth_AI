@@ -1,0 +1,24 @@
+{
+  "case_id": "IN-FORENSIC-008",
+  "archive_slug": "sheena-bora",
+  "name": "Sheena Bora Case - Digital Evidence",
+  "category": "Mobile / Computer / Digital Evidence",
+  "location": "Maharashtra",
+  "year": 2012,
+  "banner": "EDUCATIONAL CASE SIMULATION - PUBLIC FACTS + SYNTHETIC TRAINING EVIDENCE",
+  "synthetic_notice": "SYNTHETIC EDUCATIONAL EVIDENCE — NOT ORIGINAL CASE EXHIBIT",
+  "procedural_status": "Matter of public record with ongoing/trial proceedings as publicly reported; nothing here asserts guilt.",
+  "public_facts": [
+    "The Sheena Bora case (2012) became public with the 2015 arrest; it is extensively documented.",
+    "Mobile, email and computer artefacts featured in public reporting."
+  ],
+  "background": "Synthetic digital-evidence pack: mobile extraction, SMS/call records, email archive, laptop inventory, deleted artefacts and custody records.",
+  "objectives": [
+    "Parse mobile and email artefacts",
+    "Build a cross-evidence SMS/call timeline",
+    "Examine deleted-artefact recovery records",
+    "Verify chain-of-custody hashes"
+  ],
+  "generated_at": "2026-01-15T09:00:00+00:00",
+  "evidence_count": 9
+}

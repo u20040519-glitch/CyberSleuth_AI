@@ -50,6 +50,15 @@ class Settings(BaseSettings):
     LOCAL_PG_DATA_DIR: str = str(BACKEND_ROOT / ".pgdata")
     LOCAL_PG_PORT: int = 5432
 
+    @field_validator("DATABASE_URL", "APP_DATABASE_URL", mode="before")
+    @classmethod
+    def _null_url_is_unset(cls, value: object) -> object:
+        # `.env` templates often carry the literal string "null"; treat it as
+        # "not configured" so the embedded local PostgreSQL is used instead.
+        if isinstance(value, str) and value.strip().lower() in {"", "null", "none"}:
+            return None
+        return value
+
     # The API connects with a restricted, non-superuser role so that Row
     # Level Security is genuinely enforced by the database. In local
     # development the role is provisioned automatically by the bootstrap.

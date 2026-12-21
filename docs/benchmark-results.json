@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T17:40:43.713Z",
+  "generatedAt": "2026-12-21T09:32:13.686Z",
   "notice": "Controlled synthetic benchmark - not a research dataset. Ground truth is exact by construction.",
   "detector": "block-matching copy-move (localImageForensics.detectCopyMove)",
   "images": 20,

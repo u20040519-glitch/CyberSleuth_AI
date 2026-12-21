@@ -1,0 +1,24 @@
+{
+  "case_id": "IN-CYBER-003",
+  "archive_slug": "mumbai-2611",
+  "name": "26/11 Mumbai Attacks - Communication Evidence (Sanitised)",
+  "category": "Mobile Forensics / Communication Evidence",
+  "location": "Mumbai, Maharashtra",
+  "year": 2008,
+  "banner": "EDUCATIONAL CASE SIMULATION - PUBLIC FACTS + SYNTHETIC TRAINING EVIDENCE",
+  "synthetic_notice": "SYNTHETIC EDUCATIONAL EVIDENCE — NOT ORIGINAL CASE EXHIBIT",
+  "procedural_status": "Historical case with completed public proceedings; this pack is a sanitised educational reconstruction.",
+  "public_facts": [
+    "The 26/11 Mumbai attacks (2008) are a matter of extensive public record.",
+    "Mobile communication evidence featured in the publicly reported investigation."
+  ],
+  "background": "Sanitised mobile-forensics exercise: device inventory, extraction sample, integrity hashes and communication timeline.",
+  "objectives": [
+    "Extract device metadata and communication artefacts",
+    "Normalise timestamps across artefacts",
+    "Detect a hash mismatch in device-integrity records",
+    "Correlate artefacts into a communication timeline"
+  ],
+  "generated_at": "2026-01-15T09:00:00+00:00",
+  "evidence_count": 7
+}

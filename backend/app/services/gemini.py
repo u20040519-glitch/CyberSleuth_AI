@@ -113,6 +113,22 @@ class GeminiClient:
         return getattr(response, "text", None)
 
 
+# -----------------------------------------------------------------------------
+# Process-wide client factory. `forensic_review`, the correlation engine and the
+# health endpoint all import `get_gemini`; it must exist even when no API key
+# is configured (the client then reports `available: false` gracefully).
+# -----------------------------------------------------------------------------
+_client: Optional[GeminiClient] = None
+
+
+def get_gemini() -> GeminiClient:
+    """Return the shared GeminiClient instance (lazy singleton)."""
+    global _client
+    if _client is None:
+        _client = GeminiClient()
+    return _client
+
+
 async def forensic_review(
     *,
     findings: list[dict[str, Any]],

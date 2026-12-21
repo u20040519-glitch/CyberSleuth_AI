@@ -1,0 +1,24 @@
+{
+  "case_id": "IN-FORENSIC-009",
+  "archive_slug": "nirbhaya-dna",
+  "name": "Nirbhaya Case - Biological Evidence Handling (Synthetic DNA)",
+  "category": "Biological Forensics / DNA Evidence",
+  "location": "New Delhi",
+  "year": 2012,
+  "banner": "EDUCATIONAL CASE SIMULATION - PUBLIC FACTS + SYNTHETIC TRAINING EVIDENCE",
+  "synthetic_notice": "SYNTHETIC EDUCATIONAL EVIDENCE — NOT ORIGINAL CASE EXHIBIT",
+  "procedural_status": "The case and its legal proceedings are matters of extensive public record. This pack contains NO biological material and NO real genetic data; it is an educational data-handling exercise.",
+  "public_facts": [
+    "The 2012 Nirbhaya case and its court proceedings are extensively documented in public record.",
+    "Forensic evidence handling was part of the publicly reported investigation."
+  ],
+  "background": "Fully synthetic DNA data-handling exercise: reference profiles, comparison matrix, sample register, lab report and custody records.",
+  "objectives": [
+    "Compare synthetic STR profiles locus-by-locus",
+    "Detect identical reference profiles",
+    "Identify missing sample information",
+    "Validate chain-of-custody records"
+  ],
+  "generated_at": "2026-01-15T09:00:00+00:00",
+  "evidence_count": 7
+}

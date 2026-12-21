@@ -26,6 +26,7 @@ import {
   Moon,
   Sun,
   Network,
+  BookOpen,
 } from 'lucide-react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '@/context/AuthContext'
@@ -76,6 +77,7 @@ const groups: NavGroup[] = [
     items: [
       { name: 'Correlation', href: '/correlation', icon: Share2 },
       { name: 'Reports', href: '/reports', icon: FileBarChart },
+      { name: 'Case Archive', href: '/archive', icon: BookOpen },
       { name: 'Audit Logs', href: '/audit-logs', icon: ScrollText },
     ],
   },

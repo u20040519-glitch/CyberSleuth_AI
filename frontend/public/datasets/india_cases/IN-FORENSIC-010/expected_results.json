@@ -1,0 +1,46 @@
+{
+  "case_id": "IN-FORENSIC-010",
+  "disclaimer": "SYNTHETIC EDUCATIONAL EVIDENCE — NOT ORIGINAL CASE EXHIBIT",
+  "VERIFIED_PUBLIC_FACTS": [
+    "The May 2024 Pune crash case is widely documented in public reporting.",
+    "CCTV and dashcam footage featured in public reporting about the case."
+  ],
+  "SYNTHETIC_TRAINING_EVIDENCE": [
+    "synthetic_cctv.mp4",
+    "synthetic_dashcam.mp4",
+    "video_metadata.json",
+    "timestamp_comparison.csv",
+    "toxicology_template.pdf",
+    "vehicle_evidence_inventory.csv",
+    "video_chain_of_custody.json",
+    "investigator_notes.txt",
+    "frame_001.jpg",
+    "frame_002.jpg",
+    "frame_003.jpg",
+    "frame_004.jpg",
+    "frame_005.jpg"
+  ],
+  "SIMULATED_ANALYSIS_RESULTS": [],
+  "EXPECTED_TEST_RESULTS": [
+    {
+      "module": "cybersleuth",
+      "expectation": "video_metadata.json sha256 values match actual MP4 bytes; both containers decode (40 and 30 frames)."
+    },
+    {
+      "module": "deeptrace",
+      "expectation": "5 extracted JPEG frames parse as images and carry the synthetic notice COM marker."
+    },
+    {
+      "module": "cybersleuth",
+      "expectation": "timestamp_comparison: cctv stamps align exactly (delta 0) for frames 0/8/16; dashcam = N/A."
+    },
+    {
+      "module": "cybersleuth",
+      "expectation": "toxicology_template.pdf contains no completed result fields."
+    }
+  ],
+  "limitations": [
+    "No video-forensics engine exists in the application; container metadata + frames only.",
+    "Footage is generated for education and must never be confused with real accident footage."
+  ]
+}

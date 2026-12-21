@@ -1,0 +1,1259 @@
+{
+  "case_id": "IN-FINANCIAL-005",
+  "generated_at": "2026-12-21T09:00:17.794970+00:00",
+  "generator": "scripts/run_case_engines.py",
+  "disclaimer": "ACTUAL ENGINE OUTPUT from the existing CyberSleuth/Synora forensic modules. SYNTHETIC_TRAINING_EVIDENCE inputs; results describe only the synthetic corpus.",
+  "runs": [
+    {
+      "evidence_id": "IN-FINANCIAL-005-E001",
+      "filename": "customs_seizure_register.csv",
+      "relative_path": "evidence/customs_seizure_register.csv",
+      "module": "cybersleuth",
+      "ran_at": "2026-12-21T09:00:17.759089+00:00",
+      "status": "completed",
+      "module_result": {
+        "module": "cybersleuth",
+        "status": "completed",
+        "reason": null,
+        "summary": "customs_seizure_register.csv: structure=csv, 4 timeline events, 2 regex entities, 0 NER examples.",
+        "confidence_score": null,
+        "filename": "customs_seizure_register.csv",
+        "sha256": "8d5a0db74f564d3cbadc2be479746672d6c5008119952d6a9bd1963514a89b77",
+        "mime": "text/csv",
+        "dimensions": null,
+        "findings": [
+          {
+            "label": "Phone numbers found",
+            "detail": "2 unique phone numbers in the artefact: 2020-07-05, 2020-08-19",
+            "method": "measured",
+            "severity": "info",
+            "value": {
+              "count": 2,
+              "examples": [
+                "2020-07-05",
+                "2020-08-19"
+              ]
+            }
+          },
+          {
+            "label": "NER unavailable",
+            "detail": "Named-entity recognition did not run: No module named 'spacy'. Regex extraction is unaffected.",
+            "method": "measured",
+            "severity": "warning",
+            "value": {
+              "error": "No module named 'spacy'"
+            }
+          },
+          {
+            "label": "Artefact structure",
+            "detail": "Detected structure: csv. 4 structured record(s), 4 timeline event(s), 0 distinct sender(s), 6 line(s).",
+            "method": "measured",
+            "severity": "info",
+            "value": {
+              "structure": "csv",
+              "chat_records": 4,
+              "senders": [],
+              "timeline_events": 4,
+              "lines": 6
+            }
+          }
+        ],
+        "timeline": [
+          {
+            "timestamp": "2020-07-05T00:00:00+00:00",
+            "label": "Message from unknown sender",
+            "source": "customs_seizure_register.csv (csv)",
+            "details": "unknown sender: seizure_no=SEZ-001; date=2020-07-05; item_desc=Gold bars (synthetic); qty_kg=22.0; declared_value_inr=9200000; location_code=TRV-PORT-01; synthetic_officer=SYNT…",
+            "confidence": null
+          },
+          {
+            "timestamp": "2020-07-05T00:00:00+00:00",
+            "label": "Message from unknown sender",
+            "source": "customs_seizure_register.csv (csv)",
+            "details": "unknown sender: seizure_no=SEZ-002; date=2020-07-05; item_desc=Gold ornaments (synthetic); qty_kg=4.5; declared_value_inr=2100000; location_code=TRV-AIR-02; synthetic_officer=S…",
+            "confidence": null
+          },
+          {
+            "timestamp": "2020-08-19T00:00:00+00:00",
+            "label": "Message from unknown sender",
+            "source": "customs_seizure_register.csv (csv)",
+            "details": "unknown sender: seizure_no=SEZ-003; date=2020-08-19; item_desc=Gold bars (synthetic); qty_kg=11.2; declared_value_inr=4700000; location_code=TRV-PORT-01; synthetic_officer=SYNT…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "customs_seizure_register.csv (csv)",
+            "details": "unknown sender: seizure_no=SYNTHETIC EDUCATIONAL EVIDENCE — NOT ORIGINAL CASE EXHIBIT",
+            "confidence": null
+          }
+        ],
+        "metadata": {
+          "truncated": false,
+          "bytes": 396,
+          "structure": "csv",
+          "regex_entities": {
+            "emails": [],
+            "urls": [],
+            "ip_addresses": [],
+            "phone_numbers": [
+              "2020-07-05",
+              "2020-08-19"
+            ],
+            "sha256": []
+          },
+          "regex_counts": {
+            "emails": 0,
+            "urls": 0,
+            "ip_addresses": 0,
+            "phone_numbers": 2,
+            "sha256": 0
+          },
+          "ner": {
+            "entities": {},
+            "error": "No module named 'spacy'",
+            "model": null
+          },
+          "records": {
+            "structure": "csv",
+            "chat_records": 4,
+            "senders": [],
+            "timeline_events": 4,
+            "lines": 6
+          }
+        },
+        "derived_files": [
+          {
+            "name": "cybersleuth-summary.json",
+            "path": "C:\\Users\\Nona\\Desktop\\cybersleuth-ai-local\\backend\\datasets\\india_cases\\IN-FINANCIAL-005\\analysis\\artifacts\\cybersleuth\\cybersleuth-summary.json",
+            "kind": "summary"
+          }
+        ]
+      },
+      "finding_count": 3
+    },
+    {
+      "evidence_id": "IN-FINANCIAL-005-E002",
+      "filename": "invoice_records.csv",
+      "relative_path": "evidence/invoice_records.csv",
+      "module": "cybersleuth",
+      "ran_at": "2026-12-21T09:00:17.764371+00:00",
+      "status": "completed",
+      "module_result": {
+        "module": "cybersleuth",
+        "status": "completed",
+        "reason": null,
+        "summary": "invoice_records.csv: structure=csv, 4 timeline events, 3 regex entities, 0 NER examples.",
+        "confidence_score": null,
+        "filename": "invoice_records.csv",
+        "sha256": "bacd0a9c77dc4eae6a11a40e377c785408cd1b7e6c9029a9be310541ac8aa3e7",
+        "mime": "text/csv",
+        "dimensions": null,
+        "findings": [
+          {
+            "label": "Phone numbers found",
+            "detail": "3 unique phone numbers in the artefact: 2020-06-12, 2020-06-28, 2020-07-20",
+            "method": "measured",
+            "severity": "info",
+            "value": {
+              "count": 3,
+              "examples": [
+                "2020-06-12",
+                "2020-06-28",
+                "2020-07-20"
+              ]
+            }
+          },
+          {
+            "label": "NER unavailable",
+            "detail": "Named-entity recognition did not run: No module named 'spacy'. Regex extraction is unaffected.",
+            "method": "measured",
+            "severity": "warning",
+            "value": {
+              "error": "No module named 'spacy'"
+            }
+          },
+          {
+            "label": "Artefact structure",
+            "detail": "Detected structure: csv. 4 structured record(s), 4 timeline event(s), 0 distinct sender(s), 6 line(s).",
+            "method": "measured",
+            "severity": "info",
+            "value": {
+              "structure": "csv",
+              "chat_records": 4,
+              "senders": [],
+              "timeline_events": 4,
+              "lines": 6
+            }
+          }
+        ],
+        "timeline": [
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "invoice_records.csv (csv)",
+            "details": "unknown sender: invoice_no=INV-S-1001; issued_to=SYNTH-FIRM-A; issued_date=2020-06-12; amount_inr=3400000; narrative=consultancy (synthetic)",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "invoice_records.csv (csv)",
+            "details": "unknown sender: invoice_no=INV-S-1002; issued_to=SYNTH-FIRM-B; issued_date=2020-06-28; amount_inr=2750000; narrative=event services (synthetic)",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "invoice_records.csv (csv)",
+            "details": "unknown sender: invoice_no=INV-S-1003; issued_to=SYNTH-FIRM-A; issued_date=2020-07-20; amount_inr=3900000; narrative=import advisory (synthetic)",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "invoice_records.csv (csv)",
+            "details": "unknown sender: invoice_no=SYNTHETIC EDUCATIONAL EVIDENCE — NOT ORIGINAL CASE EXHIBIT",
+            "confidence": null
+          }
+        ],
+        "metadata": {
+          "truncated": false,
+          "bytes": 332,
+          "structure": "csv",
+          "regex_entities": {
+            "emails": [],
+            "urls": [],
+            "ip_addresses": [],
+            "phone_numbers": [
+              "2020-06-12",
+              "2020-06-28",
+              "2020-07-20"
+            ],
+            "sha256": []
+          },
+          "regex_counts": {
+            "emails": 0,
+            "urls": 0,
+            "ip_addresses": 0,
+            "phone_numbers": 3,
+            "sha256": 0
+          },
+          "ner": {
+            "entities": {},
+            "error": "No module named 'spacy'",
+            "model": null
+          },
+          "records": {
+            "structure": "csv",
+            "chat_records": 4,
+            "senders": [],
+            "timeline_events": 4,
+            "lines": 6
+          }
+        },
+        "derived_files": [
+          {
+            "name": "cybersleuth-summary.json",
+            "path": "C:\\Users\\Nona\\Desktop\\cybersleuth-ai-local\\backend\\datasets\\india_cases\\IN-FINANCIAL-005\\analysis\\artifacts\\cybersleuth\\cybersleuth-summary.json",
+            "kind": "summary"
+          }
+        ]
+      },
+      "finding_count": 3
+    },
+    {
+      "evidence_id": "IN-FINANCIAL-005-E004",
+      "filename": "financial_transactions.csv",
+      "relative_path": "evidence/financial_transactions.csv",
+      "module": "cybersleuth",
+      "ran_at": "2026-12-21T09:00:17.767366+00:00",
+      "status": "completed",
+      "module_result": {
+        "module": "cybersleuth",
+        "status": "completed",
+        "reason": null,
+        "summary": "financial_transactions.csv: structure=csv, 5 timeline events, 4 regex entities, 0 NER examples.",
+        "confidence_score": null,
+        "filename": "financial_transactions.csv",
+        "sha256": "98f182be1992525619376ab1b7cf621178b3ddb5260b2112813cd6e9fc004397",
+        "mime": "text/csv",
+        "dimensions": null,
+        "findings": [
+          {
+            "label": "Phone numbers found",
+            "detail": "4 unique phone numbers in the artefact: 2020-06-14, 2020-06-30, 2020-07-22, 2020-07-23",
+            "method": "measured",
+            "severity": "info",
+            "value": {
+              "count": 4,
+              "examples": [
+                "2020-06-14",
+                "2020-06-30",
+                "2020-07-22",
+                "2020-07-23"
+              ]
+            }
+          },
+          {
+            "label": "NER unavailable",
+            "detail": "Named-entity recognition did not run: No module named 'spacy'. Regex extraction is unaffected.",
+            "method": "measured",
+            "severity": "warning",
+            "value": {
+              "error": "No module named 'spacy'"
+            }
+          },
+          {
+            "label": "Artefact structure",
+            "detail": "Detected structure: csv. 5 structured record(s), 5 timeline event(s), 0 distinct sender(s), 7 line(s).",
+            "method": "measured",
+            "severity": "info",
+            "value": {
+              "structure": "csv",
+              "chat_records": 5,
+              "senders": [],
+              "timeline_events": 5,
+              "lines": 7
+            }
+          }
+        ],
+        "timeline": [
+          {
+            "timestamp": "2020-06-14T10:12:00+05:30",
+            "label": "Message from unknown sender",
+            "source": "financial_transactions.csv (csv)",
+            "details": "unknown sender: txn_id=FIN-001; timestamp=2020-06-14T10:12:00+05:30; from_acct=SYNTH-CUR-A; to_acct=SYNTH-FIRM-A; amount_inr=3400000; channel=RTGS; narrative=matches INV-S-1001",
+            "confidence": null
+          },
+          {
+            "timestamp": "2020-06-30T15:40:00+05:30",
+            "label": "Message from unknown sender",
+            "source": "financial_transactions.csv (csv)",
+            "details": "unknown sender: txn_id=FIN-002; timestamp=2020-06-30T15:40:00+05:30; from_acct=SYNTH-CUR-B; to_acct=SYNTH-FIRM-B; amount_inr=2750000; channel=NEFT; narrative=matches INV-S-1002",
+            "confidence": null
+          },
+          {
+            "timestamp": "2020-07-22T09:05:00+05:30",
+            "label": "Message from unknown sender",
+            "source": "financial_transactions.csv (csv)",
+            "details": "unknown sender: txn_id=FIN-003; timestamp=2020-07-22T09:05:00+05:30; from_acct=SYNTH-CUR-A; to_acct=SYNTH-FIRM-A; amount_inr=3900000; channel=RTGS; narrative=matches INV-S-1003",
+            "confidence": null
+          },
+          {
+            "timestamp": "2020-07-23T11:20:00+05:30",
+            "label": "Message from unknown sender",
+            "source": "financial_transactions.csv (csv)",
+            "details": "unknown sender: txn_id=FIN-004; timestamp=2020-07-23T11:20:00+05:30; from_acct=SYNTH-FIRM-A; to_acct=SYNTH-INDIV-09; amount_inr=900000; channel=IMPS; narrative=no invoice link",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "financial_transactions.csv (csv)",
+            "details": "unknown sender: txn_id=SYNTHETIC EDUCATIONAL EVIDENCE — NOT ORIGINAL CASE EXHIBIT",
+            "confidence": null
+          }
+        ],
+        "metadata": {
+          "truncated": false,
+          "bytes": 500,
+          "structure": "csv",
+          "regex_entities": {
+            "emails": [],
+            "urls": [],
+            "ip_addresses": [],
+            "phone_numbers": [
+              "2020-06-14",
+              "2020-06-30",
+              "2020-07-22",
+              "2020-07-23"
+            ],
+            "sha256": []
+          },
+          "regex_counts": {
+            "emails": 0,
+            "urls": 0,
+            "ip_addresses": 0,
+            "phone_numbers": 4,
+            "sha256": 0
+          },
+          "ner": {
+            "entities": {},
+            "error": "No module named 'spacy'",
+            "model": null
+          },
+          "records": {
+            "structure": "csv",
+            "chat_records": 5,
+            "senders": [],
+            "timeline_events": 5,
+            "lines": 7
+          }
+        },
+        "derived_files": [
+          {
+            "name": "cybersleuth-summary.json",
+            "path": "C:\\Users\\Nona\\Desktop\\cybersleuth-ai-local\\backend\\datasets\\india_cases\\IN-FINANCIAL-005\\analysis\\artifacts\\cybersleuth\\cybersleuth-summary.json",
+            "kind": "summary"
+          }
+        ]
+      },
+      "finding_count": 3
+    },
+    {
+      "evidence_id": "IN-FINANCIAL-005-E005",
+      "filename": "communication_sample.eml",
+      "relative_path": "evidence/communication_sample.eml",
+      "module": "cybersleuth",
+      "ran_at": "2026-12-21T09:00:17.769960+00:00",
+      "status": "completed",
+      "module_result": {
+        "module": "cybersleuth",
+        "status": "completed",
+        "reason": null,
+        "summary": "communication_sample.eml: structure=csv, 13 timeline events, 5 regex entities, 0 NER examples.",
+        "confidence_score": null,
+        "filename": "communication_sample.eml",
+        "sha256": "e0eb8b3aed6fb92f9a910b2e610bd70454570dd4664c554e7890aaf34b5536d7",
+        "mime": "text/plain",
+        "dimensions": null,
+        "findings": [
+          {
+            "label": "Emails found",
+            "detail": "3 unique emails in the artefact: clearance@synthetic-clearing.invalid, ops@synthetic-firm-a.invalid, synthetic-c80807d9@educational-simulation.invalid",
+            "method": "measured",
+            "severity": "info",
+            "value": {
+              "count": 3,
+              "examples": [
+                "clearance@synthetic-clearing.invalid",
+                "ops@synthetic-firm-a.invalid",
+                "synthetic-c80807d9@educational-simulation.invalid"
+              ]
+            }
+          },
+          {
+            "label": "Ip addresses found",
+            "detail": "1 unique ip addresses in the artefact: 203.0.113.9",
+            "method": "measured",
+            "severity": "info",
+            "value": {
+              "count": 1,
+              "examples": [
+                "203.0.113.9"
+              ]
+            }
+          },
+          {
+            "label": "Phone numbers found",
+            "detail": "1 unique phone numbers in the artefact: 203.0.113.9) 22",
+            "method": "measured",
+            "severity": "info",
+            "value": {
+              "count": 1,
+              "examples": [
+                "203.0.113.9) 22"
+              ]
+            }
+          },
+          {
+            "label": "NER unavailable",
+            "detail": "Named-entity recognition did not run: No module named 'spacy'. Regex extraction is unaffected.",
+            "method": "measured",
+            "severity": "warning",
+            "value": {
+              "error": "No module named 'spacy'"
+            }
+          },
+          {
+            "label": "Artefact structure",
+            "detail": "Detected structure: csv. 13 structured record(s), 13 timeline event(s), 0 distinct sender(s), 17 line(s).",
+            "method": "measured",
+            "severity": "info",
+            "value": {
+              "structure": "csv",
+              "chat_records": 13,
+              "senders": [],
+              "timeline_events": 13,
+              "lines": 17
+            }
+          }
+        ],
+        "timeline": [
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "communication_sample.eml (csv)",
+            "details": "unknown sender: Received: from mail.synthetic-a.invalid (203.0.113.9) 22 Jul 2020 10:02:10 +0530=X-Educational-Simulation: SYNTHETIC EDUCATIONAL EVIDENCE — NOT ORIGINAL CASE EX… 203.0.113.9",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "communication_sample.eml (csv)",
+            "details": "unknown sender: Received: from mail.synthetic-a.invalid (203.0.113.9) 22 Jul 2020 10:02:10 +0530=X-Educational-Simulation: SYNTHETIC EDUCATIONAL EVIDENCE - NOT ORIGINAL CASE EX… 203.0.113.9",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "communication_sample.eml (csv)",
+            "details": "unknown sender: Received: from mail.synthetic-a.invalid (203.0.113.9) 22 Jul 2020 10:02:10 +0530=From: ops@synthetic-firm-a.invalid ops@synthetic-firm-a.invalid 203.0.113.9",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "communication_sample.eml (csv)",
+            "details": "unknown sender: Received: from mail.synthetic-a.invalid (203.0.113.9) 22 Jul 2020 10:02:10 +0530=To: clearance@synthetic-clearing.invalid clearance@synthetic-clearing.invalid 203.0.113.9",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "communication_sample.eml (csv)",
+            "details": "unknown sender: Received: from mail.synthetic-a.invalid (203.0.113.9) 22 Jul 2020 10:02:10 +0530=Subject: Re: clearance for shipment SYNTH-MANIFEST-2020-07 203.0.113.9",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "communication_sample.eml (csv)",
+            "details": "unknown sender: Received: from mail.synthetic-a.invalid (203.0.113.9) 22 Jul 2020 10:02:10 +0530=Date: Wed; None=[' 22 Jul 2020 10:02:11 +0530'] 203.0.113.9",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "communication_sample.eml (csv)",
+            "details": "unknown sender: Received: from mail.synthetic-a.invalid (203.0.113.9) 22 Jul 2020 10:02:10 +0530=Message-ID: <synthetic-c80807d9@educational-simulation.invalid> synthetic-c80807d9@educational-simulation.invalid 203.0.113.9",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "communication_sample.eml (csv)",
+            "details": "unknown sender: Received: from mail.synthetic-a.invalid (203.0.113.9) 22 Jul 2020 10:02:10 +0530=MIME-Version: 1.0 203.0.113.9",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "communication_sample.eml (csv)",
+            "details": "unknown sender: Received: from mail.synthetic-a.invalid (203.0.113.9) 22 Jul 2020 10:02:10 +0530=Content-Type: text/plain; charset=\"utf-8\" 203.0.113.9",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "communication_sample.eml (csv)",
+            "details": "unknown sender: Received: from mail.synthetic-a.invalid (203.0.113.9) 22 Jul 2020 10:02:10 +0530=Content-Transfer-Encoding: 8bit 203.0.113.9",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "communication_sample.eml (csv)",
+            "details": "unknown sender: Received: from mail.synthetic-a.invalid (203.0.113.9) 22 Jul 2020 10:02:10 +0530=SYNTHETIC EDUCATIONAL EVIDENCE — NOT ORIGINAL CASE EXHIBIT 203.0.113.9",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "communication_sample.eml (csv)",
+            "details": "unknown sender: Received: from mail.synthetic-a.invalid (203.0.113.9) 22 Jul 2020 10:02:10 +0530=Please process the attached declaration as discussed. Invoice references INV-S-… 203.0.113.9",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "communication_sample.eml (csv)",
+            "details": "unknown sender: Received: from mail.synthetic-a.invalid (203.0.113.9) 22 Jul 2020 10:02:10 +0530=Regards; None=[' SYNTH-OPS (synthetic correspondence - not a real email).'] 203.0.113.9",
+            "confidence": null
+          }
+        ],
+        "metadata": {
+          "truncated": false,
+          "bytes": 818,
+          "structure": "csv",
+          "regex_entities": {
+            "emails": [
+              "clearance@synthetic-clearing.invalid",
+              "ops@synthetic-firm-a.invalid",
+              "synthetic-c80807d9@educational-simulation.invalid"
+            ],
+            "urls": [],
+            "ip_addresses": [
+              "203.0.113.9"
+            ],
+            "phone_numbers": [
+              "203.0.113.9) 22"
+            ],
+            "sha256": []
+          },
+          "regex_counts": {
+            "emails": 3,
+            "urls": 0,
+            "ip_addresses": 1,
+            "phone_numbers": 1,
+            "sha256": 0
+          },
+          "ner": {
+            "entities": {},
+            "error": "No module named 'spacy'",
+            "model": null
+          },
+          "records": {
+            "structure": "csv",
+            "chat_records": 13,
+            "senders": [],
+            "timeline_events": 13,
+            "lines": 17
+          }
+        },
+        "derived_files": [
+          {
+            "name": "cybersleuth-summary.json",
+            "path": "C:\\Users\\Nona\\Desktop\\cybersleuth-ai-local\\backend\\datasets\\india_cases\\IN-FINANCIAL-005\\analysis\\artifacts\\cybersleuth\\cybersleuth-summary.json",
+            "kind": "summary"
+          }
+        ]
+      },
+      "finding_count": 5
+    },
+    {
+      "evidence_id": "IN-FINANCIAL-005-E006",
+      "filename": "extracted_entities.json",
+      "relative_path": "evidence/extracted_entities.json",
+      "module": "cybersleuth",
+      "ran_at": "2026-12-21T09:00:17.783218+00:00",
+      "status": "completed",
+      "module_result": {
+        "module": "cybersleuth",
+        "status": "completed",
+        "reason": null,
+        "summary": "extracted_entities.json: structure=json, 0 timeline events, 0 regex entities, 0 NER examples.",
+        "confidence_score": null,
+        "filename": "extracted_entities.json",
+        "sha256": "c779f3d4d9c24a8dd16b21c05ed4400bc608f6d83472068f5aa3fbafb8b3e80b",
+        "mime": "application/json",
+        "dimensions": null,
+        "findings": [
+          {
+            "label": "NER unavailable",
+            "detail": "Named-entity recognition did not run: No module named 'spacy'. Regex extraction is unaffected.",
+            "method": "measured",
+            "severity": "warning",
+            "value": {
+              "error": "No module named 'spacy'"
+            }
+          },
+          {
+            "label": "Artefact structure",
+            "detail": "Detected structure: json. 0 structured record(s), 0 timeline event(s), 0 distinct sender(s), 28 line(s).",
+            "method": "measured",
+            "severity": "info",
+            "value": {
+              "structure": "json",
+              "chat_records": 0,
+              "senders": [],
+              "timeline_events": 0,
+              "lines": 28
+            }
+          },
+          {
+            "label": "No timestamps detected",
+            "detail": "No ISO/EU/WhatsApp-style timestamps were found; the correlation engine will have nothing to anchor on for this artefact.",
+            "method": "measured",
+            "severity": "warning",
+            "value": {}
+          }
+        ],
+        "timeline": [],
+        "metadata": {
+          "truncated": false,
+          "bytes": 551,
+          "structure": "json",
+          "regex_entities": {
+            "emails": [],
+            "urls": [],
+            "ip_addresses": [],
+            "phone_numbers": [],
+            "sha256": []
+          },
+          "regex_counts": {
+            "emails": 0,
+            "urls": 0,
+            "ip_addresses": 0,
+            "phone_numbers": 0,
+            "sha256": 0
+          },
+          "ner": {
+            "entities": {},
+            "error": "No module named 'spacy'",
+            "model": null
+          },
+          "records": {
+            "structure": "json",
+            "chat_records": 0,
+            "senders": [],
+            "timeline_events": 0,
+            "lines": 28
+          }
+        },
+        "derived_files": [
+          {
+            "name": "cybersleuth-summary.json",
+            "path": "C:\\Users\\Nona\\Desktop\\cybersleuth-ai-local\\backend\\datasets\\india_cases\\IN-FINANCIAL-005\\analysis\\artifacts\\cybersleuth\\cybersleuth-summary.json",
+            "kind": "summary"
+          }
+        ]
+      },
+      "finding_count": 3
+    },
+    {
+      "evidence_id": "IN-FINANCIAL-005-E007",
+      "filename": "case_timeline.json",
+      "relative_path": "evidence/case_timeline.json",
+      "module": "cybersleuth",
+      "ran_at": "2026-12-21T09:00:17.784807+00:00",
+      "status": "completed",
+      "module_result": {
+        "module": "cybersleuth",
+        "status": "completed",
+        "reason": null,
+        "summary": "case_timeline.json: structure=json, 5 timeline events, 5 regex entities, 0 NER examples.",
+        "confidence_score": null,
+        "filename": "case_timeline.json",
+        "sha256": "4ab6c6cc6a563f9eea26d9345a9ad387d09c8b8288c2a15cd7194e0be80589b6",
+        "mime": "application/json",
+        "dimensions": null,
+        "findings": [
+          {
+            "label": "Phone numbers found",
+            "detail": "5 unique phone numbers in the artefact: 2020-06-12, 2020-06-14, 2020-07-05, 2020-07-22, 2020-07-23",
+            "method": "measured",
+            "severity": "info",
+            "value": {
+              "count": 5,
+              "examples": [
+                "2020-06-12",
+                "2020-06-14",
+                "2020-07-05",
+                "2020-07-22",
+                "2020-07-23"
+              ]
+            }
+          },
+          {
+            "label": "NER unavailable",
+            "detail": "Named-entity recognition did not run: No module named 'spacy'. Regex extraction is unaffected.",
+            "method": "measured",
+            "severity": "warning",
+            "value": {
+              "error": "No module named 'spacy'"
+            }
+          },
+          {
+            "label": "Artefact structure",
+            "detail": "Detected structure: json. 0 structured record(s), 5 timeline event(s), 0 distinct sender(s), 28 line(s).",
+            "method": "measured",
+            "severity": "info",
+            "value": {
+              "structure": "json",
+              "chat_records": 0,
+              "senders": [],
+              "timeline_events": 5,
+              "lines": 28
+            }
+          }
+        ],
+        "timeline": [
+          {
+            "timestamp": "2020-06-12T00:00:00+00:00",
+            "label": "Timestamped record",
+            "source": "case_timeline.json",
+            "details": "\"ts\": \"2020-06-12\",",
+            "confidence": null
+          },
+          {
+            "timestamp": "2020-06-14T00:00:00+00:00",
+            "label": "Timestamped record",
+            "source": "case_timeline.json",
+            "details": "\"ts\": \"2020-06-14\",",
+            "confidence": null
+          },
+          {
+            "timestamp": "2020-07-05T00:00:00+00:00",
+            "label": "Timestamped record",
+            "source": "case_timeline.json",
+            "details": "\"ts\": \"2020-07-05\",",
+            "confidence": null
+          },
+          {
+            "timestamp": "2020-07-22T00:00:00+00:00",
+            "label": "Timestamped record",
+            "source": "case_timeline.json",
+            "details": "\"ts\": \"2020-07-22\",",
+            "confidence": null
+          },
+          {
+            "timestamp": "2020-07-23T00:00:00+00:00",
+            "label": "Timestamped record",
+            "source": "case_timeline.json",
+            "details": "\"ts\": \"2020-07-23\",",
+            "confidence": null
+          }
+        ],
+        "metadata": {
+          "truncated": false,
+          "bytes": 673,
+          "structure": "json",
+          "regex_entities": {
+            "emails": [],
+            "urls": [],
+            "ip_addresses": [],
+            "phone_numbers": [
+              "2020-06-12",
+              "2020-06-14",
+              "2020-07-05",
+              "2020-07-22",
+              "2020-07-23"
+            ],
+            "sha256": []
+          },
+          "regex_counts": {
+            "emails": 0,
+            "urls": 0,
+            "ip_addresses": 0,
+            "phone_numbers": 5,
+            "sha256": 0
+          },
+          "ner": {
+            "entities": {},
+            "error": "No module named 'spacy'",
+            "model": null
+          },
+          "records": {
+            "structure": "json",
+            "chat_records": 0,
+            "senders": [],
+            "timeline_events": 5,
+            "lines": 28
+          }
+        },
+        "derived_files": [
+          {
+            "name": "cybersleuth-summary.json",
+            "path": "C:\\Users\\Nona\\Desktop\\cybersleuth-ai-local\\backend\\datasets\\india_cases\\IN-FINANCIAL-005\\analysis\\artifacts\\cybersleuth\\cybersleuth-summary.json",
+            "kind": "summary"
+          }
+        ]
+      },
+      "finding_count": 3
+    },
+    {
+      "evidence_id": "IN-FINANCIAL-005-E008",
+      "filename": "investigator_notes.txt",
+      "relative_path": "evidence/investigator_notes.txt",
+      "module": "cybersleuth",
+      "ran_at": "2026-12-21T09:00:17.786311+00:00",
+      "status": "completed",
+      "module_result": {
+        "module": "cybersleuth",
+        "status": "completed",
+        "reason": null,
+        "summary": "investigator_notes.txt: structure=csv, 4 timeline events, 0 regex entities, 0 NER examples.",
+        "confidence_score": null,
+        "filename": "investigator_notes.txt",
+        "sha256": "0d8fb854c6a9351e86d6c187722a3f6fac7b05cfeef78ac1b723f4356e38f2c6",
+        "mime": "text/plain",
+        "dimensions": null,
+        "findings": [
+          {
+            "label": "NER unavailable",
+            "detail": "Named-entity recognition did not run: No module named 'spacy'. Regex extraction is unaffected.",
+            "method": "measured",
+            "severity": "warning",
+            "value": {
+              "error": "No module named 'spacy'"
+            }
+          },
+          {
+            "label": "Artefact structure",
+            "detail": "Detected structure: csv. 4 structured record(s), 4 timeline event(s), 0 distinct sender(s), 10 line(s).",
+            "method": "measured",
+            "severity": "info",
+            "value": {
+              "structure": "csv",
+              "chat_records": 4,
+              "senders": [],
+              "timeline_events": 4,
+              "lines": 10
+            }
+          }
+        ],
+        "timeline": [
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "investigator_notes.txt (csv)",
+            "details": "unknown sender: # SYNTHETIC EDUCATIONAL EVIDENCE — NOT ORIGINAL CASE EXHIBIT=INVESTIGATOR NOTES",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "investigator_notes.txt (csv)",
+            "details": "unknown sender: # SYNTHETIC EDUCATIONAL EVIDENCE — NOT ORIGINAL CASE EXHIBIT=Public record: the 2020 Kerala gold smuggling case is widely documented; legal proceedings and alle…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "investigator_notes.txt (csv)",
+            "details": "unknown sender: # SYNTHETIC EDUCATIONAL EVIDENCE — NOT ORIGINAL CASE EXHIBIT=IMPORTANT: allegations and proceedings are not convictions. Nothing in this pack should be presente…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "investigator_notes.txt (csv)",
+            "details": "unknown sender: # SYNTHETIC EDUCATIONAL EVIDENCE — NOT ORIGINAL CASE EXHIBIT=Analytical tasks: match payments to invoice narratives (FIN-001/002/003); None=[' flag FIN-004 (no …",
+            "confidence": null
+          }
+        ],
+        "metadata": {
+          "truncated": false,
+          "bytes": 599,
+          "structure": "csv",
+          "regex_entities": {
+            "emails": [],
+            "urls": [],
+            "ip_addresses": [],
+            "phone_numbers": [],
+            "sha256": []
+          },
+          "regex_counts": {
+            "emails": 0,
+            "urls": 0,
+            "ip_addresses": 0,
+            "phone_numbers": 0,
+            "sha256": 0
+          },
+          "ner": {
+            "entities": {},
+            "error": "No module named 'spacy'",
+            "model": null
+          },
+          "records": {
+            "structure": "csv",
+            "chat_records": 4,
+            "senders": [],
+            "timeline_events": 4,
+            "lines": 10
+          }
+        },
+        "derived_files": [
+          {
+            "name": "cybersleuth-summary.json",
+            "path": "C:\\Users\\Nona\\Desktop\\cybersleuth-ai-local\\backend\\datasets\\india_cases\\IN-FINANCIAL-005\\analysis\\artifacts\\cybersleuth\\cybersleuth-summary.json",
+            "kind": "summary"
+          }
+        ]
+      },
+      "finding_count": 2
+    }
+  ],
+  "run_count": 7,
+  "status_counts": {
+    "completed": 7
+  },
+  "correlation": {
+    "timeline": [
+      {
+        "timestamp": "2020-06-12T00:00:00+00:00",
+        "label": "Timestamped record",
+        "source": "case_timeline.json",
+        "module": "cybersleuth",
+        "details": "\"ts\": \"2020-06-12\",",
+        "evidence_id": "IN-FINANCIAL-005-E007",
+        "entities": [
+          "sha256:4ab6c6cc6a563f9eea26d9345a9ad387d09c8b8288c2a15cd7194e0be80589b6"
+        ]
+      },
+      {
+        "timestamp": "2020-06-14T00:00:00+00:00",
+        "label": "Timestamped record",
+        "source": "case_timeline.json",
+        "module": "cybersleuth",
+        "details": "\"ts\": \"2020-06-14\",",
+        "evidence_id": "IN-FINANCIAL-005-E007",
+        "entities": [
+          "sha256:4ab6c6cc6a563f9eea26d9345a9ad387d09c8b8288c2a15cd7194e0be80589b6"
+        ]
+      },
+      {
+        "timestamp": "2020-06-14T10:12:00+05:30",
+        "label": "Message from unknown sender",
+        "source": "financial_transactions.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: txn_id=FIN-001; timestamp=2020-06-14T10:12:00+05:30; from_acct=SYNTH-CUR-A; to_acct=SYNTH-FIRM-A; amount_inr=3400000; channel=RTGS; narrative=matches INV-S-1001",
+        "evidence_id": "IN-FINANCIAL-005-E004",
+        "entities": [
+          "sha256:98f182be1992525619376ab1b7cf621178b3ddb5260b2112813cd6e9fc004397"
+        ]
+      },
+      {
+        "timestamp": "2020-06-30T15:40:00+05:30",
+        "label": "Message from unknown sender",
+        "source": "financial_transactions.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: txn_id=FIN-002; timestamp=2020-06-30T15:40:00+05:30; from_acct=SYNTH-CUR-B; to_acct=SYNTH-FIRM-B; amount_inr=2750000; channel=NEFT; narrative=matches INV-S-1002",
+        "evidence_id": "IN-FINANCIAL-005-E004",
+        "entities": [
+          "sha256:98f182be1992525619376ab1b7cf621178b3ddb5260b2112813cd6e9fc004397"
+        ]
+      },
+      {
+        "timestamp": "2020-07-05T00:00:00+00:00",
+        "label": "Message from unknown sender",
+        "source": "customs_seizure_register.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: seizure_no=SEZ-001; date=2020-07-05; item_desc=Gold bars (synthetic); qty_kg=22.0; declared_value_inr=9200000; location_code=TRV-PORT-01; synthetic_officer=SYNT…",
+        "evidence_id": "IN-FINANCIAL-005-E001",
+        "entities": [
+          "sha256:8d5a0db74f564d3cbadc2be479746672d6c5008119952d6a9bd1963514a89b77"
+        ]
+      },
+      {
+        "timestamp": "2020-07-05T00:00:00+00:00",
+        "label": "Message from unknown sender",
+        "source": "customs_seizure_register.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: seizure_no=SEZ-002; date=2020-07-05; item_desc=Gold ornaments (synthetic); qty_kg=4.5; declared_value_inr=2100000; location_code=TRV-AIR-02; synthetic_officer=S…",
+        "evidence_id": "IN-FINANCIAL-005-E001",
+        "entities": [
+          "sha256:8d5a0db74f564d3cbadc2be479746672d6c5008119952d6a9bd1963514a89b77"
+        ]
+      },
+      {
+        "timestamp": "2020-07-05T00:00:00+00:00",
+        "label": "Timestamped record",
+        "source": "case_timeline.json",
+        "module": "cybersleuth",
+        "details": "\"ts\": \"2020-07-05\",",
+        "evidence_id": "IN-FINANCIAL-005-E007",
+        "entities": [
+          "sha256:4ab6c6cc6a563f9eea26d9345a9ad387d09c8b8288c2a15cd7194e0be80589b6"
+        ]
+      },
+      {
+        "timestamp": "2020-07-22T00:00:00+00:00",
+        "label": "Timestamped record",
+        "source": "case_timeline.json",
+        "module": "cybersleuth",
+        "details": "\"ts\": \"2020-07-22\",",
+        "evidence_id": "IN-FINANCIAL-005-E007",
+        "entities": [
+          "sha256:4ab6c6cc6a563f9eea26d9345a9ad387d09c8b8288c2a15cd7194e0be80589b6"
+        ]
+      },
+      {
+        "timestamp": "2020-07-22T09:05:00+05:30",
+        "label": "Message from unknown sender",
+        "source": "financial_transactions.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: txn_id=FIN-003; timestamp=2020-07-22T09:05:00+05:30; from_acct=SYNTH-CUR-A; to_acct=SYNTH-FIRM-A; amount_inr=3900000; channel=RTGS; narrative=matches INV-S-1003",
+        "evidence_id": "IN-FINANCIAL-005-E004",
+        "entities": [
+          "sha256:98f182be1992525619376ab1b7cf621178b3ddb5260b2112813cd6e9fc004397"
+        ]
+      },
+      {
+        "timestamp": "2020-07-23T00:00:00+00:00",
+        "label": "Timestamped record",
+        "source": "case_timeline.json",
+        "module": "cybersleuth",
+        "details": "\"ts\": \"2020-07-23\",",
+        "evidence_id": "IN-FINANCIAL-005-E007",
+        "entities": [
+          "sha256:4ab6c6cc6a563f9eea26d9345a9ad387d09c8b8288c2a15cd7194e0be80589b6"
+        ]
+      },
+      {
+        "timestamp": "2020-07-23T11:20:00+05:30",
+        "label": "Message from unknown sender",
+        "source": "financial_transactions.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: txn_id=FIN-004; timestamp=2020-07-23T11:20:00+05:30; from_acct=SYNTH-FIRM-A; to_acct=SYNTH-INDIV-09; amount_inr=900000; channel=IMPS; narrative=no invoice link",
+        "evidence_id": "IN-FINANCIAL-005-E004",
+        "entities": [
+          "sha256:98f182be1992525619376ab1b7cf621178b3ddb5260b2112813cd6e9fc004397"
+        ]
+      },
+      {
+        "timestamp": "2020-08-19T00:00:00+00:00",
+        "label": "Message from unknown sender",
+        "source": "customs_seizure_register.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: seizure_no=SEZ-003; date=2020-08-19; item_desc=Gold bars (synthetic); qty_kg=11.2; declared_value_inr=4700000; location_code=TRV-PORT-01; synthetic_officer=SYNT…",
+        "evidence_id": "IN-FINANCIAL-005-E001",
+        "entities": [
+          "sha256:8d5a0db74f564d3cbadc2be479746672d6c5008119952d6a9bd1963514a89b77"
+        ]
+      }
+    ],
+    "undated_events": 45,
+    "connections": [],
+    "graph": {
+      "nodes": [
+        {
+          "id": "IN-FINANCIAL-005-E001",
+          "type": "evidence",
+          "label": "customs_seizure_register.csv",
+          "count": 1,
+          "module": null
+        },
+        {
+          "id": "IN-FINANCIAL-005-E002",
+          "type": "evidence",
+          "label": "invoice_records.csv",
+          "count": 1,
+          "module": null
+        },
+        {
+          "id": "IN-FINANCIAL-005-E003",
+          "type": "evidence",
+          "label": "cargo_manifest.pdf",
+          "count": 1,
+          "module": null
+        },
+        {
+          "id": "IN-FINANCIAL-005-E004",
+          "type": "evidence",
+          "label": "financial_transactions.csv",
+          "count": 1,
+          "module": null
+        },
+        {
+          "id": "IN-FINANCIAL-005-E005",
+          "type": "evidence",
+          "label": "communication_sample.eml",
+          "count": 1,
+          "module": null
+        },
+        {
+          "id": "IN-FINANCIAL-005-E006",
+          "type": "evidence",
+          "label": "extracted_entities.json",
+          "count": 1,
+          "module": null
+        },
+        {
+          "id": "IN-FINANCIAL-005-E007",
+          "type": "evidence",
+          "label": "case_timeline.json",
+          "count": 1,
+          "module": null
+        },
+        {
+          "id": "IN-FINANCIAL-005-E008",
+          "type": "evidence",
+          "label": "investigator_notes.txt",
+          "count": 1,
+          "module": null
+        },
+        {
+          "id": "event:customs_seizure_register.csv (csv):Message from unknown sender",
+          "type": "event",
+          "label": "Message from unknown sender",
+          "count": 4,
+          "module": "cybersleuth"
+        },
+        {
+          "id": "event:cybersleuth:Phone numbers found",
+          "type": "event",
+          "label": "Phone numbers found",
+          "count": 5,
+          "module": "cybersleuth"
+        },
+        {
+          "id": "event:cybersleuth:NER unavailable",
+          "type": "event",
+          "label": "NER unavailable",
+          "count": 7,
+          "module": "cybersleuth"
+        },
+        {
+          "id": "event:cybersleuth:Artefact structure",
+          "type": "event",
+          "label": "Artefact structure",
+          "count": 7,
+          "module": "cybersleuth"
+        },
+        {
+          "id": "event:invoice_records.csv (csv):Message from unknown sender",
+          "type": "event",
+          "label": "Message from unknown sender",
+          "count": 4,
+          "module": "cybersleuth"
+        },
+        {
+          "id": "event:financial_transactions.csv (csv):Message from unknown sender",
+          "type": "event",
+          "label": "Message from unknown sender",
+          "count": 5,
+          "module": "cybersleuth"
+        },
+        {
+          "id": "event:communication_sample.eml (csv):Message from unknown sender",
+          "type": "event",
+          "label": "Message from unknown sender",
+          "count": 13,
+          "module": "cybersleuth"
+        },
+        {
+          "id": "event:cybersleuth:Emails found",
+          "type": "event",
+          "label": "Emails found",
+          "count": 1,
+          "module": "cybersleuth"
+        },
+        {
+          "id": "event:cybersleuth:Ip addresses found",
+          "type": "event",
+          "label": "Ip addresses found",
+          "count": 1,
+          "module": "cybersleuth"
+        },
+        {
+          "id": "event:cybersleuth:No timestamps detected",
+          "type": "event",
+          "label": "No timestamps detected",
+          "count": 1,
+          "module": "cybersleuth"
+        },
+        {
+          "id": "event:case_timeline.json:Timestamped record",
+          "type": "event",
+          "label": "Timestamped record",
+          "count": 5,
+          "module": "cybersleuth"
+        },
+        {
+          "id": "event:investigator_notes.txt (csv):Message from unknown sender",
+          "type": "event",
+          "label": "Message from unknown sender",
+          "count": 4,
+          "module": "cybersleuth"
+        }
+      ],
+      "edges": []
+    },
+    "totalConnections": 0,
+    "total_events": 57,
+    "explanation": null
+  }
+}
