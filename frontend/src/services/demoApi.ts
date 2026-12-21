@@ -327,13 +327,21 @@ export const evidenceAPI = {
   upload: async (file: File, investigationId: string): Promise<any> => {
     await delay(200)
     const id = 'runtime-' + Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2)
+    // Real SHA-256 of the uploaded bytes (never a placeholder).
+    let sha256 = ''
+    try {
+      const digest = await crypto.subtle.digest('SHA-256', await file.arrayBuffer())
+      sha256 = Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, '0')).join('')
+    } catch {
+      sha256 = ''
+    }
     const item = {
       id,
       investigation_id: investigationId,
       original_filename: file.name,
       file_size: file.size,
       mime_type: file.type || 'application/octet-stream',
-      sha256_hash: 'demo-' + Math.random().toString(36).slice(2).repeat(2),
+      sha256_hash: sha256,
       storage_path: 'demo/' + file.name,
       status: 'uploaded',
       uploaded_by: INVESTIGATOR_ID,

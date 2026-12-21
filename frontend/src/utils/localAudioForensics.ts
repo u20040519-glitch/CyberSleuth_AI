@@ -20,6 +20,7 @@ export interface AudioFinding {
 export interface AudioScanResult {
   status: 'completed'
   engine: 'local-audio'
+  sha256?: string
   summary: string
   findings: AudioFinding[]
   limitations: string[]
@@ -248,6 +249,7 @@ export async function analyzeAudioBytes(bytes: Uint8Array, filename: string): Pr
     return {
       status: 'completed',
       engine: 'local-audio',
+      sha256,
       summary: `Audio container identified: ${container.kind} (${container.detail}), ${(bytes.length / 1024).toFixed(1)} KiB - not decoded locally.`,
       findings: [
         {
@@ -343,6 +345,7 @@ export async function analyzeAudioBytes(bytes: Uint8Array, filename: string): Pr
   return {
     status: 'completed',
     engine: 'local-audio',
+    sha256,
     summary: `Audio analysis: ${info.duration}s, ${info.sampleRate} Hz, RMS ${info.rmsDbfs} dBFS, ${info.silenceSegments.length} silence gap(s), ${info.jumpCount} level jump(s).`,
     findings,
     limitations: [

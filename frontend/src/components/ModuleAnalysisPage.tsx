@@ -16,10 +16,7 @@ import { LoadingSpinner } from '@/ui/LoadingSpinner'
 import { Link } from 'react-router-dom'
 import { FileScan, ShieldAlert, Info, AlertCircle, ExternalLink, ChevronDown } from 'lucide-react'
 import { investigationsAPI, evidenceAPI, analysisAPI } from '@/services/api'
-import { analyzeTextLocally, isTextLike } from '@/utils/localTextForensics'
-import { analyzeAudioLocally } from '@/utils/localAudioForensics'
-import { analyzeImageLocally } from '@/utils/localImageForensics'
-import { analyzeApkLocally, isApkLike } from '@/utils/localApkForensics'
+import { runLocalEngine } from '@/utils/localEngine'
 import { truncateHash } from '@/utils/format'
 
 export type ModuleKey = 'deeptrace' | 'spytrace' | 'voiceproof' | 'cybersleuth'
@@ -61,6 +58,13 @@ function confidenceText(value: any): string {
   return `${(n * 100).toFixed(1)}%`
 }
 
+function formatBytesLocal(bytes: number): string {
+  if (!Number.isFinite(bytes)) return '-'
+  if (bytes < 1024) return `${bytes} B`
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`
+  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`
+}
+
 export function ModuleAnalysisPage({
   module,
   title,
@@ -84,6 +88,7 @@ export function ModuleAnalysisPage({
   const [analyzing, setAnalyzing] = useState(false)
   const [result, setResult] = useState<any | null>(null)
   const [analysisError, setAnalysisError] = useState<string | null>(null)
+  const [resultTab, setResultTab] = useState<string>('findings')
 
   useEffect(() => {
     investigationsAPI
@@ -142,18 +147,9 @@ export function ModuleAnalysisPage({
       const mime = String(ev.mime_type || blob.type || '')
       const name = String(ev.original_filename || 'evidence')
       const file = new File([blob], name, { type: mime })
-      const bytes = new Uint8Array(await blob.arrayBuffer())
-      let local: any = null
-      if (isApkLike(mime, name, bytes)) {
-        local = await analyzeApkLocally(file)
-      } else if (mime.startsWith('audio/') || /\.(wav|mp3|flac|m4a|ogg|aiff)$/i.test(name)) {
-        local = await analyzeAudioLocally(file)
-      } else if (isTextLike(mime, name)) {
-        local = await analyzeTextLocally(file)
-      } else if (mime.startsWith('image/')) {
-        local = await analyzeImageLocally(file)
-      }
-      if (!local) return null
+      const outcome = await runLocalEngine(file)
+      if (!outcome) return null
+      const local = outcome.result
       return {
         status: 'completed',
         summary: `${local.summary ?? 'Local analysis complete.'} (local browser analysis - ${note})`,
@@ -239,6 +235,31 @@ export function ModuleAnalysisPage({
   const resultData = result ?? null
   const findings: any[] = Array.isArray(resultData?.findings) ? resultData.findings : []
   const timeline: any[] = Array.isArray(resultData?.timeline) ? resultData.timeline : []
+  const limitations: string[] = Array.isArray(resultData?.limitations) ? resultData.limitations : []
+  const localScan = resultData?.local_scan ?? null
+  const metadataEntries: [string, any][] = Object.entries(resultData?.metadata || {})
+  const localMetadataEntries: [string, any][] = Object.entries(localScan?.metadata || {})
+  const severityCounts = findings.reduce<Record<string, number>>((acc, finding) => {
+    const key = String(finding?.severity || 'info').toLowerCase()
+    acc[key] = (acc[key] || 0) + 1
+    return acc
+  }, {})
+
+  // A hash that is all zeros or demo-prefixed is a placeholder, not a hash.
+  const hashDisplay = (value: any): string => {
+    const text = String(value || '')
+    if (!text || /^0{32,}$/.test(text) || text.startsWith('demo-')) return 'not recorded in this demo record'
+    return text
+  }
+
+  const resultTabs: { key: string; label: string; count?: number }[] = [
+    { key: 'findings', label: 'Findings', count: findings.length },
+    { key: 'measurements', label: 'Measurements', count: metadataEntries.length },
+    { key: 'local', label: 'Local engine', count: localMetadataEntries.length },
+    { key: 'timeline', label: 'Timeline', count: timeline.length },
+    { key: 'limitations', label: 'Limitations', count: limitations.length },
+    { key: 'raw', label: 'Raw JSON' },
+  ]
 
   return (
     <div className="space-y-6">
@@ -393,31 +414,68 @@ export function ModuleAnalysisPage({
                   </div>
                 )}
 
+                {/* Evidence facts + confidence */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="bg-secondary border border-border rounded-xl p-4">
                     <p className="text-xs text-text-secondary/60 mb-2">Evidence</p>
-                    <p className="text-sm text-text-main truncate">{resultData?.filename ?? 'Unknown'}</p>
+                    <p className="text-sm text-text-main truncate">{resultData?.filename ?? selectedEvidence?.original_filename ?? 'Unknown'}</p>
                     <p className="text-[10px] text-text-secondary/60 font-mono break-all mt-1">
-                      SHA-256: {resultData?.sha256 ?? 'not reported'}
+                      SHA-256: {hashDisplay(resultData?.sha256)}
                     </p>
                     <p className="text-xs text-text-secondary/60 mt-1">
-                      {resultData?.dimensions ? `${resultData.dimensions} • ` : ''}{resultData?.mime}
+                      {resultData?.dimensions ? `${resultData.dimensions} • ` : ''}
+                      {resultData?.mime || selectedEvidence?.mime_type || 'unknown type'}
+                      {selectedEvidence?.file_size ? ` • ${formatBytesLocal(selectedEvidence.file_size)}` : ''}
                     </p>
+                    {selectedEvidence && (
+                      <p className="text-[10px] text-text-secondary/50 mt-1">
+                        uploaded {selectedEvidence.uploaded_at ? new Date(selectedEvidence.uploaded_at).toLocaleString() : 'unknown time'} by {selectedEvidence.uploaded_by_name || selectedEvidence.uploaded_by || 'unknown'}
+                      </p>
+                    )}
                   </div>
                   <div className="bg-secondary border border-border rounded-xl p-4">
                     <p className="text-xs text-text-secondary/60 mb-2">Confidence</p>
                     <p className="text-sm text-text-main">{confidenceText(resultData?.confidence_score)}</p>
-                    <p className="text-xs text-text-secondary/60 mt-2">
-                      {findings.length} finding(s) · {timeline.length} timeline event(s)
-                    </p>
+                    <div className="mt-2 flex flex-wrap gap-1.5 text-[10px]">
+                      <span className="rounded-full border border-border px-2 py-0.5 text-text-secondary">
+                        {findings.length} finding(s)
+                      </span>
+                      <span className="rounded-full border border-border px-2 py-0.5 text-text-secondary">
+                        {timeline.length} timeline event(s)
+                      </span>
+                      <span className="rounded-full border border-border px-2 py-0.5 text-text-secondary">
+                        {localScan ? 'stored result + local engine' : 'stored result'}
+                      </span>
+                      {Object.entries(severityCounts).map(([severity, count]) => (
+                        <span key={severity} className={`rounded-full border px-2 py-0.5 ${severity === 'danger' || severity === 'warning' ? 'border-warning/50 text-warning' : 'border-border text-text-secondary'}`}>
+                          {severity} ×{count}
+                        </span>
+                      ))}
+                    </div>
                   </div>
                 </div>
 
-                {/* Findings */}
-                {findings.length > 0 && (
-                  <div>
-                    <h3 className="text-sm font-semibold text-text-main mb-2">Findings</h3>
-                    <div className="space-y-2 max-h-96 overflow-y-auto pr-1">
+                {/* Section tabs */}
+                <div className="flex flex-wrap gap-1 border-b border-border/60 pb-2">
+                  {resultTabs.map((tab) => (
+                    <button
+                      key={tab.key}
+                      onClick={() => setResultTab(tab.key)}
+                      className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-colors ${
+                        resultTab === tab.key
+                          ? 'bg-primary-cyan/15 text-primary-cyan'
+                          : 'text-text-secondary hover:bg-secondary hover:text-text-main'
+                      }`}
+                    >
+                      {tab.label}
+                      {typeof tab.count === 'number' && <span className="ml-1 text-[10px] opacity-60">({tab.count})</span>}
+                    </button>
+                  ))}
+                </div>
+
+                {resultTab === 'findings' && (
+                  findings.length > 0 ? (
+                    <div className="space-y-2">
                       {findings.map((finding, i) => (
                         <div key={i} className="p-3 rounded-lg bg-secondary border border-border">
                           <div className="flex items-start justify-between gap-3">
@@ -440,49 +498,114 @@ export function ModuleAnalysisPage({
                         </div>
                       ))}
                     </div>
-                  </div>
+                  ) : (
+                    <p className="text-xs text-text-secondary/60">No findings were returned for this evidence.</p>
+                  )
                 )}
 
-                {/* Timeline */}
-                {timeline.length > 0 && (
-                  <div>
-                    <h3 className="text-sm font-semibold text-text-main mb-2">Timeline Events</h3>
-                    <div className="space-y-2 max-h-48 overflow-y-auto pr-1">
-                      {timeline.slice(0, 30).map((event, i) => (
+                {resultTab === 'measurements' && (
+                  metadataEntries.length > 0 ? (
+                    <div className="overflow-x-auto rounded-lg border border-border">
+                      <table className="w-full text-left text-xs">
+                        <thead className="bg-secondary text-text-secondary/70">
+                          <tr><th className="px-3 py-2 font-medium">Key</th><th className="px-3 py-2 font-medium">Value</th></tr>
+                        </thead>
+                        <tbody>
+                          {metadataEntries.map(([key, value]) => (
+                            <tr key={key} className="border-t border-border/60">
+                              <td className="px-3 py-1.5 font-mono text-primary-blue/80">{key}</td>
+                              <td className="px-3 py-1.5 break-all text-text-secondary">
+                                {typeof value === 'object' ? JSON.stringify(value).slice(0, 300) : String(value).slice(0, 300)}
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  ) : (
+                    <p className="text-xs text-text-secondary/60">This result carries no structured metadata.</p>
+                  )
+                )}
+
+                {resultTab === 'local' && (
+                  localScan ? (
+                    <div className="space-y-3">
+                      <p className="text-xs text-text-secondary">
+                        Browser-side engine output computed from the actual file bytes
+                        {localScan.engine ? ` (engine: ${localScan.engine})` : ''}. It is merged with the stored result above.
+                      </p>
+                      {localMetadataEntries.length > 0 && (
+                        <div className="overflow-x-auto rounded-lg border border-border">
+                          <table className="w-full text-left text-xs">
+                            <thead className="bg-secondary text-text-secondary/70">
+                              <tr><th className="px-3 py-2 font-medium">Measurement</th><th className="px-3 py-2 font-medium">Value</th></tr>
+                            </thead>
+                            <tbody>
+                              {localMetadataEntries.map(([key, value]) => (
+                                <tr key={key} className="border-t border-border/60">
+                                  <td className="px-3 py-1.5 font-mono text-primary-blue/80">{key}</td>
+                                  <td className="px-3 py-1.5 break-all text-text-secondary">{String(value).slice(0, 300)}</td>
+                                </tr>
+                              ))}
+                            </tbody>
+                          </table>
+                        </div>
+                      )}
+                      <details className="rounded-lg bg-secondary border border-border">
+                        <summary className="flex items-center gap-2 p-3 cursor-pointer text-xs font-semibold text-text-secondary/70 hover:text-text-main">
+                          <ChevronDown size={14} /> Full local scan object (JSON)
+                        </summary>
+                        <pre className="text-[10px] font-mono text-text-secondary overflow-x-auto p-3 pt-0 max-h-64">
+                          {JSON.stringify(localScan, null, 2)}
+                        </pre>
+                      </details>
+                    </div>
+                  ) : (
+                    <p className="text-xs text-text-secondary/60">
+                      No local engine ran for this file type. Supported: images, WAV audio, text-like files and APK packages.
+                    </p>
+                  )
+                )}
+
+                {resultTab === 'timeline' && (
+                  timeline.length > 0 ? (
+                    <div className="space-y-2">
+                      {timeline.slice(0, 60).map((event, i) => (
                         <div key={i} className="flex items-center gap-3 p-2.5 rounded-lg bg-secondary border border-border">
-                          <span className="text-[10px] font-mono text-primary-blue w-36 shrink-0">
+                          <span className="text-[10px] font-mono text-primary-blue w-40 shrink-0">
                             {event.timestamp ? new Date(event.timestamp).toLocaleString() : 'undated'}
                           </span>
-                          <p className="text-xs text-text-main flex-1 truncate">{event.label}</p>
+                          <p className="text-xs text-text-main flex-1">{event.label || event.event || 'event'}</p>
                         </div>
                       ))}
                     </div>
-                  </div>
+                  ) : (
+                    <p className="text-xs text-text-secondary/60">No timeline events were extracted from this evidence.</p>
+                  )
                 )}
 
-                {/* Limitations */}
-                {Array.isArray(resultData?.limitations) && resultData.limitations.length > 0 && (
-                  <div>
-                    <h3 className="text-sm font-semibold text-text-main mb-2">Limitations</h3>
+                {resultTab === 'limitations' && (
+                  limitations.length > 0 ? (
                     <ul className="space-y-1.5">
-                      {resultData.limitations.map((item: string, i: number) => (
+                      {limitations.map((item, i) => (
                         <li key={i} className="flex items-start gap-2 text-xs text-text-secondary">
                           <Info size={12} className="text-warning mt-0.5 shrink-0" />
                           <span>{item}</span>
                         </li>
                       ))}
                     </ul>
-                  </div>
+                  ) : (
+                    <p className="text-xs text-text-secondary/60">No limitations were recorded for this result.</p>
+                  )
                 )}
 
-                {/* Raw metadata */}
-                {resultData?.metadata && Object.keys(resultData.metadata).length > 0 && (
-                  <details className="rounded-lg bg-secondary border border-border">
+                {resultTab === 'raw' && (
+                  <details open className="rounded-lg bg-secondary border border-border">
                     <summary className="flex items-center gap-2 p-3 cursor-pointer text-xs font-semibold text-text-secondary/70 hover:text-text-main">
-                      <ChevronDown size={14} /> Raw module metadata (JSON)
+                      <ChevronDown size={14} /> Full result object (JSON)
                     </summary>
-                    <pre className="text-[10px] font-mono text-text-secondary overflow-x-auto p-3 pt-0 max-h-64">
-                      {JSON.stringify(resultData.metadata, null, 2)}
+                    <pre className="text-[10px] font-mono text-text-secondary overflow-x-auto p-3 pt-0 max-h-96">
+                      {JSON.stringify((() => { const view = { ...resultData }; delete view._record; delete view.local_scan; return view })(), null, 2)}
                     </pre>
                   </details>
                 )}

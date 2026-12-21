@@ -212,6 +212,44 @@ try {
     pass = false
   }
 
+  // 4. open the LAST report (a library case with real training-dataset files)
+  //    and verify the local engine pass adds analysis content.
+  const lastBefore = errors.length
+  await evaluate(`(() => {
+    const close = Array.from(document.querySelectorAll('[role="dialog"] button')).find(b => /close/i.test(b.textContent))
+    if (close) close.click()
+    return true
+  })()`)
+  await wait(1200)
+  const viewCount = await evaluate(`(() => {
+    const btns = Array.from(document.querySelectorAll('button')).filter(b => b.textContent.trim() === 'View')
+    if (btns.length) btns[btns.length - 1].click()
+    return btns.length
+  })()`)
+  await wait(10000)
+  const lastPreview = await evaluate(`(() => {
+    const dialog = document.querySelector('[role="dialog"]')
+    if (!dialog) return { open: false }
+    const text = dialog.innerText || ''
+    return {
+      open: true,
+      naCount: (text.match(/not available|not analysed/gi) || []).length,
+      localModules: (text.match(/\\(local\\)/g) || []).length,
+      completedLine: (text.match(/(\\d+) completed analysis result\\(s\\)/) || [])[1] || null,
+      hasTimeline: /merged from module analyses/.test(text),
+      length: text.length,
+    }
+  })()`)
+  console.log('last report preview:', JSON.stringify(lastPreview), 'viewButtons:', viewCount)
+  if (!lastPreview.open || !lastPreview.localModules || lastPreview.localModules < 1) {
+    console.log('last report did not include local engine analyses')
+    pass = false
+  }
+  if (errors.length > lastBefore) {
+    console.log('last preview exceptions:', errors.slice(lastBefore))
+    pass = false
+  }
+
   console.log(pass ? '\nPASS - /reports rendered, preview opened, PDF downloaded.' : '\nFAIL - see above.')
   await cleanup()
   process.exit(pass ? 0 : 1)

@@ -157,14 +157,18 @@ try {
           return !running && /findings/i.test(text)
         })()`)
       }
+      // The result view is tabbed: open the Findings tab, then read its panel.
+      await evaluate(`(() => {
+        const tab = Array.from(document.querySelectorAll('button')).find(b => /^findings/i.test(b.textContent.trim()))
+        if (tab) tab.click()
+        return !!tab
+      })()`)
+      await wait(600)
       const findings = await evaluate(`(() => {
-        const h = Array.from(document.querySelectorAll('h3')).find(x => /^findings/i.test(x.textContent.trim()))
-        if (!h) return []
-        const list = h.parentElement.querySelector('.space-y-2') || h.parentElement
-        return Array.from(list.querySelectorAll(':scope > div')).map(d => {
-          const ps = Array.from(d.querySelectorAll('p')).map(p => p.textContent.trim())
-          return ps[0] + ' :: ' + (ps[1] || '')
-        })
+        const tab = Array.from(document.querySelectorAll('button')).find(b => /^findings/i.test(b.textContent.trim()))
+        const panel = tab ? tab.parentElement.nextElementSibling : null
+        if (!panel) return []
+        return (panel.innerText || '').split('\\n').map(l => l.trim()).filter(Boolean).slice(0, 40)
       })()`)
       findingsPerRun.push({ id, findings })
     }

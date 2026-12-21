@@ -35,6 +35,7 @@ import { formatBytes, formatDateTime } from '@/utils/format'
 import { useNavigate } from 'react-router-dom'
 import { useNotification } from '@/components/ApiStatus'
 import { buildPdf, downloadBlob, type PdfSection } from '@/utils/simplePdf'
+import { runLocalEngine } from '@/utils/localEngine'
 
 const NA = 'Not Available'
 
@@ -235,6 +236,35 @@ export function ReportsPage() {
           analyses = analysesRes.value.data
         }
         if (correlationRes.status === 'fulfilled') correlations = correlationRes.value?.data ?? null
+
+        // Real browser-engine pass over the case evidence (capped): the
+        // report then reflects the actual bytes, not only stored rows.
+        const localAnalyses: any[] = []
+        for (const item of evidence.slice(0, 8)) {
+          try {
+            const blob = (await evidenceAPI.download(item.id)).data as Blob
+            const file = new File([blob], item.original_filename || item.filename || 'evidence', {
+              type: item.mime_type || blob.type || '',
+            })
+            const outcome = await runLocalEngine(file)
+            if (!outcome) continue
+            localAnalyses.push({
+              id: `local-${item.id}`,
+              module: `${outcome.engine} (local)`,
+              status: 'completed',
+              evidence_id: item.id,
+              result_data: {
+                summary: outcome.result.summary,
+                findings: outcome.result.findings,
+                timeline: outcome.result.timeline || [],
+                limitations: outcome.result.limitations || [],
+              },
+            })
+          } catch {
+            // The file is not part of the demo snapshot - skip honestly.
+          }
+        }
+        analyses = [...analyses, ...localAnalyses]
       }
       return { inv, evidence, analyses, correlations }
     },

@@ -25,6 +25,7 @@ export interface TextTimelineEvent {
 export interface TextScanResult {
   status: 'completed'
   engine: 'local-text'
+  sha256?: string
   summary: string
   findings: TextFinding[]
   limitations: string[]
@@ -367,6 +368,7 @@ export async function analyzeTextLocally(file: File): Promise<TextScanResult> {
   const bytes = new Uint8Array(await file.arrayBuffer())
   const text = await file.text()
   const result = analyzeText(text, file.name)
-  result.metadata.sha256 = await sha256Hex(bytes)
+  result.sha256 = await sha256Hex(bytes)
+  result.metadata.sha256 = result.sha256
   return result
 }
