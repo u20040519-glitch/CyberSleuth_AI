@@ -1,0 +1,47 @@
+{
+  "case_id": "IN-DATA-001",
+  "banner": "EDUCATIONAL CASE SIMULATION - PUBLIC DATASET ANALYSIS + SYNTHETIC ANALYSIS OUTPUTS",
+  "synthetic_notice": "ANALYSIS OUTPUTS ARE SYNTHETIC EDUCATIONAL EVIDENCE — NOT ORIGINAL CASE EXHIBIT; the data files are public",
+  "generated_by": "scripts/build_public_dataset_cases.py",
+  "generated_at": "2026-12-22T04:03:58+00:00",
+  "hash_algorithm": "SHA-256 (computed from actual file bytes)",
+  "evidence_count": 1,
+  "evidence": [
+    {
+      "evidence_id": "IN-DATA-001-E001",
+      "case_id": "IN-DATA-001",
+      "filename": "cyber_crimes.csv",
+      "relative_path": "evidence/cyber_crimes.csv",
+      "mime_type": "text/csv",
+      "file_size": 1993,
+      "sha256": "6f7af235333fe20fddb514b9acecf282998a3679b51471397fce45ea53b10989",
+      "evidence_category": "public-dataset-file",
+      "provenance": "PUBLIC DATASET - Cyber Crime in India - State/UT Statistics (2016-2018), Kaggle user amritvirsinghx (https://www.kaggle.com/datasets/amritvirsinghx/cyber-crime-statewise). Included unmodified.",
+      "source_type": "public-dataset",
+      "source_url": "https://www.kaggle.com/datasets/amritvirsinghx/cyber-crime-statewise",
+      "is_synthetic": false,
+      "collection_timestamp": "2026-12-22T04:03:58+00:00",
+      "examiner_notes": "Original public data file, no rows altered; every analysis output is a synthetic exercise result.",
+      "compatible_analysis_modules": [
+        "cybersleuth"
+      ],
+      "expected_findings": [
+        "Text structure is parsed by the CyberSleuth engine"
+      ],
+      "chain_of_custody": [
+        {
+          "timestamp": "2026-12-22T04:03:58+00:00",
+          "action": "downloaded",
+          "handler": "PROJECT-AUTHOR",
+          "location": "kaggle.com"
+        },
+        {
+          "timestamp": "2026-12-22T04:03:58+00:00",
+          "action": "hashed-sha256",
+          "handler": "PROJECT-AUTHOR",
+          "location": "WORKSTATION"
+        }
+      ]
+    }
+  ]
+}

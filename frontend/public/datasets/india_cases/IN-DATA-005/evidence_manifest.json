@@ -1,0 +1,47 @@
+{
+  "case_id": "IN-DATA-005",
+  "banner": "EDUCATIONAL CASE SIMULATION - PUBLIC DATASET ANALYSIS + SYNTHETIC ANALYSIS OUTPUTS",
+  "synthetic_notice": "ANALYSIS OUTPUTS ARE SYNTHETIC EDUCATIONAL EVIDENCE — NOT ORIGINAL CASE EXHIBIT; the data files are public",
+  "generated_by": "scripts/build_public_dataset_cases.py",
+  "generated_at": "2026-12-22T04:03:58+00:00",
+  "hash_algorithm": "SHA-256 (computed from actual file bytes)",
+  "evidence_count": 1,
+  "evidence": [
+    {
+      "evidence_id": "IN-DATA-005-E001",
+      "case_id": "IN-DATA-005",
+      "filename": "Global_Cybersecurity_Threats_2015-2024.csv",
+      "relative_path": "evidence/Global_Cybersecurity_Threats_2015-2024.csv",
+      "mime_type": "text/csv",
+      "file_size": 251279,
+      "sha256": "6973b12d5b6c8164e445731ec81c1bd02f71054c843e5e6938780829f4f72389",
+      "evidence_category": "public-dataset-file",
+      "provenance": "PUBLIC DATASET - Global Cybersecurity Threats (2015-2024), Kaggle user atharvasoundankar (https://www.kaggle.com/datasets/atharvasoundankar/global-cybersecurity-threats-2015-2024). Included unmodified.",
+      "source_type": "public-dataset",
+      "source_url": "https://www.kaggle.com/datasets/atharvasoundankar/global-cybersecurity-threats-2015-2024",
+      "is_synthetic": false,
+      "collection_timestamp": "2026-12-22T04:03:58+00:00",
+      "examiner_notes": "Original public data file, no rows altered; every analysis output is a synthetic exercise result.",
+      "compatible_analysis_modules": [
+        "cybersleuth"
+      ],
+      "expected_findings": [
+        "Text structure is parsed by the CyberSleuth engine"
+      ],
+      "chain_of_custody": [
+        {
+          "timestamp": "2026-12-22T04:03:58+00:00",
+          "action": "downloaded",
+          "handler": "PROJECT-AUTHOR",
+          "location": "kaggle.com"
+        },
+        {
+          "timestamp": "2026-12-22T04:03:58+00:00",
+          "action": "hashed-sha256",
+          "handler": "PROJECT-AUTHOR",
+          "location": "WORKSTATION"
+        }
+      ]
+    }
+  ]
+}

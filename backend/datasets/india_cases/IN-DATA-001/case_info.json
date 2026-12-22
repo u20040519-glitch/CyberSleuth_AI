@@ -1,0 +1,29 @@
+{
+  "case_id": "IN-DATA-001",
+  "archive_slug": "cyber-crime-statewise-india",
+  "name": "Cyber Crime in India - State/UT Statistics (2016-2018)",
+  "category": "Cyber crime statistics / data analysis",
+  "location": "Public dataset (global/India)",
+  "year": 2026,
+  "banner": "EDUCATIONAL CASE SIMULATION - PUBLIC DATASET ANALYSIS + SYNTHETIC ANALYSIS OUTPUTS",
+  "synthetic_notice": "ANALYSIS OUTPUTS ARE SYNTHETIC EDUCATIONAL EVIDENCE — NOT ORIGINAL CASE EXHIBIT; the data files are public",
+  "procedural_status": "Public dataset; no criminal proceeding is attached to this pack.",
+  "public_facts": [
+    "cyber_crimes.csv: 39 data rows and 1 columns (S. No\tCategory\tState/UT\t2016\t2017\t2018\tPercentage Share of State/UT (2018)\tMid-Year Projected Population (in Lakhs) (2018)+\tRate of Total Cyber Crimes (2018)++).",
+    "cyber_crimes.csv: every row has 1-1 fields; first data row starts with 1\tState\tAndhra Pradesh\t616\t931\t1207\t4.4\t520.3\t2.3.",
+    "cyber_crimes.csv: 1993 bytes, SHA-256 6f7af235333fe20f..."
+  ],
+  "background": "Data-analysis exercise: examine a public cyber-security dataset with the CyberSleuth engine and verify its structure and hash.",
+  "objectives": [
+    "Read the dataset structure and record its real dimensions",
+    "Preserve every file with its SHA-256 value",
+    "Run the CyberSleuth engine and keep only its actual output"
+  ],
+  "data_source": {
+    "name": "Cyber Crime in India - State/UT Statistics (2016-2018)",
+    "url": "https://www.kaggle.com/datasets/amritvirsinghx/cyber-crime-statewise",
+    "platform": "Kaggle"
+  },
+  "generated_at": "2026-12-22T04:03:58+00:00",
+  "evidence_count": 1
+}

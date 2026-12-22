@@ -1,0 +1,28 @@
+{
+  "case_id": "IN-DATA-007",
+  "VERIFIED_PUBLIC_FACTS": [
+    "KDDTrain+_20Percent.txt: 25192 non-empty lines; the first record has 43 comma-separated fields.",
+    "KDDTrain+_20Percent.txt: 3822033 bytes, SHA-256 7ea86479faab5ca2..."
+  ],
+  "SYNTHETIC_TRAINING_EVIDENCE": [
+    {
+      "evidence_id": "IN-DATA-007-E001",
+      "file": "KDDTrain+_20Percent.txt",
+      "note": "Public dataset file included byte-for-byte; analysis outputs are synthetic exercise results."
+    }
+  ],
+  "SIMULATED_ANALYSIS_RESULTS": [],
+  "EXPECTED_TEST_RESULTS": [
+    {
+      "module": "cybersleuth",
+      "expectation": "The engine detects the structure of KDDTrain+_20Percent.txt and reports its records."
+    },
+    {
+      "module": "cybersleuth",
+      "expectation": "Every evidence SHA-256 in the manifest matches the file bytes."
+    }
+  ],
+  "DATA_SOURCE": {
+    "url": "https://www.kaggle.com/datasets/hassan06/nslkdd"
+  }
+}

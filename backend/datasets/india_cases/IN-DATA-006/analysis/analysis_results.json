@@ -1,0 +1,2177 @@
+{
+  "case_id": "IN-DATA-006",
+  "generated_at": "2026-12-22T04:04:35.391393+00:00",
+  "generator": "scripts/run_case_engines.py",
+  "disclaimer": "ACTUAL ENGINE OUTPUT from the existing CyberSleuth/Synora forensic modules. SYNTHETIC_TRAINING_EVIDENCE inputs; results describe only the synthetic corpus.",
+  "runs": [
+    {
+      "evidence_id": "IN-DATA-006-E001",
+      "filename": "CloudWatch_Traffic_Web_Attack.csv",
+      "relative_path": "evidence/CloudWatch_Traffic_Web_Attack.csv",
+      "module": "cybersleuth",
+      "ran_at": "2026-12-22T04:04:35.341286+00:00",
+      "status": "completed",
+      "module_result": {
+        "module": "cybersleuth",
+        "status": "completed",
+        "reason": null,
+        "summary": "CloudWatch_Traffic_Web_Attack.csv: structure=csv, 100 timeline events, 29 regex entities, 0 NER examples.",
+        "confidence_score": null,
+        "filename": "CloudWatch_Traffic_Web_Attack.csv",
+        "sha256": "96e752b997870259168bb472a3ba81e5ac0cc83a339b010ed6691db8e44dd269",
+        "mime": "text/csv",
+        "dimensions": null,
+        "findings": [
+          {
+            "label": "Ip addresses found",
+            "detail": "29 unique ip addresses in the artefact: 10.138.69.97, 136.226.64.114, 136.226.67.101, 136.226.77.103, 136.226.80.97, 147.161.131.1",
+            "method": "measured",
+            "severity": "info",
+            "value": {
+              "count": 29,
+              "examples": [
+                "10.138.69.97",
+                "136.226.64.114",
+                "136.226.67.101",
+                "136.226.77.103",
+                "136.226.80.97",
+                "147.161.131.1",
+                "147.161.161.82",
+                "155.91.45.242",
+                "165.225.209.4",
+                "165.225.212.255"
+              ]
+            }
+          },
+          {
+            "label": "NER unavailable",
+            "detail": "Named-entity recognition did not run: No module named 'spacy'. Regex extraction is unaffected.",
+            "method": "measured",
+            "severity": "warning",
+            "value": {
+              "error": "No module named 'spacy'"
+            }
+          },
+          {
+            "label": "Artefact structure",
+            "detail": "Detected structure: csv. 282 structured record(s), 100 timeline event(s), 0 distinct sender(s), 283 line(s).",
+            "method": "measured",
+            "severity": "info",
+            "value": {
+              "structure": "csv",
+              "chat_records": 282,
+              "senders": [],
+              "timeline_events": 100,
+              "lines": 283
+            }
+          }
+        ],
+        "timeline": [
+          {
+            "timestamp": "2024-04-25T23:00:00+00:00",
+            "label": "Message from unknown sender",
+            "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+            "details": "unknown sender: bytes_in=5602; bytes_out=12990; creation_time=2024-04-25T23:00:00Z; end_time=2024-04-25T23:10:00Z; src_ip=147.161.161.82; src_ip_country_code=AE; protocol=HTTPS… 147.161.161.82 10.138.69.97",
+            "confidence": null
+          },
+          {
+            "timestamp": "2024-04-25T23:00:00+00:00",
+            "label": "Message from unknown sender",
+            "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+            "details": "unknown sender: bytes_in=30912; bytes_out=18186; creation_time=2024-04-25T23:00:00Z; end_time=2024-04-25T23:10:00Z; src_ip=165.225.33.6; src_ip_country_code=US; protocol=HTTPS;… 165.225.33.6 10.138.69.97",
+            "confidence": null
+          },
+          {
+            "timestamp": "2024-04-25T23:00:00+00:00",
+            "label": "Message from unknown sender",
+            "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+            "details": "unknown sender: bytes_in=28506; bytes_out=13468; creation_time=2024-04-25T23:00:00Z; end_time=2024-04-25T23:10:00Z; src_ip=165.225.212.255; src_ip_country_code=CA; protocol=HTT… 165.225.212.255 10.138.69.97",
+            "confidence": null
+          },
+          {
+            "timestamp": "2024-04-25T23:00:00+00:00",
+            "label": "Message from unknown sender",
+            "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+            "details": "unknown sender: bytes_in=30546; bytes_out=14278; creation_time=2024-04-25T23:00:00Z; end_time=2024-04-25T23:10:00Z; src_ip=136.226.64.114; src_ip_country_code=US; protocol=HTTP… 136.226.64.114 10.138.69.97",
+            "confidence": null
+          },
+          {
+            "timestamp": "2024-04-25T23:00:00+00:00",
+            "label": "Message from unknown sender",
+            "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+            "details": "unknown sender: bytes_in=6526; bytes_out=13892; creation_time=2024-04-25T23:00:00Z; end_time=2024-04-25T23:10:00Z; src_ip=165.225.240.79; src_ip_country_code=NL; protocol=HTTPS… 165.225.240.79 10.138.69.97",
+            "confidence": null
+          },
+          {
+            "timestamp": "2024-04-25T23:00:00+00:00",
+            "label": "Message from unknown sender",
+            "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+            "details": "unknown sender: bytes_in=3906; bytes_out=3488; creation_time=2024-04-25T23:00:00Z; end_time=2024-04-25T23:10:00Z; src_ip=136.226.77.103; src_ip_country_code=CA; protocol=HTTPS;… 136.226.77.103 10.138.69.97",
+            "confidence": null
+          },
+          {
+            "timestamp": "2024-04-25T23:00:00+00:00",
+            "label": "Message from unknown sender",
+            "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+            "details": "unknown sender: bytes_in=17748; bytes_out=29208; creation_time=2024-04-25T23:00:00Z; end_time=2024-04-25T23:10:00Z; src_ip=165.225.26.101; src_ip_country_code=DE; protocol=HTTP… 165.225.26.101 10.138.69.97",
+            "confidence": null
+          },
+          {
+            "timestamp": "2024-04-25T23:00:00+00:00",
+            "label": "Message from unknown sender",
+            "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+            "details": "unknown sender: bytes_in=4767917; bytes_out=291520; creation_time=2024-04-25T23:00:00Z; end_time=2024-04-25T23:10:00Z; src_ip=155.91.45.242; src_ip_country_code=US; protocol=HT… 155.91.45.242 10.138.69.97",
+            "confidence": null
+          },
+          {
+            "timestamp": "2024-04-25T23:00:00+00:00",
+            "label": "Message from unknown sender",
+            "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+            "details": "unknown sender: bytes_in=10538; bytes_out=15514; creation_time=2024-04-25T23:00:00Z; end_time=2024-04-25T23:10:00Z; src_ip=165.225.209.4; src_ip_country_code=CA; protocol=HTTPS… 165.225.209.4 10.138.69.97",
+            "confidence": null
+          },
+          {
+            "timestamp": "2024-04-25T23:00:00+00:00",
+            "label": "Message from unknown sender",
+            "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+            "details": "unknown sender: bytes_in=9656; bytes_out=6380; creation_time=2024-04-25T23:00:00Z; end_time=2024-04-25T23:10:00Z; src_ip=147.161.131.1; src_ip_country_code=AT; protocol=HTTPS; … 147.161.131.1 10.138.69.97",
+            "confidence": null
+          },
+          {
+            "timestamp": "2024-04-25T23:10:00+00:00",
+            "label": "Message from unknown sender",
+            "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+            "details": "unknown sender: bytes_in=57208; bytes_out=32874; creation_time=2024-04-25T23:10:00Z; end_time=2024-04-25T23:20:00Z; src_ip=165.225.33.6; src_ip_country_code=US; protocol=HTTPS;… 165.225.33.6 10.138.69.97",
+            "confidence": null
+          },
+          {
+            "timestamp": "2024-04-25T23:10:00+00:00",
+            "label": "Message from unknown sender",
+            "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+            "details": "unknown sender: bytes_in=18162; bytes_out=30492; creation_time=2024-04-25T23:10:00Z; end_time=2024-04-25T23:20:00Z; src_ip=136.226.67.101; src_ip_country_code=US; protocol=HTTP… 136.226.67.101 10.138.69.97",
+            "confidence": null
+          },
+          {
+            "timestamp": "2024-04-25T23:10:00+00:00",
+            "label": "Message from unknown sender",
+            "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+            "details": "unknown sender: bytes_in=28056; bytes_out=4832; creation_time=2024-04-25T23:10:00Z; end_time=2024-04-25T23:20:00Z; src_ip=165.225.212.255; src_ip_country_code=CA; protocol=HTTP… 165.225.212.255 10.138.69.97",
+            "confidence": null
+          },
+          {
+            "timestamp": "2024-04-25T23:10:00+00:00",
+            "label": "Message from unknown sender",
+            "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+            "details": "unknown sender: bytes_in=73752; bytes_out=18924; creation_time=2024-04-25T23:10:00Z; end_time=2024-04-25T23:20:00Z; src_ip=136.226.64.114; src_ip_country_code=US; protocol=HTTP… 136.226.64.114 10.138.69.97",
+            "confidence": null
+          },
+          {
+            "timestamp": "2024-04-25T23:10:00+00:00",
+            "label": "Message from unknown sender",
+            "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+            "details": "unknown sender: bytes_in=4080; bytes_out=11282; creation_time=2024-04-25T23:10:00Z; end_time=2024-04-25T23:20:00Z; src_ip=94.188.248.74; src_ip_country_code=IL; protocol=HTTPS;… 94.188.248.74 10.138.69.97",
+            "confidence": null
+          },
+          {
+            "timestamp": "2024-04-25T23:10:00+00:00",
+            "label": "Message from unknown sender",
+            "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+            "details": "unknown sender: bytes_in=1968903; bytes_out=38773; creation_time=2024-04-25T23:10:00Z; end_time=2024-04-25T23:20:00Z; src_ip=165.225.240.79; src_ip_country_code=NL; protocol=HT… 165.225.240.79 10.138.69.97",
+            "confidence": null
+          },
+          {
+            "timestamp": "2024-04-25T23:10:00+00:00",
+            "label": "Message from unknown sender",
+            "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+            "details": "unknown sender: bytes_in=6958; bytes_out=12854; creation_time=2024-04-25T23:10:00Z; end_time=2024-04-25T23:20:00Z; src_ip=136.226.77.103; src_ip_country_code=CA; protocol=HTTPS… 136.226.77.103 10.138.69.97",
+            "confidence": null
+          },
+          {
+            "timestamp": "2024-04-25T23:10:00+00:00",
+            "label": "Message from unknown sender",
+            "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+            "details": "unknown sender: bytes_in=8310; bytes_out=6276; creation_time=2024-04-25T23:10:00Z; end_time=2024-04-25T23:20:00Z; src_ip=165.225.26.101; src_ip_country_code=DE; protocol=HTTPS;… 165.225.26.101 10.138.69.97",
+            "confidence": null
+          },
+          {
+            "timestamp": "2024-04-25T23:10:00+00:00",
+            "label": "Message from unknown sender",
+            "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+            "details": "unknown sender: bytes_in=4804723; bytes_out=291088; creation_time=2024-04-25T23:10:00Z; end_time=2024-04-25T23:20:00Z; src_ip=155.91.45.242; src_ip_country_code=US; protocol=HT… 155.91.45.242 10.138.69.97",
+            "confidence": null
+          },
+          {
+            "timestamp": "2024-04-25T23:10:00+00:00",
+            "label": "Message from unknown sender",
+            "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+            "details": "unknown sender: bytes_in=11820; bytes_out=24620; creation_time=2024-04-25T23:10:00Z; end_time=2024-04-25T23:20:00Z; src_ip=165.225.209.4; src_ip_country_code=CA; protocol=HTTPS… 165.225.209.4 10.138.69.97",
+            "confidence": null
+          },
+          {
+            "timestamp": "2024-04-25T23:10:00+00:00",
+            "label": "Message from unknown sender",
+            "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+            "details": "unknown sender: bytes_in=8206; bytes_out=6068; creation_time=2024-04-25T23:10:00Z; end_time=2024-04-25T23:20:00Z; src_ip=147.161.131.1; src_ip_country_code=AT; protocol=HTTPS; … 147.161.131.1 10.138.69.97",
+            "confidence": null
+          },
+          {
+            "timestamp": "2024-04-25T23:20:00+00:00",
+            "label": "Message from unknown sender",
+            "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+            "details": "unknown sender: bytes_in=29356; bytes_out=17408; creation_time=2024-04-25T23:20:00Z; end_time=2024-04-25T23:30:00Z; src_ip=165.225.33.6; src_ip_country_code=US; protocol=HTTPS;… 165.225.33.6 10.138.69.97",
+            "confidence": null
+          },
+          {
+            "timestamp": "2024-04-25T23:20:00+00:00",
+            "label": "Message from unknown sender",
+            "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+            "details": "unknown sender: bytes_in=26178; bytes_out=33801; creation_time=2024-04-25T23:20:00Z; end_time=2024-04-25T23:30:00Z; src_ip=136.226.67.101; src_ip_country_code=US; protocol=HTTP… 136.226.67.101 10.138.69.97",
+            "confidence": null
+          },
+          {
+            "timestamp": "2024-04-25T23:20:00+00:00",
+            "label": "Message from unknown sender",
+            "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+            "details": "unknown sender: bytes_in=29308; bytes_out=15652; creation_time=2024-04-25T23:20:00Z; end_time=2024-04-25T23:30:00Z; src_ip=165.225.213.7; src_ip_country_code=CA; protocol=HTTPS… 165.225.213.7 10.138.69.97",
+            "confidence": null
+          },
+          {
+            "timestamp": "2024-04-25T23:20:00+00:00",
+            "label": "Message from unknown sender",
+            "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+            "details": "unknown sender: bytes_in=60068; bytes_out=12628; creation_time=2024-04-25T23:20:00Z; end_time=2024-04-25T23:30:00Z; src_ip=136.226.64.114; src_ip_country_code=US; protocol=HTTP… 136.226.64.114 10.138.69.97",
+            "confidence": null
+          },
+          {
+            "timestamp": "2024-04-25T23:20:00+00:00",
+            "label": "Message from unknown sender",
+            "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+            "details": "unknown sender: bytes_in=4043; bytes_out=7629; creation_time=2024-04-25T23:20:00Z; end_time=2024-04-25T23:30:00Z; src_ip=165.225.240.79; src_ip_country_code=NL; protocol=HTTPS;… 165.225.240.79 10.138.69.97",
+            "confidence": null
+          },
+          {
+            "timestamp": "2024-04-25T23:20:00+00:00",
+            "label": "Message from unknown sender",
+            "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+            "details": "unknown sender: bytes_in=3102; bytes_out=11038; creation_time=2024-04-25T23:20:00Z; end_time=2024-04-25T23:30:00Z; src_ip=165.225.8.79; src_ip_country_code=US; protocol=HTTPS; … 165.225.8.79 10.138.69.97",
+            "confidence": null
+          },
+          {
+            "timestamp": "2024-04-25T23:20:00+00:00",
+            "label": "Message from unknown sender",
+            "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+            "details": "unknown sender: bytes_in=8310; bytes_out=6070; creation_time=2024-04-25T23:20:00Z; end_time=2024-04-25T23:30:00Z; src_ip=165.225.26.101; src_ip_country_code=DE; protocol=HTTPS;… 165.225.26.101 10.138.69.97",
+            "confidence": null
+          },
+          {
+            "timestamp": "2024-04-25T23:20:00+00:00",
+            "label": "Message from unknown sender",
+            "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+            "details": "unknown sender: bytes_in=5528; bytes_out=12010; creation_time=2024-04-25T23:20:00Z; end_time=2024-04-25T23:30:00Z; src_ip=165.225.209.4; src_ip_country_code=CA; protocol=HTTPS;… 165.225.209.4 10.138.69.97",
+            "confidence": null
+          },
+          {
+            "timestamp": "2024-04-25T23:20:00+00:00",
+            "label": "Message from unknown sender",
+            "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+            "details": "unknown sender: bytes_in=4926; bytes_out=11570; creation_time=2024-04-25T23:20:00Z; end_time=2024-04-25T23:30:00Z; src_ip=147.161.131.1; src_ip_country_code=AT; protocol=HTTPS;… 147.161.131.1 10.138.69.97",
+            "confidence": null
+          },
+          {
+            "timestamp": "2024-04-25T23:20:00+00:00",
+            "label": "Message from unknown sender",
+            "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+            "details": "unknown sender: bytes_in=7724; bytes_out=6288; creation_time=2024-04-25T23:20:00Z; end_time=2024-04-25T23:30:00Z; src_ip=136.226.80.97; src_ip_country_code=US; protocol=HTTPS; … 136.226.80.97 10.138.69.97",
+            "confidence": null
+          },
+          {
+            "timestamp": "2024-04-25T23:20:00+00:00",
+            "label": "Message from unknown sender",
+            "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+            "details": "unknown sender: bytes_in=80; bytes_out=528; creation_time=2024-04-25T23:20:00Z; end_time=2024-04-25T23:30:00Z; src_ip=192.241.230.19; src_ip_country_code=US; protocol=HTTPS; re… 192.241.230.19 10.138.69.97",
+            "confidence": null
+          },
+          {
+            "timestamp": "2024-04-25T23:30:00+00:00",
+            "label": "Message from unknown sender",
+            "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+            "details": "unknown sender: bytes_in=23048; bytes_out=24124; creation_time=2024-04-25T23:30:00Z; end_time=2024-04-25T23:40:00Z; src_ip=136.226.67.101; src_ip_country_code=US; protocol=HTTP… 136.226.67.101 10.138.69.97",
+            "confidence": null
+          },
+          {
+            "timestamp": "2024-04-25T23:30:00+00:00",
+            "label": "Message from unknown sender",
+            "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+            "details": "unknown sender: bytes_in=28444; bytes_out=13468; creation_time=2024-04-25T23:30:00Z; end_time=2024-04-25T23:40:00Z; src_ip=165.225.212.255; src_ip_country_code=CA; protocol=HTT… 165.225.212.255 10.138.69.97",
+            "confidence": null
+          },
+          {
+            "timestamp": "2024-04-25T23:30:00+00:00",
+            "label": "Message from unknown sender",
+            "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+            "details": "unknown sender: bytes_in=5824; bytes_out=11568; creation_time=2024-04-25T23:30:00Z; end_time=2024-04-25T23:40:00Z; src_ip=136.226.77.103; src_ip_country_code=CA; protocol=HTTPS… 136.226.77.103 10.138.69.97",
+            "confidence": null
+          },
+          {
+            "timestamp": "2024-04-25T23:30:00+00:00",
+            "label": "Message from unknown sender",
+            "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+            "details": "unknown sender: bytes_in=10474; bytes_out=23244; creation_time=2024-04-25T23:30:00Z; end_time=2024-04-25T23:40:00Z; src_ip=165.225.26.101; src_ip_country_code=DE; protocol=HTTP… 165.225.26.101 10.138.69.97",
+            "confidence": null
+          },
+          {
+            "timestamp": "2024-04-25T23:30:00+00:00",
+            "label": "Message from unknown sender",
+            "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+            "details": "unknown sender: bytes_in=4190330; bytes_out=283456; creation_time=2024-04-25T23:30:00Z; end_time=2024-04-25T23:40:00Z; src_ip=155.91.45.242; src_ip_country_code=US; protocol=HT… 155.91.45.242 10.138.69.97",
+            "confidence": null
+          },
+          {
+            "timestamp": "2024-04-25T23:30:00+00:00",
+            "label": "Message from unknown sender",
+            "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+            "details": "unknown sender: bytes_in=5080; bytes_out=11512; creation_time=2024-04-25T23:30:00Z; end_time=2024-04-25T23:40:00Z; src_ip=165.225.209.4; src_ip_country_code=CA; protocol=HTTPS;… 165.225.209.4 10.138.69.97",
+            "confidence": null
+          },
+          {
+            "timestamp": "2024-04-25T23:30:00+00:00",
+            "label": "Message from unknown sender",
+            "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+            "details": "unknown sender: bytes_in=4220; bytes_out=11672; creation_time=2024-04-25T23:30:00Z; end_time=2024-04-25T23:40:00Z; src_ip=136.226.80.97; src_ip_country_code=US; protocol=HTTPS;… 136.226.80.97 10.138.69.97",
+            "confidence": null
+          },
+          {
+            "timestamp": "2024-04-25T23:30:00+00:00",
+            "label": "Message from unknown sender",
+            "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+            "details": "unknown sender: bytes_in=952; bytes_out=668; creation_time=2024-04-25T23:30:00Z; end_time=2024-04-25T23:40:00Z; src_ip=192.241.230.19; src_ip_country_code=US; protocol=HTTPS; r… 192.241.230.19 10.138.69.97",
+            "confidence": null
+          },
+          {
+            "timestamp": "2024-04-25T23:40:00+00:00",
+            "label": "Message from unknown sender",
+            "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+            "details": "unknown sender: bytes_in=36745; bytes_out=28952; creation_time=2024-04-25T23:40:00Z; end_time=2024-04-25T23:50:00Z; src_ip=165.225.33.6; src_ip_country_code=US; protocol=HTTPS;… 165.225.33.6 10.138.69.97",
+            "confidence": null
+          },
+          {
+            "timestamp": "2024-04-25T23:40:00+00:00",
+            "label": "Message from unknown sender",
+            "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+            "details": "unknown sender: bytes_in=12068; bytes_out=25589; creation_time=2024-04-25T23:40:00Z; end_time=2024-04-25T23:50:00Z; src_ip=136.226.67.101; src_ip_country_code=US; protocol=HTTP… 136.226.67.101 10.138.69.97",
+            "confidence": null
+          },
+          {
+            "timestamp": "2024-04-25T23:40:00+00:00",
+            "label": "Message from unknown sender",
+            "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+            "details": "unknown sender: bytes_in=57462; bytes_out=20222; creation_time=2024-04-25T23:40:00Z; end_time=2024-04-25T23:50:00Z; src_ip=165.225.212.255; src_ip_country_code=CA; protocol=HTT… 165.225.212.255 10.138.69.97",
+            "confidence": null
+          },
+          {
+            "timestamp": "2024-04-25T23:40:00+00:00",
+            "label": "Message from unknown sender",
+            "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+            "details": "unknown sender: bytes_in=2015975; bytes_out=79990; creation_time=2024-04-25T23:40:00Z; end_time=2024-04-25T23:50:00Z; src_ip=165.225.240.79; src_ip_country_code=NL; protocol=HT… 165.225.240.79 10.138.69.97",
+            "confidence": null
+          },
+          {
+            "timestamp": "2024-04-25T23:40:00+00:00",
+            "label": "Message from unknown sender",
+            "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+            "details": "unknown sender: bytes_in=4064; bytes_out=11384; creation_time=2024-04-25T23:40:00Z; end_time=2024-04-25T23:50:00Z; src_ip=94.188.248.74; src_ip_country_code=IL; protocol=HTTPS;… 94.188.248.74 10.138.69.97",
+            "confidence": null
+          },
+          {
+            "timestamp": "2024-04-25T23:40:00+00:00",
+            "label": "Message from unknown sender",
+            "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+            "details": "unknown sender: bytes_in=33268; bytes_out=9986; creation_time=2024-04-25T23:40:00Z; end_time=2024-04-25T23:50:00Z; src_ip=136.226.77.103; src_ip_country_code=CA; protocol=HTTPS… 136.226.77.103 10.138.69.97",
+            "confidence": null
+          },
+          {
+            "timestamp": "2024-04-25T23:40:00+00:00",
+            "label": "Message from unknown sender",
+            "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+            "details": "unknown sender: bytes_in=7424; bytes_out=14656; creation_time=2024-04-25T23:40:00Z; end_time=2024-04-25T23:50:00Z; src_ip=165.225.26.101; src_ip_country_code=DE; protocol=HTTPS… 165.225.26.101 10.138.69.97",
+            "confidence": null
+          },
+          {
+            "timestamp": "2024-04-25T23:40:00+00:00",
+            "label": "Message from unknown sender",
+            "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+            "details": "unknown sender: bytes_in=4758826; bytes_out=289956; creation_time=2024-04-25T23:40:00Z; end_time=2024-04-25T23:50:00Z; src_ip=155.91.45.242; src_ip_country_code=US; protocol=HT… 155.91.45.242 10.138.69.97",
+            "confidence": null
+          },
+          {
+            "timestamp": "2024-04-25T23:40:00+00:00",
+            "label": "Message from unknown sender",
+            "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+            "details": "unknown sender: bytes_in=17736; bytes_out=36370; creation_time=2024-04-25T23:40:00Z; end_time=2024-04-25T23:50:00Z; src_ip=165.225.209.4; src_ip_country_code=CA; protocol=HTTPS… 165.225.209.4 10.138.69.97",
+            "confidence": null
+          },
+          {
+            "timestamp": "2024-04-25T23:50:00+00:00",
+            "label": "Message from unknown sender",
+            "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+            "details": "unknown sender: bytes_in=60686; bytes_out=35910; creation_time=2024-04-25T23:50:00Z; end_time=2024-04-26T00:00:00Z; src_ip=165.225.33.6; src_ip_country_code=US; protocol=HTTPS;… 165.225.33.6 10.138.69.97",
+            "confidence": null
+          },
+          {
+            "timestamp": "2024-04-25T23:50:00+00:00",
+            "label": "Message from unknown sender",
+            "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+            "details": "unknown sender: bytes_in=21698; bytes_out=21218; creation_time=2024-04-25T23:50:00Z; end_time=2024-04-26T00:00:00Z; src_ip=136.226.67.101; src_ip_country_code=US; protocol=HTTP… 136.226.67.101 10.138.69.97",
+            "confidence": null
+          },
+          {
+            "timestamp": "2024-04-25T23:50:00+00:00",
+            "label": "Message from unknown sender",
+            "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+            "details": "unknown sender: bytes_in=28296; bytes_out=7230; creation_time=2024-04-25T23:50:00Z; end_time=2024-04-26T00:00:00Z; src_ip=165.225.213.7; src_ip_country_code=CA; protocol=HTTPS;… 165.225.213.7 10.138.69.97",
+            "confidence": null
+          },
+          {
+            "timestamp": "2024-04-25T23:50:00+00:00",
+            "label": "Message from unknown sender",
+            "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+            "details": "unknown sender: bytes_in=4721; bytes_out=8322; creation_time=2024-04-25T23:50:00Z; end_time=2024-04-26T00:00:00Z; src_ip=165.225.240.79; src_ip_country_code=NL; protocol=HTTPS;… 165.225.240.79 10.138.69.97",
+            "confidence": null
+          },
+          {
+            "timestamp": "2024-04-25T23:50:00+00:00",
+            "label": "Message from unknown sender",
+            "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+            "details": "unknown sender: bytes_in=9968; bytes_out=6646; creation_time=2024-04-25T23:50:00Z; end_time=2024-04-26T00:00:00Z; src_ip=165.225.26.101; src_ip_country_code=DE; protocol=HTTPS;… 165.225.26.101 10.138.69.97",
+            "confidence": null
+          },
+          {
+            "timestamp": "2024-04-25T23:50:00+00:00",
+            "label": "Message from unknown sender",
+            "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+            "details": "unknown sender: bytes_in=4791678; bytes_out=291275; creation_time=2024-04-25T23:50:00Z; end_time=2024-04-26T00:00:00Z; src_ip=155.91.45.242; src_ip_country_code=US; protocol=HT… 155.91.45.242 10.138.69.97",
+            "confidence": null
+          },
+          {
+            "timestamp": "2024-04-25T23:50:00+00:00",
+            "label": "Message from unknown sender",
+            "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+            "details": "unknown sender: bytes_in=10768; bytes_out=7248; creation_time=2024-04-25T23:50:00Z; end_time=2024-04-26T00:00:00Z; src_ip=165.225.209.4; src_ip_country_code=CA; protocol=HTTPS;… 165.225.209.4 10.138.69.97",
+            "confidence": null
+          },
+          {
+            "timestamp": "2024-04-25T23:50:00+00:00",
+            "label": "Message from unknown sender",
+            "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+            "details": "unknown sender: bytes_in=3996; bytes_out=11776; creation_time=2024-04-25T23:50:00Z; end_time=2024-04-26T00:00:00Z; src_ip=147.161.131.1; src_ip_country_code=AT; protocol=HTTPS;… 147.161.131.1 10.138.69.97",
+            "confidence": null
+          },
+          {
+            "timestamp": "2024-04-25T23:50:00+00:00",
+            "label": "Message from unknown sender",
+            "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+            "details": "unknown sender: bytes_in=4220; bytes_out=11570; creation_time=2024-04-25T23:50:00Z; end_time=2024-04-26T00:00:00Z; src_ip=136.226.80.97; src_ip_country_code=US; protocol=HTTPS;… 136.226.80.97 10.138.69.97",
+            "confidence": null
+          },
+          {
+            "timestamp": "2024-04-26T00:00:00+00:00",
+            "label": "Message from unknown sender",
+            "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+            "details": "unknown sender: bytes_in=26354; bytes_out=13404; creation_time=2024-04-26T00:00:00Z; end_time=2024-04-26T00:10:00Z; src_ip=147.161.161.82; src_ip_country_code=AE; protocol=HTTP… 147.161.161.82 10.138.69.97",
+            "confidence": null
+          },
+          {
+            "timestamp": "2024-04-26T00:00:00+00:00",
+            "label": "Message from unknown sender",
+            "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+            "details": "unknown sender: bytes_in=33777; bytes_out=20132; creation_time=2024-04-26T00:00:00Z; end_time=2024-04-26T00:10:00Z; src_ip=165.225.33.6; src_ip_country_code=US; protocol=HTTPS;… 165.225.33.6 10.138.69.97",
+            "confidence": null
+          },
+          {
+            "timestamp": "2024-04-26T00:00:00+00:00",
+            "label": "Message from unknown sender",
+            "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+            "details": "unknown sender: bytes_in=28762; bytes_out=43272; creation_time=2024-04-26T00:00:00Z; end_time=2024-04-26T00:10:00Z; src_ip=136.226.67.101; src_ip_country_code=US; protocol=HTTP… 136.226.67.101 10.138.69.97",
+            "confidence": null
+          },
+          {
+            "timestamp": "2024-04-26T00:00:00+00:00",
+            "label": "Message from unknown sender",
+            "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+            "details": "unknown sender: bytes_in=28478; bytes_out=13260; creation_time=2024-04-26T00:00:00Z; end_time=2024-04-26T00:10:00Z; src_ip=165.225.212.255; src_ip_country_code=CA; protocol=HTT… 165.225.212.255 10.138.69.97",
+            "confidence": null
+          },
+          {
+            "timestamp": "2024-04-26T00:00:00+00:00",
+            "label": "Message from unknown sender",
+            "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+            "details": "unknown sender: bytes_in=4288; bytes_out=11490; creation_time=2024-04-26T00:00:00Z; end_time=2024-04-26T00:10:00Z; src_ip=94.188.248.74; src_ip_country_code=IL; protocol=HTTPS;… 94.188.248.74 10.138.69.97",
+            "confidence": null
+          },
+          {
+            "timestamp": "2024-04-26T00:00:00+00:00",
+            "label": "Message from unknown sender",
+            "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+            "details": "unknown sender: bytes_in=8874; bytes_out=14968; creation_time=2024-04-26T00:00:00Z; end_time=2024-04-26T00:10:00Z; src_ip=165.225.26.101; src_ip_country_code=DE; protocol=HTTPS… 165.225.26.101 10.138.69.97",
+            "confidence": null
+          },
+          {
+            "timestamp": "2024-04-26T00:00:00+00:00",
+            "label": "Message from unknown sender",
+            "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+            "details": "unknown sender: bytes_in=4793434; bytes_out=292176; creation_time=2024-04-26T00:00:00Z; end_time=2024-04-26T00:10:00Z; src_ip=155.91.45.242; src_ip_country_code=US; protocol=HT… 155.91.45.242 10.138.69.97",
+            "confidence": null
+          },
+          {
+            "timestamp": "2024-04-26T00:00:00+00:00",
+            "label": "Message from unknown sender",
+            "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+            "details": "unknown sender: bytes_in=16948; bytes_out=20348; creation_time=2024-04-26T00:00:00Z; end_time=2024-04-26T00:10:00Z; src_ip=165.225.209.4; src_ip_country_code=CA; protocol=HTTPS… 165.225.209.4 10.138.69.97",
+            "confidence": null
+          },
+          {
+            "timestamp": "2024-04-26T00:10:00+00:00",
+            "label": "Message from unknown sender",
+            "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+            "details": "unknown sender: bytes_in=5810; bytes_out=13090; creation_time=2024-04-26T00:10:00Z; end_time=2024-04-26T00:20:00Z; src_ip=147.161.161.82; src_ip_country_code=AE; protocol=HTTPS… 147.161.161.82 10.138.69.97",
+            "confidence": null
+          },
+          {
+            "timestamp": "2024-04-26T00:10:00+00:00",
+            "label": "Message from unknown sender",
+            "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+            "details": "unknown sender: bytes_in=28730; bytes_out=28386; creation_time=2024-04-26T00:10:00Z; end_time=2024-04-26T00:20:00Z; src_ip=136.226.67.101; src_ip_country_code=US; protocol=HTTP… 136.226.67.101 10.138.69.97",
+            "confidence": null
+          },
+          {
+            "timestamp": "2024-04-26T00:10:00+00:00",
+            "label": "Message from unknown sender",
+            "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+            "details": "unknown sender: bytes_in=29002; bytes_out=15654; creation_time=2024-04-26T00:10:00Z; end_time=2024-04-26T00:20:00Z; src_ip=165.225.213.7; src_ip_country_code=CA; protocol=HTTPS… 165.225.213.7 10.138.69.97",
+            "confidence": null
+          },
+          {
+            "timestamp": "2024-04-26T00:10:00+00:00",
+            "label": "Message from unknown sender",
+            "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+            "details": "unknown sender: bytes_in=44270; bytes_out=21924; creation_time=2024-04-26T00:10:00Z; end_time=2024-04-26T00:20:00Z; src_ip=136.226.64.114; src_ip_country_code=US; protocol=HTTP… 136.226.64.114 10.138.69.97",
+            "confidence": null
+          },
+          {
+            "timestamp": "2024-04-26T00:10:00+00:00",
+            "label": "Message from unknown sender",
+            "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+            "details": "unknown sender: bytes_in=2019990; bytes_out=55292; creation_time=2024-04-26T00:10:00Z; end_time=2024-04-26T00:20:00Z; src_ip=165.225.240.79; src_ip_country_code=NL; protocol=HT… 165.225.240.79 10.138.69.97",
+            "confidence": null
+          },
+          {
+            "timestamp": "2024-04-26T00:10:00+00:00",
+            "label": "Message from unknown sender",
+            "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+            "details": "unknown sender: bytes_in=3498; bytes_out=2800; creation_time=2024-04-26T00:10:00Z; end_time=2024-04-26T00:20:00Z; src_ip=94.188.248.74; src_ip_country_code=IL; protocol=HTTPS; … 94.188.248.74 10.138.69.97",
+            "confidence": null
+          },
+          {
+            "timestamp": "2024-04-26T00:10:00+00:00",
+            "label": "Message from unknown sender",
+            "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+            "details": "unknown sender: bytes_in=16698; bytes_out=26610; creation_time=2024-04-26T00:10:00Z; end_time=2024-04-26T00:20:00Z; src_ip=165.225.26.101; src_ip_country_code=DE; protocol=HTTP… 165.225.26.101 10.138.69.97",
+            "confidence": null
+          },
+          {
+            "timestamp": "2024-04-26T00:10:00+00:00",
+            "label": "Message from unknown sender",
+            "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+            "details": "unknown sender: bytes_in=4794053; bytes_out=290955; creation_time=2024-04-26T00:10:00Z; end_time=2024-04-26T00:20:00Z; src_ip=155.91.45.242; src_ip_country_code=US; protocol=HT… 155.91.45.242 10.138.69.97",
+            "confidence": null
+          },
+          {
+            "timestamp": "2024-04-26T00:10:00+00:00",
+            "label": "Message from unknown sender",
+            "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+            "details": "unknown sender: bytes_in=6606; bytes_out=12794; creation_time=2024-04-26T00:10:00Z; end_time=2024-04-26T00:20:00Z; src_ip=165.225.209.4; src_ip_country_code=CA; protocol=HTTPS;… 165.225.209.4 10.138.69.97",
+            "confidence": null
+          },
+          {
+            "timestamp": "2024-04-26T00:10:00+00:00",
+            "label": "Message from unknown sender",
+            "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+            "details": "unknown sender: bytes_in=9910; bytes_out=14760; creation_time=2024-04-26T00:10:00Z; end_time=2024-04-26T00:20:00Z; src_ip=147.161.131.1; src_ip_country_code=AT; protocol=HTTPS;… 147.161.131.1 10.138.69.97",
+            "confidence": null
+          },
+          {
+            "timestamp": "2024-04-26T00:20:00+00:00",
+            "label": "Message from unknown sender",
+            "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+            "details": "unknown sender: bytes_in=26250; bytes_out=13404; creation_time=2024-04-26T00:20:00Z; end_time=2024-04-26T00:30:00Z; src_ip=147.161.161.82; src_ip_country_code=AE; protocol=HTTP… 147.161.161.82 10.138.69.97",
+            "confidence": null
+          },
+          {
+            "timestamp": "2024-04-26T00:20:00+00:00",
+            "label": "Message from unknown sender",
+            "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+            "details": "unknown sender: bytes_in=21448; bytes_out=32494; creation_time=2024-04-26T00:20:00Z; end_time=2024-04-26T00:30:00Z; src_ip=136.226.67.101; src_ip_country_code=US; protocol=HTTP… 136.226.67.101 10.138.69.97",
+            "confidence": null
+          },
+          {
+            "timestamp": "2024-04-26T00:20:00+00:00",
+            "label": "Message from unknown sender",
+            "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+            "details": "unknown sender: bytes_in=28524; bytes_out=13364; creation_time=2024-04-26T00:20:00Z; end_time=2024-04-26T00:30:00Z; src_ip=165.225.212.255; src_ip_country_code=CA; protocol=HTT… 165.225.212.255 10.138.69.97",
+            "confidence": null
+          },
+          {
+            "timestamp": "2024-04-26T00:20:00+00:00",
+            "label": "Message from unknown sender",
+            "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+            "details": "unknown sender: bytes_in=9600; bytes_out=22230; creation_time=2024-04-26T00:20:00Z; end_time=2024-04-26T00:30:00Z; src_ip=165.225.240.79; src_ip_country_code=NL; protocol=HTTPS… 165.225.240.79 10.138.69.97",
+            "confidence": null
+          },
+          {
+            "timestamp": "2024-04-26T00:20:00+00:00",
+            "label": "Message from unknown sender",
+            "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+            "details": "unknown sender: bytes_in=7786; bytes_out=14138; creation_time=2024-04-26T00:20:00Z; end_time=2024-04-26T00:30:00Z; src_ip=94.188.248.74; src_ip_country_code=IL; protocol=HTTPS;… 94.188.248.74 10.138.69.97",
+            "confidence": null
+          },
+          {
+            "timestamp": "2024-04-26T00:20:00+00:00",
+            "label": "Message from unknown sender",
+            "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+            "details": "unknown sender: bytes_in=33662; bytes_out=9572; creation_time=2024-04-26T00:20:00Z; end_time=2024-04-26T00:30:00Z; src_ip=136.226.77.103; src_ip_country_code=CA; protocol=HTTPS… 136.226.77.103 10.138.69.97",
+            "confidence": null
+          },
+          {
+            "timestamp": "2024-04-26T00:20:00+00:00",
+            "label": "Message from unknown sender",
+            "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+            "details": "unknown sender: bytes_in=6480; bytes_out=11794; creation_time=2024-04-26T00:20:00Z; end_time=2024-04-26T00:30:00Z; src_ip=165.225.26.101; src_ip_country_code=DE; protocol=HTTPS… 165.225.26.101 10.138.69.97",
+            "confidence": null
+          },
+          {
+            "timestamp": "2024-04-26T00:20:00+00:00",
+            "label": "Message from unknown sender",
+            "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+            "details": "unknown sender: bytes_in=16698; bytes_out=19255; creation_time=2024-04-26T00:20:00Z; end_time=2024-04-26T00:30:00Z; src_ip=165.225.209.4; src_ip_country_code=CA; protocol=HTTPS… 165.225.209.4 10.138.69.97",
+            "confidence": null
+          },
+          {
+            "timestamp": "2024-04-26T00:30:00+00:00",
+            "label": "Message from unknown sender",
+            "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+            "details": "unknown sender: bytes_in=4018; bytes_out=3144; creation_time=2024-04-26T00:30:00Z; end_time=2024-04-26T00:40:00Z; src_ip=147.161.161.82; src_ip_country_code=AE; protocol=HTTPS;… 147.161.161.82 10.138.69.97",
+            "confidence": null
+          },
+          {
+            "timestamp": "2024-04-26T00:30:00+00:00",
+            "label": "Message from unknown sender",
+            "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+            "details": "unknown sender: bytes_in=38560; bytes_out=34470; creation_time=2024-04-26T00:30:00Z; end_time=2024-04-26T00:40:00Z; src_ip=136.226.67.101; src_ip_country_code=US; protocol=HTTP… 136.226.67.101 10.138.69.97",
+            "confidence": null
+          },
+          {
+            "timestamp": "2024-04-26T00:30:00+00:00",
+            "label": "Message from unknown sender",
+            "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+            "details": "unknown sender: bytes_in=57088; bytes_out=12210; creation_time=2024-04-26T00:30:00Z; end_time=2024-04-26T00:40:00Z; src_ip=165.225.212.255; src_ip_country_code=CA; protocol=HTT… 165.225.212.255 10.138.69.97",
+            "confidence": null
+          },
+          {
+            "timestamp": "2024-04-26T00:30:00+00:00",
+            "label": "Message from unknown sender",
+            "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+            "details": "unknown sender: bytes_in=1215594; bytes_out=64362; creation_time=2024-04-26T00:30:00Z; end_time=2024-04-26T00:40:00Z; src_ip=165.225.240.79; src_ip_country_code=NL; protocol=HT… 165.225.240.79 10.138.69.97",
+            "confidence": null
+          },
+          {
+            "timestamp": "2024-04-26T00:30:00+00:00",
+            "label": "Message from unknown sender",
+            "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+            "details": "unknown sender: bytes_in=3514; bytes_out=2648; creation_time=2024-04-26T00:30:00Z; end_time=2024-04-26T00:40:00Z; src_ip=94.188.248.74; src_ip_country_code=IL; protocol=HTTPS; … 94.188.248.74 10.138.69.97",
+            "confidence": null
+          },
+          {
+            "timestamp": "2024-04-26T00:30:00+00:00",
+            "label": "Message from unknown sender",
+            "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+            "details": "unknown sender: bytes_in=13338; bytes_out=17636; creation_time=2024-04-26T00:30:00Z; end_time=2024-04-26T00:40:00Z; src_ip=165.225.26.101; src_ip_country_code=DE; protocol=HTTP… 165.225.26.101 10.138.69.97",
+            "confidence": null
+          },
+          {
+            "timestamp": "2024-04-26T00:30:00+00:00",
+            "label": "Message from unknown sender",
+            "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+            "details": "unknown sender: bytes_in=4803684; bytes_out=294875; creation_time=2024-04-26T00:30:00Z; end_time=2024-04-26T00:40:00Z; src_ip=155.91.45.242; src_ip_country_code=US; protocol=HT… 155.91.45.242 10.138.69.97",
+            "confidence": null
+          },
+          {
+            "timestamp": "2024-04-26T00:30:00+00:00",
+            "label": "Message from unknown sender",
+            "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+            "details": "unknown sender: bytes_in=13132; bytes_out=18249; creation_time=2024-04-26T00:30:00Z; end_time=2024-04-26T00:40:00Z; src_ip=165.225.209.4; src_ip_country_code=CA; protocol=HTTPS… 165.225.209.4 10.138.69.97",
+            "confidence": null
+          },
+          {
+            "timestamp": "2024-04-26T00:30:00+00:00",
+            "label": "Message from unknown sender",
+            "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+            "details": "unknown sender: bytes_in=5238; bytes_out=11674; creation_time=2024-04-26T00:30:00Z; end_time=2024-04-26T00:40:00Z; src_ip=147.161.131.1; src_ip_country_code=AT; protocol=HTTPS;… 147.161.131.1 10.138.69.97",
+            "confidence": null
+          },
+          {
+            "timestamp": "2024-04-26T00:40:00+00:00",
+            "label": "Message from unknown sender",
+            "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+            "details": "unknown sender: bytes_in=9052; bytes_out=5162; creation_time=2024-04-26T00:40:00Z; end_time=2024-04-26T00:50:00Z; src_ip=165.225.33.6; src_ip_country_code=US; protocol=HTTPS; r… 165.225.33.6 10.138.69.97",
+            "confidence": null
+          },
+          {
+            "timestamp": "2024-04-26T00:40:00+00:00",
+            "label": "Message from unknown sender",
+            "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+            "details": "unknown sender: bytes_in=31076; bytes_out=39744; creation_time=2024-04-26T00:40:00Z; end_time=2024-04-26T00:50:00Z; src_ip=136.226.67.101; src_ip_country_code=US; protocol=HTTP… 136.226.67.101 10.138.69.97",
+            "confidence": null
+          },
+          {
+            "timestamp": "2024-04-26T00:40:00+00:00",
+            "label": "Message from unknown sender",
+            "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+            "details": "unknown sender: bytes_in=28518; bytes_out=13366; creation_time=2024-04-26T00:40:00Z; end_time=2024-04-26T00:50:00Z; src_ip=165.225.212.255; src_ip_country_code=CA; protocol=HTT… 165.225.212.255 10.138.69.97",
+            "confidence": null
+          },
+          {
+            "timestamp": "2024-04-26T00:40:00+00:00",
+            "label": "Message from unknown sender",
+            "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+            "details": "unknown sender: bytes_in=43660; bytes_out=12924; creation_time=2024-04-26T00:40:00Z; end_time=2024-04-26T00:50:00Z; src_ip=136.226.64.114; src_ip_country_code=US; protocol=HTTP… 136.226.64.114 10.138.69.97",
+            "confidence": null
+          },
+          {
+            "timestamp": "2024-04-26T00:40:00+00:00",
+            "label": "Message from unknown sender",
+            "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+            "details": "unknown sender: bytes_in=26820; bytes_out=45260; creation_time=2024-04-26T00:40:00Z; end_time=2024-04-26T00:50:00Z; src_ip=165.225.240.79; src_ip_country_code=NL; protocol=HTTP… 165.225.240.79 10.138.69.97",
+            "confidence": null
+          },
+          {
+            "timestamp": "2024-04-26T00:40:00+00:00",
+            "label": "Message from unknown sender",
+            "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+            "details": "unknown sender: bytes_in=3206; bytes_out=11038; creation_time=2024-04-26T00:40:00Z; end_time=2024-04-26T00:50:00Z; src_ip=165.225.8.79; src_ip_country_code=US; protocol=HTTPS; … 165.225.8.79 10.138.69.97",
+            "confidence": null
+          },
+          {
+            "timestamp": "2024-04-26T00:40:00+00:00",
+            "label": "Message from unknown sender",
+            "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+            "details": "unknown sender: bytes_in=35894; bytes_out=10094; creation_time=2024-04-26T00:40:00Z; end_time=2024-04-26T00:50:00Z; src_ip=136.226.77.103; src_ip_country_code=CA; protocol=HTTP… 136.226.77.103 10.138.69.97",
+            "confidence": null
+          }
+        ],
+        "metadata": {
+          "truncated": false,
+          "bytes": 61400,
+          "structure": "csv",
+          "regex_entities": {
+            "emails": [],
+            "urls": [],
+            "ip_addresses": [
+              "10.138.69.97",
+              "136.226.64.114",
+              "136.226.67.101",
+              "136.226.77.103",
+              "136.226.80.97",
+              "147.161.131.1",
+              "147.161.161.82",
+              "155.91.45.242",
+              "165.225.209.4",
+              "165.225.212.255"
+            ],
+            "phone_numbers": [],
+            "sha256": []
+          },
+          "regex_counts": {
+            "emails": 0,
+            "urls": 0,
+            "ip_addresses": 29,
+            "phone_numbers": 0,
+            "sha256": 0
+          },
+          "ner": {
+            "entities": {},
+            "error": "No module named 'spacy'",
+            "model": null
+          },
+          "records": {
+            "structure": "csv",
+            "chat_records": 282,
+            "senders": [],
+            "timeline_events": 100,
+            "lines": 283
+          }
+        },
+        "derived_files": [
+          {
+            "name": "cybersleuth-summary.json",
+            "path": "C:\\Users\\Nona\\Desktop\\cybersleuth-ai-local\\backend\\datasets\\india_cases\\IN-DATA-006\\analysis\\artifacts\\cybersleuth\\cybersleuth-summary.json",
+            "kind": "summary"
+          }
+        ]
+      },
+      "finding_count": 3
+    }
+  ],
+  "run_count": 1,
+  "status_counts": {
+    "completed": 1
+  },
+  "correlation": {
+    "timeline": [
+      {
+        "timestamp": "2024-04-25T23:00:00+00:00",
+        "label": "Message from unknown sender",
+        "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: bytes_in=5602; bytes_out=12990; creation_time=2024-04-25T23:00:00Z; end_time=2024-04-25T23:10:00Z; src_ip=147.161.161.82; src_ip_country_code=AE; protocol=HTTPS… 147.161.161.82 10.138.69.97",
+        "evidence_id": "IN-DATA-006-E001",
+        "entities": [
+          "ip:10.138.69.97",
+          "ip:147.161.161.82",
+          "sha256:96e752b997870259168bb472a3ba81e5ac0cc83a339b010ed6691db8e44dd269"
+        ]
+      },
+      {
+        "timestamp": "2024-04-25T23:00:00+00:00",
+        "label": "Message from unknown sender",
+        "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: bytes_in=30912; bytes_out=18186; creation_time=2024-04-25T23:00:00Z; end_time=2024-04-25T23:10:00Z; src_ip=165.225.33.6; src_ip_country_code=US; protocol=HTTPS;… 165.225.33.6 10.138.69.97",
+        "evidence_id": "IN-DATA-006-E001",
+        "entities": [
+          "ip:10.138.69.97",
+          "ip:165.225.33.6",
+          "sha256:96e752b997870259168bb472a3ba81e5ac0cc83a339b010ed6691db8e44dd269"
+        ]
+      },
+      {
+        "timestamp": "2024-04-25T23:00:00+00:00",
+        "label": "Message from unknown sender",
+        "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: bytes_in=28506; bytes_out=13468; creation_time=2024-04-25T23:00:00Z; end_time=2024-04-25T23:10:00Z; src_ip=165.225.212.255; src_ip_country_code=CA; protocol=HTT… 165.225.212.255 10.138.69.97",
+        "evidence_id": "IN-DATA-006-E001",
+        "entities": [
+          "ip:10.138.69.97",
+          "ip:165.225.212.255",
+          "sha256:96e752b997870259168bb472a3ba81e5ac0cc83a339b010ed6691db8e44dd269"
+        ]
+      },
+      {
+        "timestamp": "2024-04-25T23:00:00+00:00",
+        "label": "Message from unknown sender",
+        "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: bytes_in=30546; bytes_out=14278; creation_time=2024-04-25T23:00:00Z; end_time=2024-04-25T23:10:00Z; src_ip=136.226.64.114; src_ip_country_code=US; protocol=HTTP… 136.226.64.114 10.138.69.97",
+        "evidence_id": "IN-DATA-006-E001",
+        "entities": [
+          "ip:10.138.69.97",
+          "ip:136.226.64.114",
+          "sha256:96e752b997870259168bb472a3ba81e5ac0cc83a339b010ed6691db8e44dd269"
+        ]
+      },
+      {
+        "timestamp": "2024-04-25T23:00:00+00:00",
+        "label": "Message from unknown sender",
+        "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: bytes_in=6526; bytes_out=13892; creation_time=2024-04-25T23:00:00Z; end_time=2024-04-25T23:10:00Z; src_ip=165.225.240.79; src_ip_country_code=NL; protocol=HTTPS… 165.225.240.79 10.138.69.97",
+        "evidence_id": "IN-DATA-006-E001",
+        "entities": [
+          "ip:10.138.69.97",
+          "ip:165.225.240.79",
+          "sha256:96e752b997870259168bb472a3ba81e5ac0cc83a339b010ed6691db8e44dd269"
+        ]
+      },
+      {
+        "timestamp": "2024-04-25T23:00:00+00:00",
+        "label": "Message from unknown sender",
+        "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: bytes_in=3906; bytes_out=3488; creation_time=2024-04-25T23:00:00Z; end_time=2024-04-25T23:10:00Z; src_ip=136.226.77.103; src_ip_country_code=CA; protocol=HTTPS;… 136.226.77.103 10.138.69.97",
+        "evidence_id": "IN-DATA-006-E001",
+        "entities": [
+          "ip:10.138.69.97",
+          "ip:136.226.77.103",
+          "sha256:96e752b997870259168bb472a3ba81e5ac0cc83a339b010ed6691db8e44dd269"
+        ]
+      },
+      {
+        "timestamp": "2024-04-25T23:00:00+00:00",
+        "label": "Message from unknown sender",
+        "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: bytes_in=17748; bytes_out=29208; creation_time=2024-04-25T23:00:00Z; end_time=2024-04-25T23:10:00Z; src_ip=165.225.26.101; src_ip_country_code=DE; protocol=HTTP… 165.225.26.101 10.138.69.97",
+        "evidence_id": "IN-DATA-006-E001",
+        "entities": [
+          "ip:10.138.69.97",
+          "ip:165.225.26.101",
+          "sha256:96e752b997870259168bb472a3ba81e5ac0cc83a339b010ed6691db8e44dd269"
+        ]
+      },
+      {
+        "timestamp": "2024-04-25T23:00:00+00:00",
+        "label": "Message from unknown sender",
+        "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: bytes_in=4767917; bytes_out=291520; creation_time=2024-04-25T23:00:00Z; end_time=2024-04-25T23:10:00Z; src_ip=155.91.45.242; src_ip_country_code=US; protocol=HT… 155.91.45.242 10.138.69.97",
+        "evidence_id": "IN-DATA-006-E001",
+        "entities": [
+          "ip:10.138.69.97",
+          "ip:155.91.45.242",
+          "sha256:96e752b997870259168bb472a3ba81e5ac0cc83a339b010ed6691db8e44dd269"
+        ]
+      },
+      {
+        "timestamp": "2024-04-25T23:00:00+00:00",
+        "label": "Message from unknown sender",
+        "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: bytes_in=10538; bytes_out=15514; creation_time=2024-04-25T23:00:00Z; end_time=2024-04-25T23:10:00Z; src_ip=165.225.209.4; src_ip_country_code=CA; protocol=HTTPS… 165.225.209.4 10.138.69.97",
+        "evidence_id": "IN-DATA-006-E001",
+        "entities": [
+          "ip:10.138.69.97",
+          "ip:165.225.209.4",
+          "sha256:96e752b997870259168bb472a3ba81e5ac0cc83a339b010ed6691db8e44dd269"
+        ]
+      },
+      {
+        "timestamp": "2024-04-25T23:00:00+00:00",
+        "label": "Message from unknown sender",
+        "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: bytes_in=9656; bytes_out=6380; creation_time=2024-04-25T23:00:00Z; end_time=2024-04-25T23:10:00Z; src_ip=147.161.131.1; src_ip_country_code=AT; protocol=HTTPS; … 147.161.131.1 10.138.69.97",
+        "evidence_id": "IN-DATA-006-E001",
+        "entities": [
+          "ip:10.138.69.97",
+          "ip:147.161.131.1",
+          "sha256:96e752b997870259168bb472a3ba81e5ac0cc83a339b010ed6691db8e44dd269"
+        ]
+      },
+      {
+        "timestamp": "2024-04-25T23:10:00+00:00",
+        "label": "Message from unknown sender",
+        "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: bytes_in=57208; bytes_out=32874; creation_time=2024-04-25T23:10:00Z; end_time=2024-04-25T23:20:00Z; src_ip=165.225.33.6; src_ip_country_code=US; protocol=HTTPS;… 165.225.33.6 10.138.69.97",
+        "evidence_id": "IN-DATA-006-E001",
+        "entities": [
+          "ip:10.138.69.97",
+          "ip:165.225.33.6",
+          "sha256:96e752b997870259168bb472a3ba81e5ac0cc83a339b010ed6691db8e44dd269"
+        ]
+      },
+      {
+        "timestamp": "2024-04-25T23:10:00+00:00",
+        "label": "Message from unknown sender",
+        "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: bytes_in=18162; bytes_out=30492; creation_time=2024-04-25T23:10:00Z; end_time=2024-04-25T23:20:00Z; src_ip=136.226.67.101; src_ip_country_code=US; protocol=HTTP… 136.226.67.101 10.138.69.97",
+        "evidence_id": "IN-DATA-006-E001",
+        "entities": [
+          "ip:10.138.69.97",
+          "ip:136.226.67.101",
+          "sha256:96e752b997870259168bb472a3ba81e5ac0cc83a339b010ed6691db8e44dd269"
+        ]
+      },
+      {
+        "timestamp": "2024-04-25T23:10:00+00:00",
+        "label": "Message from unknown sender",
+        "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: bytes_in=28056; bytes_out=4832; creation_time=2024-04-25T23:10:00Z; end_time=2024-04-25T23:20:00Z; src_ip=165.225.212.255; src_ip_country_code=CA; protocol=HTTP… 165.225.212.255 10.138.69.97",
+        "evidence_id": "IN-DATA-006-E001",
+        "entities": [
+          "ip:10.138.69.97",
+          "ip:165.225.212.255",
+          "sha256:96e752b997870259168bb472a3ba81e5ac0cc83a339b010ed6691db8e44dd269"
+        ]
+      },
+      {
+        "timestamp": "2024-04-25T23:10:00+00:00",
+        "label": "Message from unknown sender",
+        "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: bytes_in=73752; bytes_out=18924; creation_time=2024-04-25T23:10:00Z; end_time=2024-04-25T23:20:00Z; src_ip=136.226.64.114; src_ip_country_code=US; protocol=HTTP… 136.226.64.114 10.138.69.97",
+        "evidence_id": "IN-DATA-006-E001",
+        "entities": [
+          "ip:10.138.69.97",
+          "ip:136.226.64.114",
+          "sha256:96e752b997870259168bb472a3ba81e5ac0cc83a339b010ed6691db8e44dd269"
+        ]
+      },
+      {
+        "timestamp": "2024-04-25T23:10:00+00:00",
+        "label": "Message from unknown sender",
+        "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: bytes_in=4080; bytes_out=11282; creation_time=2024-04-25T23:10:00Z; end_time=2024-04-25T23:20:00Z; src_ip=94.188.248.74; src_ip_country_code=IL; protocol=HTTPS;… 94.188.248.74 10.138.69.97",
+        "evidence_id": "IN-DATA-006-E001",
+        "entities": [
+          "ip:10.138.69.97",
+          "ip:94.188.248.74",
+          "sha256:96e752b997870259168bb472a3ba81e5ac0cc83a339b010ed6691db8e44dd269"
+        ]
+      },
+      {
+        "timestamp": "2024-04-25T23:10:00+00:00",
+        "label": "Message from unknown sender",
+        "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: bytes_in=1968903; bytes_out=38773; creation_time=2024-04-25T23:10:00Z; end_time=2024-04-25T23:20:00Z; src_ip=165.225.240.79; src_ip_country_code=NL; protocol=HT… 165.225.240.79 10.138.69.97",
+        "evidence_id": "IN-DATA-006-E001",
+        "entities": [
+          "ip:10.138.69.97",
+          "ip:165.225.240.79",
+          "sha256:96e752b997870259168bb472a3ba81e5ac0cc83a339b010ed6691db8e44dd269"
+        ]
+      },
+      {
+        "timestamp": "2024-04-25T23:10:00+00:00",
+        "label": "Message from unknown sender",
+        "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: bytes_in=6958; bytes_out=12854; creation_time=2024-04-25T23:10:00Z; end_time=2024-04-25T23:20:00Z; src_ip=136.226.77.103; src_ip_country_code=CA; protocol=HTTPS… 136.226.77.103 10.138.69.97",
+        "evidence_id": "IN-DATA-006-E001",
+        "entities": [
+          "ip:10.138.69.97",
+          "ip:136.226.77.103",
+          "sha256:96e752b997870259168bb472a3ba81e5ac0cc83a339b010ed6691db8e44dd269"
+        ]
+      },
+      {
+        "timestamp": "2024-04-25T23:10:00+00:00",
+        "label": "Message from unknown sender",
+        "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: bytes_in=8310; bytes_out=6276; creation_time=2024-04-25T23:10:00Z; end_time=2024-04-25T23:20:00Z; src_ip=165.225.26.101; src_ip_country_code=DE; protocol=HTTPS;… 165.225.26.101 10.138.69.97",
+        "evidence_id": "IN-DATA-006-E001",
+        "entities": [
+          "ip:10.138.69.97",
+          "ip:165.225.26.101",
+          "sha256:96e752b997870259168bb472a3ba81e5ac0cc83a339b010ed6691db8e44dd269"
+        ]
+      },
+      {
+        "timestamp": "2024-04-25T23:10:00+00:00",
+        "label": "Message from unknown sender",
+        "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: bytes_in=4804723; bytes_out=291088; creation_time=2024-04-25T23:10:00Z; end_time=2024-04-25T23:20:00Z; src_ip=155.91.45.242; src_ip_country_code=US; protocol=HT… 155.91.45.242 10.138.69.97",
+        "evidence_id": "IN-DATA-006-E001",
+        "entities": [
+          "ip:10.138.69.97",
+          "ip:155.91.45.242",
+          "sha256:96e752b997870259168bb472a3ba81e5ac0cc83a339b010ed6691db8e44dd269"
+        ]
+      },
+      {
+        "timestamp": "2024-04-25T23:10:00+00:00",
+        "label": "Message from unknown sender",
+        "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: bytes_in=11820; bytes_out=24620; creation_time=2024-04-25T23:10:00Z; end_time=2024-04-25T23:20:00Z; src_ip=165.225.209.4; src_ip_country_code=CA; protocol=HTTPS… 165.225.209.4 10.138.69.97",
+        "evidence_id": "IN-DATA-006-E001",
+        "entities": [
+          "ip:10.138.69.97",
+          "ip:165.225.209.4",
+          "sha256:96e752b997870259168bb472a3ba81e5ac0cc83a339b010ed6691db8e44dd269"
+        ]
+      },
+      {
+        "timestamp": "2024-04-25T23:10:00+00:00",
+        "label": "Message from unknown sender",
+        "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: bytes_in=8206; bytes_out=6068; creation_time=2024-04-25T23:10:00Z; end_time=2024-04-25T23:20:00Z; src_ip=147.161.131.1; src_ip_country_code=AT; protocol=HTTPS; … 147.161.131.1 10.138.69.97",
+        "evidence_id": "IN-DATA-006-E001",
+        "entities": [
+          "ip:10.138.69.97",
+          "ip:147.161.131.1",
+          "sha256:96e752b997870259168bb472a3ba81e5ac0cc83a339b010ed6691db8e44dd269"
+        ]
+      },
+      {
+        "timestamp": "2024-04-25T23:20:00+00:00",
+        "label": "Message from unknown sender",
+        "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: bytes_in=29356; bytes_out=17408; creation_time=2024-04-25T23:20:00Z; end_time=2024-04-25T23:30:00Z; src_ip=165.225.33.6; src_ip_country_code=US; protocol=HTTPS;… 165.225.33.6 10.138.69.97",
+        "evidence_id": "IN-DATA-006-E001",
+        "entities": [
+          "ip:10.138.69.97",
+          "ip:165.225.33.6",
+          "sha256:96e752b997870259168bb472a3ba81e5ac0cc83a339b010ed6691db8e44dd269"
+        ]
+      },
+      {
+        "timestamp": "2024-04-25T23:20:00+00:00",
+        "label": "Message from unknown sender",
+        "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: bytes_in=26178; bytes_out=33801; creation_time=2024-04-25T23:20:00Z; end_time=2024-04-25T23:30:00Z; src_ip=136.226.67.101; src_ip_country_code=US; protocol=HTTP… 136.226.67.101 10.138.69.97",
+        "evidence_id": "IN-DATA-006-E001",
+        "entities": [
+          "ip:10.138.69.97",
+          "ip:136.226.67.101",
+          "sha256:96e752b997870259168bb472a3ba81e5ac0cc83a339b010ed6691db8e44dd269"
+        ]
+      },
+      {
+        "timestamp": "2024-04-25T23:20:00+00:00",
+        "label": "Message from unknown sender",
+        "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: bytes_in=29308; bytes_out=15652; creation_time=2024-04-25T23:20:00Z; end_time=2024-04-25T23:30:00Z; src_ip=165.225.213.7; src_ip_country_code=CA; protocol=HTTPS… 165.225.213.7 10.138.69.97",
+        "evidence_id": "IN-DATA-006-E001",
+        "entities": [
+          "ip:10.138.69.97",
+          "ip:165.225.213.7",
+          "sha256:96e752b997870259168bb472a3ba81e5ac0cc83a339b010ed6691db8e44dd269"
+        ]
+      },
+      {
+        "timestamp": "2024-04-25T23:20:00+00:00",
+        "label": "Message from unknown sender",
+        "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: bytes_in=60068; bytes_out=12628; creation_time=2024-04-25T23:20:00Z; end_time=2024-04-25T23:30:00Z; src_ip=136.226.64.114; src_ip_country_code=US; protocol=HTTP… 136.226.64.114 10.138.69.97",
+        "evidence_id": "IN-DATA-006-E001",
+        "entities": [
+          "ip:10.138.69.97",
+          "ip:136.226.64.114",
+          "sha256:96e752b997870259168bb472a3ba81e5ac0cc83a339b010ed6691db8e44dd269"
+        ]
+      },
+      {
+        "timestamp": "2024-04-25T23:20:00+00:00",
+        "label": "Message from unknown sender",
+        "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: bytes_in=4043; bytes_out=7629; creation_time=2024-04-25T23:20:00Z; end_time=2024-04-25T23:30:00Z; src_ip=165.225.240.79; src_ip_country_code=NL; protocol=HTTPS;… 165.225.240.79 10.138.69.97",
+        "evidence_id": "IN-DATA-006-E001",
+        "entities": [
+          "ip:10.138.69.97",
+          "ip:165.225.240.79",
+          "sha256:96e752b997870259168bb472a3ba81e5ac0cc83a339b010ed6691db8e44dd269"
+        ]
+      },
+      {
+        "timestamp": "2024-04-25T23:20:00+00:00",
+        "label": "Message from unknown sender",
+        "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: bytes_in=3102; bytes_out=11038; creation_time=2024-04-25T23:20:00Z; end_time=2024-04-25T23:30:00Z; src_ip=165.225.8.79; src_ip_country_code=US; protocol=HTTPS; … 165.225.8.79 10.138.69.97",
+        "evidence_id": "IN-DATA-006-E001",
+        "entities": [
+          "ip:10.138.69.97",
+          "ip:165.225.8.79",
+          "sha256:96e752b997870259168bb472a3ba81e5ac0cc83a339b010ed6691db8e44dd269"
+        ]
+      },
+      {
+        "timestamp": "2024-04-25T23:20:00+00:00",
+        "label": "Message from unknown sender",
+        "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: bytes_in=8310; bytes_out=6070; creation_time=2024-04-25T23:20:00Z; end_time=2024-04-25T23:30:00Z; src_ip=165.225.26.101; src_ip_country_code=DE; protocol=HTTPS;… 165.225.26.101 10.138.69.97",
+        "evidence_id": "IN-DATA-006-E001",
+        "entities": [
+          "ip:10.138.69.97",
+          "ip:165.225.26.101",
+          "sha256:96e752b997870259168bb472a3ba81e5ac0cc83a339b010ed6691db8e44dd269"
+        ]
+      },
+      {
+        "timestamp": "2024-04-25T23:20:00+00:00",
+        "label": "Message from unknown sender",
+        "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: bytes_in=5528; bytes_out=12010; creation_time=2024-04-25T23:20:00Z; end_time=2024-04-25T23:30:00Z; src_ip=165.225.209.4; src_ip_country_code=CA; protocol=HTTPS;… 165.225.209.4 10.138.69.97",
+        "evidence_id": "IN-DATA-006-E001",
+        "entities": [
+          "ip:10.138.69.97",
+          "ip:165.225.209.4",
+          "sha256:96e752b997870259168bb472a3ba81e5ac0cc83a339b010ed6691db8e44dd269"
+        ]
+      },
+      {
+        "timestamp": "2024-04-25T23:20:00+00:00",
+        "label": "Message from unknown sender",
+        "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: bytes_in=4926; bytes_out=11570; creation_time=2024-04-25T23:20:00Z; end_time=2024-04-25T23:30:00Z; src_ip=147.161.131.1; src_ip_country_code=AT; protocol=HTTPS;… 147.161.131.1 10.138.69.97",
+        "evidence_id": "IN-DATA-006-E001",
+        "entities": [
+          "ip:10.138.69.97",
+          "ip:147.161.131.1",
+          "sha256:96e752b997870259168bb472a3ba81e5ac0cc83a339b010ed6691db8e44dd269"
+        ]
+      },
+      {
+        "timestamp": "2024-04-25T23:20:00+00:00",
+        "label": "Message from unknown sender",
+        "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: bytes_in=7724; bytes_out=6288; creation_time=2024-04-25T23:20:00Z; end_time=2024-04-25T23:30:00Z; src_ip=136.226.80.97; src_ip_country_code=US; protocol=HTTPS; … 136.226.80.97 10.138.69.97",
+        "evidence_id": "IN-DATA-006-E001",
+        "entities": [
+          "ip:10.138.69.97",
+          "ip:136.226.80.97",
+          "sha256:96e752b997870259168bb472a3ba81e5ac0cc83a339b010ed6691db8e44dd269"
+        ]
+      },
+      {
+        "timestamp": "2024-04-25T23:20:00+00:00",
+        "label": "Message from unknown sender",
+        "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: bytes_in=80; bytes_out=528; creation_time=2024-04-25T23:20:00Z; end_time=2024-04-25T23:30:00Z; src_ip=192.241.230.19; src_ip_country_code=US; protocol=HTTPS; re… 192.241.230.19 10.138.69.97",
+        "evidence_id": "IN-DATA-006-E001",
+        "entities": [
+          "ip:10.138.69.97",
+          "ip:192.241.230.19",
+          "sha256:96e752b997870259168bb472a3ba81e5ac0cc83a339b010ed6691db8e44dd269"
+        ]
+      },
+      {
+        "timestamp": "2024-04-25T23:30:00+00:00",
+        "label": "Message from unknown sender",
+        "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: bytes_in=23048; bytes_out=24124; creation_time=2024-04-25T23:30:00Z; end_time=2024-04-25T23:40:00Z; src_ip=136.226.67.101; src_ip_country_code=US; protocol=HTTP… 136.226.67.101 10.138.69.97",
+        "evidence_id": "IN-DATA-006-E001",
+        "entities": [
+          "ip:10.138.69.97",
+          "ip:136.226.67.101",
+          "sha256:96e752b997870259168bb472a3ba81e5ac0cc83a339b010ed6691db8e44dd269"
+        ]
+      },
+      {
+        "timestamp": "2024-04-25T23:30:00+00:00",
+        "label": "Message from unknown sender",
+        "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: bytes_in=28444; bytes_out=13468; creation_time=2024-04-25T23:30:00Z; end_time=2024-04-25T23:40:00Z; src_ip=165.225.212.255; src_ip_country_code=CA; protocol=HTT… 165.225.212.255 10.138.69.97",
+        "evidence_id": "IN-DATA-006-E001",
+        "entities": [
+          "ip:10.138.69.97",
+          "ip:165.225.212.255",
+          "sha256:96e752b997870259168bb472a3ba81e5ac0cc83a339b010ed6691db8e44dd269"
+        ]
+      },
+      {
+        "timestamp": "2024-04-25T23:30:00+00:00",
+        "label": "Message from unknown sender",
+        "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: bytes_in=5824; bytes_out=11568; creation_time=2024-04-25T23:30:00Z; end_time=2024-04-25T23:40:00Z; src_ip=136.226.77.103; src_ip_country_code=CA; protocol=HTTPS… 136.226.77.103 10.138.69.97",
+        "evidence_id": "IN-DATA-006-E001",
+        "entities": [
+          "ip:10.138.69.97",
+          "ip:136.226.77.103",
+          "sha256:96e752b997870259168bb472a3ba81e5ac0cc83a339b010ed6691db8e44dd269"
+        ]
+      },
+      {
+        "timestamp": "2024-04-25T23:30:00+00:00",
+        "label": "Message from unknown sender",
+        "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: bytes_in=10474; bytes_out=23244; creation_time=2024-04-25T23:30:00Z; end_time=2024-04-25T23:40:00Z; src_ip=165.225.26.101; src_ip_country_code=DE; protocol=HTTP… 165.225.26.101 10.138.69.97",
+        "evidence_id": "IN-DATA-006-E001",
+        "entities": [
+          "ip:10.138.69.97",
+          "ip:165.225.26.101",
+          "sha256:96e752b997870259168bb472a3ba81e5ac0cc83a339b010ed6691db8e44dd269"
+        ]
+      },
+      {
+        "timestamp": "2024-04-25T23:30:00+00:00",
+        "label": "Message from unknown sender",
+        "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: bytes_in=4190330; bytes_out=283456; creation_time=2024-04-25T23:30:00Z; end_time=2024-04-25T23:40:00Z; src_ip=155.91.45.242; src_ip_country_code=US; protocol=HT… 155.91.45.242 10.138.69.97",
+        "evidence_id": "IN-DATA-006-E001",
+        "entities": [
+          "ip:10.138.69.97",
+          "ip:155.91.45.242",
+          "sha256:96e752b997870259168bb472a3ba81e5ac0cc83a339b010ed6691db8e44dd269"
+        ]
+      },
+      {
+        "timestamp": "2024-04-25T23:30:00+00:00",
+        "label": "Message from unknown sender",
+        "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: bytes_in=5080; bytes_out=11512; creation_time=2024-04-25T23:30:00Z; end_time=2024-04-25T23:40:00Z; src_ip=165.225.209.4; src_ip_country_code=CA; protocol=HTTPS;… 165.225.209.4 10.138.69.97",
+        "evidence_id": "IN-DATA-006-E001",
+        "entities": [
+          "ip:10.138.69.97",
+          "ip:165.225.209.4",
+          "sha256:96e752b997870259168bb472a3ba81e5ac0cc83a339b010ed6691db8e44dd269"
+        ]
+      },
+      {
+        "timestamp": "2024-04-25T23:30:00+00:00",
+        "label": "Message from unknown sender",
+        "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: bytes_in=4220; bytes_out=11672; creation_time=2024-04-25T23:30:00Z; end_time=2024-04-25T23:40:00Z; src_ip=136.226.80.97; src_ip_country_code=US; protocol=HTTPS;… 136.226.80.97 10.138.69.97",
+        "evidence_id": "IN-DATA-006-E001",
+        "entities": [
+          "ip:10.138.69.97",
+          "ip:136.226.80.97",
+          "sha256:96e752b997870259168bb472a3ba81e5ac0cc83a339b010ed6691db8e44dd269"
+        ]
+      },
+      {
+        "timestamp": "2024-04-25T23:30:00+00:00",
+        "label": "Message from unknown sender",
+        "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: bytes_in=952; bytes_out=668; creation_time=2024-04-25T23:30:00Z; end_time=2024-04-25T23:40:00Z; src_ip=192.241.230.19; src_ip_country_code=US; protocol=HTTPS; r… 192.241.230.19 10.138.69.97",
+        "evidence_id": "IN-DATA-006-E001",
+        "entities": [
+          "ip:10.138.69.97",
+          "ip:192.241.230.19",
+          "sha256:96e752b997870259168bb472a3ba81e5ac0cc83a339b010ed6691db8e44dd269"
+        ]
+      },
+      {
+        "timestamp": "2024-04-25T23:40:00+00:00",
+        "label": "Message from unknown sender",
+        "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: bytes_in=36745; bytes_out=28952; creation_time=2024-04-25T23:40:00Z; end_time=2024-04-25T23:50:00Z; src_ip=165.225.33.6; src_ip_country_code=US; protocol=HTTPS;… 165.225.33.6 10.138.69.97",
+        "evidence_id": "IN-DATA-006-E001",
+        "entities": [
+          "ip:10.138.69.97",
+          "ip:165.225.33.6",
+          "sha256:96e752b997870259168bb472a3ba81e5ac0cc83a339b010ed6691db8e44dd269"
+        ]
+      },
+      {
+        "timestamp": "2024-04-25T23:40:00+00:00",
+        "label": "Message from unknown sender",
+        "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: bytes_in=12068; bytes_out=25589; creation_time=2024-04-25T23:40:00Z; end_time=2024-04-25T23:50:00Z; src_ip=136.226.67.101; src_ip_country_code=US; protocol=HTTP… 136.226.67.101 10.138.69.97",
+        "evidence_id": "IN-DATA-006-E001",
+        "entities": [
+          "ip:10.138.69.97",
+          "ip:136.226.67.101",
+          "sha256:96e752b997870259168bb472a3ba81e5ac0cc83a339b010ed6691db8e44dd269"
+        ]
+      },
+      {
+        "timestamp": "2024-04-25T23:40:00+00:00",
+        "label": "Message from unknown sender",
+        "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: bytes_in=57462; bytes_out=20222; creation_time=2024-04-25T23:40:00Z; end_time=2024-04-25T23:50:00Z; src_ip=165.225.212.255; src_ip_country_code=CA; protocol=HTT… 165.225.212.255 10.138.69.97",
+        "evidence_id": "IN-DATA-006-E001",
+        "entities": [
+          "ip:10.138.69.97",
+          "ip:165.225.212.255",
+          "sha256:96e752b997870259168bb472a3ba81e5ac0cc83a339b010ed6691db8e44dd269"
+        ]
+      },
+      {
+        "timestamp": "2024-04-25T23:40:00+00:00",
+        "label": "Message from unknown sender",
+        "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: bytes_in=2015975; bytes_out=79990; creation_time=2024-04-25T23:40:00Z; end_time=2024-04-25T23:50:00Z; src_ip=165.225.240.79; src_ip_country_code=NL; protocol=HT… 165.225.240.79 10.138.69.97",
+        "evidence_id": "IN-DATA-006-E001",
+        "entities": [
+          "ip:10.138.69.97",
+          "ip:165.225.240.79",
+          "sha256:96e752b997870259168bb472a3ba81e5ac0cc83a339b010ed6691db8e44dd269"
+        ]
+      },
+      {
+        "timestamp": "2024-04-25T23:40:00+00:00",
+        "label": "Message from unknown sender",
+        "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: bytes_in=4064; bytes_out=11384; creation_time=2024-04-25T23:40:00Z; end_time=2024-04-25T23:50:00Z; src_ip=94.188.248.74; src_ip_country_code=IL; protocol=HTTPS;… 94.188.248.74 10.138.69.97",
+        "evidence_id": "IN-DATA-006-E001",
+        "entities": [
+          "ip:10.138.69.97",
+          "ip:94.188.248.74",
+          "sha256:96e752b997870259168bb472a3ba81e5ac0cc83a339b010ed6691db8e44dd269"
+        ]
+      },
+      {
+        "timestamp": "2024-04-25T23:40:00+00:00",
+        "label": "Message from unknown sender",
+        "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: bytes_in=33268; bytes_out=9986; creation_time=2024-04-25T23:40:00Z; end_time=2024-04-25T23:50:00Z; src_ip=136.226.77.103; src_ip_country_code=CA; protocol=HTTPS… 136.226.77.103 10.138.69.97",
+        "evidence_id": "IN-DATA-006-E001",
+        "entities": [
+          "ip:10.138.69.97",
+          "ip:136.226.77.103",
+          "sha256:96e752b997870259168bb472a3ba81e5ac0cc83a339b010ed6691db8e44dd269"
+        ]
+      },
+      {
+        "timestamp": "2024-04-25T23:40:00+00:00",
+        "label": "Message from unknown sender",
+        "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: bytes_in=7424; bytes_out=14656; creation_time=2024-04-25T23:40:00Z; end_time=2024-04-25T23:50:00Z; src_ip=165.225.26.101; src_ip_country_code=DE; protocol=HTTPS… 165.225.26.101 10.138.69.97",
+        "evidence_id": "IN-DATA-006-E001",
+        "entities": [
+          "ip:10.138.69.97",
+          "ip:165.225.26.101",
+          "sha256:96e752b997870259168bb472a3ba81e5ac0cc83a339b010ed6691db8e44dd269"
+        ]
+      },
+      {
+        "timestamp": "2024-04-25T23:40:00+00:00",
+        "label": "Message from unknown sender",
+        "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: bytes_in=4758826; bytes_out=289956; creation_time=2024-04-25T23:40:00Z; end_time=2024-04-25T23:50:00Z; src_ip=155.91.45.242; src_ip_country_code=US; protocol=HT… 155.91.45.242 10.138.69.97",
+        "evidence_id": "IN-DATA-006-E001",
+        "entities": [
+          "ip:10.138.69.97",
+          "ip:155.91.45.242",
+          "sha256:96e752b997870259168bb472a3ba81e5ac0cc83a339b010ed6691db8e44dd269"
+        ]
+      },
+      {
+        "timestamp": "2024-04-25T23:40:00+00:00",
+        "label": "Message from unknown sender",
+        "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: bytes_in=17736; bytes_out=36370; creation_time=2024-04-25T23:40:00Z; end_time=2024-04-25T23:50:00Z; src_ip=165.225.209.4; src_ip_country_code=CA; protocol=HTTPS… 165.225.209.4 10.138.69.97",
+        "evidence_id": "IN-DATA-006-E001",
+        "entities": [
+          "ip:10.138.69.97",
+          "ip:165.225.209.4",
+          "sha256:96e752b997870259168bb472a3ba81e5ac0cc83a339b010ed6691db8e44dd269"
+        ]
+      },
+      {
+        "timestamp": "2024-04-25T23:50:00+00:00",
+        "label": "Message from unknown sender",
+        "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: bytes_in=60686; bytes_out=35910; creation_time=2024-04-25T23:50:00Z; end_time=2024-04-26T00:00:00Z; src_ip=165.225.33.6; src_ip_country_code=US; protocol=HTTPS;… 165.225.33.6 10.138.69.97",
+        "evidence_id": "IN-DATA-006-E001",
+        "entities": [
+          "ip:10.138.69.97",
+          "ip:165.225.33.6",
+          "sha256:96e752b997870259168bb472a3ba81e5ac0cc83a339b010ed6691db8e44dd269"
+        ]
+      },
+      {
+        "timestamp": "2024-04-25T23:50:00+00:00",
+        "label": "Message from unknown sender",
+        "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: bytes_in=21698; bytes_out=21218; creation_time=2024-04-25T23:50:00Z; end_time=2024-04-26T00:00:00Z; src_ip=136.226.67.101; src_ip_country_code=US; protocol=HTTP… 136.226.67.101 10.138.69.97",
+        "evidence_id": "IN-DATA-006-E001",
+        "entities": [
+          "ip:10.138.69.97",
+          "ip:136.226.67.101",
+          "sha256:96e752b997870259168bb472a3ba81e5ac0cc83a339b010ed6691db8e44dd269"
+        ]
+      },
+      {
+        "timestamp": "2024-04-25T23:50:00+00:00",
+        "label": "Message from unknown sender",
+        "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: bytes_in=28296; bytes_out=7230; creation_time=2024-04-25T23:50:00Z; end_time=2024-04-26T00:00:00Z; src_ip=165.225.213.7; src_ip_country_code=CA; protocol=HTTPS;… 165.225.213.7 10.138.69.97",
+        "evidence_id": "IN-DATA-006-E001",
+        "entities": [
+          "ip:10.138.69.97",
+          "ip:165.225.213.7",
+          "sha256:96e752b997870259168bb472a3ba81e5ac0cc83a339b010ed6691db8e44dd269"
+        ]
+      },
+      {
+        "timestamp": "2024-04-25T23:50:00+00:00",
+        "label": "Message from unknown sender",
+        "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: bytes_in=4721; bytes_out=8322; creation_time=2024-04-25T23:50:00Z; end_time=2024-04-26T00:00:00Z; src_ip=165.225.240.79; src_ip_country_code=NL; protocol=HTTPS;… 165.225.240.79 10.138.69.97",
+        "evidence_id": "IN-DATA-006-E001",
+        "entities": [
+          "ip:10.138.69.97",
+          "ip:165.225.240.79",
+          "sha256:96e752b997870259168bb472a3ba81e5ac0cc83a339b010ed6691db8e44dd269"
+        ]
+      },
+      {
+        "timestamp": "2024-04-25T23:50:00+00:00",
+        "label": "Message from unknown sender",
+        "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: bytes_in=9968; bytes_out=6646; creation_time=2024-04-25T23:50:00Z; end_time=2024-04-26T00:00:00Z; src_ip=165.225.26.101; src_ip_country_code=DE; protocol=HTTPS;… 165.225.26.101 10.138.69.97",
+        "evidence_id": "IN-DATA-006-E001",
+        "entities": [
+          "ip:10.138.69.97",
+          "ip:165.225.26.101",
+          "sha256:96e752b997870259168bb472a3ba81e5ac0cc83a339b010ed6691db8e44dd269"
+        ]
+      },
+      {
+        "timestamp": "2024-04-25T23:50:00+00:00",
+        "label": "Message from unknown sender",
+        "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: bytes_in=4791678; bytes_out=291275; creation_time=2024-04-25T23:50:00Z; end_time=2024-04-26T00:00:00Z; src_ip=155.91.45.242; src_ip_country_code=US; protocol=HT… 155.91.45.242 10.138.69.97",
+        "evidence_id": "IN-DATA-006-E001",
+        "entities": [
+          "ip:10.138.69.97",
+          "ip:155.91.45.242",
+          "sha256:96e752b997870259168bb472a3ba81e5ac0cc83a339b010ed6691db8e44dd269"
+        ]
+      },
+      {
+        "timestamp": "2024-04-25T23:50:00+00:00",
+        "label": "Message from unknown sender",
+        "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: bytes_in=10768; bytes_out=7248; creation_time=2024-04-25T23:50:00Z; end_time=2024-04-26T00:00:00Z; src_ip=165.225.209.4; src_ip_country_code=CA; protocol=HTTPS;… 165.225.209.4 10.138.69.97",
+        "evidence_id": "IN-DATA-006-E001",
+        "entities": [
+          "ip:10.138.69.97",
+          "ip:165.225.209.4",
+          "sha256:96e752b997870259168bb472a3ba81e5ac0cc83a339b010ed6691db8e44dd269"
+        ]
+      },
+      {
+        "timestamp": "2024-04-25T23:50:00+00:00",
+        "label": "Message from unknown sender",
+        "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: bytes_in=3996; bytes_out=11776; creation_time=2024-04-25T23:50:00Z; end_time=2024-04-26T00:00:00Z; src_ip=147.161.131.1; src_ip_country_code=AT; protocol=HTTPS;… 147.161.131.1 10.138.69.97",
+        "evidence_id": "IN-DATA-006-E001",
+        "entities": [
+          "ip:10.138.69.97",
+          "ip:147.161.131.1",
+          "sha256:96e752b997870259168bb472a3ba81e5ac0cc83a339b010ed6691db8e44dd269"
+        ]
+      },
+      {
+        "timestamp": "2024-04-25T23:50:00+00:00",
+        "label": "Message from unknown sender",
+        "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: bytes_in=4220; bytes_out=11570; creation_time=2024-04-25T23:50:00Z; end_time=2024-04-26T00:00:00Z; src_ip=136.226.80.97; src_ip_country_code=US; protocol=HTTPS;… 136.226.80.97 10.138.69.97",
+        "evidence_id": "IN-DATA-006-E001",
+        "entities": [
+          "ip:10.138.69.97",
+          "ip:136.226.80.97",
+          "sha256:96e752b997870259168bb472a3ba81e5ac0cc83a339b010ed6691db8e44dd269"
+        ]
+      },
+      {
+        "timestamp": "2024-04-26T00:00:00+00:00",
+        "label": "Message from unknown sender",
+        "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: bytes_in=26354; bytes_out=13404; creation_time=2024-04-26T00:00:00Z; end_time=2024-04-26T00:10:00Z; src_ip=147.161.161.82; src_ip_country_code=AE; protocol=HTTP… 147.161.161.82 10.138.69.97",
+        "evidence_id": "IN-DATA-006-E001",
+        "entities": [
+          "ip:10.138.69.97",
+          "ip:147.161.161.82",
+          "sha256:96e752b997870259168bb472a3ba81e5ac0cc83a339b010ed6691db8e44dd269"
+        ]
+      },
+      {
+        "timestamp": "2024-04-26T00:00:00+00:00",
+        "label": "Message from unknown sender",
+        "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: bytes_in=33777; bytes_out=20132; creation_time=2024-04-26T00:00:00Z; end_time=2024-04-26T00:10:00Z; src_ip=165.225.33.6; src_ip_country_code=US; protocol=HTTPS;… 165.225.33.6 10.138.69.97",
+        "evidence_id": "IN-DATA-006-E001",
+        "entities": [
+          "ip:10.138.69.97",
+          "ip:165.225.33.6",
+          "sha256:96e752b997870259168bb472a3ba81e5ac0cc83a339b010ed6691db8e44dd269"
+        ]
+      },
+      {
+        "timestamp": "2024-04-26T00:00:00+00:00",
+        "label": "Message from unknown sender",
+        "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: bytes_in=28762; bytes_out=43272; creation_time=2024-04-26T00:00:00Z; end_time=2024-04-26T00:10:00Z; src_ip=136.226.67.101; src_ip_country_code=US; protocol=HTTP… 136.226.67.101 10.138.69.97",
+        "evidence_id": "IN-DATA-006-E001",
+        "entities": [
+          "ip:10.138.69.97",
+          "ip:136.226.67.101",
+          "sha256:96e752b997870259168bb472a3ba81e5ac0cc83a339b010ed6691db8e44dd269"
+        ]
+      },
+      {
+        "timestamp": "2024-04-26T00:00:00+00:00",
+        "label": "Message from unknown sender",
+        "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: bytes_in=28478; bytes_out=13260; creation_time=2024-04-26T00:00:00Z; end_time=2024-04-26T00:10:00Z; src_ip=165.225.212.255; src_ip_country_code=CA; protocol=HTT… 165.225.212.255 10.138.69.97",
+        "evidence_id": "IN-DATA-006-E001",
+        "entities": [
+          "ip:10.138.69.97",
+          "ip:165.225.212.255",
+          "sha256:96e752b997870259168bb472a3ba81e5ac0cc83a339b010ed6691db8e44dd269"
+        ]
+      },
+      {
+        "timestamp": "2024-04-26T00:00:00+00:00",
+        "label": "Message from unknown sender",
+        "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: bytes_in=4288; bytes_out=11490; creation_time=2024-04-26T00:00:00Z; end_time=2024-04-26T00:10:00Z; src_ip=94.188.248.74; src_ip_country_code=IL; protocol=HTTPS;… 94.188.248.74 10.138.69.97",
+        "evidence_id": "IN-DATA-006-E001",
+        "entities": [
+          "ip:10.138.69.97",
+          "ip:94.188.248.74",
+          "sha256:96e752b997870259168bb472a3ba81e5ac0cc83a339b010ed6691db8e44dd269"
+        ]
+      },
+      {
+        "timestamp": "2024-04-26T00:00:00+00:00",
+        "label": "Message from unknown sender",
+        "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: bytes_in=8874; bytes_out=14968; creation_time=2024-04-26T00:00:00Z; end_time=2024-04-26T00:10:00Z; src_ip=165.225.26.101; src_ip_country_code=DE; protocol=HTTPS… 165.225.26.101 10.138.69.97",
+        "evidence_id": "IN-DATA-006-E001",
+        "entities": [
+          "ip:10.138.69.97",
+          "ip:165.225.26.101",
+          "sha256:96e752b997870259168bb472a3ba81e5ac0cc83a339b010ed6691db8e44dd269"
+        ]
+      },
+      {
+        "timestamp": "2024-04-26T00:00:00+00:00",
+        "label": "Message from unknown sender",
+        "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: bytes_in=4793434; bytes_out=292176; creation_time=2024-04-26T00:00:00Z; end_time=2024-04-26T00:10:00Z; src_ip=155.91.45.242; src_ip_country_code=US; protocol=HT… 155.91.45.242 10.138.69.97",
+        "evidence_id": "IN-DATA-006-E001",
+        "entities": [
+          "ip:10.138.69.97",
+          "ip:155.91.45.242",
+          "sha256:96e752b997870259168bb472a3ba81e5ac0cc83a339b010ed6691db8e44dd269"
+        ]
+      },
+      {
+        "timestamp": "2024-04-26T00:00:00+00:00",
+        "label": "Message from unknown sender",
+        "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: bytes_in=16948; bytes_out=20348; creation_time=2024-04-26T00:00:00Z; end_time=2024-04-26T00:10:00Z; src_ip=165.225.209.4; src_ip_country_code=CA; protocol=HTTPS… 165.225.209.4 10.138.69.97",
+        "evidence_id": "IN-DATA-006-E001",
+        "entities": [
+          "ip:10.138.69.97",
+          "ip:165.225.209.4",
+          "sha256:96e752b997870259168bb472a3ba81e5ac0cc83a339b010ed6691db8e44dd269"
+        ]
+      },
+      {
+        "timestamp": "2024-04-26T00:10:00+00:00",
+        "label": "Message from unknown sender",
+        "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: bytes_in=5810; bytes_out=13090; creation_time=2024-04-26T00:10:00Z; end_time=2024-04-26T00:20:00Z; src_ip=147.161.161.82; src_ip_country_code=AE; protocol=HTTPS… 147.161.161.82 10.138.69.97",
+        "evidence_id": "IN-DATA-006-E001",
+        "entities": [
+          "ip:10.138.69.97",
+          "ip:147.161.161.82",
+          "sha256:96e752b997870259168bb472a3ba81e5ac0cc83a339b010ed6691db8e44dd269"
+        ]
+      },
+      {
+        "timestamp": "2024-04-26T00:10:00+00:00",
+        "label": "Message from unknown sender",
+        "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: bytes_in=28730; bytes_out=28386; creation_time=2024-04-26T00:10:00Z; end_time=2024-04-26T00:20:00Z; src_ip=136.226.67.101; src_ip_country_code=US; protocol=HTTP… 136.226.67.101 10.138.69.97",
+        "evidence_id": "IN-DATA-006-E001",
+        "entities": [
+          "ip:10.138.69.97",
+          "ip:136.226.67.101",
+          "sha256:96e752b997870259168bb472a3ba81e5ac0cc83a339b010ed6691db8e44dd269"
+        ]
+      },
+      {
+        "timestamp": "2024-04-26T00:10:00+00:00",
+        "label": "Message from unknown sender",
+        "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: bytes_in=29002; bytes_out=15654; creation_time=2024-04-26T00:10:00Z; end_time=2024-04-26T00:20:00Z; src_ip=165.225.213.7; src_ip_country_code=CA; protocol=HTTPS… 165.225.213.7 10.138.69.97",
+        "evidence_id": "IN-DATA-006-E001",
+        "entities": [
+          "ip:10.138.69.97",
+          "ip:165.225.213.7",
+          "sha256:96e752b997870259168bb472a3ba81e5ac0cc83a339b010ed6691db8e44dd269"
+        ]
+      },
+      {
+        "timestamp": "2024-04-26T00:10:00+00:00",
+        "label": "Message from unknown sender",
+        "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: bytes_in=44270; bytes_out=21924; creation_time=2024-04-26T00:10:00Z; end_time=2024-04-26T00:20:00Z; src_ip=136.226.64.114; src_ip_country_code=US; protocol=HTTP… 136.226.64.114 10.138.69.97",
+        "evidence_id": "IN-DATA-006-E001",
+        "entities": [
+          "ip:10.138.69.97",
+          "ip:136.226.64.114",
+          "sha256:96e752b997870259168bb472a3ba81e5ac0cc83a339b010ed6691db8e44dd269"
+        ]
+      },
+      {
+        "timestamp": "2024-04-26T00:10:00+00:00",
+        "label": "Message from unknown sender",
+        "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: bytes_in=2019990; bytes_out=55292; creation_time=2024-04-26T00:10:00Z; end_time=2024-04-26T00:20:00Z; src_ip=165.225.240.79; src_ip_country_code=NL; protocol=HT… 165.225.240.79 10.138.69.97",
+        "evidence_id": "IN-DATA-006-E001",
+        "entities": [
+          "ip:10.138.69.97",
+          "ip:165.225.240.79",
+          "sha256:96e752b997870259168bb472a3ba81e5ac0cc83a339b010ed6691db8e44dd269"
+        ]
+      },
+      {
+        "timestamp": "2024-04-26T00:10:00+00:00",
+        "label": "Message from unknown sender",
+        "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: bytes_in=3498; bytes_out=2800; creation_time=2024-04-26T00:10:00Z; end_time=2024-04-26T00:20:00Z; src_ip=94.188.248.74; src_ip_country_code=IL; protocol=HTTPS; … 94.188.248.74 10.138.69.97",
+        "evidence_id": "IN-DATA-006-E001",
+        "entities": [
+          "ip:10.138.69.97",
+          "ip:94.188.248.74",
+          "sha256:96e752b997870259168bb472a3ba81e5ac0cc83a339b010ed6691db8e44dd269"
+        ]
+      },
+      {
+        "timestamp": "2024-04-26T00:10:00+00:00",
+        "label": "Message from unknown sender",
+        "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: bytes_in=16698; bytes_out=26610; creation_time=2024-04-26T00:10:00Z; end_time=2024-04-26T00:20:00Z; src_ip=165.225.26.101; src_ip_country_code=DE; protocol=HTTP… 165.225.26.101 10.138.69.97",
+        "evidence_id": "IN-DATA-006-E001",
+        "entities": [
+          "ip:10.138.69.97",
+          "ip:165.225.26.101",
+          "sha256:96e752b997870259168bb472a3ba81e5ac0cc83a339b010ed6691db8e44dd269"
+        ]
+      },
+      {
+        "timestamp": "2024-04-26T00:10:00+00:00",
+        "label": "Message from unknown sender",
+        "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: bytes_in=4794053; bytes_out=290955; creation_time=2024-04-26T00:10:00Z; end_time=2024-04-26T00:20:00Z; src_ip=155.91.45.242; src_ip_country_code=US; protocol=HT… 155.91.45.242 10.138.69.97",
+        "evidence_id": "IN-DATA-006-E001",
+        "entities": [
+          "ip:10.138.69.97",
+          "ip:155.91.45.242",
+          "sha256:96e752b997870259168bb472a3ba81e5ac0cc83a339b010ed6691db8e44dd269"
+        ]
+      },
+      {
+        "timestamp": "2024-04-26T00:10:00+00:00",
+        "label": "Message from unknown sender",
+        "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: bytes_in=6606; bytes_out=12794; creation_time=2024-04-26T00:10:00Z; end_time=2024-04-26T00:20:00Z; src_ip=165.225.209.4; src_ip_country_code=CA; protocol=HTTPS;… 165.225.209.4 10.138.69.97",
+        "evidence_id": "IN-DATA-006-E001",
+        "entities": [
+          "ip:10.138.69.97",
+          "ip:165.225.209.4",
+          "sha256:96e752b997870259168bb472a3ba81e5ac0cc83a339b010ed6691db8e44dd269"
+        ]
+      },
+      {
+        "timestamp": "2024-04-26T00:10:00+00:00",
+        "label": "Message from unknown sender",
+        "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: bytes_in=9910; bytes_out=14760; creation_time=2024-04-26T00:10:00Z; end_time=2024-04-26T00:20:00Z; src_ip=147.161.131.1; src_ip_country_code=AT; protocol=HTTPS;… 147.161.131.1 10.138.69.97",
+        "evidence_id": "IN-DATA-006-E001",
+        "entities": [
+          "ip:10.138.69.97",
+          "ip:147.161.131.1",
+          "sha256:96e752b997870259168bb472a3ba81e5ac0cc83a339b010ed6691db8e44dd269"
+        ]
+      },
+      {
+        "timestamp": "2024-04-26T00:20:00+00:00",
+        "label": "Message from unknown sender",
+        "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: bytes_in=26250; bytes_out=13404; creation_time=2024-04-26T00:20:00Z; end_time=2024-04-26T00:30:00Z; src_ip=147.161.161.82; src_ip_country_code=AE; protocol=HTTP… 147.161.161.82 10.138.69.97",
+        "evidence_id": "IN-DATA-006-E001",
+        "entities": [
+          "ip:10.138.69.97",
+          "ip:147.161.161.82",
+          "sha256:96e752b997870259168bb472a3ba81e5ac0cc83a339b010ed6691db8e44dd269"
+        ]
+      },
+      {
+        "timestamp": "2024-04-26T00:20:00+00:00",
+        "label": "Message from unknown sender",
+        "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: bytes_in=21448; bytes_out=32494; creation_time=2024-04-26T00:20:00Z; end_time=2024-04-26T00:30:00Z; src_ip=136.226.67.101; src_ip_country_code=US; protocol=HTTP… 136.226.67.101 10.138.69.97",
+        "evidence_id": "IN-DATA-006-E001",
+        "entities": [
+          "ip:10.138.69.97",
+          "ip:136.226.67.101",
+          "sha256:96e752b997870259168bb472a3ba81e5ac0cc83a339b010ed6691db8e44dd269"
+        ]
+      },
+      {
+        "timestamp": "2024-04-26T00:20:00+00:00",
+        "label": "Message from unknown sender",
+        "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: bytes_in=28524; bytes_out=13364; creation_time=2024-04-26T00:20:00Z; end_time=2024-04-26T00:30:00Z; src_ip=165.225.212.255; src_ip_country_code=CA; protocol=HTT… 165.225.212.255 10.138.69.97",
+        "evidence_id": "IN-DATA-006-E001",
+        "entities": [
+          "ip:10.138.69.97",
+          "ip:165.225.212.255",
+          "sha256:96e752b997870259168bb472a3ba81e5ac0cc83a339b010ed6691db8e44dd269"
+        ]
+      },
+      {
+        "timestamp": "2024-04-26T00:20:00+00:00",
+        "label": "Message from unknown sender",
+        "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: bytes_in=9600; bytes_out=22230; creation_time=2024-04-26T00:20:00Z; end_time=2024-04-26T00:30:00Z; src_ip=165.225.240.79; src_ip_country_code=NL; protocol=HTTPS… 165.225.240.79 10.138.69.97",
+        "evidence_id": "IN-DATA-006-E001",
+        "entities": [
+          "ip:10.138.69.97",
+          "ip:165.225.240.79",
+          "sha256:96e752b997870259168bb472a3ba81e5ac0cc83a339b010ed6691db8e44dd269"
+        ]
+      },
+      {
+        "timestamp": "2024-04-26T00:20:00+00:00",
+        "label": "Message from unknown sender",
+        "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: bytes_in=7786; bytes_out=14138; creation_time=2024-04-26T00:20:00Z; end_time=2024-04-26T00:30:00Z; src_ip=94.188.248.74; src_ip_country_code=IL; protocol=HTTPS;… 94.188.248.74 10.138.69.97",
+        "evidence_id": "IN-DATA-006-E001",
+        "entities": [
+          "ip:10.138.69.97",
+          "ip:94.188.248.74",
+          "sha256:96e752b997870259168bb472a3ba81e5ac0cc83a339b010ed6691db8e44dd269"
+        ]
+      },
+      {
+        "timestamp": "2024-04-26T00:20:00+00:00",
+        "label": "Message from unknown sender",
+        "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: bytes_in=33662; bytes_out=9572; creation_time=2024-04-26T00:20:00Z; end_time=2024-04-26T00:30:00Z; src_ip=136.226.77.103; src_ip_country_code=CA; protocol=HTTPS… 136.226.77.103 10.138.69.97",
+        "evidence_id": "IN-DATA-006-E001",
+        "entities": [
+          "ip:10.138.69.97",
+          "ip:136.226.77.103",
+          "sha256:96e752b997870259168bb472a3ba81e5ac0cc83a339b010ed6691db8e44dd269"
+        ]
+      },
+      {
+        "timestamp": "2024-04-26T00:20:00+00:00",
+        "label": "Message from unknown sender",
+        "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: bytes_in=6480; bytes_out=11794; creation_time=2024-04-26T00:20:00Z; end_time=2024-04-26T00:30:00Z; src_ip=165.225.26.101; src_ip_country_code=DE; protocol=HTTPS… 165.225.26.101 10.138.69.97",
+        "evidence_id": "IN-DATA-006-E001",
+        "entities": [
+          "ip:10.138.69.97",
+          "ip:165.225.26.101",
+          "sha256:96e752b997870259168bb472a3ba81e5ac0cc83a339b010ed6691db8e44dd269"
+        ]
+      },
+      {
+        "timestamp": "2024-04-26T00:20:00+00:00",
+        "label": "Message from unknown sender",
+        "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: bytes_in=16698; bytes_out=19255; creation_time=2024-04-26T00:20:00Z; end_time=2024-04-26T00:30:00Z; src_ip=165.225.209.4; src_ip_country_code=CA; protocol=HTTPS… 165.225.209.4 10.138.69.97",
+        "evidence_id": "IN-DATA-006-E001",
+        "entities": [
+          "ip:10.138.69.97",
+          "ip:165.225.209.4",
+          "sha256:96e752b997870259168bb472a3ba81e5ac0cc83a339b010ed6691db8e44dd269"
+        ]
+      },
+      {
+        "timestamp": "2024-04-26T00:30:00+00:00",
+        "label": "Message from unknown sender",
+        "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: bytes_in=4018; bytes_out=3144; creation_time=2024-04-26T00:30:00Z; end_time=2024-04-26T00:40:00Z; src_ip=147.161.161.82; src_ip_country_code=AE; protocol=HTTPS;… 147.161.161.82 10.138.69.97",
+        "evidence_id": "IN-DATA-006-E001",
+        "entities": [
+          "ip:10.138.69.97",
+          "ip:147.161.161.82",
+          "sha256:96e752b997870259168bb472a3ba81e5ac0cc83a339b010ed6691db8e44dd269"
+        ]
+      },
+      {
+        "timestamp": "2024-04-26T00:30:00+00:00",
+        "label": "Message from unknown sender",
+        "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: bytes_in=38560; bytes_out=34470; creation_time=2024-04-26T00:30:00Z; end_time=2024-04-26T00:40:00Z; src_ip=136.226.67.101; src_ip_country_code=US; protocol=HTTP… 136.226.67.101 10.138.69.97",
+        "evidence_id": "IN-DATA-006-E001",
+        "entities": [
+          "ip:10.138.69.97",
+          "ip:136.226.67.101",
+          "sha256:96e752b997870259168bb472a3ba81e5ac0cc83a339b010ed6691db8e44dd269"
+        ]
+      },
+      {
+        "timestamp": "2024-04-26T00:30:00+00:00",
+        "label": "Message from unknown sender",
+        "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: bytes_in=57088; bytes_out=12210; creation_time=2024-04-26T00:30:00Z; end_time=2024-04-26T00:40:00Z; src_ip=165.225.212.255; src_ip_country_code=CA; protocol=HTT… 165.225.212.255 10.138.69.97",
+        "evidence_id": "IN-DATA-006-E001",
+        "entities": [
+          "ip:10.138.69.97",
+          "ip:165.225.212.255",
+          "sha256:96e752b997870259168bb472a3ba81e5ac0cc83a339b010ed6691db8e44dd269"
+        ]
+      },
+      {
+        "timestamp": "2024-04-26T00:30:00+00:00",
+        "label": "Message from unknown sender",
+        "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: bytes_in=1215594; bytes_out=64362; creation_time=2024-04-26T00:30:00Z; end_time=2024-04-26T00:40:00Z; src_ip=165.225.240.79; src_ip_country_code=NL; protocol=HT… 165.225.240.79 10.138.69.97",
+        "evidence_id": "IN-DATA-006-E001",
+        "entities": [
+          "ip:10.138.69.97",
+          "ip:165.225.240.79",
+          "sha256:96e752b997870259168bb472a3ba81e5ac0cc83a339b010ed6691db8e44dd269"
+        ]
+      },
+      {
+        "timestamp": "2024-04-26T00:30:00+00:00",
+        "label": "Message from unknown sender",
+        "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: bytes_in=3514; bytes_out=2648; creation_time=2024-04-26T00:30:00Z; end_time=2024-04-26T00:40:00Z; src_ip=94.188.248.74; src_ip_country_code=IL; protocol=HTTPS; … 94.188.248.74 10.138.69.97",
+        "evidence_id": "IN-DATA-006-E001",
+        "entities": [
+          "ip:10.138.69.97",
+          "ip:94.188.248.74",
+          "sha256:96e752b997870259168bb472a3ba81e5ac0cc83a339b010ed6691db8e44dd269"
+        ]
+      },
+      {
+        "timestamp": "2024-04-26T00:30:00+00:00",
+        "label": "Message from unknown sender",
+        "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: bytes_in=13338; bytes_out=17636; creation_time=2024-04-26T00:30:00Z; end_time=2024-04-26T00:40:00Z; src_ip=165.225.26.101; src_ip_country_code=DE; protocol=HTTP… 165.225.26.101 10.138.69.97",
+        "evidence_id": "IN-DATA-006-E001",
+        "entities": [
+          "ip:10.138.69.97",
+          "ip:165.225.26.101",
+          "sha256:96e752b997870259168bb472a3ba81e5ac0cc83a339b010ed6691db8e44dd269"
+        ]
+      },
+      {
+        "timestamp": "2024-04-26T00:30:00+00:00",
+        "label": "Message from unknown sender",
+        "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: bytes_in=4803684; bytes_out=294875; creation_time=2024-04-26T00:30:00Z; end_time=2024-04-26T00:40:00Z; src_ip=155.91.45.242; src_ip_country_code=US; protocol=HT… 155.91.45.242 10.138.69.97",
+        "evidence_id": "IN-DATA-006-E001",
+        "entities": [
+          "ip:10.138.69.97",
+          "ip:155.91.45.242",
+          "sha256:96e752b997870259168bb472a3ba81e5ac0cc83a339b010ed6691db8e44dd269"
+        ]
+      },
+      {
+        "timestamp": "2024-04-26T00:30:00+00:00",
+        "label": "Message from unknown sender",
+        "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: bytes_in=13132; bytes_out=18249; creation_time=2024-04-26T00:30:00Z; end_time=2024-04-26T00:40:00Z; src_ip=165.225.209.4; src_ip_country_code=CA; protocol=HTTPS… 165.225.209.4 10.138.69.97",
+        "evidence_id": "IN-DATA-006-E001",
+        "entities": [
+          "ip:10.138.69.97",
+          "ip:165.225.209.4",
+          "sha256:96e752b997870259168bb472a3ba81e5ac0cc83a339b010ed6691db8e44dd269"
+        ]
+      },
+      {
+        "timestamp": "2024-04-26T00:30:00+00:00",
+        "label": "Message from unknown sender",
+        "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: bytes_in=5238; bytes_out=11674; creation_time=2024-04-26T00:30:00Z; end_time=2024-04-26T00:40:00Z; src_ip=147.161.131.1; src_ip_country_code=AT; protocol=HTTPS;… 147.161.131.1 10.138.69.97",
+        "evidence_id": "IN-DATA-006-E001",
+        "entities": [
+          "ip:10.138.69.97",
+          "ip:147.161.131.1",
+          "sha256:96e752b997870259168bb472a3ba81e5ac0cc83a339b010ed6691db8e44dd269"
+        ]
+      },
+      {
+        "timestamp": "2024-04-26T00:40:00+00:00",
+        "label": "Message from unknown sender",
+        "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: bytes_in=9052; bytes_out=5162; creation_time=2024-04-26T00:40:00Z; end_time=2024-04-26T00:50:00Z; src_ip=165.225.33.6; src_ip_country_code=US; protocol=HTTPS; r… 165.225.33.6 10.138.69.97",
+        "evidence_id": "IN-DATA-006-E001",
+        "entities": [
+          "ip:10.138.69.97",
+          "ip:165.225.33.6",
+          "sha256:96e752b997870259168bb472a3ba81e5ac0cc83a339b010ed6691db8e44dd269"
+        ]
+      },
+      {
+        "timestamp": "2024-04-26T00:40:00+00:00",
+        "label": "Message from unknown sender",
+        "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: bytes_in=31076; bytes_out=39744; creation_time=2024-04-26T00:40:00Z; end_time=2024-04-26T00:50:00Z; src_ip=136.226.67.101; src_ip_country_code=US; protocol=HTTP… 136.226.67.101 10.138.69.97",
+        "evidence_id": "IN-DATA-006-E001",
+        "entities": [
+          "ip:10.138.69.97",
+          "ip:136.226.67.101",
+          "sha256:96e752b997870259168bb472a3ba81e5ac0cc83a339b010ed6691db8e44dd269"
+        ]
+      },
+      {
+        "timestamp": "2024-04-26T00:40:00+00:00",
+        "label": "Message from unknown sender",
+        "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: bytes_in=28518; bytes_out=13366; creation_time=2024-04-26T00:40:00Z; end_time=2024-04-26T00:50:00Z; src_ip=165.225.212.255; src_ip_country_code=CA; protocol=HTT… 165.225.212.255 10.138.69.97",
+        "evidence_id": "IN-DATA-006-E001",
+        "entities": [
+          "ip:10.138.69.97",
+          "ip:165.225.212.255",
+          "sha256:96e752b997870259168bb472a3ba81e5ac0cc83a339b010ed6691db8e44dd269"
+        ]
+      },
+      {
+        "timestamp": "2024-04-26T00:40:00+00:00",
+        "label": "Message from unknown sender",
+        "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: bytes_in=43660; bytes_out=12924; creation_time=2024-04-26T00:40:00Z; end_time=2024-04-26T00:50:00Z; src_ip=136.226.64.114; src_ip_country_code=US; protocol=HTTP… 136.226.64.114 10.138.69.97",
+        "evidence_id": "IN-DATA-006-E001",
+        "entities": [
+          "ip:10.138.69.97",
+          "ip:136.226.64.114",
+          "sha256:96e752b997870259168bb472a3ba81e5ac0cc83a339b010ed6691db8e44dd269"
+        ]
+      },
+      {
+        "timestamp": "2024-04-26T00:40:00+00:00",
+        "label": "Message from unknown sender",
+        "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: bytes_in=26820; bytes_out=45260; creation_time=2024-04-26T00:40:00Z; end_time=2024-04-26T00:50:00Z; src_ip=165.225.240.79; src_ip_country_code=NL; protocol=HTTP… 165.225.240.79 10.138.69.97",
+        "evidence_id": "IN-DATA-006-E001",
+        "entities": [
+          "ip:10.138.69.97",
+          "ip:165.225.240.79",
+          "sha256:96e752b997870259168bb472a3ba81e5ac0cc83a339b010ed6691db8e44dd269"
+        ]
+      },
+      {
+        "timestamp": "2024-04-26T00:40:00+00:00",
+        "label": "Message from unknown sender",
+        "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: bytes_in=3206; bytes_out=11038; creation_time=2024-04-26T00:40:00Z; end_time=2024-04-26T00:50:00Z; src_ip=165.225.8.79; src_ip_country_code=US; protocol=HTTPS; … 165.225.8.79 10.138.69.97",
+        "evidence_id": "IN-DATA-006-E001",
+        "entities": [
+          "ip:10.138.69.97",
+          "ip:165.225.8.79",
+          "sha256:96e752b997870259168bb472a3ba81e5ac0cc83a339b010ed6691db8e44dd269"
+        ]
+      },
+      {
+        "timestamp": "2024-04-26T00:40:00+00:00",
+        "label": "Message from unknown sender",
+        "source": "CloudWatch_Traffic_Web_Attack.csv (csv)",
+        "module": "cybersleuth",
+        "details": "unknown sender: bytes_in=35894; bytes_out=10094; creation_time=2024-04-26T00:40:00Z; end_time=2024-04-26T00:50:00Z; src_ip=136.226.77.103; src_ip_country_code=CA; protocol=HTTP… 136.226.77.103 10.138.69.97",
+        "evidence_id": "IN-DATA-006-E001",
+        "entities": [
+          "ip:10.138.69.97",
+          "ip:136.226.77.103",
+          "sha256:96e752b997870259168bb472a3ba81e5ac0cc83a339b010ed6691db8e44dd269"
+        ]
+      }
+    ],
+    "undated_events": 3,
+    "connections": [],
+    "graph": {
+      "nodes": [
+        {
+          "id": "IN-DATA-006-E001",
+          "type": "evidence",
+          "label": "CloudWatch_Traffic_Web_Attack.csv",
+          "count": 1,
+          "module": null
+        },
+        {
+          "id": "event:CloudWatch_Traffic_Web_Attack.csv (csv):Message from unknown sender",
+          "type": "event",
+          "label": "Message from unknown sender",
+          "count": 100,
+          "module": "cybersleuth"
+        },
+        {
+          "id": "event:cybersleuth:Ip addresses found",
+          "type": "event",
+          "label": "Ip addresses found",
+          "count": 1,
+          "module": "cybersleuth"
+        },
+        {
+          "id": "event:cybersleuth:NER unavailable",
+          "type": "event",
+          "label": "NER unavailable",
+          "count": 1,
+          "module": "cybersleuth"
+        },
+        {
+          "id": "event:cybersleuth:Artefact structure",
+          "type": "event",
+          "label": "Artefact structure",
+          "count": 1,
+          "module": "cybersleuth"
+        }
+      ],
+      "edges": []
+    },
+    "totalConnections": 0,
+    "total_events": 103,
+    "explanation": null
+  }
+}

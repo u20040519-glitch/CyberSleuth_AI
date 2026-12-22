@@ -1,5 +1,5 @@
 // Loads the local build in headless Chrome, logs in, opens /archive (Indian
-// Case Archive), verifies the simulation banner, the 10 case packs loaded from
+// Case Archive), verifies the simulation banner, the case packs loaded from
 // disk, the pack detail modal (evidence table with SHA-256, expected results,
 // actual engine output) and that no render exception occurs.
 // Usage: node scripts/archive_page_test.mjs [--url http://127.0.0.1:4173]
@@ -142,14 +142,14 @@ try {
       heading: /indian case archive/i.test(text),
       banner: /educational case simulation/i.test(text) && /synthetic training evidence/i.test(text),
       cards: cards.length,
-      caseIds: (text.match(/IN-(CYBER|FORENSIC|FINANCIAL)-\\d{3}/g) || []).length,
+      caseIds: (text.match(/IN-[A-Z]+-\\d{3}/g) || []).length,
       rootChildren: document.getElementById('root')?.childElementCount ?? -1,
       snippet: text.slice(0, 300).replace(/\\s+/g, ' '),
     }
   })()`)
   console.log('archive page:', JSON.stringify(info, null, 2))
 
-  let pass = info.rootChildren > 0 && info.heading && info.banner && info.cards === 10 && info.caseIds >= 10
+  let pass = info.rootChildren > 0 && info.heading && info.banner && info.cards === 9 && info.caseIds >= 9
   if (errors.length > before) {
     console.log('exceptions on load:', errors.slice(before))
     pass = false
@@ -160,14 +160,14 @@ try {
     const input = document.querySelector('input[placeholder*="Search by ID"]')
     if (!input) return false
     const set = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set
-    set.call(input, 'jamtara')
+    set.call(input, 'in-data')
     input.dispatchEvent(new Event('input', { bubbles: true }))
     return true
   })()`)
   await wait(1000)
   const filtered = await evaluate(`Array.from(document.querySelectorAll('button')).filter(b => /open pack/i.test(b.textContent)).length`)
-  console.log('filtered cards for "jamtara":', filtered)
-  if (filtered !== 1) pass = false
+  console.log('filtered cards for "in-data":', filtered)
+  if (filtered !== 9) pass = false
   await evaluate(`(() => {
     const input = document.querySelector('input[placeholder*="Search by ID"]')
     const set = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set
@@ -207,7 +207,7 @@ try {
     })()`)
   }
   console.log('pack detail:', JSON.stringify(modal, null, 2))
-  if (!modal.open || !modal.banner || modal.sections.length < 6 || modal.evidenceRows < 5 || !modal.hasSha || !modal.engineChips || modal.downloadLinks < 4) pass = false
+  if (!modal.open || !modal.banner || modal.sections.length < 6 || modal.evidenceRows < 1 || !modal.hasSha || !modal.engineChips || modal.downloadLinks < 4) pass = false
   if (errors.length > modalBefore) {
     console.log('modal exceptions:', errors.slice(modalBefore))
     pass = false
@@ -227,7 +227,7 @@ try {
   if (!fetchCheck.ok) pass = false
 
   console.log('console errors/warnings:', consoleMsgs.length ? consoleMsgs.slice(-8) : 'none')
-  console.log(pass ? '\nPASS - /archive rendered with 10 packs, detail modal and real downloads.' : '\nFAIL - see above.')
+  console.log(pass ? '\nPASS - /archive rendered with 9 packs, detail modal and real downloads.' : '\nFAIL - see above.')
   await cleanup()
   process.exit(pass ? 0 : 1)
 } catch (err) {

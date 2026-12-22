@@ -1,0 +1,47 @@
+{
+  "case_id": "IN-DATA-002",
+  "banner": "EDUCATIONAL CASE SIMULATION - PUBLIC DATASET ANALYSIS + SYNTHETIC ANALYSIS OUTPUTS",
+  "synthetic_notice": "ANALYSIS OUTPUTS ARE SYNTHETIC EDUCATIONAL EVIDENCE — NOT ORIGINAL CASE EXHIBIT; the data files are public",
+  "generated_by": "scripts/build_public_dataset_cases.py",
+  "generated_at": "2026-12-22T04:03:58+00:00",
+  "hash_algorithm": "SHA-256 (computed from actual file bytes)",
+  "evidence_count": 1,
+  "evidence": [
+    {
+      "evidence_id": "IN-DATA-002-E001",
+      "case_id": "IN-DATA-002",
+      "filename": "cybersecurity_intrusion_data.csv",
+      "relative_path": "evidence/cybersecurity_intrusion_data.csv",
+      "mime_type": "text/csv",
+      "file_size": 725128,
+      "sha256": "ef92832692c7ad45225d38f637a6a5c2d26d39a10157654b6c56c61a7850d0f7",
+      "evidence_category": "public-dataset-file",
+      "provenance": "PUBLIC DATASET - Cybersecurity Intrusion Detection Dataset, Kaggle user dnkumars (https://www.kaggle.com/datasets/dnkumars/cybersecurity-intrusion-detection-dataset). Included unmodified.",
+      "source_type": "public-dataset",
+      "source_url": "https://www.kaggle.com/datasets/dnkumars/cybersecurity-intrusion-detection-dataset",
+      "is_synthetic": false,
+      "collection_timestamp": "2026-12-22T04:03:58+00:00",
+      "examiner_notes": "Original public data file, no rows altered; every analysis output is a synthetic exercise result.",
+      "compatible_analysis_modules": [
+        "cybersleuth"
+      ],
+      "expected_findings": [
+        "Text structure is parsed by the CyberSleuth engine"
+      ],
+      "chain_of_custody": [
+        {
+          "timestamp": "2026-12-22T04:03:58+00:00",
+          "action": "downloaded",
+          "handler": "PROJECT-AUTHOR",
+          "location": "kaggle.com"
+        },
+        {
+          "timestamp": "2026-12-22T04:03:58+00:00",
+          "action": "hashed-sha256",
+          "handler": "PROJECT-AUTHOR",
+          "location": "WORKSTATION"
+        }
+      ]
+    }
+  ]
+}

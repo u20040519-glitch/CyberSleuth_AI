@@ -1,6 +1,6 @@
 # =============================================================================
 # generate_india_cases.py - builds the INDIAN FORENSIC CASE ARCHIVE packs
-# (10 cases, Part 4/5 of the master spec) as REAL files on disk:
+# (9 cases, Part 4/5 of the master spec) as REAL files on disk:
 #
 #   backend/datasets/india_cases/<CASE-ID>/
 #     case_info.json  evidence/  analysis/  expected_results.json
@@ -1192,135 +1192,6 @@ def case_08() -> dict:
 
 
 # =============================================================================
-# CASE 09 - IN-FORENSIC-009 Nirbhaya biological/DNA evidence (synthetic)
-# =============================================================================
-
-def case_09() -> dict:
-    case_id = "IN-FORENSIC-009"
-    loci = ["D3S1358", "vWA", "D16S539", "D2S1338", "D8S1179", "D21S11", "D18S51", "D19S433",
-            "TH01", "FGA", "D22S1045", "D5S818", "D13S317", "D7S820", "D10S1248", "D1S1656"]
-    rng_profiles = {
-        "SYNTH-DNA-REF-01": ["15,16", "17,18", "9,11", "23,25", "13,14", "29,30.2", "14,16", "13,14",
-                             "6,9.3", "21,23", "16,17", "11,12", "8,11", "10,11", "13,15", "14,15.3"],
-        "SYNTH-DNA-REF-02": ["14,15", "16,17", "8,10", "22,24", "12,13", "28,29", "15,17", "12,13",
-                             "7,8", "20,22", "15,16", "10,11", "9,10", "9,12", "14,16", "13,14"],
-        "SYNTH-DNA-REF-03": ["15,16", "17,18", "9,11", "23,25", "13,14", "29,30.2", "14,16", "13,14",
-                             "6,9.3", "21,23", "16,17", "11,12", "8,11", "10,11", "13,15", "14,15.3"],
-    }
-    ref_rows = []
-    for profile_id, values in rng_profiles.items():
-        for locus, value in zip(loci, values):
-            ref_rows.append([profile_id, locus, value])
-    refs = csv_file(["profile_id", "locus", "alleles"], ref_rows)
-    comp_rows = [
-        ["SYNTH-SAMPLE-A", "SYNTH-DNA-REF-01", "match", "16/16 loci shared (synthetic)"],
-        ["SYNTH-SAMPLE-A", "SYNTH-DNA-REF-02", "mismatch", "11 loci differ (synthetic)"],
-        ["SYNTH-SAMPLE-A", "SYNTH-DNA-REF-03", "match", "16/16 loci shared (synthetic)"],
-        ["SYNTH-SAMPLE-B", "SYNTH-DNA-REF-02", "match", "16/16 loci shared (synthetic)"],
-        ["SYNTH-SAMPLE-B", "SYNTH-DNA-REF-01", "inconclusive", "3 loci shared only (synthetic)"],
-    ]
-    comparison = csv_file(["sample_id", "profile_id", "result", "detail"], comp_rows)
-    register = csv_file(
-        ["sample_id", "collected_from", "collected_at", "storage", "status"],
-        [
-            ["SYNTH-SAMPLE-A", "scene-position-1 (synthetic)", "2012-12-17T06:00:00+05:30", "cold-storage-01", "analysed-synthetic"],
-            ["SYNTH-SAMPLE-B", "scene-position-2 (synthetic)", "2012-12-17T06:40:00+05:30", "cold-storage-01", "analysed-synthetic"],
-            ["SYNTH-SAMPLE-C", "scene-position-3 (synthetic)", "2012-12-17T07:20:00+05:30", "cold-storage-02", "insufficient-quantity"],
-        ],
-    )
-    lab_pdf = pdf_document(
-        "SYNTHETIC LABORATORY REPORT - EDUCATIONAL DNA MATCHING EXERCISE",
-        [
-            NOTICE_TEXT,
-            "This report contains entirely fictitious STR profiles. It is not a real laboratory document and does not identify any person.",
-            "Educational matching result: SYNTH-SAMPLE-A matches reference profiles 01 and 03 (identical synthetic profiles); SYNTH-SAMPLE-B matches reference 02.",
-            "Real forensic DNA identification requires accredited laboratory procedures that are out of scope for this simulation.",
-        ],
-    )
-    collection = csv_file(
-        ["entry", "item", "handler", "timestamp", "note"],
-        [
-            ["C-01", "SYNTH-SAMPLE-A", "SYNTH-EXAMINER-09", "2012-12-17T06:00:00+05:30", "swab (synthetic)"],
-            ["C-02", "SYNTH-SAMPLE-B", "SYNTH-EXAMINER-09", "2012-12-17T06:40:00+05:30", "swab (synthetic)"],
-            ["C-03", "SYNTH-SAMPLE-C", "SYNTH-EXAMINER-10", "2012-12-17T07:20:00+05:30", "insufficient quantity"],
-            ["C-04", None, None, None, "deliberate blank row - missing-information detection exercise"],
-        ],
-    )
-    custody = json_file({
-        "case_id": case_id,
-        "chain_of_custody": [
-            {"item": "SYNTH-SAMPLE-A", "events": [
-                {"ts": "2012-12-17T06:00:00+05:30", "action": "collected", "handler": "SYNTH-EXAMINER-09"},
-                {"ts": "2012-12-17T08:00:00+05:30", "action": "sealed", "handler": "SYNTH-EXAMINER-09", "seal": "SEAL-9001"},
-                {"ts": "2012-12-18T10:00:00+05:30", "action": "lab-receipt", "handler": "SYNTH-LAB-09"},
-            ]},
-            {"item": "SYNTH-SAMPLE-C", "events": [
-                {"ts": "2012-12-17T07:20:00+05:30", "action": "collected", "handler": "SYNTH-EXAMINER-10"},
-                {"ts": "2012-12-17T07:55:00+05:30", "action": "insufficient-quantity-note", "handler": "SYNTH-EXAMINER-10"},
-            ]},
-        ],
-        "notice": NOTICE_TEXT,
-    })
-    notes = txt_file(
-        "INVESTIGATOR NOTES",
-        "Public record: the 2012 Nirbhaya case and its legal proceedings are extensively documented. This pack does not depict any biological material from that case.",
-        "ALL DNA content here is entirely synthetic - fictional loci and fictional alleles. No real identifiable genetic information exists in this pack, and this educational matching is NOT real laboratory identification.",
-        "Analytical tasks: (1) detect that REF-01 and REF-03 are identical synthetic profiles, (2) verify SAMPLE-A matches REF-01 and REF-03 at all 16 loci, (3) flag SAMPLE-C as insufficient quantity, (4) find the deliberately blank collection-log row (C-04), (5) validate chain-of-custody completeness.",
-    )
-    return {
-        "case_id": case_id,
-        "slug": "nirbhaya-dna",
-        "name": "Nirbhaya Case - Biological Evidence Handling (Synthetic DNA)",
-        "category": "Biological Forensics / DNA Evidence",
-        "location": "New Delhi",
-        "year": 2012,
-        "procedural_status": "The case and its legal proceedings are matters of extensive public record. This pack contains NO biological material and NO real genetic data; it is an educational data-handling exercise.",
-        "public_facts": [
-            "The 2012 Nirbhaya case and its court proceedings are extensively documented in public record.",
-            "Forensic evidence handling was part of the publicly reported investigation.",
-        ],
-        "background": "Fully synthetic DNA data-handling exercise: reference profiles, comparison matrix, sample register, lab report and custody records.",
-        "objectives": [
-            "Compare synthetic STR profiles locus-by-locus",
-            "Detect identical reference profiles",
-            "Identify missing sample information",
-            "Validate chain-of-custody records",
-        ],
-        "files": [
-            ev("synthetic_dna_reference_profiles.csv", refs, "dna-reference-profiles", [CYBER],
-               ["3 profiles x 16 loci", "REF-01 == REF-03 (identical synthetic profiles)"],
-               "Fictional loci/alleles; not real genetic information."),
-            ev("synthetic_dna_comparison.csv", comparison, "dna-comparison-matrix", [CYBER],
-               ["SAMPLE-A matches REF-01 & REF-03", "1 inconclusive row"],
-               "Expected-match table for validation."),
-            ev("biological_sample_register.csv", register, "sample-register", [CYBER],
-               ["3 samples, 1 insufficient-quantity"],
-               "Synthetic register."),
-            ev("laboratory_report.pdf", lab_pdf, "laboratory-document", [],
-               ["document opens; explicitly synthetic"],
-               "Document-review exhibit only; no PDF engine."),
-            ev("collection_log.csv", collection, "collection-log", [CYBER],
-               ["deliberately blank row C-04 for missing-info detection"],
-               "Synthetic collection log."),
-            ev("chain_of_custody.json", custody, "chain-of-custody", [CYBER],
-               ["SAMPLE-A complete (3 events)", "SAMPLE-C short chain (2 events)"],
-               "Synthetic custody chains."),
-            ev("investigator_notes.txt", notes, "examiner-notes", [CYBER],
-               ["no-real-genetics disclosure"],
-               "Explicitly states educational scope."),
-        ],
-        "expected_test_results": [
-            {"module": CYBER, "expectation": "REF-01 and REF-03 are byte-identical across all 16 loci."},
-            {"module": CYBER, "expectation": "SAMPLE-A: match vs REF-01 and REF-03; mismatch vs REF-02 at 11 loci."},
-            {"module": CYBER, "expectation": "collection_log.csv contains exactly 1 blank/incomplete row (C-04)."},
-            {"module": CYBER, "expectation": "register: exactly 1 insufficient-quantity sample (SYNTH-SAMPLE-C)."},
-        ],
-        "simulated_analysis_results": [],
-        "limitations": ["Entirely fictional profiles; educational matching is not laboratory identification."],
-    }
-
-
-# =============================================================================
 # CASE 10 - IN-FORENSIC-010 Pune Porsche crash video forensics (2024)
 # =============================================================================
 
@@ -1462,7 +1333,7 @@ def case_10() -> dict:
 # Assembly
 # =============================================================================
 
-CASE_BUILDERS = [case_01, case_02, case_03, case_04, case_05, case_06, case_07, case_08, case_09, case_10]
+CASE_BUILDERS = [case_01, case_02, case_03, case_04, case_05, case_06, case_07, case_08, case_10]
 
 
 def build_readme(case: dict, manifest_entries: list[dict]) -> str:

@@ -9,7 +9,8 @@
 #      expected_results.json, README.md, evidence/, analysis/analysis_plan.json)
 #   2. every manifest SHA-256 matches the actual file bytes
 #   3. manifest covers every file on disk (no extras, no missing)
-#   4. every evidence file carries the synthetic-evidence notice
+#   4. synthetic evidence files carry the synthetic-evidence notice;
+#      public-dataset files instead carry a source_type + source_url
 #   5. JSON parses; EXPECTED/VERIFIED/SYNTHETIC/SIMULATED classes stay separate
 #   6. binary magic bytes are valid for png / jpg / wav / pdf / mp4
 #   7. README contains the banner
@@ -41,16 +42,15 @@ REQUIRED_FILES = [
 ]
 
 EXPECTED_CASES = [
-    "IN-CYBER-001",
-    "IN-CYBER-002",
-    "IN-CYBER-003",
-    "IN-FORENSIC-004",
-    "IN-FINANCIAL-005",
-    "IN-CYBER-006",
-    "IN-FORENSIC-007",
-    "IN-FORENSIC-008",
-    "IN-FORENSIC-009",
-    "IN-FORENSIC-010",
+    "IN-DATA-001",
+    "IN-DATA-002",
+    "IN-DATA-003",
+    "IN-DATA-004",
+    "IN-DATA-005",
+    "IN-DATA-006",
+    "IN-DATA-007",
+    "IN-DATA-008",
+    "IN-DATA-009",
 ]
 
 SEPARATION_KEYS = [
@@ -162,14 +162,20 @@ def main() -> int:
                 f"{cid}: size mismatch for {rel}",
             )
             data = fpath.read_bytes()
-            check(
-                NOTICE_ASCII.encode() in data or NOTICE_TEXT.encode("utf-8") in data,
-                f"{cid}: synthetic notice missing in {rel}",
-            )
+            if entry.get("is_synthetic") is True:
+                check(
+                    NOTICE_ASCII.encode() in data or NOTICE_TEXT.encode("utf-8") in data,
+                    f"{cid}: synthetic notice missing in {rel}",
+                )
+            else:
+                check(
+                    entry.get("source_type") == "public-dataset" and bool(entry.get("source_url")),
+                    f"{cid}: non-synthetic evidence must be marked public-dataset with a source: {rel}",
+                )
             check(validate_magic(fpath), f"{cid}: invalid container structure: {rel}")
             check(
-                entry.get("is_synthetic") is True,
-                f"{cid}: entry not flagged is_synthetic: {rel}",
+                entry.get("is_synthetic") is not None,
+                f"{cid}: entry missing is_synthetic flag: {rel}",
             )
             check(
                 isinstance(entry.get("compatible_analysis_modules"), list),

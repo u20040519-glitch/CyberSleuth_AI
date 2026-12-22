@@ -35,16 +35,15 @@ import {
 } from 'lucide-react'
 
 const CASE_IDS = [
-  'IN-CYBER-001',
-  'IN-CYBER-002',
-  'IN-CYBER-003',
-  'IN-FORENSIC-004',
-  'IN-FINANCIAL-005',
-  'IN-CYBER-006',
-  'IN-FORENSIC-007',
-  'IN-FORENSIC-008',
-  'IN-FORENSIC-009',
-  'IN-FORENSIC-010',
+  'IN-DATA-001',
+  'IN-DATA-002',
+  'IN-DATA-003',
+  'IN-DATA-004',
+  'IN-DATA-005',
+  'IN-DATA-006',
+  'IN-DATA-007',
+  'IN-DATA-008',
+  'IN-DATA-009',
 ]
 
 const BASE = import.meta.env.BASE_URL

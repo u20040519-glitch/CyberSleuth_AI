@@ -1,0 +1,837 @@
+{
+  "case_id": "IN-DATA-007",
+  "generated_at": "2026-12-22T04:04:35.504039+00:00",
+  "generator": "scripts/run_case_engines.py",
+  "disclaimer": "ACTUAL ENGINE OUTPUT from the existing CyberSleuth/Synora forensic modules. SYNTHETIC_TRAINING_EVIDENCE inputs; results describe only the synthetic corpus.",
+  "runs": [
+    {
+      "evidence_id": "IN-DATA-007-E001",
+      "filename": "KDDTrain+_20Percent.txt",
+      "relative_path": "evidence/KDDTrain+_20Percent.txt",
+      "module": "cybersleuth",
+      "ran_at": "2026-12-22T04:04:35.401289+00:00",
+      "status": "completed",
+      "module_result": {
+        "module": "cybersleuth",
+        "status": "completed",
+        "reason": null,
+        "summary": "KDDTrain+_20Percent.txt: structure=csv, 100 timeline events, 0 regex entities, 0 NER examples.",
+        "confidence_score": null,
+        "filename": "KDDTrain+_20Percent.txt",
+        "sha256": "7ea86479faab5ca2190b7f18b4982fb058ce5bf2b46e0e1017d0d9ef90f9c16e",
+        "mime": "text/plain",
+        "dimensions": null,
+        "findings": [
+          {
+            "label": "NER unavailable",
+            "detail": "Named-entity recognition did not run: No module named 'spacy'. Regex extraction is unaffected.",
+            "method": "measured",
+            "severity": "warning",
+            "value": {
+              "error": "No module named 'spacy'"
+            }
+          },
+          {
+            "label": "Artefact structure",
+            "detail": "Detected structure: csv. 1318 structured record(s), 100 timeline event(s), 0 distinct sender(s), 1319 line(s).",
+            "method": "measured",
+            "severity": "info",
+            "value": {
+              "structure": "csv",
+              "chat_records": 1318,
+              "senders": [],
+              "timeline_events": 100,
+              "lines": 1319
+            }
+          }
+        ],
+        "timeline": [
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "KDDTrain+_20Percent.txt (csv)",
+            "details": "unknown sender: 0=0; tcp=udp; ftp_data=other; SF=SF; 491=146; 2=1; 0.00=0.00; 1.00=0.08; 150=255; 25=1; 0.17=0.88; 0.03=0.60; 0.05=0.00; normal=normal; 20=15",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "KDDTrain+_20Percent.txt (csv)",
+            "details": "unknown sender: 0=0; tcp=tcp; ftp_data=private; SF=S0; 491=0; 2=6; 0.00=0.00; 1.00=0.05; 150=255; 25=26; 0.17=0.00; 0.03=0.05; 0.05=0.00; normal=neptune; 20=19",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "KDDTrain+_20Percent.txt (csv)",
+            "details": "unknown sender: 0=0; tcp=tcp; ftp_data=http; SF=SF; 491=232; 2=5; 0.00=0.01; 1.00=1.00; 150=30; 25=255; 0.17=0.03; 0.03=0.00; 0.05=0.00; normal=normal; 20=21",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "KDDTrain+_20Percent.txt (csv)",
+            "details": "unknown sender: 0=0; tcp=tcp; ftp_data=http; SF=SF; 491=199; 2=32; 0.00=0.00; 1.00=1.00; 150=255; 25=255; 0.17=0.00; 0.03=0.00; 0.05=0.00; normal=normal; 20=21",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "KDDTrain+_20Percent.txt (csv)",
+            "details": "unknown sender: 0=0; tcp=tcp; ftp_data=private; SF=REJ; 491=0; 2=19; 0.00=1.00; 1.00=0.16; 150=255; 25=19; 0.17=0.00; 0.03=0.07; 0.05=1.00; normal=neptune; 20=21",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "KDDTrain+_20Percent.txt (csv)",
+            "details": "unknown sender: 0=0; tcp=tcp; ftp_data=private; SF=S0; 491=0; 2=9; 0.00=0.00; 1.00=0.05; 150=255; 25=9; 0.17=0.00; 0.03=0.05; 0.05=0.00; normal=neptune; 20=21",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "KDDTrain+_20Percent.txt (csv)",
+            "details": "unknown sender: 0=0; tcp=tcp; ftp_data=private; SF=S0; 491=0; 2=16; 0.00=0.00; 1.00=0.14; 150=255; 25=15; 0.17=0.00; 0.03=0.07; 0.05=0.00; normal=neptune; 20=21",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "KDDTrain+_20Percent.txt (csv)",
+            "details": "unknown sender: 0=0; tcp=tcp; ftp_data=remote_job; SF=S0; 491=0; 2=23; 0.00=0.00; 1.00=0.09; 150=255; 25=23; 0.17=0.00; 0.03=0.05; 0.05=0.00; normal=neptune; 20=21",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "KDDTrain+_20Percent.txt (csv)",
+            "details": "unknown sender: 0=0; tcp=tcp; ftp_data=private; SF=S0; 491=0; 2=8; 0.00=0.00; 1.00=0.06; 150=255; 25=13; 0.17=0.00; 0.03=0.06; 0.05=0.00; normal=neptune; 20=21",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "KDDTrain+_20Percent.txt (csv)",
+            "details": "unknown sender: 0=0; tcp=tcp; ftp_data=private; SF=REJ; 491=0; 2=12; 0.00=1.00; 1.00=0.06; 150=255; 25=12; 0.17=0.00; 0.03=0.07; 0.05=1.00; normal=neptune; 20=21",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "KDDTrain+_20Percent.txt (csv)",
+            "details": "unknown sender: 0=0; tcp=tcp; ftp_data=private; SF=S0; 491=0; 2=3; 0.00=0.00; 1.00=0.02; 150=255; 25=13; 0.17=0.00; 0.03=0.07; 0.05=0.00; normal=neptune; 20=21",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "KDDTrain+_20Percent.txt (csv)",
+            "details": "unknown sender: 0=0; tcp=tcp; ftp_data=http; SF=SF; 491=287; 2=7; 0.00=0.00; 1.00=1.00; 150=8; 25=219; 0.17=0.12; 0.03=0.00; 0.05=0.00; normal=normal; 20=21",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "KDDTrain+_20Percent.txt (csv)",
+            "details": "unknown sender: 0=0; tcp=tcp; ftp_data=ftp_data; SF=SF; 491=334; 2=2; 0.00=0.00; 1.00=1.00; 150=2; 25=20; 0.17=1.00; 0.03=0.00; 0.05=0.00; normal=warezclient; 20=15",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "KDDTrain+_20Percent.txt (csv)",
+            "details": "unknown sender: 0=0; tcp=tcp; ftp_data=name; SF=S0; 491=0; 2=1; 0.00=0.00; 1.00=0.00; 150=255; 25=1; 0.17=0.00; 0.03=0.07; 0.05=0.00; normal=neptune; 20=19",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "KDDTrain+_20Percent.txt (csv)",
+            "details": "unknown sender: 0=0; tcp=tcp; ftp_data=netbios_ns; SF=S0; 491=0; 2=16; 0.00=0.00; 1.00=0.17; 150=255; 25=2; 0.17=0.00; 0.03=0.06; 0.05=0.00; normal=neptune; 20=18",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "KDDTrain+_20Percent.txt (csv)",
+            "details": "unknown sender: 0=0; tcp=tcp; ftp_data=http; SF=SF; 491=300; 2=9; 0.00=0.00; 1.00=1.00; 150=91; 25=255; 0.17=0.01; 0.03=0.00; 0.05=0.00; normal=normal; 20=21",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "KDDTrain+_20Percent.txt (csv)",
+            "details": "unknown sender: 0=0; tcp=icmp; ftp_data=eco_i; SF=SF; 491=18; 2=1; 0.00=0.00; 1.00=1.00; 150=1; 25=16; 0.17=1.00; 0.03=0.00; 0.05=0.00; normal=ipsweep; 20=18",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "KDDTrain+_20Percent.txt (csv)",
+            "details": "unknown sender: 0=0; tcp=tcp; ftp_data=http; SF=SF; 491=233; 2=3; 0.00=0.00; 1.00=1.00; 150=66; 25=255; 0.17=0.02; 0.03=0.00; 0.05=0.02; normal=normal; 20=21",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "KDDTrain+_20Percent.txt (csv)",
+            "details": "unknown sender: 0=0; tcp=tcp; ftp_data=http; SF=SF; 491=343; 2=10; 0.00=0.00; 1.00=1.00; 150=157; 25=255; 0.17=0.01; 0.03=0.00; 0.05=0.00; normal=normal; 20=21",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "KDDTrain+_20Percent.txt (csv)",
+            "details": "unknown sender: 0=0; tcp=tcp; ftp_data=mtp; SF=S0; 491=0; 2=23; 0.00=0.00; 1.00=0.10; 150=255; 25=23; 0.17=0.00; 0.03=0.05; 0.05=0.00; normal=neptune; 20=18",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "KDDTrain+_20Percent.txt (csv)",
+            "details": "unknown sender: 0=0; tcp=tcp; ftp_data=private; SF=S0; 491=0; 2=17; 0.00=0.00; 1.00=0.06; 150=238; 25=17; 0.17=0.00; 0.03=0.06; 0.05=0.00; normal=neptune; 20=18",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "KDDTrain+_20Percent.txt (csv)",
+            "details": "unknown sender: 0=0; tcp=tcp; ftp_data=http; SF=SF; 491=253; 2=10; 0.00=0.00; 1.00=1.00; 150=87; 25=255; 0.17=0.01; 0.03=0.00; 0.05=0.00; normal=normal; 20=21",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "KDDTrain+_20Percent.txt (csv)",
+            "details": "unknown sender: 0=0; tcp=udp; ftp_data=other; SF=SF; 491=147; 2=1; 0.00=0.00; 1.00=1.00; 150=255; 25=1; 0.17=1.00; 0.03=0.85; 0.05=0.00; normal=normal; 20=21",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "KDDTrain+_20Percent.txt (csv)",
+            "details": "unknown sender: 0=0; tcp=tcp; ftp_data=mtp; SF=S0; 491=0; 2=2; 0.00=0.00; 1.00=0.01; 150=255; 25=2; 0.17=0.00; 0.03=0.06; 0.05=0.00; normal=neptune; 20=19",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "KDDTrain+_20Percent.txt (csv)",
+            "details": "unknown sender: 0=0; tcp=tcp; ftp_data=telnet; SF=SF; 491=437; 2=1; 0.00=0.16; 1.00=1.00; 150=255; 25=25; 0.17=0.00; 0.03=0.05; 0.05=0.02; normal=normal; 20=20",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "KDDTrain+_20Percent.txt (csv)",
+            "details": "unknown sender: 0=0; tcp=tcp; ftp_data=private; SF=S0; 491=0; 2=7; 0.00=0.00; 1.00=0.03; 150=255; 25=13; 0.17=0.00; 0.03=0.07; 0.05=0.00; normal=neptune; 20=21",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "KDDTrain+_20Percent.txt (csv)",
+            "details": "unknown sender: 0=0; tcp=tcp; ftp_data=http; SF=SF; 491=227; 2=22; 0.00=0.57; 1.00=1.00; 150=43; 25=255; 0.17=0.02; 0.03=0.00; 0.05=0.56; normal=normal; 20=21",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "KDDTrain+_20Percent.txt (csv)",
+            "details": "unknown sender: 0=0; tcp=tcp; ftp_data=http; SF=SF; 491=215; 2=14; 0.00=0.00; 1.00=1.00; 150=255; 25=255; 0.17=0.00; 0.03=0.00; 0.05=0.00; normal=normal; 20=21",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "KDDTrain+_20Percent.txt (csv)",
+            "details": "unknown sender: 0=0; tcp=tcp; ftp_data=http; SF=SF; 491=241; 2=33; 0.00=0.00; 1.00=1.00; 150=255; 25=255; 0.17=0.00; 0.03=0.00; 0.05=0.00; normal=normal; 20=21",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "KDDTrain+_20Percent.txt (csv)",
+            "details": "unknown sender: 0=0; tcp=icmp; ftp_data=eco_i; SF=SF; 491=8; 2=12; 0.00=0.00; 1.00=1.00; 150=1; 25=53; 0.17=1.00; 0.03=0.00; 0.05=0.00; normal=ipsweep; 20=17",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "KDDTrain+_20Percent.txt (csv)",
+            "details": "unknown sender: 0=0; tcp=tcp; ftp_data=finger; SF=S0; 491=0; 2=16; 0.00=0.00; 1.00=0.28; 150=255; 25=59; 0.17=0.01; 0.03=0.04; 0.05=0.00; normal=neptune; 20=20",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "KDDTrain+_20Percent.txt (csv)",
+            "details": "unknown sender: 0=0; tcp=tcp; ftp_data=http; SF=SF; 491=303; 2=9; 0.00=0.00; 1.00=1.00; 150=9; 25=255; 0.17=0.11; 0.03=0.00; 0.05=0.00; normal=normal; 20=21",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "KDDTrain+_20Percent.txt (csv)",
+            "details": "unknown sender: 0=0; tcp=tcp; ftp_data=private; SF=REJ; 491=0; 2=1; 0.00=1.00; 1.00=0.50; 150=255; 25=1; 0.17=0.28; 0.03=0.31; 0.05=0.29; normal=portsweep; 20=20",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "KDDTrain+_20Percent.txt (csv)",
+            "details": "unknown sender: 0=0; tcp=udp; ftp_data=domain_u; SF=SF; 491=45; 2=181; 0.00=0.00; 1.00=1.00; 150=255; 25=250; 0.17=0.00; 0.03=0.01; 0.05=0.00; normal=normal; 20=18",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "KDDTrain+_20Percent.txt (csv)",
+            "details": "unknown sender: 0=0; tcp=udp; ftp_data=private; SF=SF; 491=105; 2=2; 0.00=0.00; 1.00=1.00; 150=41; 25=5; 0.17=0.05; 0.03=0.05; 0.05=0.00; normal=normal; 20=19",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "KDDTrain+_20Percent.txt (csv)",
+            "details": "unknown sender: 0=0; tcp=udp; ftp_data=domain_u; SF=SF; 491=43; 2=202; 0.00=0.00; 1.00=1.00; 150=255; 25=255; 0.17=0.01; 0.03=0.00; 0.05=0.00; normal=normal; 20=18",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "KDDTrain+_20Percent.txt (csv)",
+            "details": "unknown sender: 0=0; tcp=tcp; ftp_data=supdup; SF=S0; 491=0; 2=17; 0.00=0.00; 1.00=0.08; 150=255; 25=17; 0.17=0.00; 0.03=0.07; 0.05=0.00; normal=neptune; 20=19",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "KDDTrain+_20Percent.txt (csv)",
+            "details": "unknown sender: 0=0; tcp=tcp; ftp_data=http; SF=SF; 491=324; 2=28; 0.00=0.00; 1.00=1.00; 150=255; 25=255; 0.17=0.00; 0.03=0.00; 0.05=0.00; normal=normal; 20=21",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "KDDTrain+_20Percent.txt (csv)",
+            "details": "unknown sender: 0=0; tcp=tcp; ftp_data=uucp_path; SF=S0; 491=0; 2=13; 0.00=0.00; 1.00=0.06; 150=255; 25=13; 0.17=0.00; 0.03=0.07; 0.05=0.00; normal=neptune; 20=20",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "KDDTrain+_20Percent.txt (csv)",
+            "details": "unknown sender: 0=0; tcp=tcp; ftp_data=ftp_data; SF=S0; 491=0; 2=11; 0.00=0.00; 1.00=0.22; 150=255; 25=63; 0.17=0.01; 0.03=0.02; 0.05=0.00; normal=neptune; 20=19",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "KDDTrain+_20Percent.txt (csv)",
+            "details": "unknown sender: 0=0; tcp=tcp; ftp_data=Z39_50; SF=S0; 491=0; 2=12; 0.00=0.00; 1.00=0.05; 150=255; 25=9; 0.17=0.00; 0.03=0.07; 0.05=0.00; normal=neptune; 20=18",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "KDDTrain+_20Percent.txt (csv)",
+            "details": "unknown sender: 0=0; tcp=tcp; ftp_data=smtp; SF=SF; 491=1591; 2=2; 0.00=0.00; 1.00=1.00; 150=181; 25=147; 0.17=0.01; 0.03=0.02; 0.05=0.00; normal=normal; 20=21",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "KDDTrain+_20Percent.txt (csv)",
+            "details": "unknown sender: 0=0; tcp=udp; ftp_data=other; SF=SF; 491=146; 2=2; 0.00=0.00; 1.00=0.50; 150=255; 25=2; 0.17=0.99; 0.03=0.66; 0.05=0.00; normal=normal; 20=21",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "KDDTrain+_20Percent.txt (csv)",
+            "details": "unknown sender: 0=0; tcp=tcp; ftp_data=http; SF=SF; 491=290; 2=11; 0.00=0.00; 1.00=1.00; 150=255; 25=255; 0.17=0.00; 0.03=0.00; 0.05=0.00; normal=normal; 20=21",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "KDDTrain+_20Percent.txt (csv)",
+            "details": "unknown sender: 0=0; tcp=tcp; ftp_data=csnet_ns; SF=S0; 491=0; 2=11; 0.00=0.00; 1.00=0.10; 150=255; 25=11; 0.17=0.00; 0.03=0.07; 0.05=0.00; normal=neptune; 20=18",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "KDDTrain+_20Percent.txt (csv)",
+            "details": "unknown sender: 0=0; tcp=udp; ftp_data=private; SF=SF; 491=28; 2=80; 0.00=0.00; 1.00=1.00; 150=255; 25=80; 0.17=0.31; 0.03=0.02; 0.05=0.00; normal=teardrop; 20=16",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "KDDTrain+_20Percent.txt (csv)",
+            "details": "unknown sender: 0=0; tcp=tcp; ftp_data=http; SF=SF; 491=255; 2=44; 0.00=0.00; 1.00=1.00; 150=255; 25=255; 0.17=0.00; 0.03=0.00; 0.05=0.00; normal=normal; 20=21",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "KDDTrain+_20Percent.txt (csv)",
+            "details": "unknown sender: 0=0; tcp=tcp; ftp_data=ftp_data; SF=SF; 491=334; 2=2; 0.00=0.00; 1.00=1.00; 150=4; 25=38; 0.17=1.00; 0.03=0.00; 0.05=0.00; normal=warezclient; 20=12",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "KDDTrain+_20Percent.txt (csv)",
+            "details": "unknown sender: 0=0; tcp=tcp; ftp_data=ftp_data; SF=S0; 491=0; 2=17; 0.00=0.00; 1.00=0.07; 150=255; 25=5; 0.17=0.00; 0.03=0.07; 0.05=0.00; normal=neptune; 20=18",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "KDDTrain+_20Percent.txt (csv)",
+            "details": "unknown sender: 0=0; tcp=tcp; ftp_data=http; SF=SF; 491=302; 2=10; 0.00=0.00; 1.00=1.00; 150=131; 25=255; 0.17=0.01; 0.03=0.00; 0.05=0.00; normal=normal; 20=21",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "KDDTrain+_20Percent.txt (csv)",
+            "details": "unknown sender: 0=0; tcp=tcp; ftp_data=private; SF=REJ; 491=0; 2=4; 0.00=1.00; 1.00=0.07; 150=255; 25=4; 0.17=0.00; 0.03=0.08; 0.05=1.00; normal=neptune; 20=21",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "KDDTrain+_20Percent.txt (csv)",
+            "details": "unknown sender: 0=0; tcp=udp; ftp_data=private; SF=SF; 491=28; 2=2; 0.00=0.00; 1.00=1.00; 150=255; 25=2; 0.17=0.01; 0.03=0.02; 0.05=0.77; normal=teardrop; 20=15",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "KDDTrain+_20Percent.txt (csv)",
+            "details": "unknown sender: 0=0; tcp=tcp; ftp_data=http; SF=SF; 491=220; 2=42; 0.00=0.00; 1.00=1.00; 150=26; 25=255; 0.17=0.04; 0.03=0.00; 0.05=0.00; normal=normal; 20=21",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "KDDTrain+_20Percent.txt (csv)",
+            "details": "unknown sender: 0=0; tcp=udp; ftp_data=domain_u; SF=SF; 491=43; 2=120; 0.00=0.00; 1.00=1.00; 150=255; 25=245; 0.17=0.01; 0.03=0.01; 0.05=0.00; normal=normal; 20=18",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "KDDTrain+_20Percent.txt (csv)",
+            "details": "unknown sender: 0=0; tcp=udp; ftp_data=domain_u; SF=SF; 491=44; 2=75; 0.00=0.00; 1.00=1.00; 150=122; 25=212; 0.17=0.88; 0.03=0.02; 0.05=0.08; normal=normal; 20=21",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "KDDTrain+_20Percent.txt (csv)",
+            "details": "unknown sender: 0=0; tcp=icmp; ftp_data=eco_i; SF=SF; 491=8; 2=15; 0.00=0.00; 1.00=1.00; 150=2; 25=46; 0.17=1.00; 0.03=0.00; 0.05=0.00; normal=nmap; 20=17",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "KDDTrain+_20Percent.txt (csv)",
+            "details": "unknown sender: 0=0; tcp=tcp; ftp_data=uucp; SF=S0; 491=0; 2=9; 0.00=0.00; 1.00=0.07; 150=255; 25=11; 0.17=0.00; 0.03=0.07; 0.05=0.00; normal=neptune; 20=20",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "KDDTrain+_20Percent.txt (csv)",
+            "details": "unknown sender: 0=0; tcp=tcp; ftp_data=finger; SF=S0; 491=0; 2=12; 0.00=0.00; 1.00=0.50; 150=255; 25=59; 0.17=0.00; 0.03=0.04; 0.05=0.00; normal=neptune; 20=18",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "KDDTrain+_20Percent.txt (csv)",
+            "details": "unknown sender: 0=0; tcp=udp; ftp_data=domain_u; SF=SF; 491=43; 2=228; 0.00=0.00; 1.00=1.00; 150=255; 25=255; 0.17=0.01; 0.03=0.00; 0.05=0.00; normal=normal; 20=18",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "KDDTrain+_20Percent.txt (csv)",
+            "details": "unknown sender: 0=0; tcp=tcp; ftp_data=ftp_data; SF=SF; 491=641; 2=2; 0.00=0.00; 1.00=1.00; 150=175; 25=48; 0.17=0.25; 0.03=0.02; 0.05=0.00; normal=normal; 20=21",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "KDDTrain+_20Percent.txt (csv)",
+            "details": "unknown sender: 0=0; tcp=tcp; ftp_data=private; SF=REJ; 491=0; 2=4; 0.00=1.00; 1.00=0.02; 150=255; 25=4; 0.17=0.00; 0.03=0.08; 0.05=1.00; normal=neptune; 20=21",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "KDDTrain+_20Percent.txt (csv)",
+            "details": "unknown sender: 0=0; tcp=tcp; ftp_data=private; SF=REJ; 491=0; 2=1; 0.00=1.00; 1.00=0.01; 150=255; 25=1; 0.17=0.00; 0.03=0.84; 0.05=0.62; normal=satan; 20=18",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "KDDTrain+_20Percent.txt (csv)",
+            "details": "unknown sender: 0=0; tcp=tcp; ftp_data=http; SF=SF; 491=310; 2=4; 0.00=0.00; 1.00=1.00; 150=255; 25=255; 0.17=0.00; 0.03=0.00; 0.05=0.00; normal=normal; 20=21",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "KDDTrain+_20Percent.txt (csv)",
+            "details": "unknown sender: 0=0; tcp=tcp; ftp_data=private; SF=REJ; 491=0; 2=10; 0.00=1.00; 1.00=0.16; 150=255; 25=10; 0.17=0.00; 0.03=0.07; 0.05=1.00; normal=neptune; 20=21",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "KDDTrain+_20Percent.txt (csv)",
+            "details": "unknown sender: 0=0; tcp=tcp; ftp_data=smtp; SF=SF; 491=696; 2=1; 0.00=0.00; 1.00=1.00; 150=109; 25=133; 0.17=0.01; 0.03=0.04; 0.05=0.00; normal=normal; 20=21",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "KDDTrain+_20Percent.txt (csv)",
+            "details": "unknown sender: 0=0; tcp=tcp; ftp_data=netbios_dgm; SF=RSTR; 491=0; 2=1; 0.00=1.00; 1.00=1.00; 150=236; 25=1; 0.17=0.58; 0.03=0.58; 0.05=0.58; normal=portsweep; 20=14",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "KDDTrain+_20Percent.txt (csv)",
+            "details": "unknown sender: 0=0; tcp=tcp; ftp_data=http; SF=S0; 491=0; 2=19; 0.00=0.00; 1.00=0.37; 150=255; 25=67; 0.17=0.00; 0.03=0.02; 0.05=0.00; normal=neptune; 20=19",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "KDDTrain+_20Percent.txt (csv)",
+            "details": "unknown sender: 0=0; tcp=tcp; ftp_data=netbios_dgm; SF=REJ; 491=0; 2=7; 0.00=1.00; 1.00=0.06; 150=255; 25=6; 0.17=0.00; 0.03=0.07; 0.05=1.00; normal=neptune; 20=20",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "KDDTrain+_20Percent.txt (csv)",
+            "details": "unknown sender: 0=0; tcp=tcp; ftp_data=supdup; SF=S0; 491=0; 2=21; 0.00=0.00; 1.00=0.12; 150=255; 25=21; 0.17=0.00; 0.03=0.06; 0.05=0.00; normal=neptune; 20=19",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "KDDTrain+_20Percent.txt (csv)",
+            "details": "unknown sender: 0=0; tcp=tcp; ftp_data=http; SF=SF; 491=221; 2=1; 0.00=0.00; 1.00=1.00; 150=21; 25=58; 0.17=0.05; 0.03=0.00; 0.05=0.00; normal=normal; 20=21",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "KDDTrain+_20Percent.txt (csv)",
+            "details": "unknown sender: 0=0; tcp=tcp; ftp_data=private; SF=S0; 491=0; 2=16; 0.00=0.00; 1.00=0.11; 150=255; 25=31; 0.17=0.00; 0.03=0.05; 0.05=0.00; normal=neptune; 20=18",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "KDDTrain+_20Percent.txt (csv)",
+            "details": "unknown sender: 0=0; tcp=icmp; ftp_data=urp_i; SF=SF; 491=181; 2=2; 0.00=0.00; 1.00=0.67; 150=255; 25=93; 0.17=0.46; 0.03=0.01; 0.05=0.00; normal=normal; 20=21",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "KDDTrain+_20Percent.txt (csv)",
+            "details": "unknown sender: 0=0; tcp=udp; ftp_data=domain_u; SF=SF; 491=42; 2=14; 0.00=0.00; 1.00=1.00; 150=84; 25=83; 0.17=0.01; 0.03=0.02; 0.05=0.00; normal=normal; 20=21",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "KDDTrain+_20Percent.txt (csv)",
+            "details": "unknown sender: 0=0; tcp=tcp; ftp_data=private; SF=S0; 491=0; 2=6; 0.00=0.00; 1.00=0.04; 150=255; 25=6; 0.17=0.00; 0.03=0.07; 0.05=0.00; normal=neptune; 20=21",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "KDDTrain+_20Percent.txt (csv)",
+            "details": "unknown sender: 0=0; tcp=tcp; ftp_data=ftp_data; SF=SF; 491=12; 2=1; 0.00=0.00; 1.00=1.00; 150=44; 25=47; 0.17=0.55; 0.03=0.07; 0.05=0.00; normal=normal; 20=20",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "KDDTrain+_20Percent.txt (csv)",
+            "details": "unknown sender: 0=0; tcp=tcp; ftp_data=auth; SF=S0; 491=0; 2=9; 0.00=0.00; 1.00=0.03; 150=255; 25=9; 0.17=0.00; 0.03=0.06; 0.05=0.00; normal=neptune; 20=19",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "KDDTrain+_20Percent.txt (csv)",
+            "details": "unknown sender: 0=0; tcp=tcp; ftp_data=http; SF=SF; 491=210; 2=27; 0.00=0.00; 1.00=1.00; 150=48; 25=255; 0.17=0.02; 0.03=0.00; 0.05=0.00; normal=normal; 20=21",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "KDDTrain+_20Percent.txt (csv)",
+            "details": "unknown sender: 0=0; tcp=tcp; ftp_data=http; SF=SF; 491=321; 2=10; 0.00=0.00; 1.00=1.00; 150=168; 25=255; 0.17=0.01; 0.03=0.00; 0.05=0.00; normal=normal; 20=21",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "KDDTrain+_20Percent.txt (csv)",
+            "details": "unknown sender: 0=0; tcp=tcp; ftp_data=private; SF=REJ; 491=0; 2=8; 0.00=1.00; 1.00=0.03; 150=255; 25=8; 0.17=0.00; 0.03=0.07; 0.05=1.00; normal=neptune; 20=21",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "KDDTrain+_20Percent.txt (csv)",
+            "details": "unknown sender: 0=0; tcp=tcp; ftp_data=http; SF=SF; 491=329; 2=31; 0.00=0.00; 1.00=1.00; 150=24; 25=255; 0.17=0.04; 0.03=0.00; 0.05=0.00; normal=normal; 20=21",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "KDDTrain+_20Percent.txt (csv)",
+            "details": "unknown sender: 0=0; tcp=tcp; ftp_data=uucp_path; SF=REJ; 491=0; 2=7; 0.00=1.00; 1.00=0.05; 150=255; 25=7; 0.17=0.00; 0.03=0.07; 0.05=1.00; normal=neptune; 20=19",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "KDDTrain+_20Percent.txt (csv)",
+            "details": "unknown sender: 0=0; tcp=tcp; ftp_data=domain; SF=S0; 491=0; 2=19; 0.00=0.00; 1.00=0.09; 150=255; 25=2; 0.17=0.00; 0.03=0.07; 0.05=0.00; normal=neptune; 20=18",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "KDDTrain+_20Percent.txt (csv)",
+            "details": "unknown sender: 0=0; tcp=icmp; ftp_data=eco_i; SF=SF; 491=8; 2=44; 0.00=0.00; 1.00=1.00; 150=1; 25=95; 0.17=1.00; 0.03=0.00; 0.05=0.00; normal=ipsweep; 20=15",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "KDDTrain+_20Percent.txt (csv)",
+            "details": "unknown sender: 0=0; tcp=tcp; ftp_data=http; SF=SF; 491=320; 2=9; 0.00=0.00; 1.00=1.00; 150=123; 25=255; 0.17=0.01; 0.03=0.00; 0.05=0.00; normal=normal; 20=21",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "KDDTrain+_20Percent.txt (csv)",
+            "details": "unknown sender: 0=0; tcp=tcp; ftp_data=private; SF=S0; 491=0; 2=7; 0.00=0.00; 1.00=0.03; 150=72; 25=7; 0.17=0.01; 0.03=0.11; 0.05=0.00; normal=neptune; 20=18",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "KDDTrain+_20Percent.txt (csv)",
+            "details": "unknown sender: 0=0; tcp=tcp; ftp_data=http; SF=SF; 491=225; 2=10; 0.00=0.00; 1.00=1.00; 150=255; 25=255; 0.17=0.00; 0.03=0.00; 0.05=0.00; normal=normal; 20=21",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "KDDTrain+_20Percent.txt (csv)",
+            "details": "unknown sender: 0=0; tcp=tcp; ftp_data=ftp; SF=S0; 491=0; 2=13; 0.00=0.00; 1.00=0.05; 150=255; 25=1; 0.17=0.00; 0.03=0.07; 0.05=0.00; normal=neptune; 20=19",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "KDDTrain+_20Percent.txt (csv)",
+            "details": "unknown sender: 0=0; tcp=tcp; ftp_data=private; SF=REJ; 491=0; 2=15; 0.00=1.00; 1.00=0.11; 150=255; 25=15; 0.17=0.00; 0.03=0.06; 0.05=1.00; normal=neptune; 20=21",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "KDDTrain+_20Percent.txt (csv)",
+            "details": "unknown sender: 0=0; tcp=udp; ftp_data=other; SF=SF; 491=146; 2=2; 0.00=0.00; 1.00=0.67; 150=117; 25=2; 0.17=0.78; 0.03=0.54; 0.05=0.00; normal=normal; 20=21",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "KDDTrain+_20Percent.txt (csv)",
+            "details": "unknown sender: 0=0; tcp=tcp; ftp_data=http; SF=SF; 491=247; 2=11; 0.00=0.61; 1.00=1.00; 150=156; 25=255; 0.17=0.01; 0.03=0.00; 0.05=0.46; normal=normal; 20=21",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "KDDTrain+_20Percent.txt (csv)",
+            "details": "unknown sender: 0=0; tcp=tcp; ftp_data=http; SF=SF; 491=353; 2=9; 0.00=0.00; 1.00=1.00; 150=255; 25=255; 0.17=0.00; 0.03=0.00; 0.05=0.00; normal=normal; 20=21",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "KDDTrain+_20Percent.txt (csv)",
+            "details": "unknown sender: 0=0; tcp=udp; ftp_data=domain_u; SF=SF; 491=44; 2=189; 0.00=0.00; 1.00=0.99; 150=255; 25=254; 0.17=0.01; 0.03=0.01; 0.05=0.00; normal=normal; 20=18",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "KDDTrain+_20Percent.txt (csv)",
+            "details": "unknown sender: 0=0; tcp=tcp; ftp_data=private; SF=REJ; 491=0; 2=18; 0.00=1.00; 1.00=0.12; 150=255; 25=10; 0.17=0.00; 0.03=0.08; 0.05=1.00; normal=neptune; 20=21",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "KDDTrain+_20Percent.txt (csv)",
+            "details": "unknown sender: 0=0; tcp=tcp; ftp_data=csnet_ns; SF=S0; 491=0; 2=6; 0.00=0.00; 1.00=0.02; 150=255; 25=3; 0.17=0.00; 0.03=0.07; 0.05=0.00; normal=neptune; 20=18",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "KDDTrain+_20Percent.txt (csv)",
+            "details": "unknown sender: 0=0; tcp=tcp; ftp_data=smtp; SF=SF; 491=3065; 2=2; 0.00=0.00; 1.00=1.00; 150=243; 25=119; 0.17=0.00; 0.03=0.02; 0.05=0.00; normal=normal; 20=21",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "KDDTrain+_20Percent.txt (csv)",
+            "details": "unknown sender: 0=0; tcp=udp; ftp_data=other; SF=SF; 491=102; 2=1; 0.00=0.00; 1.00=1.00; 150=7; 25=1; 0.17=0.14; 0.03=0.29; 0.05=0.00; normal=normal; 20=21",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "KDDTrain+_20Percent.txt (csv)",
+            "details": "unknown sender: 0=0; tcp=tcp; ftp_data=http; SF=SF; 491=259; 2=5; 0.00=0.00; 1.00=1.00; 150=4; 25=255; 0.17=0.25; 0.03=0.00; 0.05=0.00; normal=normal; 20=21",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "KDDTrain+_20Percent.txt (csv)",
+            "details": "unknown sender: 0=0; tcp=udp; ftp_data=other; SF=SF; 491=147; 2=2; 0.00=0.00; 1.00=1.00; 150=255; 25=2; 0.17=0.86; 0.03=0.42; 0.05=0.00; normal=normal; 20=21",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "KDDTrain+_20Percent.txt (csv)",
+            "details": "unknown sender: 0=0; tcp=tcp; ftp_data=private; SF=S0; 491=0; 2=16; 0.00=0.00; 1.00=0.12; 150=255; 25=12; 0.17=0.00; 0.03=0.05; 0.05=0.00; normal=neptune; 20=21",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "KDDTrain+_20Percent.txt (csv)",
+            "details": "unknown sender: 0=0; tcp=tcp; ftp_data=http; SF=SF; 491=0; 2=32; 0.00=0.00; 1.00=1.00; 150=255; 25=255; 0.17=0.00; 0.03=0.00; 0.05=0.00; normal=normal; 20=20",
+            "confidence": null
+          }
+        ],
+        "metadata": {
+          "truncated": true,
+          "bytes": 3822033,
+          "structure": "csv",
+          "regex_entities": {
+            "emails": [],
+            "urls": [],
+            "ip_addresses": [],
+            "phone_numbers": [],
+            "sha256": []
+          },
+          "regex_counts": {
+            "emails": 0,
+            "urls": 0,
+            "ip_addresses": 0,
+            "phone_numbers": 0,
+            "sha256": 0
+          },
+          "ner": {
+            "entities": {},
+            "error": "No module named 'spacy'",
+            "model": null
+          },
+          "records": {
+            "structure": "csv",
+            "chat_records": 1318,
+            "senders": [],
+            "timeline_events": 100,
+            "lines": 1319
+          }
+        },
+        "derived_files": [
+          {
+            "name": "cybersleuth-summary.json",
+            "path": "C:\\Users\\Nona\\Desktop\\cybersleuth-ai-local\\backend\\datasets\\india_cases\\IN-DATA-007\\analysis\\artifacts\\cybersleuth\\cybersleuth-summary.json",
+            "kind": "summary"
+          }
+        ]
+      },
+      "finding_count": 2
+    }
+  ],
+  "run_count": 1,
+  "status_counts": {
+    "completed": 1
+  },
+  "correlation": {
+    "timeline": [],
+    "undated_events": 102,
+    "connections": [],
+    "graph": {
+      "nodes": [
+        {
+          "id": "IN-DATA-007-E001",
+          "type": "evidence",
+          "label": "KDDTrain+_20Percent.txt",
+          "count": 1,
+          "module": null
+        },
+        {
+          "id": "event:KDDTrain+_20Percent.txt (csv):Message from unknown sender",
+          "type": "event",
+          "label": "Message from unknown sender",
+          "count": 100,
+          "module": "cybersleuth"
+        },
+        {
+          "id": "event:cybersleuth:NER unavailable",
+          "type": "event",
+          "label": "NER unavailable",
+          "count": 1,
+          "module": "cybersleuth"
+        },
+        {
+          "id": "event:cybersleuth:Artefact structure",
+          "type": "event",
+          "label": "Artefact structure",
+          "count": 1,
+          "module": "cybersleuth"
+        }
+      ],
+      "edges": []
+    },
+    "totalConnections": 0,
+    "total_events": 102,
+    "explanation": null
+  }
+}

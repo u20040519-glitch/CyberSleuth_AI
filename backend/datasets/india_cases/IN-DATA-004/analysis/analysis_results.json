@@ -1,0 +1,837 @@
+{
+  "case_id": "IN-DATA-004",
+  "generated_at": "2026-12-22T04:04:35.244449+00:00",
+  "generator": "scripts/run_case_engines.py",
+  "disclaimer": "ACTUAL ENGINE OUTPUT from the existing CyberSleuth/Synora forensic modules. SYNTHETIC_TRAINING_EVIDENCE inputs; results describe only the synthetic corpus.",
+  "runs": [
+    {
+      "evidence_id": "IN-DATA-004-E001",
+      "filename": "Cyber_security.csv",
+      "relative_path": "evidence/Cyber_security.csv",
+      "module": "cybersleuth",
+      "ran_at": "2026-12-22T04:04:35.219147+00:00",
+      "status": "completed",
+      "module_result": {
+        "module": "cybersleuth",
+        "status": "completed",
+        "reason": null,
+        "summary": "Cyber_security.csv: structure=csv, 100 timeline events, 0 regex entities, 0 NER examples.",
+        "confidence_score": null,
+        "filename": "Cyber_security.csv",
+        "sha256": "8a11a0ecd745fae4031e71f86c60055645b70b3b545c744258fd4a307febcc9a",
+        "mime": "text/csv",
+        "dimensions": null,
+        "findings": [
+          {
+            "label": "NER unavailable",
+            "detail": "Named-entity recognition did not run: No module named 'spacy'. Regex extraction is unaffected.",
+            "method": "measured",
+            "severity": "warning",
+            "value": {
+              "error": "No module named 'spacy'"
+            }
+          },
+          {
+            "label": "Artefact structure",
+            "detail": "Detected structure: csv. 192 structured record(s), 100 timeline event(s), 0 distinct sender(s), 194 line(s).",
+            "method": "measured",
+            "severity": "info",
+            "value": {
+              "structure": "csv",
+              "chat_records": 192,
+              "senders": [],
+              "timeline_events": 100,
+              "lines": 194
+            }
+          }
+        ],
+        "timeline": [
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Cyber_security.csv (csv)",
+            "details": "unknown sender: Country=Afghanistan; Region=Asia-Pasific; CEI=1.0; GCI=5.2; NCSI=11.69; DDL=19.5",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Cyber_security.csv (csv)",
+            "details": "unknown sender: Country=Albania; Region=Europe; CEI=0.566; GCI=64.32; NCSI=62.34; DDL=48.74",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Cyber_security.csv (csv)",
+            "details": "unknown sender: Country=Algeria; Region=Africa; CEI=0.721; GCI=33.95; NCSI=33.77; DDL=42.81",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Cyber_security.csv (csv)",
+            "details": "unknown sender: Country=Andorra; Region=Europe; GCI=26.38",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Cyber_security.csv (csv)",
+            "details": "unknown sender: Country=Angola; Region=Africa; GCI=12.99; NCSI=9.09; DDL=22.69",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Cyber_security.csv (csv)",
+            "details": "unknown sender: Country=Antigua and Barbuda; Region=North America; GCI=15.62; NCSI=11.69; DDL=57.1",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Cyber_security.csv (csv)",
+            "details": "unknown sender: Country=Argentina; Region=South America; CEI=0.514; GCI=50.12; NCSI=63.64; DDL=60.43",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Cyber_security.csv (csv)",
+            "details": "unknown sender: Country=Armenia; Region=Europe; CEI=0.655; GCI=50.47; NCSI=35.06; DDL=55.06",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Cyber_security.csv (csv)",
+            "details": "unknown sender: Country=Australia; Region=Asia-Pasific; CEI=0.131; GCI=97.47; NCSI=66.23; DDL=77.61",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Cyber_security.csv (csv)",
+            "details": "unknown sender: Country=Austria; Region=Europe; CEI=0.162; GCI=93.89; NCSI=68.83; DDL=75.76",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Cyber_security.csv (csv)",
+            "details": "unknown sender: Country=Azerbaijan; Region=Europe; CEI=0.531; GCI=89.31; NCSI=59.74; DDL=54.78",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Cyber_security.csv (csv)",
+            "details": "unknown sender: Country=Bahamas; Region=North America; GCI=13.37; NCSI=20.78; DDL=65.1",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Cyber_security.csv (csv)",
+            "details": "unknown sender: Country=Bahrain; Region=Asia-Pasific; GCI=77.86; NCSI=25.97; DDL=65.17",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Cyber_security.csv (csv)",
+            "details": "unknown sender: Country=Bangladesh; Region=Asia-Pasific; CEI=0.759; GCI=81.27; NCSI=67.53; DDL=33.11",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Cyber_security.csv (csv)",
+            "details": "unknown sender: Country=Barbados; Region=North America; GCI=16.89; NCSI=19.48; DDL=73.1",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Cyber_security.csv (csv)",
+            "details": "unknown sender: Country=Belarus; Region=Europe; CEI=0.614; GCI=50.57; NCSI=53.25; DDL=62.33",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Cyber_security.csv (csv)",
+            "details": "unknown sender: Country=Belgium; Region=Europe; CEI=0.19; GCI=96.25; NCSI=94.81; DDL=74.07",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Cyber_security.csv (csv)",
+            "details": "unknown sender: Country=Belize; Region=North America; GCI=10.29; NCSI=18.18; DDL=37.1",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Cyber_security.csv (csv)",
+            "details": "unknown sender: Country=Benin; Region=Africa; GCI=80.06; NCSI=58.44; DDL=25.83",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Cyber_security.csv (csv)",
+            "details": "unknown sender: Country=Bhutan; Region=Asia-Pasific; GCI=18.34; NCSI=18.18; DDL=36.9",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Cyber_security.csv (csv)",
+            "details": "unknown sender: Country=Bolivia; Region=South America; CEI=0.783; GCI=16.14; NCSI=31.17; DDL=42.09",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Cyber_security.csv (csv)",
+            "details": "unknown sender: Country=Bosnia and Herzegovina; Region=Europe; CEI=0.583; GCI=29.44; NCSI=28.57; DDL=49.31",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Cyber_security.csv (csv)",
+            "details": "unknown sender: Country=Botswana; Region=Africa; GCI=53.06; NCSI=29.87; DDL=41.96",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Cyber_security.csv (csv)",
+            "details": "unknown sender: Country=Brazil; Region=South America; CEI=0.541; GCI=96.6; NCSI=51.95; DDL=59.11",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Cyber_security.csv (csv)",
+            "details": "unknown sender: Country=Brunei Darussalam; Region=Asia-Pasific; GCI=56.07; NCSI=41.56; DDL=67.5",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Cyber_security.csv (csv)",
+            "details": "unknown sender: Country=Bulgaria; Region=Europe; CEI=0.483; GCI=67.38; NCSI=74.03; DDL=62.06",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Cyber_security.csv (csv)",
+            "details": "unknown sender: Country=Burkina Faso; Region=Africa; GCI=39.98",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Cyber_security.csv (csv)",
+            "details": "unknown sender: Country=Burundi; Region=Africa; GCI=1.73; NCSI=7.79; DDL=18.64",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Cyber_security.csv (csv)",
+            "details": "unknown sender: Country=Cabo Verde; Region=Africa; GCI=17.74",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Cyber_security.csv (csv)",
+            "details": "unknown sender: Country=Cambodia; Region=Asia-Pasific; CEI=0.703; GCI=19.12; NCSI=15.58; DDL=34.59",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Cyber_security.csv (csv)",
+            "details": "unknown sender: Country=Cameroon; Region=Africa; CEI=0.707; GCI=45.63; NCSI=32.47; DDL=28.28",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Cyber_security.csv (csv)",
+            "details": "unknown sender: Country=Canada; Region=North America; CEI=0.207; GCI=97.67; NCSI=70.13; DDL=75.96",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Cyber_security.csv (csv)",
+            "details": "unknown sender: Country=Central African Republic; Region=Africa; GCI=3.24",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Cyber_security.csv (csv)",
+            "details": "unknown sender: Country=Chad; Region=Africa; GCI=40.44; NCSI=20.78; DDL=17.28",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Cyber_security.csv (csv)",
+            "details": "unknown sender: Country=Chile; Region=South America; CEI=0.469; GCI=68.83; NCSI=59.74; DDL=61.44",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Cyber_security.csv (csv)",
+            "details": "unknown sender: Country=China; Region=Asia-Pasific; CEI=0.483; GCI=92.53; NCSI=51.95; DDL=62.41",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Cyber_security.csv (csv)",
+            "details": "unknown sender: Country=Colombia; Region=South America; CEI=0.59; GCI=63.72; NCSI=53.25; DDL=52.08",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Cyber_security.csv (csv)",
+            "details": "unknown sender: Country=Comoros; Region=Africa; GCI=3.72",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Cyber_security.csv (csv)",
+            "details": "unknown sender: Country=Congo; Region=Africa; GCI=14.72; NCSI=5.19; DDL=18.91",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Cyber_security.csv (csv)",
+            "details": "unknown sender: Country=Costa Rica; Region=North America; CEI=0.438; GCI=67.45; NCSI=49.35; DDL=58.87",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Cyber_security.csv (csv)",
+            "details": "unknown sender: Country=Cote d'ivoire; Region=North America; GCI=67.82; NCSI=31.17; DDL=33.54",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Cyber_security.csv (csv)",
+            "details": "unknown sender: Country=Croatia; Region=Europe; CEI=0.255; GCI=92.53; NCSI=83.12; DDL=81.51",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Cyber_security.csv (csv)",
+            "details": "unknown sender: Country=Cuba; Region=North America; GCI=58.76; NCSI=16.88; DDL=29.1",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Cyber_security.csv (csv)",
+            "details": "unknown sender: Country=Cyprus; Region=Europe; CEI=0.334; GCI=88.82; NCSI=66.23; DDL=68.83",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Cyber_security.csv (csv)",
+            "details": "unknown sender: Country=Czech Republic; Region=Europe; CEI=0.334; GCI=74.37; NCSI=92.21; DDL=69.21",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Cyber_security.csv (csv)",
+            "details": "unknown sender: Country=Denmark; Region=Europe; CEI=0.117; GCI=92.6; NCSI=84.42; DDL=82.68",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Cyber_security.csv (csv)",
+            "details": "unknown sender: Country=Djibouti; Region=Africa; GCI=1.73",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Cyber_security.csv (csv)",
+            "details": "unknown sender: Country=Dominica; Region=North America; GCI=4.2; NCSI=3.9; DDL=56.9",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Cyber_security.csv (csv)",
+            "details": "unknown sender: Country=Dominican Republic; Region=North America; CEI=0.497; GCI=75.05; NCSI=71.43; DDL=45.21",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Cyber_security.csv (csv)",
+            "details": "unknown sender: Country=Ecuador; Region=South America; CEI=0.652; GCI=26.3; NCSI=53.25; DDL=45.57",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Cyber_security.csv (csv)",
+            "details": "unknown sender: Country=Egypt; Region=Africa; CEI=0.548; GCI=95.48; NCSI=57.14; DDL=46.93",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Cyber_security.csv (csv)",
+            "details": "unknown sender: Country=El Salvador; Region=North America; CEI=0.617; GCI=13.3; NCSI=24.68; DDL=39.17",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Cyber_security.csv (csv)",
+            "details": "unknown sender: Country=Equatorial Guinea; Region=Africa; GCI=1.46",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Cyber_security.csv (csv)",
+            "details": "unknown sender: Country=Eritrea; Region=Africa; GCI=1.73",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Cyber_security.csv (csv)",
+            "details": "unknown sender: Country=Estonia; Region=Europe; CEI=0.134; GCI=99.48; NCSI=93.51; DDL=75.59",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Cyber_security.csv (csv)",
+            "details": "unknown sender: Country=Eswatini; Region=Africa; GCI=18.23",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Cyber_security.csv (csv)",
+            "details": "unknown sender: Country=Ethiopia; Region=Africa; CEI=0.866; GCI=27.74; NCSI=32.47; DDL=20.7",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Cyber_security.csv (csv)",
+            "details": "unknown sender: Country=Fiji; Region=Asia-Pasific; GCI=29.08",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Cyber_security.csv (csv)",
+            "details": "unknown sender: Country=Finland; Region=Europe; CEI=0.11; GCI=95.78; NCSI=85.71; DDL=78.35",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Cyber_security.csv (csv)",
+            "details": "unknown sender: Country=France; Region=Europe; CEI=0.228; GCI=97.6; NCSI=84.42; DDL=77.29",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Cyber_security.csv (csv)",
+            "details": "unknown sender: Country=Gabon; Region=Africa; GCI=11.36",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Cyber_security.csv (csv)",
+            "details": "unknown sender: Country=Gambia; Region=Africa; GCI=32.12; NCSI=11.69",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Cyber_security.csv (csv)",
+            "details": "unknown sender: Country=Georgia; Region=Europe; CEI=0.383; GCI=81.06; NCSI=64.94; DDL=53.5",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Cyber_security.csv (csv)",
+            "details": "unknown sender: Country=Germany; Region=Europe; CEI=0.241; GCI=97.41; NCSI=90.91; DDL=80.01",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Cyber_security.csv (csv)",
+            "details": "unknown sender: Country=Ghana; Region=Africa; GCI=86.69; NCSI=31.17; DDL=40.68",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Cyber_security.csv (csv)",
+            "details": "unknown sender: Country=Greece; Region=Europe; CEI=0.4; GCI=93.98; NCSI=96.1; DDL=64.02",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Cyber_security.csv (csv)",
+            "details": "unknown sender: Country=Grenada; Region=North America; GCI=9.41; NCSI=20.78; DDL=58.0",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Cyber_security.csv (csv)",
+            "details": "unknown sender: Country=Guatemala; Region=North America; GCI=13.13; NCSI=24.68; DDL=35.43",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Cyber_security.csv (csv)",
+            "details": "unknown sender: Country=Guinea; Region=Africa; GCI=20.53",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Cyber_security.csv (csv)",
+            "details": "unknown sender: Country=Guinea-Bissau; Region=Africa; GCI=9.85",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Cyber_security.csv (csv)",
+            "details": "unknown sender: Country=Guyana; Region=South America; GCI=28.11; NCSI=10.39; DDL=42.91",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Cyber_security.csv (csv)",
+            "details": "unknown sender: Country=Haiti; Region=North America; GCI=6.4; NCSI=10.39; DDL=26.46",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Cyber_security.csv (csv)",
+            "details": "unknown sender: Country=Honduras; Region=North America; CEI=0.603; GCI=2.2; NCSI=22.08; DDL=35.09",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Cyber_security.csv (csv)",
+            "details": "unknown sender: Country=Hungary; Region=Europe; CEI=0.286; GCI=91.28; NCSI=67.53; DDL=64.25",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Cyber_security.csv (csv)",
+            "details": "unknown sender: Country=Iceland; Region=Europe; CEI=0.348; GCI=79.81; NCSI=55.84; DDL=78.64",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Cyber_security.csv (csv)",
+            "details": "unknown sender: Country=India; Region=Asia-Pasific; CEI=0.597; GCI=97.5; NCSI=59.74; DDL=40.02",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Cyber_security.csv (csv)",
+            "details": "unknown sender: Country=Indonesia; Region=Asia-Pasific; CEI=0.617; GCI=94.88; NCSI=38.96; DDL=47.41",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Cyber_security.csv (csv)",
+            "details": "unknown sender: Country=Iran; Region=Asia-Pasific; GCI=81.07; NCSI=14.29; DDL=51.04",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Cyber_security.csv (csv)",
+            "details": "unknown sender: Country=Iraq; Region=Asia-Pasific; CEI=0.69; GCI=20.71; NCSI=5.19",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Cyber_security.csv (csv)",
+            "details": "unknown sender: Country=Ireland; Region=Europe; CEI=0.255; GCI=85.86; NCSI=75.32; DDL=75.18",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Cyber_security.csv (csv)",
+            "details": "unknown sender: Country=Israel; Region=Asia-Pasific; CEI=0.297; GCI=90.93; NCSI=67.53; DDL=75.5",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Cyber_security.csv (csv)",
+            "details": "unknown sender: Country=Italy; Region=Europe; CEI=0.269; GCI=96.13; NCSI=79.22; DDL=67.26",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Cyber_security.csv (csv)",
+            "details": "unknown sender: Country=Jamaica; Region=North America; GCI=32.53; NCSI=41.56; DDL=48.18",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Cyber_security.csv (csv)",
+            "details": "unknown sender: Country=Japan; Region=Asia-Pasific; CEI=0.138; GCI=97.82; NCSI=63.64; DDL=78.69",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Cyber_security.csv (csv)",
+            "details": "unknown sender: Country=Jordan; Region=Asia-Pasific; CEI=0.586; GCI=70.96; NCSI=28.57; DDL=54.07",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Cyber_security.csv (csv)",
+            "details": "unknown sender: Country=Kazakhstan; Region=Asia-Pasific; CEI=0.579; GCI=93.15; NCSI=48.05; DDL=60.18",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Cyber_security.csv (csv)",
+            "details": "unknown sender: Country=Kenya; Region=Africa; CEI=0.548; GCI=81.7; NCSI=41.56; DDL=37.14",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Cyber_security.csv (csv)",
+            "details": "unknown sender: Country=Kiribati; Region=Asia-Pasific; GCI=13.84; NCSI=5.19; DDL=21.7",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Cyber_security.csv (csv)",
+            "details": "unknown sender: Country=Kuwait; Region=Asia-Pasific; CEI=0.428; GCI=75.07",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Cyber_security.csv (csv)",
+            "details": "unknown sender: Country=Kyrgyzstan; Region=Asia-Pasific; CEI=0.693; GCI=49.64; NCSI=37.66; DDL=42.96",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Cyber_security.csv (csv)",
+            "details": "unknown sender: Country=Lao PDR; Region=Asia-Pasific; GCI=20.34; NCSI=18.18; DDL=32.37",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Cyber_security.csv (csv)",
+            "details": "unknown sender: Country=Latvia; Region=Europe; CEI=0.352; GCI=97.28; NCSI=75.32; DDL=66.23",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Cyber_security.csv (csv)",
+            "details": "unknown sender: Country=Lebanon; Region=Asia-Pasific; CEI=0.579; GCI=30.44",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Cyber_security.csv (csv)",
+            "details": "unknown sender: Country=Lesotho; Region=Africa; GCI=9.08",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Cyber_security.csv (csv)",
+            "details": "unknown sender: Country=Liberia; Region=Africa; GCI=9.72; NCSI=19.48",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Cyber_security.csv (csv)",
+            "details": "unknown sender: Country=Libya; Region=Africa; CEI=0.793; GCI=28.78; NCSI=10.39; DDL=41.1",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Cyber_security.csv (csv)",
+            "details": "unknown sender: Country=Liechtenstein; Region=Europe; GCI=35.15; NCSI=31.17",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Cyber_security.csv (csv)",
+            "details": "unknown sender: Country=Lithuania; Region=Europe; CEI=0.297; GCI=97.93; NCSI=93.51; DDL=67.34",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Cyber_security.csv (csv)",
+            "details": "unknown sender: Country=Luxembourg; Region=Europe; CEI=0.124; GCI=97.41; NCSI=66.23; DDL=78.4",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Cyber_security.csv (csv)",
+            "details": "unknown sender: Country=Madagascar; Region=Africa; GCI=23.33; NCSI=12.99; DDL=22.8",
+            "confidence": null
+          }
+        ],
+        "metadata": {
+          "truncated": false,
+          "bytes": 7521,
+          "structure": "csv",
+          "regex_entities": {
+            "emails": [],
+            "urls": [],
+            "ip_addresses": [],
+            "phone_numbers": [],
+            "sha256": []
+          },
+          "regex_counts": {
+            "emails": 0,
+            "urls": 0,
+            "ip_addresses": 0,
+            "phone_numbers": 0,
+            "sha256": 0
+          },
+          "ner": {
+            "entities": {},
+            "error": "No module named 'spacy'",
+            "model": null
+          },
+          "records": {
+            "structure": "csv",
+            "chat_records": 192,
+            "senders": [],
+            "timeline_events": 100,
+            "lines": 194
+          }
+        },
+        "derived_files": [
+          {
+            "name": "cybersleuth-summary.json",
+            "path": "C:\\Users\\Nona\\Desktop\\cybersleuth-ai-local\\backend\\datasets\\india_cases\\IN-DATA-004\\analysis\\artifacts\\cybersleuth\\cybersleuth-summary.json",
+            "kind": "summary"
+          }
+        ]
+      },
+      "finding_count": 2
+    }
+  ],
+  "run_count": 1,
+  "status_counts": {
+    "completed": 1
+  },
+  "correlation": {
+    "timeline": [],
+    "undated_events": 102,
+    "connections": [],
+    "graph": {
+      "nodes": [
+        {
+          "id": "IN-DATA-004-E001",
+          "type": "evidence",
+          "label": "Cyber_security.csv",
+          "count": 1,
+          "module": null
+        },
+        {
+          "id": "event:Cyber_security.csv (csv):Message from unknown sender",
+          "type": "event",
+          "label": "Message from unknown sender",
+          "count": 100,
+          "module": "cybersleuth"
+        },
+        {
+          "id": "event:cybersleuth:NER unavailable",
+          "type": "event",
+          "label": "NER unavailable",
+          "count": 1,
+          "module": "cybersleuth"
+        },
+        {
+          "id": "event:cybersleuth:Artefact structure",
+          "type": "event",
+          "label": "Artefact structure",
+          "count": 1,
+          "module": "cybersleuth"
+        }
+      ],
+      "edges": []
+    },
+    "totalConnections": 0,
+    "total_events": 102,
+    "explanation": null
+  }
+}

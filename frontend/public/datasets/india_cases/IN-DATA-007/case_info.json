@@ -1,0 +1,28 @@
+{
+  "case_id": "IN-DATA-007",
+  "archive_slug": "nsl-kdd-network-intrusion",
+  "name": "NSL-KDD Network Intrusion Detection (20 percent set)",
+  "category": "Network intrusion detection",
+  "location": "Public dataset (global/India)",
+  "year": 2026,
+  "banner": "EDUCATIONAL CASE SIMULATION - PUBLIC DATASET ANALYSIS + SYNTHETIC ANALYSIS OUTPUTS",
+  "synthetic_notice": "ANALYSIS OUTPUTS ARE SYNTHETIC EDUCATIONAL EVIDENCE — NOT ORIGINAL CASE EXHIBIT; the data files are public",
+  "procedural_status": "Public dataset; no criminal proceeding is attached to this pack.",
+  "public_facts": [
+    "KDDTrain+_20Percent.txt: 25192 non-empty lines; the first record has 43 comma-separated fields.",
+    "KDDTrain+_20Percent.txt: 3822033 bytes, SHA-256 7ea86479faab5ca2..."
+  ],
+  "background": "Data-analysis exercise: examine a public cyber-security dataset with the CyberSleuth engine and verify its structure and hash.",
+  "objectives": [
+    "Read the dataset structure and record its real dimensions",
+    "Preserve every file with its SHA-256 value",
+    "Run the CyberSleuth engine and keep only its actual output"
+  ],
+  "data_source": {
+    "name": "NSL-KDD Network Intrusion Detection (20 percent set)",
+    "url": "https://www.kaggle.com/datasets/hassan06/nslkdd",
+    "platform": "Kaggle"
+  },
+  "generated_at": "2026-12-22T04:03:58+00:00",
+  "evidence_count": 1
+}

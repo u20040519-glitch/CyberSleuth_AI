@@ -1,0 +1,837 @@
+{
+  "case_id": "IN-DATA-005",
+  "generated_at": "2026-12-22T04:04:35.333033+00:00",
+  "generator": "scripts/run_case_engines.py",
+  "disclaimer": "ACTUAL ENGINE OUTPUT from the existing CyberSleuth/Synora forensic modules. SYNTHETIC_TRAINING_EVIDENCE inputs; results describe only the synthetic corpus.",
+  "runs": [
+    {
+      "evidence_id": "IN-DATA-005-E001",
+      "filename": "Global_Cybersecurity_Threats_2015-2024.csv",
+      "relative_path": "evidence/Global_Cybersecurity_Threats_2015-2024.csv",
+      "module": "cybersleuth",
+      "ran_at": "2026-12-22T04:04:35.253133+00:00",
+      "status": "completed",
+      "module_result": {
+        "module": "cybersleuth",
+        "status": "completed",
+        "reason": null,
+        "summary": "Global_Cybersecurity_Threats_2015-2024.csv: structure=csv, 100 timeline events, 0 regex entities, 0 NER examples.",
+        "confidence_score": null,
+        "filename": "Global_Cybersecurity_Threats_2015-2024.csv",
+        "sha256": "6973b12d5b6c8164e445731ec81c1bd02f71054c843e5e6938780829f4f72389",
+        "mime": "text/csv",
+        "dimensions": null,
+        "findings": [
+          {
+            "label": "NER unavailable",
+            "detail": "Named-entity recognition did not run: No module named 'spacy'. Regex extraction is unaffected.",
+            "method": "measured",
+            "severity": "warning",
+            "value": {
+              "error": "No module named 'spacy'"
+            }
+          },
+          {
+            "label": "Artefact structure",
+            "detail": "Detected structure: csv. 2388 structured record(s), 100 timeline event(s), 0 distinct sender(s), 2389 line(s).",
+            "method": "measured",
+            "severity": "info",
+            "value": {
+              "structure": "csv",
+              "chat_records": 2388,
+              "senders": [],
+              "timeline_events": 100,
+              "lines": 2389
+            }
+          }
+        ],
+        "timeline": [
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Global_Cybersecurity_Threats_2015-2024.csv (csv)",
+            "details": "unknown sender: Country=China; Year=2019; Attack Type=Phishing; Target Industry=Education; Financial Loss (in Million $)=80.53; Number of Affected Users=773169; Attack Source=H…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Global_Cybersecurity_Threats_2015-2024.csv (csv)",
+            "details": "unknown sender: Country=China; Year=2019; Attack Type=Ransomware; Target Industry=Retail; Financial Loss (in Million $)=62.19; Number of Affected Users=295961; Attack Source=Ha…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Global_Cybersecurity_Threats_2015-2024.csv (csv)",
+            "details": "unknown sender: Country=India; Year=2017; Attack Type=Man-in-the-Middle; Target Industry=IT; Financial Loss (in Million $)=38.65; Number of Affected Users=605895; Attack Source…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Global_Cybersecurity_Threats_2015-2024.csv (csv)",
+            "details": "unknown sender: Country=UK; Year=2024; Attack Type=Ransomware; Target Industry=Telecommunications; Financial Loss (in Million $)=41.44; Number of Affected Users=659320; Attack …",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Global_Cybersecurity_Threats_2015-2024.csv (csv)",
+            "details": "unknown sender: Country=Germany; Year=2018; Attack Type=Man-in-the-Middle; Target Industry=IT; Financial Loss (in Million $)=74.41; Number of Affected Users=810682; Attack Sour…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Global_Cybersecurity_Threats_2015-2024.csv (csv)",
+            "details": "unknown sender: Country=Germany; Year=2017; Attack Type=Man-in-the-Middle; Target Industry=Retail; Financial Loss (in Million $)=98.24; Number of Affected Users=285201; Attack …",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Global_Cybersecurity_Threats_2015-2024.csv (csv)",
+            "details": "unknown sender: Country=Germany; Year=2016; Attack Type=DDoS; Target Industry=Telecommunications; Financial Loss (in Million $)=33.26; Number of Affected Users=431262; Attack S…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Global_Cybersecurity_Threats_2015-2024.csv (csv)",
+            "details": "unknown sender: Country=France; Year=2018; Attack Type=SQL Injection; Target Industry=Government; Financial Loss (in Million $)=59.23; Number of Affected Users=909991; Attack S…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Global_Cybersecurity_Threats_2015-2024.csv (csv)",
+            "details": "unknown sender: Country=India; Year=2016; Attack Type=Man-in-the-Middle; Target Industry=Banking; Financial Loss (in Million $)=16.88; Number of Affected Users=698249; Attack S…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Global_Cybersecurity_Threats_2015-2024.csv (csv)",
+            "details": "unknown sender: Country=UK; Year=2023; Attack Type=DDoS; Target Industry=Healthcare; Financial Loss (in Million $)=69.14; Number of Affected Users=685927; Attack Source=Hacker …",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Global_Cybersecurity_Threats_2015-2024.csv (csv)",
+            "details": "unknown sender: Country=China; Year=2019; Attack Type=Phishing; Target Industry=Telecommunications; Financial Loss (in Million $)=88.67; Number of Affected Users=493675; Attack…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Global_Cybersecurity_Threats_2015-2024.csv (csv)",
+            "details": "unknown sender: Country=China; Year=2016; Attack Type=SQL Injection; Target Industry=Healthcare; Financial Loss (in Million $)=38.81; Number of Affected Users=920768; Attack So…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Global_Cybersecurity_Threats_2015-2024.csv (csv)",
+            "details": "unknown sender: Country=India; Year=2019; Attack Type=Ransomware; Target Industry=Education; Financial Loss (in Million $)=30.56; Number of Affected Users=583204; Attack Source…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Global_Cybersecurity_Threats_2015-2024.csv (csv)",
+            "details": "unknown sender: Country=France; Year=2023; Attack Type=DDoS; Target Industry=Healthcare; Financial Loss (in Million $)=58.37; Number of Affected Users=599797; Attack Source=Nat…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Global_Cybersecurity_Threats_2015-2024.csv (csv)",
+            "details": "unknown sender: Country=France; Year=2024; Attack Type=DDoS; Target Industry=IT; Financial Loss (in Million $)=48.01; Number of Affected Users=922258; Attack Source=Unknown; Se…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Global_Cybersecurity_Threats_2015-2024.csv (csv)",
+            "details": "unknown sender: Country=Australia; Year=2022; Attack Type=Phishing; Target Industry=Banking; Financial Loss (in Million $)=64.31; Number of Affected Users=120789; Attack Source…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Global_Cybersecurity_Threats_2015-2024.csv (csv)",
+            "details": "unknown sender: Country=Russia; Year=2017; Attack Type=Man-in-the-Middle; Target Industry=Healthcare; Financial Loss (in Million $)=13.04; Number of Affected Users=850158; Atta…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Global_Cybersecurity_Threats_2015-2024.csv (csv)",
+            "details": "unknown sender: Country=India; Year=2015; Attack Type=DDoS; Target Industry=IT; Financial Loss (in Million $)=93.14; Number of Affected Users=805278; Attack Source=Insider; Sec…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Global_Cybersecurity_Threats_2015-2024.csv (csv)",
+            "details": "unknown sender: Country=UK; Year=2019; Attack Type=Malware; Target Industry=Telecommunications; Financial Loss (in Million $)=14.01; Number of Affected Users=578443; Attack Sou…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Global_Cybersecurity_Threats_2015-2024.csv (csv)",
+            "details": "unknown sender: Country=India; Year=2016; Attack Type=DDoS; Target Industry=IT; Financial Loss (in Million $)=36.45; Number of Affected Users=261808; Attack Source=Nation-state…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Global_Cybersecurity_Threats_2015-2024.csv (csv)",
+            "details": "unknown sender: Country=Brazil; Year=2015; Attack Type=Ransomware; Target Industry=Retail; Financial Loss (in Million $)=49.55; Number of Affected Users=920172; Attack Source=H…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Global_Cybersecurity_Threats_2015-2024.csv (csv)",
+            "details": "unknown sender: Country=France; Year=2023; Attack Type=Ransomware; Target Industry=Education; Financial Loss (in Million $)=17.72; Number of Affected Users=261661; Attack Sourc…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Global_Cybersecurity_Threats_2015-2024.csv (csv)",
+            "details": "unknown sender: Country=India; Year=2017; Attack Type=DDoS; Target Industry=Government; Financial Loss (in Million $)=76.71; Number of Affected Users=246205; Attack Source=Nati…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Global_Cybersecurity_Threats_2015-2024.csv (csv)",
+            "details": "unknown sender: Country=Japan; Year=2022; Attack Type=Phishing; Target Industry=Telecommunications; Financial Loss (in Million $)=20.42; Number of Affected Users=186148; Attack…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Global_Cybersecurity_Threats_2015-2024.csv (csv)",
+            "details": "unknown sender: Country=Brazil; Year=2023; Attack Type=DDoS; Target Industry=Telecommunications; Financial Loss (in Million $)=51.84; Number of Affected Users=699007; Attack So…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Global_Cybersecurity_Threats_2015-2024.csv (csv)",
+            "details": "unknown sender: Country=China; Year=2021; Attack Type=Phishing; Target Industry=Retail; Financial Loss (in Million $)=51.06; Number of Affected Users=628562; Attack Source=Insi…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Global_Cybersecurity_Threats_2015-2024.csv (csv)",
+            "details": "unknown sender: Country=Japan; Year=2022; Attack Type=Malware; Target Industry=Education; Financial Loss (in Million $)=53.04; Number of Affected Users=570494; Attack Source=Na…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Global_Cybersecurity_Threats_2015-2024.csv (csv)",
+            "details": "unknown sender: Country=Japan; Year=2022; Attack Type=Ransomware; Target Industry=Banking; Financial Loss (in Million $)=26.17; Number of Affected Users=937653; Attack Source=I…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Global_Cybersecurity_Threats_2015-2024.csv (csv)",
+            "details": "unknown sender: Country=France; Year=2020; Attack Type=Malware; Target Industry=IT; Financial Loss (in Million $)=87.32; Number of Affected Users=599757; Attack Source=Unknown;…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Global_Cybersecurity_Threats_2015-2024.csv (csv)",
+            "details": "unknown sender: Country=Australia; Year=2015; Attack Type=DDoS; Target Industry=Government; Financial Loss (in Million $)=82.7; Number of Affected Users=904805; Attack Source=H…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Global_Cybersecurity_Threats_2015-2024.csv (csv)",
+            "details": "unknown sender: Country=UK; Year=2022; Attack Type=SQL Injection; Target Industry=Education; Financial Loss (in Million $)=66.24; Number of Affected Users=678876; Attack Source…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Global_Cybersecurity_Threats_2015-2024.csv (csv)",
+            "details": "unknown sender: Country=France; Year=2020; Attack Type=Malware; Target Industry=Telecommunications; Financial Loss (in Million $)=18.38; Number of Affected Users=246900; Attack…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Global_Cybersecurity_Threats_2015-2024.csv (csv)",
+            "details": "unknown sender: Country=India; Year=2015; Attack Type=SQL Injection; Target Industry=IT; Financial Loss (in Million $)=42.99; Number of Affected Users=85255; Attack Source=Unkn…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Global_Cybersecurity_Threats_2015-2024.csv (csv)",
+            "details": "unknown sender: Country=Japan; Year=2022; Attack Type=Phishing; Target Industry=Banking; Financial Loss (in Million $)=98.47; Number of Affected Users=972469; Attack Source=Nat…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Global_Cybersecurity_Threats_2015-2024.csv (csv)",
+            "details": "unknown sender: Country=Brazil; Year=2023; Attack Type=Phishing; Target Industry=Healthcare; Financial Loss (in Million $)=14.51; Number of Affected Users=113777; Attack Source…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Global_Cybersecurity_Threats_2015-2024.csv (csv)",
+            "details": "unknown sender: Country=Brazil; Year=2020; Attack Type=Phishing; Target Industry=Banking; Financial Loss (in Million $)=17.75; Number of Affected Users=739540; Attack Source=Ha…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Global_Cybersecurity_Threats_2015-2024.csv (csv)",
+            "details": "unknown sender: Country=China; Year=2020; Attack Type=Man-in-the-Middle; Target Industry=Education; Financial Loss (in Million $)=19.81; Number of Affected Users=722788; Attack…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Global_Cybersecurity_Threats_2015-2024.csv (csv)",
+            "details": "unknown sender: Country=Japan; Year=2021; Attack Type=SQL Injection; Target Industry=Retail; Financial Loss (in Million $)=82.52; Number of Affected Users=214372; Attack Source…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Global_Cybersecurity_Threats_2015-2024.csv (csv)",
+            "details": "unknown sender: Country=USA; Year=2022; Attack Type=DDoS; Target Industry=Retail; Financial Loss (in Million $)=32.53; Number of Affected Users=235314; Attack Source=Insider; S…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Global_Cybersecurity_Threats_2015-2024.csv (csv)",
+            "details": "unknown sender: Country=Brazil; Year=2016; Attack Type=DDoS; Target Industry=Education; Financial Loss (in Million $)=96.98; Number of Affected Users=140812; Attack Source=Nati…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Global_Cybersecurity_Threats_2015-2024.csv (csv)",
+            "details": "unknown sender: Country=Russia; Year=2015; Attack Type=DDoS; Target Industry=Telecommunications; Financial Loss (in Million $)=96.39; Number of Affected Users=238356; Attack So…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Global_Cybersecurity_Threats_2015-2024.csv (csv)",
+            "details": "unknown sender: Country=India; Year=2021; Attack Type=SQL Injection; Target Industry=IT; Financial Loss (in Million $)=98.09; Number of Affected Users=826976; Attack Source=Nat…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Global_Cybersecurity_Threats_2015-2024.csv (csv)",
+            "details": "unknown sender: Country=UK; Year=2019; Attack Type=Man-in-the-Middle; Target Industry=Retail; Financial Loss (in Million $)=39.77; Number of Affected Users=757694; Attack Sourc…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Global_Cybersecurity_Threats_2015-2024.csv (csv)",
+            "details": "unknown sender: Country=USA; Year=2017; Attack Type=DDoS; Target Industry=IT; Financial Loss (in Million $)=74.12; Number of Affected Users=403108; Attack Source=Hacker Group; …",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Global_Cybersecurity_Threats_2015-2024.csv (csv)",
+            "details": "unknown sender: Country=Australia; Year=2020; Attack Type=DDoS; Target Industry=Banking; Financial Loss (in Million $)=92.95; Number of Affected Users=942890; Attack Source=Ins…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Global_Cybersecurity_Threats_2015-2024.csv (csv)",
+            "details": "unknown sender: Country=France; Year=2022; Attack Type=Malware; Target Industry=Healthcare; Financial Loss (in Million $)=20.33; Number of Affected Users=794906; Attack Source=…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Global_Cybersecurity_Threats_2015-2024.csv (csv)",
+            "details": "unknown sender: Country=Australia; Year=2016; Attack Type=SQL Injection; Target Industry=Government; Financial Loss (in Million $)=27.33; Number of Affected Users=481293; Attac…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Global_Cybersecurity_Threats_2015-2024.csv (csv)",
+            "details": "unknown sender: Country=India; Year=2016; Attack Type=DDoS; Target Industry=Education; Financial Loss (in Million $)=21.01; Number of Affected Users=602692; Attack Source=Hacke…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Global_Cybersecurity_Threats_2015-2024.csv (csv)",
+            "details": "unknown sender: Country=UK; Year=2018; Attack Type=Man-in-the-Middle; Target Industry=Retail; Financial Loss (in Million $)=13.66; Number of Affected Users=455529; Attack Sourc…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Global_Cybersecurity_Threats_2015-2024.csv (csv)",
+            "details": "unknown sender: Country=Japan; Year=2017; Attack Type=Phishing; Target Industry=Telecommunications; Financial Loss (in Million $)=75.84; Number of Affected Users=383395; Attack…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Global_Cybersecurity_Threats_2015-2024.csv (csv)",
+            "details": "unknown sender: Country=USA; Year=2023; Attack Type=DDoS; Target Industry=Retail; Financial Loss (in Million $)=59.69; Number of Affected Users=113612; Attack Source=Hacker Gro…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Global_Cybersecurity_Threats_2015-2024.csv (csv)",
+            "details": "unknown sender: Country=Australia; Year=2019; Attack Type=Malware; Target Industry=Government; Financial Loss (in Million $)=21.72; Number of Affected Users=984411; Attack Sour…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Global_Cybersecurity_Threats_2015-2024.csv (csv)",
+            "details": "unknown sender: Country=UK; Year=2015; Attack Type=Phishing; Target Industry=IT; Financial Loss (in Million $)=85.58; Number of Affected Users=17229; Attack Source=Hacker Group…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Global_Cybersecurity_Threats_2015-2024.csv (csv)",
+            "details": "unknown sender: Country=France; Year=2018; Attack Type=Phishing; Target Industry=Healthcare; Financial Loss (in Million $)=75.11; Number of Affected Users=581303; Attack Source…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Global_Cybersecurity_Threats_2015-2024.csv (csv)",
+            "details": "unknown sender: Country=India; Year=2019; Attack Type=Man-in-the-Middle; Target Industry=Education; Financial Loss (in Million $)=10.8; Number of Affected Users=799474; Attack …",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Global_Cybersecurity_Threats_2015-2024.csv (csv)",
+            "details": "unknown sender: Country=India; Year=2020; Attack Type=DDoS; Target Industry=Banking; Financial Loss (in Million $)=86.27; Number of Affected Users=898655; Attack Source=Nation-…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Global_Cybersecurity_Threats_2015-2024.csv (csv)",
+            "details": "unknown sender: Country=UK; Year=2021; Attack Type=Malware; Target Industry=Healthcare; Financial Loss (in Million $)=67.1; Number of Affected Users=698852; Attack Source=Unkno…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Global_Cybersecurity_Threats_2015-2024.csv (csv)",
+            "details": "unknown sender: Country=India; Year=2018; Attack Type=DDoS; Target Industry=Healthcare; Financial Loss (in Million $)=76.43; Number of Affected Users=304162; Attack Source=Hack…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Global_Cybersecurity_Threats_2015-2024.csv (csv)",
+            "details": "unknown sender: Country=Brazil; Year=2015; Attack Type=Phishing; Target Industry=Banking; Financial Loss (in Million $)=43.4; Number of Affected Users=191625; Attack Source=Hac…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Global_Cybersecurity_Threats_2015-2024.csv (csv)",
+            "details": "unknown sender: Country=Australia; Year=2024; Attack Type=Phishing; Target Industry=Education; Financial Loss (in Million $)=93.32; Number of Affected Users=93185; Attack Sourc…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Global_Cybersecurity_Threats_2015-2024.csv (csv)",
+            "details": "unknown sender: Country=India; Year=2019; Attack Type=Phishing; Target Industry=Healthcare; Financial Loss (in Million $)=35.6; Number of Affected Users=40718; Attack Source=Na…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Global_Cybersecurity_Threats_2015-2024.csv (csv)",
+            "details": "unknown sender: Country=China; Year=2015; Attack Type=Phishing; Target Industry=Government; Financial Loss (in Million $)=42.73; Number of Affected Users=310574; Attack Source=…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Global_Cybersecurity_Threats_2015-2024.csv (csv)",
+            "details": "unknown sender: Country=India; Year=2024; Attack Type=DDoS; Target Industry=Education; Financial Loss (in Million $)=73.37; Number of Affected Users=475719; Attack Source=Natio…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Global_Cybersecurity_Threats_2015-2024.csv (csv)",
+            "details": "unknown sender: Country=UK; Year=2018; Attack Type=Malware; Target Industry=Retail; Financial Loss (in Million $)=73.18; Number of Affected Users=404060; Attack Source=Unknown;…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Global_Cybersecurity_Threats_2015-2024.csv (csv)",
+            "details": "unknown sender: Country=China; Year=2024; Attack Type=Malware; Target Industry=Education; Financial Loss (in Million $)=72.35; Number of Affected Users=132726; Attack Source=Ha…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Global_Cybersecurity_Threats_2015-2024.csv (csv)",
+            "details": "unknown sender: Country=UK; Year=2016; Attack Type=DDoS; Target Industry=Banking; Financial Loss (in Million $)=87.68; Number of Affected Users=336376; Attack Source=Nation-sta…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Global_Cybersecurity_Threats_2015-2024.csv (csv)",
+            "details": "unknown sender: Country=Australia; Year=2022; Attack Type=Malware; Target Industry=Healthcare; Financial Loss (in Million $)=67.16; Number of Affected Users=566437; Attack Sour…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Global_Cybersecurity_Threats_2015-2024.csv (csv)",
+            "details": "unknown sender: Country=Russia; Year=2017; Attack Type=Man-in-the-Middle; Target Industry=Education; Financial Loss (in Million $)=83.43; Number of Affected Users=313631; Attac…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Global_Cybersecurity_Threats_2015-2024.csv (csv)",
+            "details": "unknown sender: Country=France; Year=2016; Attack Type=DDoS; Target Industry=Banking; Financial Loss (in Million $)=28.66; Number of Affected Users=996004; Attack Source=Unknow…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Global_Cybersecurity_Threats_2015-2024.csv (csv)",
+            "details": "unknown sender: Country=China; Year=2021; Attack Type=Phishing; Target Industry=Healthcare; Financial Loss (in Million $)=55.04; Number of Affected Users=871600; Attack Source=…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Global_Cybersecurity_Threats_2015-2024.csv (csv)",
+            "details": "unknown sender: Country=Brazil; Year=2015; Attack Type=DDoS; Target Industry=IT; Financial Loss (in Million $)=43.51; Number of Affected Users=940656; Attack Source=Unknown; Se…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Global_Cybersecurity_Threats_2015-2024.csv (csv)",
+            "details": "unknown sender: Country=USA; Year=2015; Attack Type=Ransomware; Target Industry=Telecommunications; Financial Loss (in Million $)=20.73; Number of Affected Users=297209; Attack…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Global_Cybersecurity_Threats_2015-2024.csv (csv)",
+            "details": "unknown sender: Country=UK; Year=2019; Attack Type=Phishing; Target Industry=IT; Financial Loss (in Million $)=78.19; Number of Affected Users=28321; Attack Source=Insider; Sec…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Global_Cybersecurity_Threats_2015-2024.csv (csv)",
+            "details": "unknown sender: Country=Brazil; Year=2022; Attack Type=Phishing; Target Industry=Telecommunications; Financial Loss (in Million $)=29.02; Number of Affected Users=456783; Attac…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Global_Cybersecurity_Threats_2015-2024.csv (csv)",
+            "details": "unknown sender: Country=Germany; Year=2018; Attack Type=Ransomware; Target Industry=Banking; Financial Loss (in Million $)=87.56; Number of Affected Users=933028; Attack Source…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Global_Cybersecurity_Threats_2015-2024.csv (csv)",
+            "details": "unknown sender: Country=Australia; Year=2023; Attack Type=Phishing; Target Industry=Telecommunications; Financial Loss (in Million $)=24.65; Number of Affected Users=221512; At…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Global_Cybersecurity_Threats_2015-2024.csv (csv)",
+            "details": "unknown sender: Country=France; Year=2017; Attack Type=Phishing; Target Industry=Banking; Financial Loss (in Million $)=17.88; Number of Affected Users=16585; Attack Source=Hac…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Global_Cybersecurity_Threats_2015-2024.csv (csv)",
+            "details": "unknown sender: Country=USA; Year=2022; Attack Type=Ransomware; Target Industry=Education; Financial Loss (in Million $)=21.01; Number of Affected Users=787752; Attack Source=N…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Global_Cybersecurity_Threats_2015-2024.csv (csv)",
+            "details": "unknown sender: Country=Russia; Year=2022; Attack Type=SQL Injection; Target Industry=Banking; Financial Loss (in Million $)=60.25; Number of Affected Users=662517; Attack Sour…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Global_Cybersecurity_Threats_2015-2024.csv (csv)",
+            "details": "unknown sender: Country=Brazil; Year=2018; Attack Type=Malware; Target Industry=Education; Financial Loss (in Million $)=6.63; Number of Affected Users=274509; Attack Source=Ha…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Global_Cybersecurity_Threats_2015-2024.csv (csv)",
+            "details": "unknown sender: Country=France; Year=2024; Attack Type=Phishing; Target Industry=Government; Financial Loss (in Million $)=5.8; Number of Affected Users=508649; Attack Source=H…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Global_Cybersecurity_Threats_2015-2024.csv (csv)",
+            "details": "unknown sender: Country=Brazil; Year=2021; Attack Type=DDoS; Target Industry=IT; Financial Loss (in Million $)=70.26; Number of Affected Users=740257; Attack Source=Unknown; Se…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Global_Cybersecurity_Threats_2015-2024.csv (csv)",
+            "details": "unknown sender: Country=Australia; Year=2024; Attack Type=Malware; Target Industry=Healthcare; Financial Loss (in Million $)=62.08; Number of Affected Users=969504; Attack Sour…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Global_Cybersecurity_Threats_2015-2024.csv (csv)",
+            "details": "unknown sender: Country=Germany; Year=2016; Attack Type=Man-in-the-Middle; Target Industry=Healthcare; Financial Loss (in Million $)=90.2; Number of Affected Users=779494; Atta…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Global_Cybersecurity_Threats_2015-2024.csv (csv)",
+            "details": "unknown sender: Country=Japan; Year=2019; Attack Type=Malware; Target Industry=Banking; Financial Loss (in Million $)=44.17; Number of Affected Users=605166; Attack Source=Insi…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Global_Cybersecurity_Threats_2015-2024.csv (csv)",
+            "details": "unknown sender: Country=France; Year=2023; Attack Type=Malware; Target Industry=Government; Financial Loss (in Million $)=55.18; Number of Affected Users=274946; Attack Source=…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Global_Cybersecurity_Threats_2015-2024.csv (csv)",
+            "details": "unknown sender: Country=Japan; Year=2019; Attack Type=Man-in-the-Middle; Target Industry=Banking; Financial Loss (in Million $)=41.32; Number of Affected Users=645097; Attack S…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Global_Cybersecurity_Threats_2015-2024.csv (csv)",
+            "details": "unknown sender: Country=UK; Year=2015; Attack Type=DDoS; Target Industry=Telecommunications; Financial Loss (in Million $)=32.92; Number of Affected Users=157678; Attack Source…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Global_Cybersecurity_Threats_2015-2024.csv (csv)",
+            "details": "unknown sender: Country=Brazil; Year=2022; Attack Type=DDoS; Target Industry=Retail; Financial Loss (in Million $)=15.16; Number of Affected Users=157034; Attack Source=Nation-…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Global_Cybersecurity_Threats_2015-2024.csv (csv)",
+            "details": "unknown sender: Country=India; Year=2020; Attack Type=SQL Injection; Target Industry=Education; Financial Loss (in Million $)=62.5; Number of Affected Users=550656; Attack Sour…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Global_Cybersecurity_Threats_2015-2024.csv (csv)",
+            "details": "unknown sender: Country=Australia; Year=2017; Attack Type=SQL Injection; Target Industry=Healthcare; Financial Loss (in Million $)=68.91; Number of Affected Users=634048; Attac…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Global_Cybersecurity_Threats_2015-2024.csv (csv)",
+            "details": "unknown sender: Country=UK; Year=2023; Attack Type=DDoS; Target Industry=Banking; Financial Loss (in Million $)=81.26; Number of Affected Users=547495; Attack Source=Nation-sta…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Global_Cybersecurity_Threats_2015-2024.csv (csv)",
+            "details": "unknown sender: Country=UK; Year=2024; Attack Type=DDoS; Target Industry=Healthcare; Financial Loss (in Million $)=58.31; Number of Affected Users=487694; Attack Source=Hacker …",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Global_Cybersecurity_Threats_2015-2024.csv (csv)",
+            "details": "unknown sender: Country=France; Year=2023; Attack Type=Man-in-the-Middle; Target Industry=Retail; Financial Loss (in Million $)=88.65; Number of Affected Users=427067; Attack S…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Global_Cybersecurity_Threats_2015-2024.csv (csv)",
+            "details": "unknown sender: Country=Australia; Year=2023; Attack Type=Malware; Target Industry=Telecommunications; Financial Loss (in Million $)=1.51; Number of Affected Users=954902; Atta…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Global_Cybersecurity_Threats_2015-2024.csv (csv)",
+            "details": "unknown sender: Country=UK; Year=2020; Attack Type=Ransomware; Target Industry=Banking; Financial Loss (in Million $)=49.23; Number of Affected Users=128594; Attack Source=Nati…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Global_Cybersecurity_Threats_2015-2024.csv (csv)",
+            "details": "unknown sender: Country=Germany; Year=2024; Attack Type=Phishing; Target Industry=Healthcare; Financial Loss (in Million $)=84.53; Number of Affected Users=189430; Attack Sourc…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Global_Cybersecurity_Threats_2015-2024.csv (csv)",
+            "details": "unknown sender: Country=France; Year=2021; Attack Type=DDoS; Target Industry=Healthcare; Financial Loss (in Million $)=90.63; Number of Affected Users=603327; Attack Source=Nat…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Global_Cybersecurity_Threats_2015-2024.csv (csv)",
+            "details": "unknown sender: Country=UK; Year=2021; Attack Type=DDoS; Target Industry=Education; Financial Loss (in Million $)=80.26; Number of Affected Users=276593; Attack Source=Nation-s…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "Global_Cybersecurity_Threats_2015-2024.csv (csv)",
+            "details": "unknown sender: Country=Japan; Year=2023; Attack Type=Malware; Target Industry=Education; Financial Loss (in Million $)=22.87; Number of Affected Users=975282; Attack Source=In…",
+            "confidence": null
+          }
+        ],
+        "metadata": {
+          "truncated": true,
+          "bytes": 251279,
+          "structure": "csv",
+          "regex_entities": {
+            "emails": [],
+            "urls": [],
+            "ip_addresses": [],
+            "phone_numbers": [],
+            "sha256": []
+          },
+          "regex_counts": {
+            "emails": 0,
+            "urls": 0,
+            "ip_addresses": 0,
+            "phone_numbers": 0,
+            "sha256": 0
+          },
+          "ner": {
+            "entities": {},
+            "error": "No module named 'spacy'",
+            "model": null
+          },
+          "records": {
+            "structure": "csv",
+            "chat_records": 2388,
+            "senders": [],
+            "timeline_events": 100,
+            "lines": 2389
+          }
+        },
+        "derived_files": [
+          {
+            "name": "cybersleuth-summary.json",
+            "path": "C:\\Users\\Nona\\Desktop\\cybersleuth-ai-local\\backend\\datasets\\india_cases\\IN-DATA-005\\analysis\\artifacts\\cybersleuth\\cybersleuth-summary.json",
+            "kind": "summary"
+          }
+        ]
+      },
+      "finding_count": 2
+    }
+  ],
+  "run_count": 1,
+  "status_counts": {
+    "completed": 1
+  },
+  "correlation": {
+    "timeline": [],
+    "undated_events": 102,
+    "connections": [],
+    "graph": {
+      "nodes": [
+        {
+          "id": "IN-DATA-005-E001",
+          "type": "evidence",
+          "label": "Global_Cybersecurity_Threats_2015-2024.csv",
+          "count": 1,
+          "module": null
+        },
+        {
+          "id": "event:Global_Cybersecurity_Threats_2015-2024.csv (csv):Message from unknown sender",
+          "type": "event",
+          "label": "Message from unknown sender",
+          "count": 100,
+          "module": "cybersleuth"
+        },
+        {
+          "id": "event:cybersleuth:NER unavailable",
+          "type": "event",
+          "label": "NER unavailable",
+          "count": 1,
+          "module": "cybersleuth"
+        },
+        {
+          "id": "event:cybersleuth:Artefact structure",
+          "type": "event",
+          "label": "Artefact structure",
+          "count": 1,
+          "module": "cybersleuth"
+        }
+      ],
+      "edges": []
+    },
+    "totalConnections": 0,
+    "total_events": 102,
+    "explanation": null
+  }
+}

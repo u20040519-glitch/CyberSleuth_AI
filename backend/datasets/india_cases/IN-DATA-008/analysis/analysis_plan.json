@@ -1,0 +1,27 @@
+{
+  "case_id": "IN-DATA-008",
+  "plans": [
+    {
+      "evidence_id": "IN-DATA-008-E001",
+      "filename": "train.jsonl",
+      "modules": [
+        "cybersleuth"
+      ],
+      "expected_indicators": [
+        "Text structure is parsed by the CyberSleuth engine"
+      ],
+      "note": "Run the existing engines; record actual output. Never mark success if an engine fails."
+    },
+    {
+      "evidence_id": "IN-DATA-008-E002",
+      "filename": "validation.jsonl",
+      "modules": [
+        "cybersleuth"
+      ],
+      "expected_indicators": [
+        "Text structure is parsed by the CyberSleuth engine"
+      ],
+      "note": "Run the existing engines; record actual output. Never mark success if an engine fails."
+    }
+  ]
+}

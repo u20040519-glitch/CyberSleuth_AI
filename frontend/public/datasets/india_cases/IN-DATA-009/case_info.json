@@ -1,0 +1,29 @@
+{
+  "case_id": "IN-DATA-009",
+  "archive_slug": "cyber-security-attacks",
+  "name": "Cyber Security Attacks",
+  "category": "Attack record analysis",
+  "location": "Public dataset (global/India)",
+  "year": 2026,
+  "banner": "EDUCATIONAL CASE SIMULATION - PUBLIC DATASET ANALYSIS + SYNTHETIC ANALYSIS OUTPUTS",
+  "synthetic_notice": "ANALYSIS OUTPUTS ARE SYNTHETIC EDUCATIONAL EVIDENCE — NOT ORIGINAL CASE EXHIBIT; the data files are public",
+  "procedural_status": "Public dataset; no criminal proceeding is attached to this pack.",
+  "public_facts": [
+    "cybersecurity_attacks.csv: 40000 data rows and 25 columns (Timestamp, Source IP Address, Destination IP Address, Source Port, Destination Port, Protocol ...).",
+    "cybersecurity_attacks.csv: every row has 25-25 fields; first data row starts with 2023-05-30 06:33:58, 103.216.15.12, 84.9.164.252.",
+    "cybersecurity_attacks.csv: 17859563 bytes, SHA-256 7035d0e7f38f1217..."
+  ],
+  "background": "Data-analysis exercise: examine a public cyber-security dataset with the CyberSleuth engine and verify its structure and hash.",
+  "objectives": [
+    "Read the dataset structure and record its real dimensions",
+    "Preserve every file with its SHA-256 value",
+    "Run the CyberSleuth engine and keep only its actual output"
+  ],
+  "data_source": {
+    "name": "Cyber Security Attacks",
+    "url": "https://www.kaggle.com/datasets/teamincribo/cyber-security-attacks",
+    "platform": "Kaggle"
+  },
+  "generated_at": "2026-12-22T04:03:58+00:00",
+  "evidence_count": 1
+}

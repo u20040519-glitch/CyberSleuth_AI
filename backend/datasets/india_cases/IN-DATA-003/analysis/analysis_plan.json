@@ -1,0 +1,16 @@
+{
+  "case_id": "IN-DATA-003",
+  "plans": [
+    {
+      "evidence_id": "IN-DATA-003-E001",
+      "filename": "cybersecurity.csv",
+      "modules": [
+        "cybersleuth"
+      ],
+      "expected_indicators": [
+        "Text structure is parsed by the CyberSleuth engine"
+      ],
+      "note": "Run the existing engines; record actual output. Never mark success if an engine fails."
+    }
+  ]
+}

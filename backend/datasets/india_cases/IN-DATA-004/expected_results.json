@@ -1,0 +1,29 @@
+{
+  "case_id": "IN-DATA-004",
+  "VERIFIED_PUBLIC_FACTS": [
+    "Cyber_security.csv: 192 data rows and 6 columns (Country, Region, CEI, GCI, NCSI, DDL).",
+    "Cyber_security.csv: every row has 6-6 fields; first data row starts with Afghanistan, Asia-Pasific, 1.0.",
+    "Cyber_security.csv: 7521 bytes, SHA-256 8a11a0ecd745fae4..."
+  ],
+  "SYNTHETIC_TRAINING_EVIDENCE": [
+    {
+      "evidence_id": "IN-DATA-004-E001",
+      "file": "Cyber_security.csv",
+      "note": "Public dataset file included byte-for-byte; analysis outputs are synthetic exercise results."
+    }
+  ],
+  "SIMULATED_ANALYSIS_RESULTS": [],
+  "EXPECTED_TEST_RESULTS": [
+    {
+      "module": "cybersleuth",
+      "expectation": "The engine detects the structure of Cyber_security.csv and reports its records."
+    },
+    {
+      "module": "cybersleuth",
+      "expectation": "Every evidence SHA-256 in the manifest matches the file bytes."
+    }
+  ],
+  "DATA_SOURCE": {
+    "url": "https://www.kaggle.com/datasets/katerynameleshenko/cyber-security-indexes"
+  }
+}

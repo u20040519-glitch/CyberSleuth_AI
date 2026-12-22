@@ -100,6 +100,24 @@ EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 URL_RE = re.compile(r"https?://[^\s\"'<>\\)\]]+")
 IP_RE = re.compile(r"\b(?:\d{1,3}\.){3}\d{1,3}\b")
 PHONE_RE = re.compile(r"\+?\d[\d\s().-]{7,}\d")
+
+
+def _valid_phone(raw: str) -> bool:
+    """Reject numeric fragments that only look like phone numbers by accident.
+
+    A statistics row such as '616 931 1207 4.4 520.3 2.3' matches the loose
+    PHONE_RE but is a set of table columns. A real number has 10-13 digits,
+    contains no decimal point, and is written in at most three groups.
+    """
+    digits = re.sub(r"\D", "", raw)
+    if not 10 <= len(digits) <= 13:
+        return False
+    if "." in raw:
+        return False
+    groups = [g for g in re.split(r"[\s-]+", raw.strip()) if g]
+    if groups and all(re.fullmatch(r"(19|20)\d{2}", g) for g in groups):
+        return False  # a row of years, not a phone number
+    return len(groups) <= 3
 SHA256_RE = re.compile(r"\b[a-fA-F0-9]{64}\b")
 TIME_RE = re.compile(r"\b([01]\d|2[0-3]):[0-5]\d:[0-5]\d\b")
 
@@ -190,7 +208,7 @@ def _extract_regex_entities(text: str) -> Dict[str, List[str]]:
         "emails": sorted(set(EMAIL_RE.findall(text))),
         "urls": sorted({u.rstrip(".,;)") for u in URL_RE.findall(text)}),
         "ip_addresses": sorted(set(IP_RE.findall(text))),
-        "phone_numbers": sorted(set(PHONE_RE.findall(text))),
+        "phone_numbers": sorted({m.group(0).strip() for m in PHONE_RE.finditer(text) if _valid_phone(m.group(0))}),
         "sha256": sorted(set(SHA256_RE.findall(text))),
     }
     return found

@@ -1,0 +1,29 @@
+{
+  "case_id": "IN-DATA-005",
+  "VERIFIED_PUBLIC_FACTS": [
+    "Global_Cybersecurity_Threats_2015-2024.csv: 3000 data rows and 10 columns (Country, Year, Attack Type, Target Industry, Financial Loss (in Million $), Number of Affected Users ...).",
+    "Global_Cybersecurity_Threats_2015-2024.csv: every row has 10-10 fields; first data row starts with China, 2019, Phishing.",
+    "Global_Cybersecurity_Threats_2015-2024.csv: 251279 bytes, SHA-256 6973b12d5b6c8164..."
+  ],
+  "SYNTHETIC_TRAINING_EVIDENCE": [
+    {
+      "evidence_id": "IN-DATA-005-E001",
+      "file": "Global_Cybersecurity_Threats_2015-2024.csv",
+      "note": "Public dataset file included byte-for-byte; analysis outputs are synthetic exercise results."
+    }
+  ],
+  "SIMULATED_ANALYSIS_RESULTS": [],
+  "EXPECTED_TEST_RESULTS": [
+    {
+      "module": "cybersleuth",
+      "expectation": "The engine detects the structure of Global_Cybersecurity_Threats_2015-2024.csv and reports its records."
+    },
+    {
+      "module": "cybersleuth",
+      "expectation": "Every evidence SHA-256 in the manifest matches the file bytes."
+    }
+  ],
+  "DATA_SOURCE": {
+    "url": "https://www.kaggle.com/datasets/atharvasoundankar/global-cybersecurity-threats-2015-2024"
+  }
+}

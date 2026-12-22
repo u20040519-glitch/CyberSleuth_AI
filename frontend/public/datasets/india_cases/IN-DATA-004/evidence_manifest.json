@@ -1,0 +1,47 @@
+{
+  "case_id": "IN-DATA-004",
+  "banner": "EDUCATIONAL CASE SIMULATION - PUBLIC DATASET ANALYSIS + SYNTHETIC ANALYSIS OUTPUTS",
+  "synthetic_notice": "ANALYSIS OUTPUTS ARE SYNTHETIC EDUCATIONAL EVIDENCE — NOT ORIGINAL CASE EXHIBIT; the data files are public",
+  "generated_by": "scripts/build_public_dataset_cases.py",
+  "generated_at": "2026-12-22T04:03:58+00:00",
+  "hash_algorithm": "SHA-256 (computed from actual file bytes)",
+  "evidence_count": 1,
+  "evidence": [
+    {
+      "evidence_id": "IN-DATA-004-E001",
+      "case_id": "IN-DATA-004",
+      "filename": "Cyber_security.csv",
+      "relative_path": "evidence/Cyber_security.csv",
+      "mime_type": "text/csv",
+      "file_size": 7521,
+      "sha256": "8a11a0ecd745fae4031e71f86c60055645b70b3b545c744258fd4a307febcc9a",
+      "evidence_category": "public-dataset-file",
+      "provenance": "PUBLIC DATASET - Cyber Security Indexes, Kaggle user katerynameleshenko (https://www.kaggle.com/datasets/katerynameleshenko/cyber-security-indexes). Included unmodified.",
+      "source_type": "public-dataset",
+      "source_url": "https://www.kaggle.com/datasets/katerynameleshenko/cyber-security-indexes",
+      "is_synthetic": false,
+      "collection_timestamp": "2026-12-22T04:03:58+00:00",
+      "examiner_notes": "Original public data file, no rows altered; every analysis output is a synthetic exercise result.",
+      "compatible_analysis_modules": [
+        "cybersleuth"
+      ],
+      "expected_findings": [
+        "Text structure is parsed by the CyberSleuth engine"
+      ],
+      "chain_of_custody": [
+        {
+          "timestamp": "2026-12-22T04:03:58+00:00",
+          "action": "downloaded",
+          "handler": "PROJECT-AUTHOR",
+          "location": "kaggle.com"
+        },
+        {
+          "timestamp": "2026-12-22T04:03:58+00:00",
+          "action": "hashed-sha256",
+          "handler": "PROJECT-AUTHOR",
+          "location": "WORKSTATION"
+        }
+      ]
+    }
+  ]
+}

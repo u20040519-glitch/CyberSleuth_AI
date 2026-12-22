@@ -1,0 +1,16 @@
+{
+  "case_id": "IN-DATA-007",
+  "plans": [
+    {
+      "evidence_id": "IN-DATA-007-E001",
+      "filename": "KDDTrain+_20Percent.txt",
+      "modules": [
+        "cybersleuth"
+      ],
+      "expected_indicators": [
+        "Text structure is parsed by the CyberSleuth engine"
+      ],
+      "note": "Run the existing engines; record actual output. Never mark success if an engine fails."
+    }
+  ]
+}
