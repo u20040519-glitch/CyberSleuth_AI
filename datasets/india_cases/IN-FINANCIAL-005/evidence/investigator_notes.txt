@@ -1,9 +1,0 @@
-# SYNTHETIC EDUCATIONAL EVIDENCE — NOT ORIGINAL CASE EXHIBIT
-
-INVESTIGATOR NOTES
-
-Public record: the 2020 Kerala gold smuggling case is widely documented; legal proceedings and allegations continue to be matters of public record.
-
-IMPORTANT: allegations and proceedings are not convictions. Nothing in this pack should be presented as an established fact about any real person or entity.
-
-Analytical tasks: match payments to invoice narratives (FIN-001/002/003), flag FIN-004 (no invoice link), correlate seizure dates with payment dates, extract entities from the EML, and verify exhibit hashes.

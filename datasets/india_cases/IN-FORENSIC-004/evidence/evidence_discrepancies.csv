@@ -1,6 +1,0 @@
-discrepancy_id,items_involved,description,type
-D-01,S-03,Collection time 14:10 but registration at 16:00 - 110 minute gap,timeline
-D-02,S-03,Custody record has an explicit gap entry at 16:40,chain-of-custody
-D-03,S-05,Register entry REG-104 references item S-05 which is absent from the scene inventory,inventory
-D-04,S-01,Seal number in register (SEAL-7781) matches custody record,consistent-control
-SYNTHETIC EDUCATIONAL EVIDENCE — NOT ORIGINAL CASE EXHIBIT,,,

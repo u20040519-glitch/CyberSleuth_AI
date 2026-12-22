@@ -1,0 +1,410 @@
+{
+  "case_id": "IN-DATA-001",
+  "generated_at": "2026-12-22T04:04:34.971029+00:00",
+  "generator": "scripts/run_case_engines.py",
+  "disclaimer": "ACTUAL ENGINE OUTPUT from the existing CyberSleuth/Synora forensic modules. SYNTHETIC_TRAINING_EVIDENCE inputs; results describe only the synthetic corpus.",
+  "runs": [
+    {
+      "evidence_id": "IN-DATA-001-E001",
+      "filename": "cyber_crimes.csv",
+      "relative_path": "evidence/cyber_crimes.csv",
+      "module": "cybersleuth",
+      "ran_at": "2026-12-22T04:04:34.948395+00:00",
+      "status": "completed",
+      "module_result": {
+        "module": "cybersleuth",
+        "status": "completed",
+        "reason": null,
+        "summary": "cyber_crimes.csv: structure=csv, 39 timeline events, 0 regex entities, 0 NER examples.",
+        "confidence_score": null,
+        "filename": "cyber_crimes.csv",
+        "sha256": "6f7af235333fe20fddb514b9acecf282998a3679b51471397fce45ea53b10989",
+        "mime": "text/csv",
+        "dimensions": null,
+        "findings": [
+          {
+            "label": "NER unavailable",
+            "detail": "Named-entity recognition did not run: No module named 'spacy'. Regex extraction is unaffected.",
+            "method": "measured",
+            "severity": "warning",
+            "value": {
+              "error": "No module named 'spacy'"
+            }
+          },
+          {
+            "label": "Artefact structure",
+            "detail": "Detected structure: csv. 39 structured record(s), 39 timeline event(s), 0 distinct sender(s), 41 line(s).",
+            "method": "measured",
+            "severity": "info",
+            "value": {
+              "structure": "csv",
+              "chat_records": 39,
+              "senders": [],
+              "timeline_events": 39,
+              "lines": 41
+            }
+          }
+        ],
+        "timeline": [
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cyber_crimes.csv (csv)",
+            "details": "unknown sender: S. No=1; Category=State; State/UT=Andhra Pradesh; 2016=616; 2017=931; 2018=1207; Percentage Share of State/UT (2018)=4.4; Mid-Year Projected Population (in Lakh…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cyber_crimes.csv (csv)",
+            "details": "unknown sender: S. No=2; Category=State; State/UT=Arunachal Pradesh; 2016=4; 2017=1; 2018=7; Percentage Share of State/UT (2018)=0; Mid-Year Projected Population (in Lakhs) (20…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cyber_crimes.csv (csv)",
+            "details": "unknown sender: S. No=3; Category=State; State/UT=Assam; 2016=696; 2017=1120; 2018=2022; Percentage Share of State/UT (2018)=7.4; Mid-Year Projected Population (in Lakhs) (2018…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cyber_crimes.csv (csv)",
+            "details": "unknown sender: S. No=4; Category=State; State/UT=Bihar; 2016=309; 2017=433; 2018=374; Percentage Share of State/UT (2018)=1.4; Mid-Year Projected Population (in Lakhs) (2018)+…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cyber_crimes.csv (csv)",
+            "details": "unknown sender: S. No=5; Category=State; State/UT=Chhattisgarh; 2016=90; 2017=171; 2018=139; Percentage Share of State/UT (2018)=0.5; Mid-Year Projected Population (in Lakhs) (…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cyber_crimes.csv (csv)",
+            "details": "unknown sender: S. No=6; Category=State; State/UT=Goa; 2016=31; 2017=13; 2018=29; Percentage Share of State/UT (2018)=0.1; Mid-Year Projected Population (in Lakhs) (2018)+=15.3…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cyber_crimes.csv (csv)",
+            "details": "unknown sender: S. No=7; Category=State; State/UT=Gujarat; 2016=362; 2017=458; 2018=702; Percentage Share of State/UT (2018)=2.6; Mid-Year Projected Population (in Lakhs) (2018…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cyber_crimes.csv (csv)",
+            "details": "unknown sender: S. No=8; Category=State; State/UT=Haryana; 2016=401; 2017=504; 2018=418; Percentage Share of State/UT (2018)=1.5; Mid-Year Projected Population (in Lakhs) (2018…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cyber_crimes.csv (csv)",
+            "details": "unknown sender: S. No=9; Category=State; State/UT=Himachal Pradesh; 2016=31; 2017=56; 2018=69; Percentage Share of State/UT (2018)=0.3; Mid-Year Projected Population (in Lakhs)…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cyber_crimes.csv (csv)",
+            "details": "unknown sender: S. No=10; Category=State; State/UT=Jammu & Kashmir; 2016=28; 2017=63; 2018=73; Percentage Share of State/UT (2018)=0.3; Mid-Year Projected Population (in Lakhs)…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cyber_crimes.csv (csv)",
+            "details": "unknown sender: S. No=11; Category=State; State/UT=Jharkhand; 2016=259; 2017=720; 2018=930; Percentage Share of State/UT (2018)=3.4; Mid-Year Projected Population (in Lakhs) (2…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cyber_crimes.csv (csv)",
+            "details": "unknown sender: S. No=12; Category=State; State/UT=Karnataka; 2016=1101; 2017=3174; 2018=5839; Percentage Share of State/UT (2018)=21.4; Mid-Year Projected Population (in Lakhs…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cyber_crimes.csv (csv)",
+            "details": "unknown sender: S. No=13; Category=State; State/UT=Kerala; 2016=283; 2017=320; 2018=340; Percentage Share of State/UT (2018)=1.2; Mid-Year Projected Population (in Lakhs) (2018…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cyber_crimes.csv (csv)",
+            "details": "unknown sender: S. No=14; Category=State; State/UT=Madhya Pradesh; 2016=258; 2017=490; 2018=740; Percentage Share of State/UT (2018)=2.7; Mid-Year Projected Population (in Lakh…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cyber_crimes.csv (csv)",
+            "details": "unknown sender: S. No=15; Category=State; State/UT=Maharashtra; 2016=2380; 2017=3604; 2018=3511; Percentage Share of State/UT (2018)=12.9; Mid-Year Projected Population (in Lak…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cyber_crimes.csv (csv)",
+            "details": "unknown sender: S. No=16; Category=State; State/UT=Manipur; 2016=11; 2017=74; 2018=29; Percentage Share of State/UT (2018)=0.1; Mid-Year Projected Population (in Lakhs) (2018)+…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cyber_crimes.csv (csv)",
+            "details": "unknown sender: S. No=17; Category=State; State/UT=Meghalaya; 2016=39; 2017=39; 2018=74; Percentage Share of State/UT (2018)=0.3; Mid-Year Projected Population (in Lakhs) (2018…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cyber_crimes.csv (csv)",
+            "details": "unknown sender: S. No=18; Category=State; State/UT=Mizoram; 2016=1; 2017=10; 2018=6; Percentage Share of State/UT (2018)=0; Mid-Year Projected Population (in Lakhs) (2018)+=11.…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cyber_crimes.csv (csv)",
+            "details": "unknown sender: S. No=19; Category=State; State/UT=Nagaland; 2016=2; 2017=0; 2018=2; Percentage Share of State/UT (2018)=0; Mid-Year Projected Population (in Lakhs) (2018)+=21.…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cyber_crimes.csv (csv)",
+            "details": "unknown sender: S. No=20; Category=State; State/UT=Odisha; 2016=317; 2017=824; 2018=843; Percentage Share of State/UT (2018)=3.1; Mid-Year Projected Population (in Lakhs) (2018…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cyber_crimes.csv (csv)",
+            "details": "unknown sender: S. No=21; Category=State; State/UT=Punjab; 2016=102; 2017=176; 2018=239; Percentage Share of State/UT (2018)=0.9; Mid-Year Projected Population (in Lakhs) (2018…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cyber_crimes.csv (csv)",
+            "details": "unknown sender: S. No=22; Category=State; State/UT=Rajasthan; 2016=941; 2017=1304; 2018=1104; Percentage Share of State/UT (2018)=4.1; Mid-Year Projected Population (in Lakhs) …",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cyber_crimes.csv (csv)",
+            "details": "unknown sender: S. No=23; Category=State; State/UT=Sikkim; 2016=1; 2017=1; 2018=1; Percentage Share of State/UT (2018)=0; Mid-Year Projected Population (in Lakhs) (2018)+=6.6; …",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cyber_crimes.csv (csv)",
+            "details": "unknown sender: S. No=24; Category=State; State/UT=Tamil Nadu; 2016=144; 2017=228; 2018=295; Percentage Share of State/UT (2018)=1.1; Mid-Year Projected Population (in Lakhs) (…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cyber_crimes.csv (csv)",
+            "details": "unknown sender: S. No=25; Category=State; State/UT=Telangana; 2016=593; 2017=1209; 2018=1205; Percentage Share of State/UT (2018)=4.4; Mid-Year Projected Population (in Lakhs) …",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cyber_crimes.csv (csv)",
+            "details": "unknown sender: S. No=26; Category=State; State/UT=Tripura; 2016=8; 2017=7; 2018=20; Percentage Share of State/UT (2018)=0.1; Mid-Year Projected Population (in Lakhs) (2018)+=3…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cyber_crimes.csv (csv)",
+            "details": "unknown sender: S. No=27; Category=State; State/UT=Uttar Pradesh; 2016=2639; 2017=4971; 2018=6280; Percentage Share of State/UT (2018)=23; Mid-Year Projected Population (in Lak…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cyber_crimes.csv (csv)",
+            "details": "unknown sender: S. No=28; Category=State; State/UT=Uttarakhand; 2016=62; 2017=124; 2018=171; Percentage Share of State/UT (2018)=0.6; Mid-Year Projected Population (in Lakhs) (…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cyber_crimes.csv (csv)",
+            "details": "unknown sender: S. No=29; Category=State; State/UT=West Bengal; 2016=478; 2017=568; 2018=335; Percentage Share of State/UT (2018)=1.2; Mid-Year Projected Population (in Lakhs) …",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cyber_crimes.csv (csv)",
+            "details": "unknown sender: S. No=State; Category=State; State/UT=Total State(s); 2016=12187; 2017=21593; 2018=27004; Percentage Share of State/UT (2018)=99.1; Mid-Year Projected Populatio…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cyber_crimes.csv (csv)",
+            "details": "unknown sender: S. No=30; Category=Union Territory; State/UT=A & N Islands; 2016=3; 2017=3; 2018=7; Percentage Share of State/UT (2018)=0; Mid-Year Projected Population (in Lak…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cyber_crimes.csv (csv)",
+            "details": "unknown sender: S. No=31; Category=Union Territory; State/UT=Chandigarh; 2016=26; 2017=32; 2018=30; Percentage Share of State/UT (2018)=0.1; Mid-Year Projected Population (in L…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cyber_crimes.csv (csv)",
+            "details": "unknown sender: S. No=32; Category=Union Territory; State/UT=D&N Haveli; 2016=1; 2017=1; 2018=0; Percentage Share of State/UT (2018)=0; Mid-Year Projected Population (in Lakhs)…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cyber_crimes.csv (csv)",
+            "details": "unknown sender: S. No=33; Category=Union Territory; State/UT=Daman & Diu; 2016=0; 2017=0; 2018=0; Percentage Share of State/UT (2018)=0; Mid-Year Projected Population (in Lakhs…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cyber_crimes.csv (csv)",
+            "details": "unknown sender: S. No=34; Category=Union Territory; State/UT=Delhi UT; 2016=98; 2017=162; 2018=189; Percentage Share of State/UT (2018)=0.7; Mid-Year Projected Population (in L…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cyber_crimes.csv (csv)",
+            "details": "unknown sender: S. No=35; Category=Union Territory; State/UT=Lakshadweep; 2016=0; 2017=0; 2018=4; Percentage Share of State/UT (2018)=0; Mid-Year Projected Population (in Lakhs…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cyber_crimes.csv (csv)",
+            "details": "unknown sender: S. No=36; Category=Union Territory; State/UT=Puducherry; 2016=2; 2017=5; 2018=14; Percentage Share of State/UT (2018)=0.1; Mid-Year Projected Population (in Lak…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cyber_crimes.csv (csv)",
+            "details": "unknown sender: S. No=Union Territory; Category=Union Territory; State/UT=Total UT(s); 2016=130; 2017=203; 2018=244; Percentage Share of State/UT (2018)=0.9; Mid-Year Projected…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cyber_crimes.csv (csv)",
+            "details": "unknown sender: S. No=Total (All India); Category=Total (All India); State/UT=Total (All India); 2016=12317; 2017=21796; 2018=27248; Percentage Share of State/UT (2018)=100; Mi…",
+            "confidence": null
+          }
+        ],
+        "metadata": {
+          "truncated": false,
+          "bytes": 1993,
+          "structure": "csv",
+          "regex_entities": {
+            "emails": [],
+            "urls": [],
+            "ip_addresses": [],
+            "phone_numbers": [],
+            "sha256": []
+          },
+          "regex_counts": {
+            "emails": 0,
+            "urls": 0,
+            "ip_addresses": 0,
+            "phone_numbers": 0,
+            "sha256": 0
+          },
+          "ner": {
+            "entities": {},
+            "error": "No module named 'spacy'",
+            "model": null
+          },
+          "records": {
+            "structure": "csv",
+            "chat_records": 39,
+            "senders": [],
+            "timeline_events": 39,
+            "lines": 41
+          }
+        },
+        "derived_files": [
+          {
+            "name": "cybersleuth-summary.json",
+            "path": "C:\\Users\\Nona\\Desktop\\cybersleuth-ai-local\\backend\\datasets\\india_cases\\IN-DATA-001\\analysis\\artifacts\\cybersleuth\\cybersleuth-summary.json",
+            "kind": "summary"
+          }
+        ]
+      },
+      "finding_count": 2
+    }
+  ],
+  "run_count": 1,
+  "status_counts": {
+    "completed": 1
+  },
+  "correlation": {
+    "timeline": [],
+    "undated_events": 41,
+    "connections": [],
+    "graph": {
+      "nodes": [
+        {
+          "id": "IN-DATA-001-E001",
+          "type": "evidence",
+          "label": "cyber_crimes.csv",
+          "count": 1,
+          "module": null
+        },
+        {
+          "id": "event:cyber_crimes.csv (csv):Message from unknown sender",
+          "type": "event",
+          "label": "Message from unknown sender",
+          "count": 39,
+          "module": "cybersleuth"
+        },
+        {
+          "id": "event:cybersleuth:NER unavailable",
+          "type": "event",
+          "label": "NER unavailable",
+          "count": 1,
+          "module": "cybersleuth"
+        },
+        {
+          "id": "event:cybersleuth:Artefact structure",
+          "type": "event",
+          "label": "Artefact structure",
+          "count": 1,
+          "module": "cybersleuth"
+        }
+      ],
+      "edges": []
+    },
+    "totalConnections": 0,
+    "total_events": 41,
+    "explanation": null
+  }
+}

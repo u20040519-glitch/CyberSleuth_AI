@@ -1,0 +1,16 @@
+{
+  "case_id": "IN-DATA-006",
+  "plans": [
+    {
+      "evidence_id": "IN-DATA-006-E001",
+      "filename": "CloudWatch_Traffic_Web_Attack.csv",
+      "modules": [
+        "cybersleuth"
+      ],
+      "expected_indicators": [
+        "Text structure is parsed by the CyberSleuth engine"
+      ],
+      "note": "Run the existing engines; record actual output. Never mark success if an engine fails."
+    }
+  ]
+}

@@ -1,7 +1,0 @@
-sample_id,profile_id,result,detail
-SYNTH-SAMPLE-A,SYNTH-DNA-REF-01,match,16/16 loci shared (synthetic)
-SYNTH-SAMPLE-A,SYNTH-DNA-REF-02,mismatch,11 loci differ (synthetic)
-SYNTH-SAMPLE-A,SYNTH-DNA-REF-03,match,16/16 loci shared (synthetic)
-SYNTH-SAMPLE-B,SYNTH-DNA-REF-02,match,16/16 loci shared (synthetic)
-SYNTH-SAMPLE-B,SYNTH-DNA-REF-01,inconclusive,3 loci shared only (synthetic)
-SYNTHETIC EDUCATIONAL EVIDENCE — NOT ORIGINAL CASE EXHIBIT,,,

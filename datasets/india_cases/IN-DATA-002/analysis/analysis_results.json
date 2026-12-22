@@ -1,0 +1,837 @@
+{
+  "case_id": "IN-DATA-002",
+  "generated_at": "2026-12-22T04:04:35.087640+00:00",
+  "generator": "scripts/run_case_engines.py",
+  "disclaimer": "ACTUAL ENGINE OUTPUT from the existing CyberSleuth/Synora forensic modules. SYNTHETIC_TRAINING_EVIDENCE inputs; results describe only the synthetic corpus.",
+  "runs": [
+    {
+      "evidence_id": "IN-DATA-002-E001",
+      "filename": "cybersecurity_intrusion_data.csv",
+      "relative_path": "evidence/cybersecurity_intrusion_data.csv",
+      "module": "cybersleuth",
+      "ran_at": "2026-12-22T04:04:34.979675+00:00",
+      "status": "completed",
+      "module_result": {
+        "module": "cybersleuth",
+        "status": "completed",
+        "reason": null,
+        "summary": "cybersecurity_intrusion_data.csv: structure=csv, 100 timeline events, 0 regex entities, 0 NER examples.",
+        "confidence_score": null,
+        "filename": "cybersecurity_intrusion_data.csv",
+        "sha256": "ef92832692c7ad45225d38f637a6a5c2d26d39a10157654b6c56c61a7850d0f7",
+        "mime": "text/csv",
+        "dimensions": null,
+        "findings": [
+          {
+            "label": "NER unavailable",
+            "detail": "Named-entity recognition did not run: No module named 'spacy'. Regex extraction is unaffected.",
+            "method": "measured",
+            "severity": "warning",
+            "value": {
+              "error": "No module named 'spacy'"
+            }
+          },
+          {
+            "label": "Artefact structure",
+            "detail": "Detected structure: csv. 2629 structured record(s), 100 timeline event(s), 0 distinct sender(s), 2630 line(s).",
+            "method": "measured",
+            "severity": "info",
+            "value": {
+              "structure": "csv",
+              "chat_records": 2629,
+              "senders": [],
+              "timeline_events": 100,
+              "lines": 2630
+            }
+          }
+        ],
+        "timeline": [
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_intrusion_data.csv (csv)",
+            "details": "unknown sender: session_id=SID_00001; network_packet_size=599; protocol_type=TCP; login_attempts=4; session_duration=492.9832634426563; encryption_used=DES; ip_reputation_score…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_intrusion_data.csv (csv)",
+            "details": "unknown sender: session_id=SID_00002; network_packet_size=472; protocol_type=TCP; login_attempts=3; session_duration=1557.9964611204384; encryption_used=DES; ip_reputation_scor…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_intrusion_data.csv (csv)",
+            "details": "unknown sender: session_id=SID_00003; network_packet_size=629; protocol_type=TCP; login_attempts=3; session_duration=75.04426166420741; encryption_used=DES; ip_reputation_score…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_intrusion_data.csv (csv)",
+            "details": "unknown sender: session_id=SID_00004; network_packet_size=804; protocol_type=UDP; login_attempts=4; session_duration=601.2488351708328; encryption_used=DES; ip_reputation_score…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_intrusion_data.csv (csv)",
+            "details": "unknown sender: session_id=SID_00005; network_packet_size=453; protocol_type=TCP; login_attempts=5; session_duration=532.5408884201419; encryption_used=AES; ip_reputation_score…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_intrusion_data.csv (csv)",
+            "details": "unknown sender: session_id=SID_00006; network_packet_size=453; protocol_type=UDP; login_attempts=5; session_duration=380.4715502453134; encryption_used=AES; ip_reputation_score…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_intrusion_data.csv (csv)",
+            "details": "unknown sender: session_id=SID_00007; network_packet_size=815; protocol_type=ICMP; login_attempts=4; session_duration=728.1071646972356; encryption_used=AES; ip_reputation_scor…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_intrusion_data.csv (csv)",
+            "details": "unknown sender: session_id=SID_00008; network_packet_size=653; protocol_type=TCP; login_attempts=3; session_duration=12.5999060098958; encryption_used=DES; ip_reputation_score=…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_intrusion_data.csv (csv)",
+            "details": "unknown sender: session_id=SID_00009; network_packet_size=406; protocol_type=TCP; login_attempts=2; session_duration=542.5588952208974; encryption_used=None; ip_reputation_scor…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_intrusion_data.csv (csv)",
+            "details": "unknown sender: session_id=SID_00010; network_packet_size=608; protocol_type=UDP; login_attempts=6; session_duration=531.9441066211396; encryption_used=None; ip_reputation_scor…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_intrusion_data.csv (csv)",
+            "details": "unknown sender: session_id=SID_00011; network_packet_size=407; protocol_type=UDP; login_attempts=6; session_duration=580.7219253670751; encryption_used=DES; ip_reputation_score…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_intrusion_data.csv (csv)",
+            "details": "unknown sender: session_id=SID_00012; network_packet_size=406; protocol_type=UDP; login_attempts=9; session_duration=191.0528369326706; encryption_used=DES; ip_reputation_score…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_intrusion_data.csv (csv)",
+            "details": "unknown sender: session_id=SID_00013; network_packet_size=548; protocol_type=TCP; login_attempts=2; session_duration=186.14763834150762; encryption_used=None; ip_reputation_sco…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_intrusion_data.csv (csv)",
+            "details": "unknown sender: session_id=SID_00014; network_packet_size=117; protocol_type=TCP; login_attempts=4; session_duration=833.4889649491395; encryption_used=DES; ip_reputation_score…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_intrusion_data.csv (csv)",
+            "details": "unknown sender: session_id=SID_00015; network_packet_size=155; protocol_type=TCP; login_attempts=3; session_duration=77.84995157439054; encryption_used=None; ip_reputation_scor…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_intrusion_data.csv (csv)",
+            "details": "unknown sender: session_id=SID_00016; network_packet_size=387; protocol_type=ICMP; login_attempts=6; session_duration=292.1361960073892; encryption_used=DES; ip_reputation_scor…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_intrusion_data.csv (csv)",
+            "details": "unknown sender: session_id=SID_00017; network_packet_size=297; protocol_type=TCP; login_attempts=8; session_duration=1421.4143717610361; encryption_used=AES; ip_reputation_scor…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_intrusion_data.csv (csv)",
+            "details": "unknown sender: session_id=SID_00018; network_packet_size=562; protocol_type=UDP; login_attempts=1; session_duration=87.64100168835026; encryption_used=None; ip_reputation_scor…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_intrusion_data.csv (csv)",
+            "details": "unknown sender: session_id=SID_00019; network_packet_size=318; protocol_type=TCP; login_attempts=5; session_duration=504.98866997657433; encryption_used=AES; ip_reputation_scor…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_intrusion_data.csv (csv)",
+            "details": "unknown sender: session_id=SID_00020; network_packet_size=217; protocol_type=ICMP; login_attempts=2; session_duration=883.6175678484254; encryption_used=DES; ip_reputation_scor…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_intrusion_data.csv (csv)",
+            "details": "unknown sender: session_id=SID_00021; network_packet_size=793; protocol_type=TCP; login_attempts=3; session_duration=122.1894142089281; encryption_used=AES; ip_reputation_score…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_intrusion_data.csv (csv)",
+            "details": "unknown sender: session_id=SID_00022; network_packet_size=454; protocol_type=TCP; login_attempts=1; session_duration=299.71154797427783; encryption_used=None; ip_reputation_sco…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_intrusion_data.csv (csv)",
+            "details": "unknown sender: session_id=SID_00023; network_packet_size=513; protocol_type=TCP; login_attempts=3; session_duration=654.5261426459776; encryption_used=AES; ip_reputation_score…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_intrusion_data.csv (csv)",
+            "details": "unknown sender: session_id=SID_00024; network_packet_size=215; protocol_type=TCP; login_attempts=8; session_duration=317.0788581057768; encryption_used=AES; ip_reputation_score…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_intrusion_data.csv (csv)",
+            "details": "unknown sender: session_id=SID_00025; network_packet_size=391; protocol_type=TCP; login_attempts=5; session_duration=93.17112499822254; encryption_used=AES; ip_reputation_score…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_intrusion_data.csv (csv)",
+            "details": "unknown sender: session_id=SID_00026; network_packet_size=522; protocol_type=TCP; login_attempts=4; session_duration=211.59584253834697; encryption_used=AES; ip_reputation_scor…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_intrusion_data.csv (csv)",
+            "details": "unknown sender: session_id=SID_00027; network_packet_size=269; protocol_type=TCP; login_attempts=9; session_duration=92.70169297371483; encryption_used=None; ip_reputation_scor…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_intrusion_data.csv (csv)",
+            "details": "unknown sender: session_id=SID_00028; network_packet_size=575; protocol_type=TCP; login_attempts=3; session_duration=3286.2217277677482; encryption_used=DES; ip_reputation_scor…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_intrusion_data.csv (csv)",
+            "details": "unknown sender: session_id=SID_00029; network_packet_size=379; protocol_type=UDP; login_attempts=2; session_duration=214.98212232301017; encryption_used=AES; ip_reputation_scor…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_intrusion_data.csv (csv)",
+            "details": "unknown sender: session_id=SID_00030; network_packet_size=441; protocol_type=TCP; login_attempts=7; session_duration=604.9615522886485; encryption_used=AES; ip_reputation_score…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_intrusion_data.csv (csv)",
+            "details": "unknown sender: session_id=SID_00031; network_packet_size=379; protocol_type=TCP; login_attempts=1; session_duration=447.62330730772806; encryption_used=DES; ip_reputation_scor…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_intrusion_data.csv (csv)",
+            "details": "unknown sender: session_id=SID_00032; network_packet_size=870; protocol_type=UDP; login_attempts=2; session_duration=674.2716307687525; encryption_used=DES; ip_reputation_score…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_intrusion_data.csv (csv)",
+            "details": "unknown sender: session_id=SID_00033; network_packet_size=497; protocol_type=TCP; login_attempts=1; session_duration=551.4693389958693; encryption_used=None; ip_reputation_scor…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_intrusion_data.csv (csv)",
+            "details": "unknown sender: session_id=SID_00034; network_packet_size=288; protocol_type=ICMP; login_attempts=2; session_duration=1039.10118603804; encryption_used=AES; ip_reputation_score…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_intrusion_data.csv (csv)",
+            "details": "unknown sender: session_id=SID_00035; network_packet_size=664; protocol_type=TCP; login_attempts=6; session_duration=1650.942099269792; encryption_used=None; ip_reputation_scor…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_intrusion_data.csv (csv)",
+            "details": "unknown sender: session_id=SID_00036; network_packet_size=255; protocol_type=TCP; login_attempts=2; session_duration=268.71323796747225; encryption_used=AES; ip_reputation_scor…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_intrusion_data.csv (csv)",
+            "details": "unknown sender: session_id=SID_00037; network_packet_size=541; protocol_type=TCP; login_attempts=5; session_duration=162.2873080817919; encryption_used=None; ip_reputation_scor…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_intrusion_data.csv (csv)",
+            "details": "unknown sender: session_id=SID_00038; network_packet_size=108; protocol_type=TCP; login_attempts=7; session_duration=3325.3086894656926; encryption_used=AES; ip_reputation_scor…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_intrusion_data.csv (csv)",
+            "details": "unknown sender: session_id=SID_00039; network_packet_size=234; protocol_type=TCP; login_attempts=5; session_duration=1608.3650968582053; encryption_used=DES; ip_reputation_scor…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_intrusion_data.csv (csv)",
+            "details": "unknown sender: session_id=SID_00040; network_packet_size=539; protocol_type=TCP; login_attempts=4; session_duration=361.9425945829811; encryption_used=DES; ip_reputation_score…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_intrusion_data.csv (csv)",
+            "details": "unknown sender: session_id=SID_00041; network_packet_size=647; protocol_type=TCP; login_attempts=2; session_duration=1801.41325899014; encryption_used=None; ip_reputation_score…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_intrusion_data.csv (csv)",
+            "details": "unknown sender: session_id=SID_00042; network_packet_size=534; protocol_type=TCP; login_attempts=4; session_duration=888.2555882449734; encryption_used=AES; ip_reputation_score…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_intrusion_data.csv (csv)",
+            "details": "unknown sender: session_id=SID_00043; network_packet_size=476; protocol_type=TCP; login_attempts=4; session_duration=460.1784563437431; encryption_used=DES; ip_reputation_score…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_intrusion_data.csv (csv)",
+            "details": "unknown sender: session_id=SID_00044; network_packet_size=439; protocol_type=TCP; login_attempts=5; session_duration=1653.5169443242044; encryption_used=None; ip_reputation_sco…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_intrusion_data.csv (csv)",
+            "details": "unknown sender: session_id=SID_00045; network_packet_size=204; protocol_type=TCP; login_attempts=4; session_duration=899.8403029798167; encryption_used=DES; ip_reputation_score…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_intrusion_data.csv (csv)",
+            "details": "unknown sender: session_id=SID_00046; network_packet_size=356; protocol_type=TCP; login_attempts=2; session_duration=1401.0372662699012; encryption_used=DES; ip_reputation_scor…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_intrusion_data.csv (csv)",
+            "details": "unknown sender: session_id=SID_00047; network_packet_size=407; protocol_type=TCP; login_attempts=7; session_duration=432.6976830475844; encryption_used=DES; ip_reputation_score…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_intrusion_data.csv (csv)",
+            "details": "unknown sender: session_id=SID_00048; network_packet_size=711; protocol_type=TCP; login_attempts=5; session_duration=1282.4285713839413; encryption_used=AES; ip_reputation_scor…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_intrusion_data.csv (csv)",
+            "details": "unknown sender: session_id=SID_00049; network_packet_size=568; protocol_type=TCP; login_attempts=6; session_duration=365.73555486698257; encryption_used=AES; ip_reputation_scor…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_intrusion_data.csv (csv)",
+            "details": "unknown sender: session_id=SID_00050; network_packet_size=147; protocol_type=TCP; login_attempts=1; session_duration=1062.659149730583; encryption_used=AES; ip_reputation_score…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_intrusion_data.csv (csv)",
+            "details": "unknown sender: session_id=SID_00051; network_packet_size=564; protocol_type=TCP; login_attempts=2; session_duration=457.4952008808089; encryption_used=None; ip_reputation_scor…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_intrusion_data.csv (csv)",
+            "details": "unknown sender: session_id=SID_00052; network_packet_size=422; protocol_type=TCP; login_attempts=5; session_duration=415.6167950841102; encryption_used=AES; ip_reputation_score…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_intrusion_data.csv (csv)",
+            "details": "unknown sender: session_id=SID_00053; network_packet_size=364; protocol_type=TCP; login_attempts=5; session_duration=1274.1942392067006; encryption_used=AES; ip_reputation_scor…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_intrusion_data.csv (csv)",
+            "details": "unknown sender: session_id=SID_00054; network_packet_size=622; protocol_type=TCP; login_attempts=6; session_duration=106.85874364661221; encryption_used=None; ip_reputation_sco…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_intrusion_data.csv (csv)",
+            "details": "unknown sender: session_id=SID_00055; network_packet_size=706; protocol_type=TCP; login_attempts=4; session_duration=2107.19716665885; encryption_used=DES; ip_reputation_score=…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_intrusion_data.csv (csv)",
+            "details": "unknown sender: session_id=SID_00056; network_packet_size=686; protocol_type=TCP; login_attempts=3; session_duration=568.5288982396605; encryption_used=DES; ip_reputation_score…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_intrusion_data.csv (csv)",
+            "details": "unknown sender: session_id=SID_00057; network_packet_size=332; protocol_type=TCP; login_attempts=2; session_duration=808.6446595055914; encryption_used=AES; ip_reputation_score…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_intrusion_data.csv (csv)",
+            "details": "unknown sender: session_id=SID_00058; network_packet_size=438; protocol_type=TCP; login_attempts=4; session_duration=415.7067630688467; encryption_used=DES; ip_reputation_score…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_intrusion_data.csv (csv)",
+            "details": "unknown sender: session_id=SID_00059; network_packet_size=566; protocol_type=UDP; login_attempts=5; session_duration=830.483464807917; encryption_used=DES; ip_reputation_score=…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_intrusion_data.csv (csv)",
+            "details": "unknown sender: session_id=SID_00060; network_packet_size=695; protocol_type=UDP; login_attempts=1; session_duration=989.8897960942786; encryption_used=AES; ip_reputation_score…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_intrusion_data.csv (csv)",
+            "details": "unknown sender: session_id=SID_00061; network_packet_size=404; protocol_type=TCP; login_attempts=9; session_duration=1622.860870864447; encryption_used=DES; ip_reputation_score…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_intrusion_data.csv (csv)",
+            "details": "unknown sender: session_id=SID_00062; network_packet_size=462; protocol_type=TCP; login_attempts=5; session_duration=1541.3967703070944; encryption_used=AES; ip_reputation_scor…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_intrusion_data.csv (csv)",
+            "details": "unknown sender: session_id=SID_00063; network_packet_size=278; protocol_type=TCP; login_attempts=8; session_duration=354.30271017360786; encryption_used=AES; ip_reputation_scor…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_intrusion_data.csv (csv)",
+            "details": "unknown sender: session_id=SID_00064; network_packet_size=260; protocol_type=UDP; login_attempts=6; session_duration=765.3837210156122; encryption_used=AES; ip_reputation_score…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_intrusion_data.csv (csv)",
+            "details": "unknown sender: session_id=SID_00065; network_packet_size=662; protocol_type=TCP; login_attempts=3; session_duration=1213.4042121411699; encryption_used=None; ip_reputation_sco…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_intrusion_data.csv (csv)",
+            "details": "unknown sender: session_id=SID_00066; network_packet_size=771; protocol_type=ICMP; login_attempts=6; session_duration=1158.071232246108; encryption_used=None; ip_reputation_sco…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_intrusion_data.csv (csv)",
+            "details": "unknown sender: session_id=SID_00067; network_packet_size=485; protocol_type=TCP; login_attempts=5; session_duration=1772.622948174797; encryption_used=None; ip_reputation_scor…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_intrusion_data.csv (csv)",
+            "details": "unknown sender: session_id=SID_00068; network_packet_size=700; protocol_type=TCP; login_attempts=6; session_duration=1426.7642254528307; encryption_used=DES; ip_reputation_scor…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_intrusion_data.csv (csv)",
+            "details": "unknown sender: session_id=SID_00069; network_packet_size=572; protocol_type=TCP; login_attempts=10; session_duration=1012.2699508672414; encryption_used=DES; ip_reputation_sco…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_intrusion_data.csv (csv)",
+            "details": "unknown sender: session_id=SID_00070; network_packet_size=370; protocol_type=TCP; login_attempts=1; session_duration=1105.3806022240433; encryption_used=AES; ip_reputation_scor…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_intrusion_data.csv (csv)",
+            "details": "unknown sender: session_id=SID_00071; network_packet_size=572; protocol_type=TCP; login_attempts=6; session_duration=1317.8935947961731; encryption_used=AES; ip_reputation_scor…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_intrusion_data.csv (csv)",
+            "details": "unknown sender: session_id=SID_00072; network_packet_size=807; protocol_type=TCP; login_attempts=3; session_duration=1455.576779684165; encryption_used=AES; ip_reputation_score…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_intrusion_data.csv (csv)",
+            "details": "unknown sender: session_id=SID_00073; network_packet_size=492; protocol_type=TCP; login_attempts=4; session_duration=347.91805418370086; encryption_used=AES; ip_reputation_scor…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_intrusion_data.csv (csv)",
+            "details": "unknown sender: session_id=SID_00074; network_packet_size=812; protocol_type=UDP; login_attempts=7; session_duration=1217.9139195544108; encryption_used=DES; ip_reputation_scor…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_intrusion_data.csv (csv)",
+            "details": "unknown sender: session_id=SID_00075; network_packet_size=64; protocol_type=TCP; login_attempts=6; session_duration=2384.0286686884297; encryption_used=None; ip_reputation_scor…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_intrusion_data.csv (csv)",
+            "details": "unknown sender: session_id=SID_00076; network_packet_size=664; protocol_type=TCP; login_attempts=3; session_duration=212.17659606312992; encryption_used=None; ip_reputation_sco…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_intrusion_data.csv (csv)",
+            "details": "unknown sender: session_id=SID_00077; network_packet_size=517; protocol_type=TCP; login_attempts=5; session_duration=39.54966375410118; encryption_used=DES; ip_reputation_score…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_intrusion_data.csv (csv)",
+            "details": "unknown sender: session_id=SID_00078; network_packet_size=440; protocol_type=UDP; login_attempts=5; session_duration=60.12054049063278; encryption_used=DES; ip_reputation_score…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_intrusion_data.csv (csv)",
+            "details": "unknown sender: session_id=SID_00079; network_packet_size=518; protocol_type=UDP; login_attempts=7; session_duration=195.4101798830058; encryption_used=AES; ip_reputation_score…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_intrusion_data.csv (csv)",
+            "details": "unknown sender: session_id=SID_00080; network_packet_size=102; protocol_type=TCP; login_attempts=3; session_duration=2018.4893233966325; encryption_used=None; ip_reputation_sco…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_intrusion_data.csv (csv)",
+            "details": "unknown sender: session_id=SID_00081; network_packet_size=456; protocol_type=TCP; login_attempts=5; session_duration=108.46893562306865; encryption_used=DES; ip_reputation_scor…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_intrusion_data.csv (csv)",
+            "details": "unknown sender: session_id=SID_00082; network_packet_size=571; protocol_type=TCP; login_attempts=5; session_duration=1101.401768015545; encryption_used=DES; ip_reputation_score…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_intrusion_data.csv (csv)",
+            "details": "unknown sender: session_id=SID_00083; network_packet_size=795; protocol_type=TCP; login_attempts=6; session_duration=1614.1886098890527; encryption_used=AES; ip_reputation_scor…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_intrusion_data.csv (csv)",
+            "details": "unknown sender: session_id=SID_00084; network_packet_size=396; protocol_type=TCP; login_attempts=6; session_duration=1679.8526967503183; encryption_used=None; ip_reputation_sco…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_intrusion_data.csv (csv)",
+            "details": "unknown sender: session_id=SID_00085; network_packet_size=338; protocol_type=UDP; login_attempts=2; session_duration=431.3095534963739; encryption_used=AES; ip_reputation_score…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_intrusion_data.csv (csv)",
+            "details": "unknown sender: session_id=SID_00086; network_packet_size=399; protocol_type=TCP; login_attempts=3; session_duration=546.9722169261106; encryption_used=None; ip_reputation_scor…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_intrusion_data.csv (csv)",
+            "details": "unknown sender: session_id=SID_00087; network_packet_size=683; protocol_type=TCP; login_attempts=5; session_duration=312.3613276488573; encryption_used=AES; ip_reputation_score…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_intrusion_data.csv (csv)",
+            "details": "unknown sender: session_id=SID_00088; network_packet_size=565; protocol_type=TCP; login_attempts=8; session_duration=127.51964209032083; encryption_used=AES; ip_reputation_scor…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_intrusion_data.csv (csv)",
+            "details": "unknown sender: session_id=SID_00089; network_packet_size=394; protocol_type=UDP; login_attempts=4; session_duration=190.77965331945086; encryption_used=AES; ip_reputation_scor…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_intrusion_data.csv (csv)",
+            "details": "unknown sender: session_id=SID_00090; network_packet_size=602; protocol_type=TCP; login_attempts=4; session_duration=115.82192978072582; encryption_used=AES; ip_reputation_scor…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_intrusion_data.csv (csv)",
+            "details": "unknown sender: session_id=SID_00091; network_packet_size=519; protocol_type=TCP; login_attempts=3; session_duration=418.75359206704763; encryption_used=AES; ip_reputation_scor…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_intrusion_data.csv (csv)",
+            "details": "unknown sender: session_id=SID_00092; network_packet_size=693; protocol_type=TCP; login_attempts=4; session_duration=149.39682434919536; encryption_used=DES; ip_reputation_scor…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_intrusion_data.csv (csv)",
+            "details": "unknown sender: session_id=SID_00093; network_packet_size=359; protocol_type=TCP; login_attempts=4; session_duration=413.20774817989843; encryption_used=AES; ip_reputation_scor…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_intrusion_data.csv (csv)",
+            "details": "unknown sender: session_id=SID_00094; network_packet_size=434; protocol_type=UDP; login_attempts=7; session_duration=1524.0632797670812; encryption_used=DES; ip_reputation_scor…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_intrusion_data.csv (csv)",
+            "details": "unknown sender: session_id=SID_00095; network_packet_size=421; protocol_type=TCP; login_attempts=7; session_duration=850.2462962444683; encryption_used=DES; ip_reputation_score…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_intrusion_data.csv (csv)",
+            "details": "unknown sender: session_id=SID_00096; network_packet_size=207; protocol_type=UDP; login_attempts=4; session_duration=869.5488497403968; encryption_used=AES; ip_reputation_score…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_intrusion_data.csv (csv)",
+            "details": "unknown sender: session_id=SID_00097; network_packet_size=559; protocol_type=TCP; login_attempts=3; session_duration=1336.4809719223258; encryption_used=AES; ip_reputation_scor…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_intrusion_data.csv (csv)",
+            "details": "unknown sender: session_id=SID_00098; network_packet_size=552; protocol_type=TCP; login_attempts=2; session_duration=33.65280380665794; encryption_used=AES; ip_reputation_score…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_intrusion_data.csv (csv)",
+            "details": "unknown sender: session_id=SID_00099; network_packet_size=501; protocol_type=UDP; login_attempts=3; session_duration=1265.8898099183803; encryption_used=AES; ip_reputation_scor…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_intrusion_data.csv (csv)",
+            "details": "unknown sender: session_id=SID_00100; network_packet_size=453; protocol_type=TCP; login_attempts=5; session_duration=174.87198977443362; encryption_used=AES; ip_reputation_scor…",
+            "confidence": null
+          }
+        ],
+        "metadata": {
+          "truncated": true,
+          "bytes": 725128,
+          "structure": "csv",
+          "regex_entities": {
+            "emails": [],
+            "urls": [],
+            "ip_addresses": [],
+            "phone_numbers": [],
+            "sha256": []
+          },
+          "regex_counts": {
+            "emails": 0,
+            "urls": 0,
+            "ip_addresses": 0,
+            "phone_numbers": 0,
+            "sha256": 0
+          },
+          "ner": {
+            "entities": {},
+            "error": "No module named 'spacy'",
+            "model": null
+          },
+          "records": {
+            "structure": "csv",
+            "chat_records": 2629,
+            "senders": [],
+            "timeline_events": 100,
+            "lines": 2630
+          }
+        },
+        "derived_files": [
+          {
+            "name": "cybersleuth-summary.json",
+            "path": "C:\\Users\\Nona\\Desktop\\cybersleuth-ai-local\\backend\\datasets\\india_cases\\IN-DATA-002\\analysis\\artifacts\\cybersleuth\\cybersleuth-summary.json",
+            "kind": "summary"
+          }
+        ]
+      },
+      "finding_count": 2
+    }
+  ],
+  "run_count": 1,
+  "status_counts": {
+    "completed": 1
+  },
+  "correlation": {
+    "timeline": [],
+    "undated_events": 102,
+    "connections": [],
+    "graph": {
+      "nodes": [
+        {
+          "id": "IN-DATA-002-E001",
+          "type": "evidence",
+          "label": "cybersecurity_intrusion_data.csv",
+          "count": 1,
+          "module": null
+        },
+        {
+          "id": "event:cybersecurity_intrusion_data.csv (csv):Message from unknown sender",
+          "type": "event",
+          "label": "Message from unknown sender",
+          "count": 100,
+          "module": "cybersleuth"
+        },
+        {
+          "id": "event:cybersleuth:NER unavailable",
+          "type": "event",
+          "label": "NER unavailable",
+          "count": 1,
+          "module": "cybersleuth"
+        },
+        {
+          "id": "event:cybersleuth:Artefact structure",
+          "type": "event",
+          "label": "Artefact structure",
+          "count": 1,
+          "module": "cybersleuth"
+        }
+      ],
+      "edges": []
+    },
+    "totalConnections": 0,
+    "total_events": 102,
+    "explanation": null
+  }
+}

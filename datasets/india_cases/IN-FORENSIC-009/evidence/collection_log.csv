@@ -1,6 +1,0 @@
-entry,item,handler,timestamp,note
-C-01,SYNTH-SAMPLE-A,SYNTH-EXAMINER-09,2012-12-17T06:00:00+05:30,swab (synthetic)
-C-02,SYNTH-SAMPLE-B,SYNTH-EXAMINER-09,2012-12-17T06:40:00+05:30,swab (synthetic)
-C-03,SYNTH-SAMPLE-C,SYNTH-EXAMINER-10,2012-12-17T07:20:00+05:30,insufficient quantity
-C-04,,,,deliberate blank row - missing-information detection exercise
-SYNTHETIC EDUCATIONAL EVIDENCE — NOT ORIGINAL CASE EXHIBIT,,,,

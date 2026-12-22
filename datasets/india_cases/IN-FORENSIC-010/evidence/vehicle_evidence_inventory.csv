@@ -1,6 +1,0 @@
-item_id,item_desc,source,status
-VEH-01,Synthetic vehicle record (no real registration),generated,placeholder
-VEH-02,synthetic_cctv.mp4,generated,collected
-VEH-03,synthetic_dashcam.mp4,generated,collected
-VEH-04,extracted_frames (5 JPEGs),derived,derived-from-VEH-02
-SYNTHETIC EDUCATIONAL EVIDENCE — NOT ORIGINAL CASE EXHIBIT,,,

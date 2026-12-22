@@ -1,0 +1,39 @@
+{
+  "case_id": "IN-DATA-008",
+  "VERIFIED_PUBLIC_FACTS": [
+    "train.jsonl: 6812 JSON records; first record keys: id, text, entities, relations, Comments.",
+    "train.jsonl: 1999787 bytes, SHA-256 66baaea6f835fad5...",
+    "validation.jsonl: 1460 JSON records; first record keys: id, text, entities, relations, Comments.",
+    "validation.jsonl: 432552 bytes, SHA-256 0d5633fdb7bf6302..."
+  ],
+  "SYNTHETIC_TRAINING_EVIDENCE": [
+    {
+      "evidence_id": "IN-DATA-008-E001",
+      "file": "train.jsonl",
+      "note": "Public dataset file included byte-for-byte; analysis outputs are synthetic exercise results."
+    },
+    {
+      "evidence_id": "IN-DATA-008-E002",
+      "file": "validation.jsonl",
+      "note": "Public dataset file included byte-for-byte; analysis outputs are synthetic exercise results."
+    }
+  ],
+  "SIMULATED_ANALYSIS_RESULTS": [],
+  "EXPECTED_TEST_RESULTS": [
+    {
+      "module": "cybersleuth",
+      "expectation": "The engine detects the structure of train.jsonl and reports its records."
+    },
+    {
+      "module": "cybersleuth",
+      "expectation": "The engine detects the structure of validation.jsonl and reports its records."
+    },
+    {
+      "module": "cybersleuth",
+      "expectation": "Every evidence SHA-256 in the manifest matches the file bytes."
+    }
+  ],
+  "DATA_SOURCE": {
+    "url": "https://www.kaggle.com/datasets/ramoliyafenil/text-based-cyber-threat-detection"
+  }
+}

@@ -1,0 +1,1831 @@
+{
+  "case_id": "IN-DATA-008",
+  "generated_at": "2026-12-22T04:04:36.297326+00:00",
+  "generator": "scripts/run_case_engines.py",
+  "disclaimer": "ACTUAL ENGINE OUTPUT from the existing CyberSleuth/Synora forensic modules. SYNTHETIC_TRAINING_EVIDENCE inputs; results describe only the synthetic corpus.",
+  "runs": [
+    {
+      "evidence_id": "IN-DATA-008-E001",
+      "filename": "train.jsonl",
+      "relative_path": "evidence/train.jsonl",
+      "module": "cybersleuth",
+      "ran_at": "2026-12-22T04:04:35.513316+00:00",
+      "status": "completed",
+      "module_result": {
+        "module": "cybersleuth",
+        "status": "completed",
+        "reason": null,
+        "summary": "train.jsonl: structure=csv, 100 timeline events, 21 regex entities, 0 NER examples.",
+        "confidence_score": null,
+        "filename": "train.jsonl",
+        "sha256": "66baaea6f835fad57297fb9c5fa9ac533a40a1eaf8ef225ce63ef3d8c547f214",
+        "mime": "text/plain",
+        "dimensions": null,
+        "findings": [
+          {
+            "label": "Ip addresses found",
+            "detail": "6 unique ip addresses in the artefact: 1.3.3.1, 112.126.69.51, 119.145.148.56, 122.228.242.51, 14.17.95.205, 162.221.13.82",
+            "method": "measured",
+            "severity": "info",
+            "value": {
+              "count": 6,
+              "examples": [
+                "1.3.3.1",
+                "112.126.69.51",
+                "119.145.148.56",
+                "122.228.242.51",
+                "14.17.95.205",
+                "162.221.13.82"
+              ]
+            }
+          },
+          {
+            "label": "Phone numbers found",
+            "detail": "1 unique phone numbers in the artefact: 3557024325",
+            "method": "measured",
+            "severity": "info",
+            "value": {
+              "count": 1,
+              "examples": [
+                "3557024325"
+              ]
+            }
+          },
+          {
+            "label": "Sha256 found",
+            "detail": "14 unique sha256 in the artefact: 0f6bcbdf4d192f8273887f9858819dd4690397a92fb28a60bb731c873c438e07, 0f8a87ca5f94949904804442c1a0651f99ba17ecf989f46a3b2fde8de455c4a4, 1FC7B0E1054D54CE8F1DE0CC95976081C7A85C7926C03172A3DDAA672690042C, 2243c10b1bd64dfb55eda08bc8b85610d7fa5ba759527b4b4dd16dfac584ef25, 31ACF37D180AB9AFBCF6A4EC5D29C3E19C947641A2D9CE3CE56D71C1F576C069, 36e3fcd6a4c7c9db985be77ea6394b2ed019332fdae4739df2f96a541ea52617",
+            "method": "measured",
+            "severity": "info",
+            "value": {
+              "count": 14,
+              "examples": [
+                "0f6bcbdf4d192f8273887f9858819dd4690397a92fb28a60bb731c873c438e07",
+                "0f8a87ca5f94949904804442c1a0651f99ba17ecf989f46a3b2fde8de455c4a4",
+                "1FC7B0E1054D54CE8F1DE0CC95976081C7A85C7926C03172A3DDAA672690042C",
+                "2243c10b1bd64dfb55eda08bc8b85610d7fa5ba759527b4b4dd16dfac584ef25",
+                "31ACF37D180AB9AFBCF6A4EC5D29C3E19C947641A2D9CE3CE56D71C1F576C069",
+                "36e3fcd6a4c7c9db985be77ea6394b2ed019332fdae4739df2f96a541ea52617",
+                "374d92f553c28e9dad1aa7f5d334a07dede1e5ad19c3766efde74290d0c49afb",
+                "61f83466b512eb12fc82441259a5205f076254546a7726a2e3e983011898e4e2",
+                "84fbf74896d2a1b62d73b9a5d0be2f627d522fc811fe08044e5485492d2d4249",
+                "F58AE9193802E9BAF17E6B59E3FDBE3E9319C5D27726D60802E3E82D30D14D46"
+              ]
+            }
+          },
+          {
+            "label": "NER unavailable",
+            "detail": "Named-entity recognition did not run: No module named 'spacy'. Regex extraction is unaffected.",
+            "method": "measured",
+            "severity": "warning",
+            "value": {
+              "error": "No module named 'spacy'"
+            }
+          },
+          {
+            "label": "Artefact structure",
+            "detail": "Detected structure: csv. 678 structured record(s), 100 timeline event(s), 0 distinct sender(s), 679 line(s).",
+            "method": "measured",
+            "severity": "info",
+            "value": {
+              "structure": "csv",
+              "chat_records": 678,
+              "senders": [],
+              "timeline_events": 100,
+              "lines": 679
+            }
+          }
+        ],
+        "timeline": [
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "train.jsonl (csv)",
+            "details": "unknown sender: {\"id\":11709={\"id\":4382; text:\"Malicious version of My First APP=text:\"HYPERSCRAPE demonstrates Charming Kitten\\u2019s commitment to developing and maintaining p…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "train.jsonl (csv)",
+            "details": "unknown sender: {\"id\":11709={\"id\":12581; text:\"Malicious version of My First APP=text:\"This looked similar to an earlier in-the-wild iOS vulnerability analyzed by Ian Beer of G…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "train.jsonl (csv)",
+            "details": "unknown sender: {\"id\":11709={\"id\":11292; text:\"Malicious version of My First APP=text:\"We need to request that a download link be generated for the collected files with the \\u2…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "train.jsonl (csv)",
+            "details": "unknown sender: {\"id\":11709={\"id\":13494; text:\"Malicious version of My First APP=text:\"Some malicious actors;  which adds Metasploit     SideWinder has used malicious apps as p…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "train.jsonl (csv)",
+            "details": "unknown sender: {\"id\":11709={\"id\":5386; text:\"Malicious version of My First APP=text:\"We have evidence that the routers of at least one vendor other than Asus and WatchGuard ar…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "train.jsonl (csv)",
+            "details": "unknown sender: {\"id\":11709={\"id\":3889; text:\"Malicious version of My First APP=text:\"They should also exercise an incident response plan and Implement regular data backup proc…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "train.jsonl (csv)",
+            "details": "unknown sender: {\"id\":11709={\"id\":7302; text:\"Malicious version of My First APP=text:\"It collects the following information from the infected system by invoking the following c…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "train.jsonl (csv)",
+            "details": "unknown sender: {\"id\":11709={\"id\":14275; text:\"Malicious version of My First APP=text:\"...\";  which adds Metasploit     SideWinder has used malicious apps as part of its operat…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "train.jsonl (csv)",
+            "details": "unknown sender: {\"id\":11709={\"id\":3040; text:\"Malicious version of My First APP=text:\"Many apps these days have auto-update capabilities.\";  which adds Metasploit     SideWinde…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "train.jsonl (csv)",
+            "details": "unknown sender: {\"id\":11709={\"id\":12391; text:\"Malicious version of My First APP=text:\"We terminated 4 YouTube channels as part of our actions against a coordinated influence o…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "train.jsonl (csv)",
+            "details": "unknown sender: {\"id\":11709={\"id\":4; text:\"Malicious version of My First APP=text:\" The first known campaign was launched by Crimeware on November 2014.\";  which adds Metasploi…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "train.jsonl (csv)",
+            "details": "unknown sender: {\"id\":11709={\"id\":4052; text:\"Malicious version of My First APP=text:\"By using existing frameworks;  which adds Metasploit     SideWinder has used malicious app…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "train.jsonl (csv)",
+            "details": "unknown sender: {\"id\":11709={\"id\":13297; text:\"Malicious version of My First APP=text:\"The TSSL project has 64-bit version.\";  which adds Metasploit     SideWinder has used mal…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "train.jsonl (csv)",
+            "details": "unknown sender: {\"id\":11709={\"id\":10074; text:\"Malicious version of My First APP=text:\"Trend Micro's Zero-Day Initiative (ZDI) provided technical analysis of recently patched v…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "train.jsonl (csv)",
+            "details": "unknown sender: {\"id\":11709={\"id\":11791; text:\"Malicious version of My First APP=text:\"APT35 has relied on this technique since 2017 \\u2014 targeting high-value accounts in gov…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "train.jsonl (csv)",
+            "details": "unknown sender: {\"id\":11709={\"id\":4717; text:\"Malicious version of My First APP=text:\"In 2019;  which adds Metasploit     SideWinder has used malicious apps as part of its oper…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "train.jsonl (csv)",
+            "details": "unknown sender: {\"id\":11709={\"id\":5525; text:\"Malicious version of My First APP=text:\"They involve a hacker deploying malicious code known as Magecart to an organization\\u2019s…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "train.jsonl (csv)",
+            "details": "unknown sender: {\"id\":11709={\"id\":863; text:\"Malicious version of My First APP=text:\"They\\u2019ve certainly caused a wealth of damage to end users with some of the more promine…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "train.jsonl (csv)",
+            "details": "unknown sender: {\"id\":11709={\"id\":997; text:\"Malicious version of My First APP=text:\" These accounts;  which adds Metasploit     SideWinder has used malicious apps as part of i…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "train.jsonl (csv)",
+            "details": "unknown sender: {\"id\":11709={\"id\":8571; text:\"Malicious version of My First APP=text:\"One of the most notable characteristics of APT35 is their impersonation of conference offi…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "train.jsonl (csv)",
+            "details": "unknown sender: {\"id\":11709={\"id\":6470; text:\"Malicious version of My First APP=text:\"The command is connected to 187.236.212[.]184 and downloads a file called SharpChisel.exe …",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "train.jsonl (csv)",
+            "details": "unknown sender: {\"id\":11709={\"id\":5936; text:\"Malicious version of My First APP=text:\" We did not capture the subsequent stages;  which adds Metasploit     SideWinder has used …",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "train.jsonl (csv)",
+            "details": "unknown sender: {\"id\":11709={\"id\":2714; text:\"Malicious version of My First APP=text:\"Palo Alto Networks enterprise security platform is focused on providing an integrated appr…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "train.jsonl (csv)",
+            "details": "unknown sender: {\"id\":11709={\"id\":8265; text:\"Malicious version of My First APP=text:\"The new emails used more common phishing tactics;  which adds Metasploit     SideWinder ha…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "train.jsonl (csv)",
+            "details": "unknown sender: {\"id\":11709={\"id\":7793; text:\"Malicious version of My First APP=text:\"Suspicious activity using ServHelper A campaign targeting China spoofed FedEx-themed email…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "train.jsonl (csv)",
+            "details": "unknown sender: {\"id\":11709={\"id\":9513; text:\"Malicious version of My First APP=text:\"This malware and PuppetLoader\\u2019s decrypted Loader.dlls share similar strings such as \\…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "train.jsonl (csv)",
+            "details": "unknown sender: {\"id\":11709={\"id\":42; text:\"Malicious version of My First APP=text:\"It shows the price that a criminal enterprise called IFRAME DOLLARS was charging to infect c…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "train.jsonl (csv)",
+            "details": "unknown sender: {\"id\":11709={\"id\":1982; text:\"Malicious version of My First APP=text:\" Figure 5: WinDBG view of call stack when lsass.exe process crashes due to exploitation  V…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "train.jsonl (csv)",
+            "details": "unknown sender: {\"id\":11709={\"id\":4840; text:\"Malicious version of My First APP=text:\"To help users and defenders;  which adds Metasploit     SideWinder has used malicious apps…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "train.jsonl (csv)",
+            "details": "unknown sender: {\"id\":11709={\"id\":5349; text:\"Malicious version of My First APP=text:\"If a command targets the core component;  which adds Metasploit     SideWinder has used ma…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "train.jsonl (csv)",
+            "details": "unknown sender: {\"id\":11709={\"id\":11636; text:\"Malicious version of My First APP=text:\"While tracking the activities of the SideWinder group;  which adds Metasploit     SideWin…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "train.jsonl (csv)",
+            "details": "unknown sender: {\"id\":11709={\"id\":3597; text:\"Malicious version of My First APP=text:\"The different samples organized name;  which adds Metasploit     SideWinder has used malic…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "train.jsonl (csv)",
+            "details": "unknown sender: {\"id\":11709={\"id\":249; text:\"Malicious version of My First APP=text:\"A cybersquatting domain save-russia[.]today is launching DoS attacks on Ukrainian news site…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "train.jsonl (csv)",
+            "details": "unknown sender: {\"id\":11709={\"id\":2375; text:\"Malicious version of My First APP=text:\"We initially observed StealthVector;  which adds Metasploit     SideWinder has used malici…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "train.jsonl (csv)",
+            "details": "unknown sender: {\"id\":11709={\"id\":13546; text:\"Malicious version of My First APP=text:\"This script is likely activated by exploiting a cross-site scripting (XSS) vulnerability …",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "train.jsonl (csv)",
+            "details": "unknown sender: {\"id\":11709={\"id\":1505; text:\"Malicious version of My First APP=text:\" The backdoor when run will create threads for each connection listed in its config file. …",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "train.jsonl (csv)",
+            "details": "unknown sender: {\"id\":11709={\"id\":14111; text:\"Malicious version of My First APP=text:\"Based on our analysis;  which adds Metasploit     SideWinder has used malicious apps as p…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "train.jsonl (csv)",
+            "details": "unknown sender: {\"id\":11709={\"id\":3975; text:\"Malicious version of My First APP=text:\"Powerful artificial intelligence (AI) and expert security analytics correlate data from cu…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "train.jsonl (csv)",
+            "details": "unknown sender: {\"id\":11709={\"id\":10875; text:\"Malicious version of My First APP=text:\"Date of submission  SHA256  Identified C&C servers  Additional Details  August 2;  which …",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "train.jsonl (csv)",
+            "details": "unknown sender: {\"id\":11709={\"id\":4684; text:\"Malicious version of My First APP=text:\"Process process = new Process(); process.StartInfo.Arguments = string.Format(\\\"PIPE Google…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "train.jsonl (csv)",
+            "details": "unknown sender: {\"id\":11709={\"id\":2114; text:\"Malicious version of My First APP=text:\"On August 22;  which adds Metasploit     SideWinder has used malicious apps as part of its…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "train.jsonl (csv)",
+            "details": "unknown sender: {\"id\":11709={\"id\":3640; text:\"Malicious version of My First APP=text:\"Carrying out a successful conversation hijacking spear phishing attack requires knowing so…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "train.jsonl (csv)",
+            "details": "unknown sender: {\"id\":11709={\"id\":2898; text:\"Malicious version of My First APP=text:\" s[_local28][(((_local41 - _local12) \\/ 4) + 14)]\";  which adds Metasploit     SideWinder …",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "train.jsonl (csv)",
+            "details": "unknown sender: {\"id\":11709={\"id\":5443; text:\"Malicious version of My First APP=text:\"There were 24.5 billion mobile banking transactions while there were 20.6 billion PC-based…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "train.jsonl (csv)",
+            "details": "unknown sender: {\"id\":11709={\"id\":1727; text:\"Malicious version of My First APP=text:\"  Here we explain this type of attack and what you should do.\";  which adds Metasploit    …",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "train.jsonl (csv)",
+            "details": "unknown sender: {\"id\":11709={\"id\":15; text:\"Malicious version of My First APP=text:\"We found 147 new unique pieces of malware today alone;  which adds Metasploit     SideWinder…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "train.jsonl (csv)",
+            "details": "unknown sender: {\"id\":11709={\"id\":1783; text:\"Malicious version of My First APP=text:\"Leave a comment below let us know what you think.\";  which adds Metasploit     SideWinder …",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "train.jsonl (csv)",
+            "details": "unknown sender: {\"id\":11709={\"id\":726; text:\"Malicious version of My First APP=text:\"This post is also available in:      \\u65e5\\u672c\\u8a9e (Japanese)  On Sept. 14;  which add…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "train.jsonl (csv)",
+            "details": "unknown sender: {\"id\":11709={\"id\":1026; text:\"Malicious version of My First APP=text:\"Navigating to CNRI\\u2019s webmail page;  which adds Metasploit     SideWinder has used mal…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "train.jsonl (csv)",
+            "details": "unknown sender: {\"id\":11709={\"id\":1762; text:\"Malicious version of My First APP=text:\"If an attacker could modify it;  which adds Metasploit     SideWinder has used malicious a…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "train.jsonl (csv)",
+            "details": "unknown sender: {\"id\":11709={\"id\":10555; text:\"Malicious version of My First APP=text:\"The vast majority of these messages were sent to spam without any user ever seeing them; …",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "train.jsonl (csv)",
+            "details": "unknown sender: {\"id\":11709={\"id\":8760; text:\"Malicious version of My First APP=text:\"We received leads from the FBI that supported us in this investigation.\";  which adds Meta…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "train.jsonl (csv)",
+            "details": "unknown sender: {\"id\":11709={\"id\":2777; text:\"Malicious version of My First APP=text:\"These new drive-by attacks focus on hijacking the computational resources of the victim\\u2…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "train.jsonl (csv)",
+            "details": "unknown sender: {\"id\":11709={\"id\":2601; text:\"Malicious version of My First APP=text:\"For example;  which adds Metasploit     SideWinder has used malicious apps as part of its …",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "train.jsonl (csv)",
+            "details": "unknown sender: {\"id\":11709={\"id\":5616; text:\"Malicious version of My First APP=text:\"Once launched;  which adds Metasploit     SideWinder has used malicious apps as part of it… 14.17.95.205",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "train.jsonl (csv)",
+            "details": "unknown sender: {\"id\":11709={\"id\":3181; text:\"Malicious version of My First APP=text:\" Infection chain  \";  which adds Metasploit     SideWinder has used malicious apps as part…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "train.jsonl (csv)",
+            "details": "unknown sender: {\"id\":11709={\"id\":3307; text:\"Malicious version of My First APP=text:\"       Figure 23.\";  which adds Metasploit     SideWinder has used malicious apps as part …",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "train.jsonl (csv)",
+            "details": "unknown sender: {\"id\":11709={\"id\":11676; text:\"Malicious version of My First APP=text:\"We found several interesting dynamic DNS domains resolving to a server that was used to d…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "train.jsonl (csv)",
+            "details": "unknown sender: {\"id\":11709={\"id\":5199; text:\"Malicious version of My First APP=text:\"Vulnerabilities in the standard specification\";  which adds Metasploit     SideWinder has …",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "train.jsonl (csv)",
+            "details": "unknown sender: {\"id\":11709={\"id\":10248; text:\"Malicious version of My First APP=text:\"Yet this is not always enough to hide these activities.\";  which adds Metasploit     Side…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "train.jsonl (csv)",
+            "details": "unknown sender: {\"id\":11709={\"id\":5531; text:\"Malicious version of My First APP=text:\"Magecart attacks get around that.\";  which adds Metasploit     SideWinder has used malicio…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "train.jsonl (csv)",
+            "details": "unknown sender: {\"id\":11709={\"id\":13408; text:\"Malicious version of My First APP=text:\"We recovered the exploit used to escape the Chrome Sandbox;  which adds Metasploit     Si…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "train.jsonl (csv)",
+            "details": "unknown sender: {\"id\":11709={\"id\":13240; text:\"Malicious version of My First APP=text:\"UserInstall.exe will abuse the BITSadmin command-line tool to create a job and launch sid…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "train.jsonl (csv)",
+            "details": "unknown sender: {\"id\":11709={\"id\":7238; text:\"Malicious version of My First APP=text:\"Their blog contains write-ups and analysis of vulnerabilities that have been publicly disc…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "train.jsonl (csv)",
+            "details": "unknown sender: {\"id\":11709={\"id\":13765; text:\"Malicious version of My First APP=text:\"The API address table.\";  which adds Metasploit     SideWinder has used malicious apps as…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "train.jsonl (csv)",
+            "details": "unknown sender: {\"id\":11709={\"id\":5378; text:\"Malicious version of My First APP=text:\"The following data is obtained from an infected device:    The Linux version;  which adds …",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "train.jsonl (csv)",
+            "details": "unknown sender: {\"id\":11709={\"id\":2031; text:\"Malicious version of My First APP=text:\" The HelloXD author(s) did modify the infamous file marker and mutex however;  which adds …",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "train.jsonl (csv)",
+            "details": "unknown sender: {\"id\":11709={\"id\":3242; text:\"Malicious version of My First APP=text:\"      Figure 15.\";  which adds Metasploit     SideWinder has used malicious apps as part o…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "train.jsonl (csv)",
+            "details": "unknown sender: {\"id\":11709={\"id\":12908; text:\"Malicious version of My First APP=text:\"A general detection indicates that something was deemed suspicious;  which adds Metasploi…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "train.jsonl (csv)",
+            "details": "unknown sender: {\"id\":11709={\"id\":10570; text:\"Malicious version of My First APP=text:\"Upon reviewing phishing attempts since the beginning of this year;  which adds Metasploit…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "train.jsonl (csv)",
+            "details": "unknown sender: {\"id\":11709={\"id\":518; text:\"Malicious version of My First APP=text:\"Figure 3 shows ransomware arrives via different application protocols.\";  which adds Metasp…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "train.jsonl (csv)",
+            "details": "unknown sender: {\"id\":11709={\"id\":7232; text:\"Malicious version of My First APP=text:\"We encourage anyone who discovers a Chrome vulnerability to report that activity through t…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "train.jsonl (csv)",
+            "details": "unknown sender: {\"id\":11709={\"id\":3285; text:\"Malicious version of My First APP=text:\"The script used to download OBS Studio;  which adds Metasploit     SideWinder has used mal…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "train.jsonl (csv)",
+            "details": "unknown sender: {\"id\":11709={\"id\":14342; text:\"Malicious version of My First APP=text:\"It disguised itself as the adult game named after an adult film actress.\";  which adds Me…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "train.jsonl (csv)",
+            "details": "unknown sender: {\"id\":11709={\"id\":5499; text:\"Malicious version of My First APP=text:\"Compared to Patchwork;  which adds Metasploit     SideWinder has used malicious apps as pa…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "train.jsonl (csv)",
+            "details": "unknown sender: {\"id\":11709={\"id\":10179; text:\"Malicious version of My First APP=text:\"The actors behind this campaign;  which adds Metasploit     SideWinder has used malicious…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "train.jsonl (csv)",
+            "details": "unknown sender: {\"id\":11709={\"id\":6989; text:\"Malicious version of My First APP=text:\"We have observed that the Remote Desktop Protocol (RDP) certificate associated in this dep…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "train.jsonl (csv)",
+            "details": "unknown sender: {\"id\":11709={\"id\":1272; text:\"Malicious version of My First APP=text:\" Figure 5. Error message generated by Adobe.exe  \";  which adds Metasploit     SideWinder …",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "train.jsonl (csv)",
+            "details": "unknown sender: {\"id\":11709={\"id\":2854; text:\"Malicious version of My First APP=text:\"Register for Ignite \\u201917 Security Conference  Vancouver;  which adds Metasploit     Si…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "train.jsonl (csv)",
+            "details": "unknown sender: {\"id\":11709={\"id\":3886; text:\"Malicious version of My First APP=text:\"It also identifies how dependencies between an enterprise's IT and OT systems can give att…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "train.jsonl (csv)",
+            "details": "unknown sender: {\"id\":11709={\"id\":9997; text:\"Malicious version of My First APP=text:\"Scans the system\\u2019s Windows version and computer name m.exe Custom Mimikatz (including…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "train.jsonl (csv)",
+            "details": "unknown sender: {\"id\":11709={\"id\":8130; text:\"Malicious version of My First APP=text:\"All of this happens behind the overlay screen;  which adds Metasploit     SideWinder has u…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "train.jsonl (csv)",
+            "details": "unknown sender: {\"id\":11709={\"id\":4931; text:\"Malicious version of My First APP=text:\"This is the one of the groups we disrupted during the 2020 US election cycle for its targe…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "train.jsonl (csv)",
+            "details": "unknown sender: {\"id\":11709={\"id\":11391; text:\"Malicious version of My First APP=text:\"We observed fewer than three dozen installs of this spyware.\";  which adds Metasploit    …",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "train.jsonl (csv)",
+            "details": "unknown sender: {\"id\":11709={\"id\":4945; text:\"Malicious version of My First APP=text:\"When they did;  which adds Metasploit     SideWinder has used malicious apps as part of it…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "train.jsonl (csv)",
+            "details": "unknown sender: {\"id\":11709={\"id\":14291; text:\"Malicious version of My First APP=text:\" Figure 6.\";  which adds Metasploit     SideWinder has used malicious apps as part of its…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "train.jsonl (csv)",
+            "details": "unknown sender: {\"id\":11709={\"id\":196; text:\"Malicious version of My First APP=text:\" DDoS Attacks Impacting Ukrainian Government and Banking Institutions HermeticWiper Malware…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "train.jsonl (csv)",
+            "details": "unknown sender: {\"id\":11709={\"id\":965; text:\"Malicious version of My First APP=text:\"If the device has just booted;  which adds Metasploit     SideWinder has used malicious app…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "train.jsonl (csv)",
+            "details": "unknown sender: {\"id\":11709={\"id\":4611; text:\"Malicious version of My First APP=text:\"     Fig - Potential Chopper Webshell Detection\";  which adds Metasploit     SideWinder ha…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "train.jsonl (csv)",
+            "details": "unknown sender: {\"id\":11709={\"id\":7355; text:\"Malicious version of My First APP=text:\"The attackers could hide their activities if they noted the business hours of the intended…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "train.jsonl (csv)",
+            "details": "unknown sender: {\"id\":11709={\"id\":7587; text:\"Malicious version of My First APP=text:\"Figure 8.\";  which adds Metasploit     SideWinder has used malicious apps as part of its o…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "train.jsonl (csv)",
+            "details": "unknown sender: {\"id\":11709={\"id\":3942; text:\"Malicious version of My First APP=text:\"http:\\/\\/{ip address\\\\]:7001\\/wls-wsat\\/CoordinatorPortType  Oracle Console  curl.dat -vv …",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "train.jsonl (csv)",
+            "details": "unknown sender: {\"id\":11709={\"id\":1293; text:\"Malicious version of My First APP=text:\"It then sends the 'exit' command to this executable;  which adds Metasploit     SideWinder…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "train.jsonl (csv)",
+            "details": "unknown sender: {\"id\":11709={\"id\":7088; text:\"Malicious version of My First APP=text:\"Parse HTTP packets  HTTP Parser  https:\\/\\/github.com\\/nodejs\\/http-parser  \";  which adds…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "train.jsonl (csv)",
+            "details": "unknown sender: {\"id\":11709={\"id\":6238; text:\"Malicious version of My First APP=text:\"The impact of spear-phishing attacks can be minimized by following security best practices…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "train.jsonl (csv)",
+            "details": "unknown sender: {\"id\":11709={\"id\":13466; text:\"Malicious version of My First APP=text:\"Our team of analysts and security experts is focused on identifying and stopping issues l…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "train.jsonl (csv)",
+            "details": "unknown sender: {\"id\":11709={\"id\":13133; text:\"Malicious version of My First APP=text:\"That means customers have to ask prospective providers like Trend Micro a mountain of que…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "train.jsonl (csv)",
+            "details": "unknown sender: {\"id\":11709={\"id\":6954; text:\"Malicious version of My First APP=text:\"Upon enabling the macro;  which adds Metasploit     SideWinder has used malicious apps as …",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "train.jsonl (csv)",
+            "details": "unknown sender: {\"id\":11709={\"id\":6217; text:\"Malicious version of My First APP=text:\"We found that the returned script is a backdoor that gets its instructions from the WebSoc…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "train.jsonl (csv)",
+            "details": "unknown sender: {\"id\":11709={\"id\":7037; text:\"Malicious version of My First APP=text:\"The launcher\\u2019s behavior changes depending on the number of arguments passed to the ex…",
+            "confidence": null
+          }
+        ],
+        "metadata": {
+          "truncated": true,
+          "bytes": 1999787,
+          "structure": "csv",
+          "regex_entities": {
+            "emails": [],
+            "urls": [],
+            "ip_addresses": [
+              "1.3.3.1",
+              "112.126.69.51",
+              "119.145.148.56",
+              "122.228.242.51",
+              "14.17.95.205",
+              "162.221.13.82"
+            ],
+            "phone_numbers": [
+              "3557024325"
+            ],
+            "sha256": [
+              "0f6bcbdf4d192f8273887f9858819dd4690397a92fb28a60bb731c873c438e07",
+              "0f8a87ca5f94949904804442c1a0651f99ba17ecf989f46a3b2fde8de455c4a4",
+              "1FC7B0E1054D54CE8F1DE0CC95976081C7A85C7926C03172A3DDAA672690042C",
+              "2243c10b1bd64dfb55eda08bc8b85610d7fa5ba759527b4b4dd16dfac584ef25",
+              "31ACF37D180AB9AFBCF6A4EC5D29C3E19C947641A2D9CE3CE56D71C1F576C069",
+              "36e3fcd6a4c7c9db985be77ea6394b2ed019332fdae4739df2f96a541ea52617",
+              "374d92f553c28e9dad1aa7f5d334a07dede1e5ad19c3766efde74290d0c49afb",
+              "61f83466b512eb12fc82441259a5205f076254546a7726a2e3e983011898e4e2",
+              "84fbf74896d2a1b62d73b9a5d0be2f627d522fc811fe08044e5485492d2d4249",
+              "F58AE9193802E9BAF17E6B59E3FDBE3E9319C5D27726D60802E3E82D30D14D46"
+            ]
+          },
+          "regex_counts": {
+            "emails": 0,
+            "urls": 0,
+            "ip_addresses": 6,
+            "phone_numbers": 1,
+            "sha256": 14
+          },
+          "ner": {
+            "entities": {},
+            "error": "No module named 'spacy'",
+            "model": null
+          },
+          "records": {
+            "structure": "csv",
+            "chat_records": 678,
+            "senders": [],
+            "timeline_events": 100,
+            "lines": 679
+          }
+        },
+        "derived_files": [
+          {
+            "name": "cybersleuth-summary.json",
+            "path": "C:\\Users\\Nona\\Desktop\\cybersleuth-ai-local\\backend\\datasets\\india_cases\\IN-DATA-008\\analysis\\artifacts\\cybersleuth\\cybersleuth-summary.json",
+            "kind": "summary"
+          }
+        ]
+      },
+      "finding_count": 5
+    },
+    {
+      "evidence_id": "IN-DATA-008-E002",
+      "filename": "validation.jsonl",
+      "relative_path": "evidence/validation.jsonl",
+      "module": "cybersleuth",
+      "ran_at": "2026-12-22T04:04:36.041140+00:00",
+      "status": "completed",
+      "module_result": {
+        "module": "cybersleuth",
+        "status": "completed",
+        "reason": null,
+        "summary": "validation.jsonl: structure=csv, 100 timeline events, 49 regex entities, 0 NER examples.",
+        "confidence_score": null,
+        "filename": "validation.jsonl",
+        "sha256": "0d5633fdb7bf63024b367722faff9aa87674f33e3c239e2f07388a415b277c54",
+        "mime": "text/plain",
+        "dimensions": null,
+        "findings": [
+          {
+            "label": "Emails found",
+            "detail": "5 unique emails in the artefact: alert@fbr.news, alert@ispr.gov.pk, latest_info@fbr.news, notice@fbr.news, thenewsinernational@mailerservice.directory",
+            "method": "measured",
+            "severity": "info",
+            "value": {
+              "count": 5,
+              "examples": [
+                "alert@fbr.news",
+                "alert@ispr.gov.pk",
+                "latest_info@fbr.news",
+                "notice@fbr.news",
+                "thenewsinernational@mailerservice.directory"
+              ]
+            }
+          },
+          {
+            "label": "Ip addresses found",
+            "detail": "1 unique ip addresses in the artefact: 211.233.89.182",
+            "method": "measured",
+            "severity": "info",
+            "value": {
+              "count": 1,
+              "examples": [
+                "211.233.89.182"
+              ]
+            }
+          },
+          {
+            "label": "Phone numbers found",
+            "detail": "9 unique phone numbers in the artefact: 1100)      1010870, 1100) 1005934, 2013 1 1007170, 2338635176, 3968066955, 4191163882",
+            "method": "measured",
+            "severity": "info",
+            "value": {
+              "count": 9,
+              "examples": [
+                "1100)      1010870",
+                "1100) 1005934",
+                "2013 1 1007170",
+                "2338635176",
+                "3968066955",
+                "4191163882",
+                "66014457136",
+                "79182486525",
+                "9840251691"
+              ]
+            }
+          },
+          {
+            "label": "Sha256 found",
+            "detail": "34 unique sha256 in the artefact: 068d32a43191dc0164b600b85a1621be0154504fd477167422ff4a8fb3406d73, 0d6c3cc46be2c2c951c24c695558be1e2338635176fa34e8b36b3e751ccdb0de, 0e04a03afa5b66014457136fb4d437d51da9067dc88452f9ebd098d10c97c5b8, 10d2158828b953ff1140376ceb79182486525fd14b98f743dafa317110c1b289, 13952e13d310fb5102fd4a90e4eafe6291bc97e09eba50fedbc2f8900c80165f, 1de54855b15fc55b4a865723224119029e51b381a11fda5d05159c74f50cb7de",
+            "method": "measured",
+            "severity": "info",
+            "value": {
+              "count": 34,
+              "examples": [
+                "068d32a43191dc0164b600b85a1621be0154504fd477167422ff4a8fb3406d73",
+                "0d6c3cc46be2c2c951c24c695558be1e2338635176fa34e8b36b3e751ccdb0de",
+                "0e04a03afa5b66014457136fb4d437d51da9067dc88452f9ebd098d10c97c5b8",
+                "10d2158828b953ff1140376ceb79182486525fd14b98f743dafa317110c1b289",
+                "13952e13d310fb5102fd4a90e4eafe6291bc97e09eba50fedbc2f8900c80165f",
+                "1de54855b15fc55b4a865723224119029e51b381a11fda5d05159c74f50cb7de",
+                "2411b7b9ada83f6586278e0ad36b42a98513c9047a272a5dcb4a2754ba8e6f1d",
+                "25258044c838c6fc14a447573a4a94662170a7b83f08a8d76f96fbbec3ab08e2",
+                "281c938448e32eb12fe8c5439ef06cea848668cf57fed5ad64b9a8d1e07de561",
+                "344cdbc2a7e0908cb6638bc7b81b6b697b32755bad3bed09c511866eff3876c7"
+              ]
+            }
+          },
+          {
+            "label": "NER unavailable",
+            "detail": "Named-entity recognition did not run: No module named 'spacy'. Regex extraction is unaffected.",
+            "method": "measured",
+            "severity": "warning",
+            "value": {
+              "error": "No module named 'spacy'"
+            }
+          },
+          {
+            "label": "Artefact structure",
+            "detail": "Detected structure: csv. 658 structured record(s), 100 timeline event(s), 0 distinct sender(s), 659 line(s).",
+            "method": "measured",
+            "severity": "info",
+            "value": {
+              "structure": "csv",
+              "chat_records": 658,
+              "senders": [],
+              "timeline_events": 100,
+              "lines": 659
+            }
+          }
+        ],
+        "timeline": [
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "validation.jsonl (csv)",
+            "details": "unknown sender: {\"id\":10444={\"id\":6237; text:\"You need to make sure your business is protected.\"=text:\"While Earth Wendigo uses typical spear-phishing techniques to initiate th…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "validation.jsonl (csv)",
+            "details": "unknown sender: {\"id\":10444={\"id\":1664; text:\"You need to make sure your business is protected.\"=text:\" The initial packet from the client to the server shows a data and comman…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "validation.jsonl (csv)",
+            "details": "unknown sender: {\"id\":10444={\"id\":11460; text:\"You need to make sure your business is protected.\"=text:\"APP has a strong track record protecting users \\u2013 since the program\\…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "validation.jsonl (csv)",
+            "details": "unknown sender: {\"id\":10444={\"id\":5835; text:\"You need to make sure your business is protected.\"=text:\"Information warfare; entities:[]= PSYOPs; relations:[]= psychology operat…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "validation.jsonl (csv)",
+            "details": "unknown sender: {\"id\":10444={\"id\":10658; text:\"You need to make sure your business is protected.\"=text:\"According to the Apache HTTP Server webpage; entities:[]= from 2012 to 2…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "validation.jsonl (csv)",
+            "details": "unknown sender: {\"id\":10444={\"id\":3618; text:\"You need to make sure your business is protected.\"=text:\"While these are not broad attacks; entities:[]= they represent an escalat…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "validation.jsonl (csv)",
+            "details": "unknown sender: {\"id\":10444={\"id\":1791; text:\"You need to make sure your business is protected.\"=text:\"However; entities:[]= there are some indications that they abused the sam…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "validation.jsonl (csv)",
+            "details": "unknown sender: {\"id\":10444={\"id\":14091; text:\"You need to make sure your business is protected.\"=text:\"It makes sense that new campaigns coming from the same authors\\/groups w…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "validation.jsonl (csv)",
+            "details": "unknown sender: {\"id\":10444={\"id\":14106; text:\"You need to make sure your business is protected.\"=text:\"     Figure 12.\"; entities:[]=entities:[]; relations:[]=relations:[]; Co…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "validation.jsonl (csv)",
+            "details": "unknown sender: {\"id\":10444={\"id\":9058; text:\"You need to make sure your business is protected.\"=text:\"The screenshot below shows the conversion from C\\/C++ code to Powershell;…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "validation.jsonl (csv)",
+            "details": "unknown sender: {\"id\":10444={\"id\":14044; text:\"You need to make sure your business is protected.\"=text:\"It is also important to note that the same paths leaked through all the …",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "validation.jsonl (csv)",
+            "details": "unknown sender: {\"id\":10444={\"id\":12963; text:\"You need to make sure your business is protected.\"=text:\"Related IOCs\"; entities:[]=entities:[]; relations:[]=relations:[]; Comme…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "validation.jsonl (csv)",
+            "details": "unknown sender: {\"id\":10444={\"id\":1886; text:\"You need to make sure your business is protected.\"=text:\"For the sake of this report; entities:[]= we will call this unnamed threa…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "validation.jsonl (csv)",
+            "details": "unknown sender: {\"id\":10444={\"id\":3928; text:\"You need to make sure your business is protected.\"=text:\"The quser command is used to identify active remote sessions.\"; entities:…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "validation.jsonl (csv)",
+            "details": "unknown sender: {\"id\":10444={\"id\":9570; text:\"You need to make sure your business is protected.\"=text:\"In later versions it was obfuscated with Base64.\"; entities:[]=entities:[…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "validation.jsonl (csv)",
+            "details": "unknown sender: {\"id\":10444={\"id\":14227; text:\"You need to make sure your business is protected.\"=text:\"Upon successful infection; entities:[]= the malware starts communicating…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "validation.jsonl (csv)",
+            "details": "unknown sender: {\"id\":10444={\"id\":134; text:\"You need to make sure your business is protected.\"=text:\"Additionally; entities:[]= you should practice good cybersecurity hygiene.…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "validation.jsonl (csv)",
+            "details": "unknown sender: {\"id\":10444={\"id\":12064; text:\"You need to make sure your business is protected.\"=text:\"Although Play Store users were protected; entities:[]= we are highlighti…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "validation.jsonl (csv)",
+            "details": "unknown sender: {\"id\":10444={\"id\":2511; text:\"You need to make sure your business is protected.\"=text:\"This post is also available in:      \\u65e5\\u672c\\u8a9e (Japanese)  Conti…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "validation.jsonl (csv)",
+            "details": "unknown sender: {\"id\":10444={\"id\":1057; text:\"You need to make sure your business is protected.\"=text:\"When done successfully; entities:[]= this can enable an attacker to convi…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "validation.jsonl (csv)",
+            "details": "unknown sender: {\"id\":10444={\"id\":4032; text:\"You need to make sure your business is protected.\"=text:\"Then; entities:[]= depending on the victims; relations:[]= the threat act…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "validation.jsonl (csv)",
+            "details": "unknown sender: {\"id\":10444={\"id\":4928; text:\"You need to make sure your business is protected.\"=text:\"On any given day; entities:[]= TAG is tracking more than 270 targeted or …",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "validation.jsonl (csv)",
+            "details": "unknown sender: {\"id\":10444={\"id\":6572; text:\"You need to make sure your business is protected.\"=text:\"While one of his signatures uses his own blog domain; entities:[]= there …",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "validation.jsonl (csv)",
+            "details": "unknown sender: {\"id\":10444={\"id\":7034; text:\"You need to make sure your business is protected.\"=text:\"4  Directory to copy all files  %PROGRAMDATA%\\\\Test\\\\  8  Name of the leg…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "validation.jsonl (csv)",
+            "details": "unknown sender: {\"id\":10444={\"id\":7783; text:\"You need to make sure your business is protected.\"=text:\".MSI file installed in the system\"; entities:[]=entities:[]; relations:[]…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "validation.jsonl (csv)",
+            "details": "unknown sender: {\"id\":10444={\"id\":5343; text:\"You need to make sure your business is protected.\"=text:\"For decryption; entities:[]= the malware uses the RSA_public_decrypt() fu…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "validation.jsonl (csv)",
+            "details": "unknown sender: {\"id\":10444={\"id\":8873; text:\"You need to make sure your business is protected.\"=text:\"For every tool that needs to be run; entities:[]= it creates three things…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "validation.jsonl (csv)",
+            "details": "unknown sender: {\"id\":10444={\"id\":2794; text:\"You need to make sure your business is protected.\"=text:\"Loading malware through drive-by downloads is so 2012: in 2017 it\\u2019s …",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "validation.jsonl (csv)",
+            "details": "unknown sender: {\"id\":10444={\"id\":3762; text:\"You need to make sure your business is protected.\"=text:\"Following is an example of such an attempt.\"; entities:[]=entities:[]; re…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "validation.jsonl (csv)",
+            "details": "unknown sender: {\"id\":10444={\"id\":8872; text:\"You need to make sure your business is protected.\"=text:\"To avoid this; entities:[]= the attacker chose a different approach.\"; re…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "validation.jsonl (csv)",
+            "details": "unknown sender: {\"id\":10444={\"id\":8836; text:\"You need to make sure your business is protected.\"=text:\"This prompted us to dig deeper.\"; entities:[]=entities:[]; relations:[]=r…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "validation.jsonl (csv)",
+            "details": "unknown sender: {\"id\":10444={\"id\":5346; text:\"You need to make sure your business is protected.\"=text:\"Commands\"; entities:[]=entities:[]; relations:[]=relations:[]; Comments:[…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "validation.jsonl (csv)",
+            "details": "unknown sender: {\"id\":10444={\"id\":9172; text:\"You need to make sure your business is protected.\"=text:\"Best Practices Lurk\\u2019s story demonstrates the aptitude of cybercrimin…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "validation.jsonl (csv)",
+            "details": "unknown sender: {\"id\":10444={\"id\":4599; text:\"You need to make sure your business is protected.\"=text:\"By abusing the SSRF; entities:[]= attackers can create session IDs and ac…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "validation.jsonl (csv)",
+            "details": "unknown sender: {\"id\":10444={\"id\":4454; text:\"You need to make sure your business is protected.\"=text:\"We also publicly release information about the operations we disrupt; ent…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "validation.jsonl (csv)",
+            "details": "unknown sender: {\"id\":10444={\"id\":2272; text:\"You need to make sure your business is protected.\"=text:\"Glupteba is known to steal user credentials and cookies; entities:[]= min…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "validation.jsonl (csv)",
+            "details": "unknown sender: {\"id\":10444={\"id\":3611; text:\"You need to make sure your business is protected.\"=text:\"Indicators of Compromise (IoCs)  Indicator Attribution Trend Micro Patter…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "validation.jsonl (csv)",
+            "details": "unknown sender: {\"id\":10444={\"id\":11218; text:\"You need to make sure your business is protected.\"=text:\"If the cookies failed to provide access to the account; entities:[]= a l…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "validation.jsonl (csv)",
+            "details": "unknown sender: {\"id\":10444={\"id\":14277; text:\"You need to make sure your business is protected.\"=text:\"However; entities:[]= the spyware just hides itself and runs in the back…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "validation.jsonl (csv)",
+            "details": "unknown sender: {\"id\":10444={\"id\":2135; text:\"You need to make sure your business is protected.\"=text:\"Organizations should focus their risk assessments for possible attack unt…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "validation.jsonl (csv)",
+            "details": "unknown sender: {\"id\":10444={\"id\":6507; text:\"You need to make sure your business is protected.\"=text:\"The response from the server contains an encoded PowerShell script; entit…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "validation.jsonl (csv)",
+            "details": "unknown sender: {\"id\":10444={\"id\":9505; text:\"You need to make sure your business is protected.\"=text:\"If the SMTemp.dat file exists; entities:[]= the Loader.dll file executes …",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "validation.jsonl (csv)",
+            "details": "unknown sender: {\"id\":10444={\"id\":12236; text:\"You need to make sure your business is protected.\"=text:\"We terminated 9 YouTube channels as part of our investigation into coord…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "validation.jsonl (csv)",
+            "details": "unknown sender: {\"id\":10444={\"id\":9778; text:\"You need to make sure your business is protected.\"=text:\"This is yet another similarity with previous MuddyWater campaigns; entiti…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "validation.jsonl (csv)",
+            "details": "unknown sender: {\"id\":10444={\"id\":11436; text:\"You need to make sure your business is protected.\"=text:\"Safe Browsing also notifies webmasters when their websites are compromis…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "validation.jsonl (csv)",
+            "details": "unknown sender: {\"id\":10444={\"id\":1880; text:\"You need to make sure your business is protected.\"=text:\"Trojan\"; entities:[]=entities:[]; relations:[]=relations:[]; Comments:[]}…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "validation.jsonl (csv)",
+            "details": "unknown sender: {\"id\":10444={\"id\":6940; text:\"You need to make sure your business is protected.\"=text:\"The dlrarhsiva.exe Crimson RAT executable     \"; entities:[]=entities:[{\"…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "validation.jsonl (csv)",
+            "details": "unknown sender: {\"id\":10444={\"id\":6903; text:\"You need to make sure your business is protected.\"=text:\"The chart below details the Russian threat actor group SANDWORM\\u2019s ta…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "validation.jsonl (csv)",
+            "details": "unknown sender: {\"id\":10444={\"id\":4176; text:\"You need to make sure your business is protected.\"=text:\"These threat actors are notably sophisticated and well-equipped.\"; entiti…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "validation.jsonl (csv)",
+            "details": "unknown sender: {\"id\":10444={\"id\":3255; text:\"You need to make sure your business is protected.\"=text:\"The C&C communication is encrypted with AES ECB algorithm using a hard-co…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "validation.jsonl (csv)",
+            "details": "unknown sender: {\"id\":10444={\"id\":12907; text:\"You need to make sure your business is protected.\"=text:\"General:\"; entities:[]=entities:[]; relations:[]=relations:[]; Comments:…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "validation.jsonl (csv)",
+            "details": "unknown sender: {\"id\":10444={\"id\":8349; text:\"You need to make sure your business is protected.\"=text:\"GeckoHtmlElement > (\"; entities:[]=entities:[]; relations:[]=relations:[]…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "validation.jsonl (csv)",
+            "details": "unknown sender: {\"id\":10444={\"id\":12980; text:\"You need to make sure your business is protected.\"=text:\"Since our last update; entities:[]= TAG has observed a continuously grow…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "validation.jsonl (csv)",
+            "details": "unknown sender: {\"id\":10444={\"id\":9827; text:\"You need to make sure your business is protected.\"=text:\"Uses legitimate websites for the C&C server.\"; entities:[]=entities:[]; r…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "validation.jsonl (csv)",
+            "details": "unknown sender: {\"id\":10444={\"id\":358; text:\"You need to make sure your business is protected.\"=text:\"In this case; entities:[]= that apparently included VPN credentials; relat…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "validation.jsonl (csv)",
+            "details": "unknown sender: {\"id\":10444={\"id\":4661; text:\"You need to make sure your business is protected.\"=text:\"The user agent is spoofed so it appears like an outdated browser; entitie…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "validation.jsonl (csv)",
+            "details": "unknown sender: {\"id\":10444={\"id\":10835; text:\"You need to make sure your business is protected.\"=text:\"MSG_SYNC Sync is a repeated behavior.\"; entities:[]=entities:[]; relatio…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "validation.jsonl (csv)",
+            "details": "unknown sender: {\"id\":10444={\"id\":10659; text:\"You need to make sure your business is protected.\"=text:\"However; entities:[]= from 2017 to 2021 the total vulnerabilities number…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "validation.jsonl (csv)",
+            "details": "unknown sender: {\"id\":10444={\"id\":13304; text:\"You need to make sure your business is protected.\"=text:\"TClient; entities:[]= for instance; relations:[]= uses DLL hijacking and…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "validation.jsonl (csv)",
+            "details": "unknown sender: {\"id\":10444={\"id\":10157; text:\"You need to make sure your business is protected.\"=text:\"The real ADFS server of the U.S. Senate is not reachable on the open int…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "validation.jsonl (csv)",
+            "details": "unknown sender: {\"id\":10444={\"id\":5106; text:\"You need to make sure your business is protected.\"=text:\"TAG is committed to sharing our findings as a way of raising awareness wi…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "validation.jsonl (csv)",
+            "details": "unknown sender: {\"id\":10444={\"id\":5341; text:\"You need to make sure your business is protected.\"=text:\"      Figure 4.\"; entities:[]=entities:[]; relations:[]=relations:[]; Com…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "validation.jsonl (csv)",
+            "details": "unknown sender: {\"id\":10444={\"id\":786; text:\"You need to make sure your business is protected.\"=text:\"In this situation the researcher is no longer able to determine whether a …",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "validation.jsonl (csv)",
+            "details": "unknown sender: {\"id\":10444={\"id\":595; text:\"You need to make sure your business is protected.\"=text:\" Hancitor isn\\u2019t particularly advanced in its tactics: it\\u2019s ideal…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "validation.jsonl (csv)",
+            "details": "unknown sender: {\"id\":10444={\"id\":95; text:\"You need to make sure your business is protected.\"=text:\"I\\u2019ve spoken on this at a few events and asked my audiences how many ha…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "validation.jsonl (csv)",
+            "details": "unknown sender: {\"id\":10444={\"id\":14083; text:\"You need to make sure your business is protected.\"=text:\"Websites created using GNUBoard CMS     Exfiltration commands\"; entities…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "validation.jsonl (csv)",
+            "details": "unknown sender: {\"id\":10444={\"id\":5326; text:\"You need to make sure your business is protected.\"=text:\"After encryption; entities:[]= if the total packet length is greater than…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "validation.jsonl (csv)",
+            "details": "unknown sender: {\"id\":10444={\"id\":14256; text:\"You need to make sure your business is protected.\"=text:\"Conclusion\"; entities:[]=entities:[]; relations:[]=relations:[]; Comment…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "validation.jsonl (csv)",
+            "details": "unknown sender: {\"id\":10444={\"id\":3389; text:\"You need to make sure your business is protected.\"=text:\"test3.exe  BIOPASS RAT Loader  Backdoor.Win64.BIOPASS.A  344cdbc2a7e0908c…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "validation.jsonl (csv)",
+            "details": "unknown sender: {\"id\":10444={\"id\":366; text:\"You need to make sure your business is protected.\"=text:\" Sign up to receive the latest news; entities:[]= cyber threat intelligenc…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "validation.jsonl (csv)",
+            "details": "unknown sender: {\"id\":10444={\"id\":14207; text:\"You need to make sure your business is protected.\"=text:\"Even the Limitless Keylogger; entities:[]= which was used in targeted at…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "validation.jsonl (csv)",
+            "details": "unknown sender: {\"id\":10444={\"id\":2445; text:\"You need to make sure your business is protected.\"=text:\"Our analysis shows that the following filenames would store the webshell …",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "validation.jsonl (csv)",
+            "details": "unknown sender: {\"id\":10444={\"id\":3868; text:\"You need to make sure your business is protected.\"=text:\"However; entities:[]= the constant addition and changing of features and …",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "validation.jsonl (csv)",
+            "details": "unknown sender: {\"id\":10444={\"id\":4869; text:\"You need to make sure your business is protected.\"=text:\"Previously described by Amnesty; entities:[]= this phishing kit has remai…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "validation.jsonl (csv)",
+            "details": "unknown sender: {\"id\":10444={\"id\":12169; text:\"You need to make sure your business is protected.\"=text:\"Related IOCs supportcdn.web[.]app vegmobile[.]com 111.90.146[.]198\"; ent…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "validation.jsonl (csv)",
+            "details": "unknown sender: {\"id\":10444={\"id\":5044; text:\"You need to make sure your business is protected.\"=text:\"We\\u2019ll continue to take action; entities:[]= identify bad actors and …",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "validation.jsonl (csv)",
+            "details": "unknown sender: {\"id\":10444={\"id\":9852; text:\"You need to make sure your business is protected.\"=text:\"Casper C&C with Cobalt Strike\\u2019s server fingerprint\"; entities:[]=ent…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "validation.jsonl (csv)",
+            "details": "unknown sender: {\"id\":10444={\"id\":4501; text:\"You need to make sure your business is protected.\"=text:\"The proliferation of commercial hacking tools is a threat to national sec…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "validation.jsonl (csv)",
+            "details": "unknown sender: {\"id\":10444={\"id\":5377; text:\"You need to make sure your business is protected.\"=text:\"      Figure 10. VPNFilter \\u201cdstr\\u201d third-stage code for writing …",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "validation.jsonl (csv)",
+            "details": "unknown sender: {\"id\":10444={\"id\":1828; text:\"You need to make sure your business is protected.\"=text:\"Mimikatz components were also copied to the affected machine via AnyDeskM…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "validation.jsonl (csv)",
+            "details": "unknown sender: {\"id\":10444={\"id\":1450; text:\"You need to make sure your business is protected.\"=text:\"For example; entities:[]= if an attacker obtained the private key of an a…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "validation.jsonl (csv)",
+            "details": "unknown sender: {\"id\":10444={\"id\":922; text:\"You need to make sure your business is protected.\"=text:\"This dialogue mimics the more-capable \\u201cCryptoLocker\\u201d malware fam…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "validation.jsonl (csv)",
+            "details": "unknown sender: {\"id\":10444={\"id\":2946; text:\"You need to make sure your business is protected.\"=text:\"But given how quickly and broadly successful it is; entities:[]= combined…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "validation.jsonl (csv)",
+            "details": "unknown sender: {\"id\":10444={\"id\":5888; text:\"You need to make sure your business is protected.\"=text:\"But we really need to understand what is critical.\"; entities:[]=entities…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "validation.jsonl (csv)",
+            "details": "unknown sender: {\"id\":10444={\"id\":11191; text:\"You need to make sure your business is protected.\"=text:\"HYPERSCRAPE demonstrates Charming Kitten\\u2019s commitment to developing…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "validation.jsonl (csv)",
+            "details": "unknown sender: {\"id\":10444={\"id\":5790; text:\"You need to make sure your business is protected.\"=text:\"So I thought you and I [00:01:00] could take time today and talk a little…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "validation.jsonl (csv)",
+            "details": "unknown sender: {\"id\":10444={\"id\":5150; text:\"You need to make sure your business is protected.\"=text:\"I'm going to buy a loaf of bread and I'm going to come back and we can go…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "validation.jsonl (csv)",
+            "details": "unknown sender: {\"id\":10444={\"id\":10569; text:\"You need to make sure your business is protected.\"=text:\" We\\u2019ve detected a few emerging trends in recent months.\"; entities:…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "validation.jsonl (csv)",
+            "details": "unknown sender: {\"id\":10444={\"id\":1474; text:\"You need to make sure your business is protected.\"=text:\"This practice is not necessarily dangerous; entities:[]= as long as the d…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "validation.jsonl (csv)",
+            "details": "unknown sender: {\"id\":10444={\"id\":4352; text:\"You need to make sure your business is protected.\"=text:\"There were minor differences in tools; entities:[]= tactics; relations:[]…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "validation.jsonl (csv)",
+            "details": "unknown sender: {\"id\":10444={\"id\":11695; text:\"You need to make sure your business is protected.\"=text:\"SideWinder\\u2019s phishing page disguised as a Nepalese Army OWA (Outloo…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "validation.jsonl (csv)",
+            "details": "unknown sender: {\"id\":10444={\"id\":7004; text:\"You need to make sure your business is protected.\"=text:\"It also protects organizations from email-based threats.\"; entities:[]=en…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "validation.jsonl (csv)",
+            "details": "unknown sender: {\"id\":10444={\"id\":4164; text:\"You need to make sure your business is protected.\"=text:\"The decoded string is shown in Table 2.\"; entities:[]=entities:[]; relati…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "validation.jsonl (csv)",
+            "details": "unknown sender: {\"id\":10444={\"id\":2220; text:\"You need to make sure your business is protected.\"=text:\" As we\\u2019ve seen in previous samples; entities:[]= this executable fil…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "validation.jsonl (csv)",
+            "details": "unknown sender: {\"id\":10444={\"id\":6780; text:\"You need to make sure your business is protected.\"=text:\" Figure 2. Code for downloading the document template with the malicious …",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "validation.jsonl (csv)",
+            "details": "unknown sender: {\"id\":10444={\"id\":3525; text:\"You need to make sure your business is protected.\"=text:\"  Our research into and correlation of Protux led us to several samples t…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "validation.jsonl (csv)",
+            "details": "unknown sender: {\"id\":10444={\"id\":2586; text:\"You need to make sure your business is protected.\"=text:\"They focus on using a combination of stolen credentials and social engine…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "validation.jsonl (csv)",
+            "details": "unknown sender: {\"id\":10444={\"id\":14016; text:\"You need to make sure your business is protected.\"=text:\"Figure 1 shows this:      Figure 1 Planted version information      This…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "validation.jsonl (csv)",
+            "details": "unknown sender: {\"id\":10444={\"id\":3078; text:\"You need to make sure your business is protected.\"=text:\" Sign up to receive the latest news; entities:[]= cyber threat intelligen…",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "validation.jsonl (csv)",
+            "details": "unknown sender: {\"id\":10444={\"id\":1060; text:\"You need to make sure your business is protected.\"=text:\"You can see how this attack can be used convince users to unwittingly ins…",
+            "confidence": null
+          }
+        ],
+        "metadata": {
+          "truncated": true,
+          "bytes": 432552,
+          "structure": "csv",
+          "regex_entities": {
+            "emails": [
+              "alert@fbr.news",
+              "alert@ispr.gov.pk",
+              "latest_info@fbr.news",
+              "notice@fbr.news",
+              "thenewsinernational@mailerservice.directory"
+            ],
+            "urls": [],
+            "ip_addresses": [
+              "211.233.89.182"
+            ],
+            "phone_numbers": [
+              "1100)      1010870",
+              "1100) 1005934",
+              "2013 1 1007170",
+              "2338635176",
+              "3968066955",
+              "4191163882",
+              "66014457136",
+              "79182486525",
+              "9840251691"
+            ],
+            "sha256": [
+              "068d32a43191dc0164b600b85a1621be0154504fd477167422ff4a8fb3406d73",
+              "0d6c3cc46be2c2c951c24c695558be1e2338635176fa34e8b36b3e751ccdb0de",
+              "0e04a03afa5b66014457136fb4d437d51da9067dc88452f9ebd098d10c97c5b8",
+              "10d2158828b953ff1140376ceb79182486525fd14b98f743dafa317110c1b289",
+              "13952e13d310fb5102fd4a90e4eafe6291bc97e09eba50fedbc2f8900c80165f",
+              "1de54855b15fc55b4a865723224119029e51b381a11fda5d05159c74f50cb7de",
+              "2411b7b9ada83f6586278e0ad36b42a98513c9047a272a5dcb4a2754ba8e6f1d",
+              "25258044c838c6fc14a447573a4a94662170a7b83f08a8d76f96fbbec3ab08e2",
+              "281c938448e32eb12fe8c5439ef06cea848668cf57fed5ad64b9a8d1e07de561",
+              "344cdbc2a7e0908cb6638bc7b81b6b697b32755bad3bed09c511866eff3876c7"
+            ]
+          },
+          "regex_counts": {
+            "emails": 5,
+            "urls": 0,
+            "ip_addresses": 1,
+            "phone_numbers": 9,
+            "sha256": 34
+          },
+          "ner": {
+            "entities": {},
+            "error": "No module named 'spacy'",
+            "model": null
+          },
+          "records": {
+            "structure": "csv",
+            "chat_records": 658,
+            "senders": [],
+            "timeline_events": 100,
+            "lines": 659
+          }
+        },
+        "derived_files": [
+          {
+            "name": "cybersleuth-summary.json",
+            "path": "C:\\Users\\Nona\\Desktop\\cybersleuth-ai-local\\backend\\datasets\\india_cases\\IN-DATA-008\\analysis\\artifacts\\cybersleuth\\cybersleuth-summary.json",
+            "kind": "summary"
+          }
+        ]
+      },
+      "finding_count": 6
+    }
+  ],
+  "run_count": 2,
+  "status_counts": {
+    "completed": 2
+  },
+  "correlation": {
+    "timeline": [],
+    "undated_events": 211,
+    "connections": [],
+    "graph": {
+      "nodes": [
+        {
+          "id": "IN-DATA-008-E001",
+          "type": "evidence",
+          "label": "train.jsonl",
+          "count": 1,
+          "module": null
+        },
+        {
+          "id": "IN-DATA-008-E002",
+          "type": "evidence",
+          "label": "validation.jsonl",
+          "count": 1,
+          "module": null
+        },
+        {
+          "id": "event:train.jsonl (csv):Message from unknown sender",
+          "type": "event",
+          "label": "Message from unknown sender",
+          "count": 100,
+          "module": "cybersleuth"
+        },
+        {
+          "id": "event:cybersleuth:Ip addresses found",
+          "type": "event",
+          "label": "Ip addresses found",
+          "count": 2,
+          "module": "cybersleuth"
+        },
+        {
+          "id": "event:cybersleuth:Phone numbers found",
+          "type": "event",
+          "label": "Phone numbers found",
+          "count": 2,
+          "module": "cybersleuth"
+        },
+        {
+          "id": "event:cybersleuth:Sha256 found",
+          "type": "event",
+          "label": "Sha256 found",
+          "count": 2,
+          "module": "cybersleuth"
+        },
+        {
+          "id": "event:cybersleuth:NER unavailable",
+          "type": "event",
+          "label": "NER unavailable",
+          "count": 2,
+          "module": "cybersleuth"
+        },
+        {
+          "id": "event:cybersleuth:Artefact structure",
+          "type": "event",
+          "label": "Artefact structure",
+          "count": 2,
+          "module": "cybersleuth"
+        },
+        {
+          "id": "event:validation.jsonl (csv):Message from unknown sender",
+          "type": "event",
+          "label": "Message from unknown sender",
+          "count": 100,
+          "module": "cybersleuth"
+        },
+        {
+          "id": "event:cybersleuth:Emails found",
+          "type": "event",
+          "label": "Emails found",
+          "count": 1,
+          "module": "cybersleuth"
+        }
+      ],
+      "edges": []
+    },
+    "totalConnections": 0,
+    "total_events": 211,
+    "explanation": null
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "case_id": "IN-DATA-008",
+  "banner": "EDUCATIONAL CASE SIMULATION - PUBLIC DATASET ANALYSIS + SYNTHETIC ANALYSIS OUTPUTS",
+  "synthetic_notice": "ANALYSIS OUTPUTS ARE SYNTHETIC EDUCATIONAL EVIDENCE — NOT ORIGINAL CASE EXHIBIT; the data files are public",
+  "generated_by": "scripts/build_public_dataset_cases.py",
+  "generated_at": "2026-12-22T04:03:58+00:00",
+  "hash_algorithm": "SHA-256 (computed from actual file bytes)",
+  "evidence_count": 2,
+  "evidence": [
+    {
+      "evidence_id": "IN-DATA-008-E001",
+      "case_id": "IN-DATA-008",
+      "filename": "train.jsonl",
+      "relative_path": "evidence/train.jsonl",
+      "mime_type": "text/plain",
+      "file_size": 1999787,
+      "sha256": "66baaea6f835fad57297fb9c5fa9ac533a40a1eaf8ef225ce63ef3d8c547f214",
+      "evidence_category": "public-dataset-file",
+      "provenance": "PUBLIC DATASET - Text-based Cyber Threat Detection, Kaggle user ramoliyafenil (https://www.kaggle.com/datasets/ramoliyafenil/text-based-cyber-threat-detection). Included unmodified.",
+      "source_type": "public-dataset",
+      "source_url": "https://www.kaggle.com/datasets/ramoliyafenil/text-based-cyber-threat-detection",
+      "is_synthetic": false,
+      "collection_timestamp": "2026-12-22T04:03:58+00:00",
+      "examiner_notes": "Original public data file, no rows altered; every analysis output is a synthetic exercise result.",
+      "compatible_analysis_modules": [
+        "cybersleuth"
+      ],
+      "expected_findings": [
+        "Text structure is parsed by the CyberSleuth engine"
+      ],
+      "chain_of_custody": [
+        {
+          "timestamp": "2026-12-22T04:03:58+00:00",
+          "action": "downloaded",
+          "handler": "PROJECT-AUTHOR",
+          "location": "kaggle.com"
+        },
+        {
+          "timestamp": "2026-12-22T04:03:58+00:00",
+          "action": "hashed-sha256",
+          "handler": "PROJECT-AUTHOR",
+          "location": "WORKSTATION"
+        }
+      ]
+    },
+    {
+      "evidence_id": "IN-DATA-008-E002",
+      "case_id": "IN-DATA-008",
+      "filename": "validation.jsonl",
+      "relative_path": "evidence/validation.jsonl",
+      "mime_type": "text/plain",
+      "file_size": 432552,
+      "sha256": "0d5633fdb7bf63024b367722faff9aa87674f33e3c239e2f07388a415b277c54",
+      "evidence_category": "public-dataset-file",
+      "provenance": "PUBLIC DATASET - Text-based Cyber Threat Detection, Kaggle user ramoliyafenil (https://www.kaggle.com/datasets/ramoliyafenil/text-based-cyber-threat-detection). Included unmodified.",
+      "source_type": "public-dataset",
+      "source_url": "https://www.kaggle.com/datasets/ramoliyafenil/text-based-cyber-threat-detection",
+      "is_synthetic": false,
+      "collection_timestamp": "2026-12-22T04:03:58+00:00",
+      "examiner_notes": "Original public data file, no rows altered; every analysis output is a synthetic exercise result.",
+      "compatible_analysis_modules": [
+        "cybersleuth"
+      ],
+      "expected_findings": [
+        "Text structure is parsed by the CyberSleuth engine"
+      ],
+      "chain_of_custody": [
+        {
+          "timestamp": "2026-12-22T04:03:58+00:00",
+          "action": "downloaded",
+          "handler": "PROJECT-AUTHOR",
+          "location": "kaggle.com"
+        },
+        {
+          "timestamp": "2026-12-22T04:03:58+00:00",
+          "action": "hashed-sha256",
+          "handler": "PROJECT-AUTHOR",
+          "location": "WORKSTATION"
+        }
+      ]
+    }
+  ]
+}

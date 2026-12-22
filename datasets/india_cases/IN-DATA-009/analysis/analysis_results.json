@@ -1,0 +1,876 @@
+{
+  "case_id": "IN-DATA-009",
+  "generated_at": "2026-12-22T04:04:36.501301+00:00",
+  "generator": "scripts/run_case_engines.py",
+  "disclaimer": "ACTUAL ENGINE OUTPUT from the existing CyberSleuth/Synora forensic modules. SYNTHETIC_TRAINING_EVIDENCE inputs; results describe only the synthetic corpus.",
+  "runs": [
+    {
+      "evidence_id": "IN-DATA-009-E001",
+      "filename": "cybersecurity_attacks.csv",
+      "relative_path": "evidence/cybersecurity_attacks.csv",
+      "module": "cybersleuth",
+      "ran_at": "2026-12-22T04:04:36.310965+00:00",
+      "status": "completed",
+      "module_result": {
+        "module": "cybersleuth",
+        "status": "completed",
+        "reason": null,
+        "summary": "cybersecurity_attacks.csv: structure=csv, 100 timeline events, 1209 regex entities, 0 NER examples.",
+        "confidence_score": null,
+        "filename": "cybersecurity_attacks.csv",
+        "sha256": "7035d0e7f38f1217a76842209da2f8d47ef54c67f55519ade56f53be64c72d24",
+        "mime": "text/csv",
+        "dimensions": null,
+        "findings": [
+          {
+            "label": "Ip addresses found",
+            "detail": "1209 unique ip addresses in the artefact: 1.227.78.78, 1.9.0.20, 1.9.1.20, 1.9.2.20, 1.9.3.20, 1.9.4.20",
+            "method": "measured",
+            "severity": "info",
+            "value": {
+              "count": 1209,
+              "examples": [
+                "1.227.78.78",
+                "1.9.0.20",
+                "1.9.1.20",
+                "1.9.2.20",
+                "1.9.3.20",
+                "1.9.4.20",
+                "1.9.5.20",
+                "1.9.6.20",
+                "1.9.7.20",
+                "1.92.35.43"
+              ]
+            }
+          },
+          {
+            "label": "NER unavailable",
+            "detail": "Named-entity recognition did not run: No module named 'spacy'. Regex extraction is unaffected.",
+            "method": "measured",
+            "severity": "warning",
+            "value": {
+              "error": "No module named 'spacy'"
+            }
+          },
+          {
+            "label": "Artefact structure",
+            "detail": "Detected structure: csv. 445 structured record(s), 100 timeline event(s), 0 distinct sender(s), 671 line(s).",
+            "method": "measured",
+            "severity": "info",
+            "value": {
+              "structure": "csv",
+              "chat_records": 445,
+              "senders": [],
+              "timeline_events": 100,
+              "lines": 671
+            }
+          }
+        ],
+        "timeline": [
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_attacks.csv (csv)",
+            "details": "unknown sender: Timestamp=2023-05-30 06:33:58; Source IP Address=103.216.15.12; Destination IP Address=84.9.164.252; Source Port=31225; Destination Port=17616; Protocol=ICMP; P… 103.216.15.12 84.9.164.252",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_attacks.csv (csv)",
+            "details": "unknown sender: Timestamp=2020-08-26 07:08:30; Source IP Address=78.199.217.198; Destination IP Address=66.191.137.154; Source Port=17245; Destination Port=48166; Protocol=ICMP… 78.199.217.198 66.191.137.154",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_attacks.csv (csv)",
+            "details": "unknown sender: Timestamp=2022-11-13 08:23:25; Source IP Address=63.79.210.48; Destination IP Address=198.219.82.17; Source Port=16811; Destination Port=53600; Protocol=UDP; Pa… 63.79.210.48 198.219.82.17",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_attacks.csv (csv)",
+            "details": "unknown sender: Timestamp=2023-07-02 10:38:46; Source IP Address=163.42.196.10; Destination IP Address=101.228.192.255; Source Port=20018; Destination Port=32534; Protocol=UDP;… 163.42.196.10 101.228.192.255",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_attacks.csv (csv)",
+            "details": "unknown sender: Timestamp=2023-07-16 13:11:07; Source IP Address=71.166.185.76; Destination IP Address=189.243.174.238; Source Port=6131; Destination Port=26646; Protocol=TCP; … 71.166.185.76 189.243.174.238",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_attacks.csv (csv)",
+            "details": "unknown sender: Timestamp=2022-10-28 13:14:27; Source IP Address=198.102.5.160; Destination IP Address=147.190.155.133; Source Port=17430; Destination Port=52805; Protocol=UDP;… 198.102.5.160 147.190.155.133",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_attacks.csv (csv)",
+            "details": "unknown sender: Timestamp=2022-05-16 17:55:43; Source IP Address=97.253.103.59; Destination IP Address=77.16.101.53; Source Port=26562; Destination Port=17416; Protocol=TCP; Pa… 97.253.103.59 77.16.101.53",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_attacks.csv (csv)",
+            "details": "unknown sender: Timestamp=2023-02-12 07:13:17; Source IP Address=11.48.99.245; Destination IP Address=178.157.14.116; Source Port=34489; Destination Port=20396; Protocol=ICMP; … 11.48.99.245 178.157.14.116",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_attacks.csv (csv)",
+            "details": "unknown sender: Timestamp=2023-06-27 11:02:56; Source IP Address=49.32.208.167; Destination IP Address=72.202.237.9; Source Port=56296; Destination Port=20857; Protocol=TCP; Pa… 49.32.208.167 72.202.237.9",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_attacks.csv (csv)",
+            "details": "unknown sender: Timestamp=2021-08-15 22:29:04; Source IP Address=114.109.149.113; Destination IP Address=160.88.194.172; Source Port=37918; Destination Port=50039; Protocol=UDP… 114.109.149.113 160.88.194.172",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_attacks.csv (csv)",
+            "details": "unknown sender: Timestamp=2022-07-20 13:28:50; Source IP Address=177.21.83.200; Destination IP Address=196.218.124.169; Source Port=35538; Destination Port=35006; Protocol=ICMP… 177.21.83.200 196.218.124.169",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_attacks.csv (csv)",
+            "details": "unknown sender: Timestamp=2022-06-26 15:15:50; Source IP Address=92.4.25.171; Destination IP Address=112.43.185.24; Source Port=10903; Destination Port=36817; Protocol=TCP; Pac… 92.4.25.171 112.43.185.24",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_attacks.csv (csv)",
+            "details": "unknown sender: Timestamp=2020-09-30 21:35:31; Source IP Address=57.91.207.84; Destination IP Address=98.96.110.38; Source Port=53471; Destination Port=38048; Protocol=ICMP; Pa… 57.91.207.84 98.96.110.38",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_attacks.csv (csv)",
+            "details": "unknown sender: Timestamp=2021-01-13 02:30:18; Source IP Address=80.28.21.123; Destination IP Address=111.204.103.106; Source Port=43729; Destination Port=10845; Protocol=ICMP;… 80.28.21.123 111.204.103.106",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_attacks.csv (csv)",
+            "details": "unknown sender: Timestamp=2023-02-01 13:17:17; Source IP Address=54.163.130.178; Destination IP Address=62.112.149.214; Source Port=47795; Destination Port=35243; Protocol=UDP;… 54.163.130.178 62.112.149.214",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_attacks.csv (csv)",
+            "details": "unknown sender: Timestamp=2023-09-15 20:35:21; Source IP Address=130.163.192.252; Destination IP Address=12.192.2.112; Source Port=24912; Destination Port=21176; Protocol=TCP; … 130.163.192.252 12.192.2.112",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_attacks.csv (csv)",
+            "details": "unknown sender: Timestamp=2023-04-18 16:46:46; Source IP Address=4.255.187.165; Destination IP Address=136.159.186.239; Source Port=39934; Destination Port=5259; Protocol=TCP; … 4.255.187.165 136.159.186.239",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_attacks.csv (csv)",
+            "details": "unknown sender: Timestamp=2023-02-21 07:02:55; Source IP Address=212.164.196.41; Destination IP Address=32.26.31.49; Source Port=16513; Destination Port=50583; Protocol=TCP; Pa… 212.164.196.41 32.26.31.49",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_attacks.csv (csv)",
+            "details": "unknown sender: Timestamp=2020-12-29 02:50:47; Source IP Address=119.101.120.119; Destination IP Address=47.125.34.52; Source Port=4510; Destination Port=26783; Protocol=TCP; P… 119.101.120.119 47.125.34.52",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_attacks.csv (csv)",
+            "details": "unknown sender: Timestamp=2020-07-27 00:00:53; Source IP Address=104.176.150.78; Destination IP Address=110.80.185.102; Source Port=55147; Destination Port=17595; Protocol=TCP;… 104.176.150.78 110.80.185.102",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_attacks.csv (csv)",
+            "details": "unknown sender: Timestamp=2021-07-16 20:45:42; Source IP Address=116.61.253.182; Destination IP Address=170.92.148.90; Source Port=24907; Destination Port=37634; Protocol=ICMP;… 116.61.253.182 170.92.148.90",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_attacks.csv (csv)",
+            "details": "unknown sender: Timestamp=2022-04-29 14:46:46; Source IP Address=214.247.90.42; Destination IP Address=196.26.121.164; Source Port=37998; Destination Port=1757; Protocol=UDP; P… 214.247.90.42 196.26.121.164",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_attacks.csv (csv)",
+            "details": "unknown sender: Timestamp=2023-02-24 06:39:25; Source IP Address=57.7.171.107; Destination IP Address=76.146.23.52; Source Port=3133; Destination Port=46077; Protocol=UDP; Pack… 57.7.171.107 76.146.23.52",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_attacks.csv (csv)",
+            "details": "unknown sender: Timestamp=2023-09-15 15:43:03; Source IP Address=46.236.76.78; Destination IP Address=68.194.124.162; Source Port=40832; Destination Port=28015; Protocol=UDP; P… 46.236.76.78 68.194.124.162",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_attacks.csv (csv)",
+            "details": "unknown sender: Timestamp=2023-10-06 06:53:51; Source IP Address=71.41.31.239; Destination IP Address=105.193.254.47; Source Port=39911; Destination Port=27107; Protocol=TCP; P… 71.41.31.239 105.193.254.47",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_attacks.csv (csv)",
+            "details": "unknown sender: Timestamp=2023-10-06 02:37:35; Source IP Address=128.47.86.24; Destination IP Address=9.149.23.14; Source Port=23021; Destination Port=31279; Protocol=UDP; Pack… 128.47.86.24 9.149.23.14",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_attacks.csv (csv)",
+            "details": "unknown sender: Timestamp=2021-01-31 03:12:04; Source IP Address=182.232.245.98; Destination IP Address=153.211.183.215; Source Port=32552; Destination Port=15521; Protocol=UDP… 182.232.245.98 153.211.183.215",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_attacks.csv (csv)",
+            "details": "unknown sender: Timestamp=2020-08-28 09:54:45; Source IP Address=208.44.127.159; Destination IP Address=121.167.40.167; Source Port=56607; Destination Port=33023; Protocol=TCP;… 208.44.127.159 121.167.40.167",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_attacks.csv (csv)",
+            "details": "unknown sender: Timestamp=2021-05-29 15:33:51; Source IP Address=197.137.61.248; Destination IP Address=87.49.219.65; Source Port=64351; Destination Port=43307; Protocol=ICMP; … 197.137.61.248 87.49.219.65",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_attacks.csv (csv)",
+            "details": "unknown sender: Timestamp=2022-05-30 18:26:12; Source IP Address=69.60.34.24; Destination IP Address=160.208.108.125; Source Port=19954; Destination Port=11594; Protocol=UDP; P… 69.60.34.24 160.208.108.125",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_attacks.csv (csv)",
+            "details": "unknown sender: Timestamp=2022-08-02 19:15:37; Source IP Address=110.207.118.63; Destination IP Address=172.36.150.79; Source Port=63062; Destination Port=49527; Protocol=TCP; … 110.207.118.63 172.36.150.79",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_attacks.csv (csv)",
+            "details": "unknown sender: Timestamp=2023-01-10 12:29:37; Source IP Address=188.40.103.145; Destination IP Address=84.139.233.32; Source Port=39208; Destination Port=61136; Protocol=UDP; … 188.40.103.145 84.139.233.32",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_attacks.csv (csv)",
+            "details": "unknown sender: Timestamp=2020-10-15 19:05:37; Source IP Address=99.8.190.190; Destination IP Address=91.166.229.253; Source Port=12932; Destination Port=47900; Protocol=TCP; P… 99.8.190.190 91.166.229.253",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_attacks.csv (csv)",
+            "details": "unknown sender: Timestamp=2021-06-09 18:55:30; Source IP Address=128.62.6.140; Destination IP Address=4.104.218.143; Source Port=11482; Destination Port=16459; Protocol=ICMP; P… 128.62.6.140 4.104.218.143",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_attacks.csv (csv)",
+            "details": "unknown sender: Timestamp=2020-07-08 08:08:54; Source IP Address=211.43.37.93; Destination IP Address=93.146.128.133; Source Port=18768; Destination Port=8138; Protocol=TCP; Pa… 211.43.37.93 93.146.128.133",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_attacks.csv (csv)",
+            "details": "unknown sender: Timestamp=2023-09-23 19:07:33; Source IP Address=203.171.62.228; Destination IP Address=27.5.94.221; Source Port=41615; Destination Port=15184; Protocol=ICMP; P… 203.171.62.228 27.5.94.221",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_attacks.csv (csv)",
+            "details": "unknown sender: Timestamp=2022-05-22 03:10:27; Source IP Address=115.120.220.179; Destination IP Address=72.56.150.150; Source Port=34512; Destination Port=40467; Protocol=UDP;… 115.120.220.179 72.56.150.150",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_attacks.csv (csv)",
+            "details": "unknown sender: Timestamp=2022-06-04 20:45:18; Source IP Address=140.29.40.43; Destination IP Address=61.57.62.247; Source Port=28975; Destination Port=5960; Protocol=UDP; Pack… 140.29.40.43 61.57.62.247",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_attacks.csv (csv)",
+            "details": "unknown sender: Timestamp=2022-12-29 23:42:12; Source IP Address=76.128.95.185; Destination IP Address=142.92.111.242; Source Port=46111; Destination Port=15554; Protocol=TCP; … 76.128.95.185 142.92.111.242",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_attacks.csv (csv)",
+            "details": "unknown sender: Timestamp=2023-03-14 07:27:32; Source IP Address=118.23.216.0; Destination IP Address=109.17.204.56; Source Port=5032; Destination Port=1068; Protocol=TCP; Pack… 118.23.216.0 109.17.204.56",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_attacks.csv (csv)",
+            "details": "unknown sender: Timestamp=2021-02-13 16:45:36; Source IP Address=212.153.110.146; Destination IP Address=59.138.247.230; Source Port=58316; Destination Port=54095; Protocol=TCP… 212.153.110.146 59.138.247.230",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_attacks.csv (csv)",
+            "details": "unknown sender: Timestamp=2021-05-23 16:29:26; Source IP Address=6.64.251.220; Destination IP Address=137.104.11.138; Source Port=26896; Destination Port=45972; Protocol=UDP; P… 6.64.251.220 137.104.11.138",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_attacks.csv (csv)",
+            "details": "unknown sender: Timestamp=2022-12-01 08:47:07; Source IP Address=170.112.189.99; Destination IP Address=21.28.78.79; Source Port=1031; Destination Port=40417; Protocol=TCP; Pac… 170.112.189.99 21.28.78.79",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_attacks.csv (csv)",
+            "details": "unknown sender: Timestamp=2022-07-21 20:33:30; Source IP Address=50.30.140.36; Destination IP Address=76.154.100.68; Source Port=57124; Destination Port=48417; Protocol=UDP; Pa… 50.30.140.36 76.154.100.68",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_attacks.csv (csv)",
+            "details": "unknown sender: Timestamp=2023-06-09 05:57:13; Source IP Address=194.120.14.24; Destination IP Address=201.55.168.126; Source Port=32979; Destination Port=3852; Protocol=UDP; P… 194.120.14.24 201.55.168.126",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_attacks.csv (csv)",
+            "details": "unknown sender: Timestamp=2020-04-10 18:21:31; Source IP Address=69.29.17.248; Destination IP Address=85.236.61.31; Source Port=59738; Destination Port=44531; Protocol=TCP; Pac… 69.29.17.248 85.236.61.31",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_attacks.csv (csv)",
+            "details": "unknown sender: Timestamp=2023-05-16 13:01:56; Source IP Address=170.211.138.30; Destination IP Address=172.97.181.148; Source Port=25022; Destination Port=6593; Protocol=TCP; … 170.211.138.30 172.97.181.148",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_attacks.csv (csv)",
+            "details": "unknown sender: Timestamp=2020-10-08 04:34:34; Source IP Address=107.247.253.62; Destination IP Address=45.35.146.21; Source Port=10584; Destination Port=23178; Protocol=ICMP; … 107.247.253.62 45.35.146.21",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_attacks.csv (csv)",
+            "details": "unknown sender: Timestamp=2021-08-20 14:42:57; Source IP Address=118.175.170.127; Destination IP Address=43.100.128.47; Source Port=23934; Destination Port=57206; Protocol=TCP;… 118.175.170.127 43.100.128.47",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_attacks.csv (csv)",
+            "details": "unknown sender: Timestamp=2021-05-08 04:56:17; Source IP Address=16.65.249.237; Destination IP Address=24.79.26.247; Source Port=57819; Destination Port=10509; Protocol=ICMP; P… 16.65.249.237 24.79.26.247",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_attacks.csv (csv)",
+            "details": "unknown sender: Timestamp=2023-01-18 01:12:24; Source IP Address=122.130.86.58; Destination IP Address=110.54.165.63; Source Port=49005; Destination Port=19289; Protocol=ICMP; … 122.130.86.58 110.54.165.63",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_attacks.csv (csv)",
+            "details": "unknown sender: Timestamp=2021-04-16 12:48:40; Source IP Address=193.45.37.6; Destination IP Address=191.56.96.54; Source Port=56497; Destination Port=23998; Protocol=ICMP; Pac… 193.45.37.6 191.56.96.54",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_attacks.csv (csv)",
+            "details": "unknown sender: Timestamp=2022-04-28 14:18:26; Source IP Address=68.123.14.202; Destination IP Address=168.106.24.90; Source Port=32348; Destination Port=12619; Protocol=UDP; P… 68.123.14.202 168.106.24.90",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_attacks.csv (csv)",
+            "details": "unknown sender: Timestamp=2023-02-20 06:41:55; Source IP Address=19.14.168.54; Destination IP Address=68.144.93.235; Source Port=23870; Destination Port=21385; Protocol=TCP; Pa… 19.14.168.54 68.144.93.235",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_attacks.csv (csv)",
+            "details": "unknown sender: Timestamp=2020-12-13 02:43:04; Source IP Address=168.159.245.149; Destination IP Address=211.64.146.125; Source Port=46895; Destination Port=63852; Protocol=TCP… 168.159.245.149 211.64.146.125",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_attacks.csv (csv)",
+            "details": "unknown sender: Timestamp=2022-08-20 07:46:57; Source IP Address=22.96.76.59; Destination IP Address=43.219.176.9; Source Port=11468; Destination Port=31398; Protocol=TCP; Pack… 22.96.76.59 43.219.176.9",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_attacks.csv (csv)",
+            "details": "unknown sender: Timestamp=2022-05-23 04:50:39; Source IP Address=163.93.76.114; Destination IP Address=36.148.218.135; Source Port=30954; Destination Port=3615; Protocol=UDP; P… 163.93.76.114 36.148.218.135",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_attacks.csv (csv)",
+            "details": "unknown sender: Timestamp=2020-01-12 11:01:33; Source IP Address=37.225.176.201; Destination IP Address=204.179.190.185; Source Port=59009; Destination Port=28541; Protocol=ICM… 37.225.176.201 204.179.190.185",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_attacks.csv (csv)",
+            "details": "unknown sender: Timestamp=2021-03-24 09:50:44; Source IP Address=123.233.44.106; Destination IP Address=154.223.194.82; Source Port=38169; Destination Port=9878; Protocol=TCP; … 123.233.44.106 154.223.194.82",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_attacks.csv (csv)",
+            "details": "unknown sender: Timestamp=2020-01-12 19:33:29; Source IP Address=158.145.58.183; Destination IP Address=82.213.128.111; Source Port=35384; Destination Port=2184; Protocol=ICMP;… 158.145.58.183 82.213.128.111",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_attacks.csv (csv)",
+            "details": "unknown sender: Timestamp=2021-10-08 21:42:19; Source IP Address=193.109.94.146; Destination IP Address=189.14.24.22; Source Port=22371; Destination Port=4914; Protocol=ICMP; P… 193.109.94.146 189.14.24.22",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_attacks.csv (csv)",
+            "details": "unknown sender: Timestamp=2022-08-17 19:20:40; Source IP Address=122.108.169.214; Destination IP Address=7.195.147.252; Source Port=10510; Destination Port=4024; Protocol=UDP; … 122.108.169.214 7.195.147.252",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_attacks.csv (csv)",
+            "details": "unknown sender: Timestamp=2022-08-17 02:04:53; Source IP Address=64.58.36.254; Destination IP Address=179.161.134.184; Source Port=57482; Destination Port=1091; Protocol=UDP; P… 64.58.36.254 179.161.134.184",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_attacks.csv (csv)",
+            "details": "unknown sender: Timestamp=2020-03-10 04:31:21; Source IP Address=61.217.244.146; Destination IP Address=167.60.226.61; Source Port=7703; Destination Port=19110; Protocol=UDP; P… 61.217.244.146 167.60.226.61",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_attacks.csv (csv)",
+            "details": "unknown sender: Timestamp=2022-11-20 17:53:28; Source IP Address=21.23.245.141; Destination IP Address=135.172.206.155; Source Port=33992; Destination Port=31136; Protocol=TCP;… 21.23.245.141 135.172.206.155",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_attacks.csv (csv)",
+            "details": "unknown sender: Timestamp=2022-11-17 22:12:24; Source IP Address=183.2.17.209; Destination IP Address=205.172.143.0; Source Port=55666; Destination Port=4791; Protocol=TCP; Pac… 183.2.17.209 205.172.143.0",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_attacks.csv (csv)",
+            "details": "unknown sender: Timestamp=2022-01-08 09:48:37; Source IP Address=89.234.123.19; Destination IP Address=180.17.247.177; Source Port=20947; Destination Port=24568; Protocol=UDP; … 89.234.123.19 180.17.247.177",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_attacks.csv (csv)",
+            "details": "unknown sender: Timestamp=2020-03-03 01:54:03; Source IP Address=157.164.90.122; Destination IP Address=7.220.81.96; Source Port=38322; Destination Port=33655; Protocol=UDP; Pa… 157.164.90.122 7.220.81.96",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_attacks.csv (csv)",
+            "details": "unknown sender: Timestamp=2021-02-15 05:17:05; Source IP Address=123.185.30.222; Destination IP Address=22.188.5.93; Source Port=15973; Destination Port=29809; Protocol=UDP; Pa… 123.185.30.222 22.188.5.93",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_attacks.csv (csv)",
+            "details": "unknown sender: Timestamp=2020-09-13 01:49:45; Source IP Address=185.157.240.136; Destination IP Address=107.0.155.243; Source Port=5107; Destination Port=60905; Protocol=ICMP;… 185.157.240.136 107.0.155.243",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_attacks.csv (csv)",
+            "details": "unknown sender: Timestamp=2022-12-25 07:20:06; Source IP Address=195.177.54.54; Destination IP Address=50.191.236.203; Source Port=15067; Destination Port=58291; Protocol=TCP; … 195.177.54.54 50.191.236.203",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_attacks.csv (csv)",
+            "details": "unknown sender: Timestamp=2021-01-27 22:49:34; Source IP Address=221.219.44.103; Destination IP Address=36.211.253.244; Source Port=18782; Destination Port=24516; Protocol=ICMP… 221.219.44.103 36.211.253.244",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_attacks.csv (csv)",
+            "details": "unknown sender: Timestamp=2023-05-30 17:14:15; Source IP Address=86.165.141.178; Destination IP Address=19.155.138.245; Source Port=44364; Destination Port=53766; Protocol=ICMP… 86.165.141.178 19.155.138.245",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_attacks.csv (csv)",
+            "details": "unknown sender: Timestamp=2020-06-30 01:24:54; Source IP Address=70.228.121.60; Destination IP Address=204.219.67.217; Source Port=11307; Destination Port=36569; Protocol=TCP; … 70.228.121.60 204.219.67.217",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_attacks.csv (csv)",
+            "details": "unknown sender: Timestamp=2020-07-07 03:50:24; Source IP Address=201.86.3.78; Destination IP Address=13.200.168.199; Source Port=62568; Destination Port=27834; Protocol=ICMP; P… 201.86.3.78 13.200.168.199",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_attacks.csv (csv)",
+            "details": "unknown sender: Timestamp=2020-03-18 07:33:47; Source IP Address=61.152.211.241; Destination IP Address=155.90.185.195; Source Port=16019; Destination Port=14834; Protocol=UDP;… 61.152.211.241 155.90.185.195",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_attacks.csv (csv)",
+            "details": "unknown sender: Timestamp=2020-03-09 20:24:39; Source IP Address=46.229.143.176; Destination IP Address=218.214.206.217; Source Port=54052; Destination Port=10368; Protocol=ICM… 46.229.143.176 218.214.206.217",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_attacks.csv (csv)",
+            "details": "unknown sender: Timestamp=2023-07-07 19:15:20; Source IP Address=38.130.51.208; Destination IP Address=190.9.156.57; Source Port=40014; Destination Port=9720; Protocol=UDP; Pac… 38.130.51.208 190.9.156.57",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_attacks.csv (csv)",
+            "details": "unknown sender: Timestamp=2022-12-25 22:00:40; Source IP Address=27.57.214.142; Destination IP Address=46.220.52.17; Source Port=55034; Destination Port=52843; Protocol=UDP; Pa… 27.57.214.142 46.220.52.17",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_attacks.csv (csv)",
+            "details": "unknown sender: Timestamp=2021-04-12 15:06:50; Source IP Address=86.45.110.141; Destination IP Address=92.133.40.138; Source Port=31548; Destination Port=18263; Protocol=UDP; P… 86.45.110.141 92.133.40.138",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_attacks.csv (csv)",
+            "details": "unknown sender: Timestamp=2021-04-20 21:58:18; Source IP Address=29.187.204.185; Destination IP Address=178.79.44.158; Source Port=14156; Destination Port=14806; Protocol=ICMP;… 29.187.204.185 178.79.44.158",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_attacks.csv (csv)",
+            "details": "unknown sender: Timestamp=2023-06-06 06:31:08; Source IP Address=168.230.63.34; Destination IP Address=170.34.138.235; Source Port=7828; Destination Port=38216; Protocol=UDP; P… 168.230.63.34 170.34.138.235",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_attacks.csv (csv)",
+            "details": "unknown sender: Timestamp=2021-07-11 05:34:04; Source IP Address=221.187.162.221; Destination IP Address=174.67.68.203; Source Port=53318; Destination Port=29162; Protocol=TCP;… 221.187.162.221 174.67.68.203",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_attacks.csv (csv)",
+            "details": "unknown sender: Timestamp=2020-12-24 16:18:22; Source IP Address=199.219.72.118; Destination IP Address=159.213.20.78; Source Port=15743; Destination Port=33364; Protocol=TCP; … 199.219.72.118 159.213.20.78",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_attacks.csv (csv)",
+            "details": "unknown sender: Timestamp=2023-09-13 02:42:05; Source IP Address=44.24.112.64; Destination IP Address=71.28.47.114; Source Port=27274; Destination Port=28937; Protocol=ICMP; Pa… 44.24.112.64 71.28.47.114",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_attacks.csv (csv)",
+            "details": "unknown sender: Timestamp=2023-01-23 09:24:38; Source IP Address=107.70.70.221; Destination IP Address=38.176.49.37; Source Port=13393; Destination Port=3334; Protocol=ICMP; Pa… 107.70.70.221 38.176.49.37",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_attacks.csv (csv)",
+            "details": "unknown sender: Timestamp=2022-04-05 01:54:33; Source IP Address=118.36.129.69; Destination IP Address=31.41.38.21; Source Port=35332; Destination Port=61817; Protocol=ICMP; Pa… 118.36.129.69 31.41.38.21",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_attacks.csv (csv)",
+            "details": "unknown sender: Timestamp=2020-09-30 07:06:33; Source IP Address=76.111.202.72; Destination IP Address=42.40.168.103; Source Port=47821; Destination Port=52974; Protocol=UDP; P… 76.111.202.72 42.40.168.103",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_attacks.csv (csv)",
+            "details": "unknown sender: Timestamp=2023-08-06 09:00:12; Source IP Address=148.126.105.201; Destination IP Address=125.5.69.191; Source Port=4384; Destination Port=31482; Protocol=TCP; P… 148.126.105.201 125.5.69.191",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_attacks.csv (csv)",
+            "details": "unknown sender: Timestamp=2022-11-20 04:12:04; Source IP Address=130.204.139.35; Destination IP Address=165.165.89.101; Source Port=27807; Destination Port=53451; Protocol=UDP;… 130.204.139.35 165.165.89.101",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_attacks.csv (csv)",
+            "details": "unknown sender: Timestamp=2020-03-17 07:02:13; Source IP Address=100.247.164.6; Destination IP Address=154.189.148.49; Source Port=39737; Destination Port=17067; Protocol=ICMP;… 100.247.164.6 154.189.148.49",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_attacks.csv (csv)",
+            "details": "unknown sender: Timestamp=2020-08-08 23:19:34; Source IP Address=88.204.79.6; Destination IP Address=64.153.177.110; Source Port=16224; Destination Port=48472; Protocol=UDP; Pa… 88.204.79.6 64.153.177.110",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_attacks.csv (csv)",
+            "details": "unknown sender: Timestamp=2022-03-21 14:41:34; Source IP Address=149.253.227.55; Destination IP Address=77.40.158.129; Source Port=31907; Destination Port=51180; Protocol=TCP; … 149.253.227.55 77.40.158.129",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_attacks.csv (csv)",
+            "details": "unknown sender: Timestamp=2023-02-13 19:15:26; Source IP Address=160.148.168.183; Destination IP Address=214.36.26.162; Source Port=26586; Destination Port=17971; Protocol=UDP;… 160.148.168.183 214.36.26.162",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_attacks.csv (csv)",
+            "details": "unknown sender: Timestamp=2022-10-13 04:35:33; Source IP Address=75.160.180.145; Destination IP Address=149.125.243.212; Source Port=25179; Destination Port=13739; Protocol=ICM… 75.160.180.145 149.125.243.212",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_attacks.csv (csv)",
+            "details": "unknown sender: Timestamp=2021-11-24 20:11:15; Source IP Address=169.21.155.127; Destination IP Address=171.38.239.42; Source Port=47513; Destination Port=9156; Protocol=UDP; P… 169.21.155.127 171.38.239.42",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_attacks.csv (csv)",
+            "details": "unknown sender: Timestamp=2021-12-31 11:46:47; Source IP Address=92.192.73.229; Destination IP Address=72.77.74.9; Source Port=12215; Destination Port=50585; Protocol=TCP; Pack… 92.192.73.229 72.77.74.9",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_attacks.csv (csv)",
+            "details": "unknown sender: Timestamp=2021-10-25 04:23:15; Source IP Address=129.189.216.143; Destination IP Address=197.202.27.160; Source Port=19199; Destination Port=27928; Protocol=ICM… 129.189.216.143 197.202.27.160",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_attacks.csv (csv)",
+            "details": "unknown sender: Timestamp=2022-04-25 20:26:30; Source IP Address=60.223.224.39; Destination IP Address=218.187.232.192; Source Port=26123; Destination Port=7023; Protocol=ICMP;… 60.223.224.39 218.187.232.192",
+            "confidence": null
+          },
+          {
+            "timestamp": null,
+            "label": "Message from unknown sender",
+            "source": "cybersecurity_attacks.csv (csv)",
+            "details": "unknown sender: Timestamp=2022-03-17 23:44:57; Source IP Address=172.26.245.135; Destination IP Address=21.131.246.181; Source Port=22345; Destination Port=60531; Protocol=ICMP… 172.26.245.135 21.131.246.181",
+            "confidence": null
+          }
+        ],
+        "metadata": {
+          "truncated": true,
+          "bytes": 17859563,
+          "structure": "csv",
+          "regex_entities": {
+            "emails": [],
+            "urls": [],
+            "ip_addresses": [
+              "1.227.78.78",
+              "1.9.0.20",
+              "1.9.1.20",
+              "1.9.2.20",
+              "1.9.3.20",
+              "1.9.4.20",
+              "1.9.5.20",
+              "1.9.6.20",
+              "1.9.7.20",
+              "1.92.35.43"
+            ],
+            "phone_numbers": [],
+            "sha256": []
+          },
+          "regex_counts": {
+            "emails": 0,
+            "urls": 0,
+            "ip_addresses": 1209,
+            "phone_numbers": 0,
+            "sha256": 0
+          },
+          "ner": {
+            "entities": {},
+            "error": "No module named 'spacy'",
+            "model": null
+          },
+          "records": {
+            "structure": "csv",
+            "chat_records": 445,
+            "senders": [],
+            "timeline_events": 100,
+            "lines": 671
+          }
+        },
+        "derived_files": [
+          {
+            "name": "cybersleuth-summary.json",
+            "path": "C:\\Users\\Nona\\Desktop\\cybersleuth-ai-local\\backend\\datasets\\india_cases\\IN-DATA-009\\analysis\\artifacts\\cybersleuth\\cybersleuth-summary.json",
+            "kind": "summary"
+          }
+        ]
+      },
+      "finding_count": 3
+    }
+  ],
+  "run_count": 1,
+  "status_counts": {
+    "completed": 1
+  },
+  "correlation": {
+    "timeline": [],
+    "undated_events": 103,
+    "connections": [],
+    "graph": {
+      "nodes": [
+        {
+          "id": "IN-DATA-009-E001",
+          "type": "evidence",
+          "label": "cybersecurity_attacks.csv",
+          "count": 1,
+          "module": null
+        },
+        {
+          "id": "event:cybersecurity_attacks.csv (csv):Message from unknown sender",
+          "type": "event",
+          "label": "Message from unknown sender",
+          "count": 100,
+          "module": "cybersleuth"
+        },
+        {
+          "id": "event:cybersleuth:Ip addresses found",
+          "type": "event",
+          "label": "Ip addresses found",
+          "count": 1,
+          "module": "cybersleuth"
+        },
+        {
+          "id": "event:cybersleuth:NER unavailable",
+          "type": "event",
+          "label": "NER unavailable",
+          "count": 1,
+          "module": "cybersleuth"
+        },
+        {
+          "id": "event:cybersleuth:Artefact structure",
+          "type": "event",
+          "label": "Artefact structure",
+          "count": 1,
+          "module": "cybersleuth"
+        }
+      ],
+      "edges": []
+    },
+    "totalConnections": 0,
+    "total_events": 103,
+    "explanation": null
+  }
+}

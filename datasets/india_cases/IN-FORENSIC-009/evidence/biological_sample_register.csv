@@ -1,5 +1,0 @@
-sample_id,collected_from,collected_at,storage,status
-SYNTH-SAMPLE-A,scene-position-1 (synthetic),2012-12-17T06:00:00+05:30,cold-storage-01,analysed-synthetic
-SYNTH-SAMPLE-B,scene-position-2 (synthetic),2012-12-17T06:40:00+05:30,cold-storage-01,analysed-synthetic
-SYNTH-SAMPLE-C,scene-position-3 (synthetic),2012-12-17T07:20:00+05:30,cold-storage-02,insufficient-quantity
-SYNTHETIC EDUCATIONAL EVIDENCE — NOT ORIGINAL CASE EXHIBIT,,,,
