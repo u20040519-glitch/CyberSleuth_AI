@@ -212,8 +212,8 @@ try {
     pass = false
   }
 
-  // 4. open the LAST report (a library case with real training-dataset files)
-  //    and verify the local engine pass adds analysis content.
+  // 4. open a report for a dataset case and verify the local engine pass
+  //    adds analysis content (the first report is the fast IN-DATA-001 pack).
   const lastBefore = errors.length
   await evaluate(`(() => {
     const close = Array.from(document.querySelectorAll('[role="dialog"] button')).find(b => /close/i.test(b.textContent))
@@ -223,7 +223,7 @@ try {
   await wait(1200)
   const viewCount = await evaluate(`(() => {
     const btns = Array.from(document.querySelectorAll('button')).filter(b => b.textContent.trim() === 'View')
-    if (btns.length) btns[btns.length - 1].click()
+    if (btns.length) btns[0].click()
     return btns.length
   })()`)
   await wait(10000)

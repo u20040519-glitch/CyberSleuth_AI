@@ -122,10 +122,76 @@ const snapshot: any = DEMO as any
 // entries, 2 investigations, module results and reports), keeping it labelled
 // as demo data throughout.
 extendDemoSnapshot(snapshot)
-// Centralised case library: 10 documented Indian investigations, each with
-// synthetic-training evidence, module results, timeline and a report. All
-// records stay namespaced per case so no data leaks between investigations.
+// Centralised case library: nine public-dataset investigations (IN-DATA-001..009),
+// each with real evidence files, real SHA-256 values, engine findings and a report.
+// All records stay namespaced per case so no data leaks between investigations.
 extendWithCaseLibrary(snapshot)
+
+// The demo presents only the nine public-dataset cases: the original seeded
+// investigations are removed together with every record that references them,
+// so no dangling data remains (the reports page once crashed on exactly such a
+// dangling reference).
+function pruneSeededInvestigations(snap: any): void {
+  const keep = new Set<string>(
+    Object.keys(snap.investigations || {}).filter((id) =>
+      String(snap.investigations[id]?.case_id || '').startsWith('IN-DATA-'),
+    ),
+  )
+  const removedIds = new Set<string>()
+  for (const id of Object.keys(snap.investigations || {})) {
+    if (keep.has(id)) continue
+    removedIds.add(id)
+    removedIds.add(String(snap.investigations[id]?.case_id || ''))
+    delete snap.investigations[id]
+  }
+  for (const coll of ['evidence', 'members', 'correlations']) {
+    if (!snap[coll]) continue
+    for (const id of Object.keys(snap[coll])) {
+      if (keep.has(id)) continue
+      if (coll === 'evidence') for (const ev of snap[coll][id] || []) removedIds.add(ev.id)
+      delete snap[coll][id]
+    }
+  }
+  const liveEvidence = new Set<string>()
+  for (const id of keep) for (const ev of snap.evidence?.[id] || []) liveEvidence.add(ev.id)
+  if (Array.isArray(snap.analysisResults)) {
+    snap.analysisResults = snap.analysisResults.filter((row: any) => keep.has(row.investigation_id))
+  }
+  if (Array.isArray(snap.reports)) {
+    snap.reports = snap.reports.filter((row: any) => keep.has(row.investigation_id))
+  }
+  for (const coll of ['custody', 'custodyVerification', 'events', 'integrityChecks', 'files']) {
+    if (!snap[coll]) continue
+    for (const id of Object.keys(snap[coll])) if (!liveEvidence.has(id)) delete snap[coll][id]
+  }
+  if (Array.isArray(snap.auditLogs)) {
+    snap.auditLogs = snap.auditLogs.filter((row: any) => {
+      const text = JSON.stringify(row)
+      return ![...removedIds].some((id) => text.includes(id))
+    })
+  }
+}
+
+function recomputeDashboard(snap: any): void {
+  const invs: any[] = Object.values(snap.investigations || {})
+  const evidence: any[] = invs.flatMap((inv) => snap.evidence?.[inv.id] || [])
+  const analyses: any[] = Array.isArray(snap.analysisResults) ? snap.analysisResults : []
+  const moduleRuns: Record<string, number> = {}
+  for (const row of analyses) moduleRuns[row.module] = (moduleRuns[row.module] || 0) + 1
+  snap.dashboard = {
+    ...(snap.dashboard || {}),
+    total_investigations: invs.length,
+    active_investigations: invs.filter((inv) => inv.status === 'active').length,
+    evidence_files: evidence.length,
+    analysis_runs: analyses.length,
+    pending_reviews: invs.filter((inv) => inv.status === 'review').length,
+    total_evidence_bytes: evidence.reduce((sum, ev) => sum + (ev.file_size || 0), 0),
+    module_runs: moduleRuns,
+    recent_investigations: invs.slice(0, 8),
+  }
+}
+
+pruneSeededInvestigations(snapshot)
 
 // Richer per-module demo media (scripts/generate_demo_media.py): real WAV,
 // PNG/JPEG, log/JSON/CSV/TXT and APK files attached to the first
@@ -162,6 +228,8 @@ if (!snapshot.__generatedMediaExtended) {
     if (inv) inv.evidence_count = snapshot.evidence[primaryInvId].length
   }
 }
+
+recomputeDashboard(snapshot)
 
 const investigationIds: string[] = Object.keys(snapshot.investigations)
 
